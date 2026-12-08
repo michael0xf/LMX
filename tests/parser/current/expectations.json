@@ -344,21 +344,24 @@
   },
   {
     "path": "tests/parser/current/group_bracket_two_level_drop_refused.lmx",
-    "exit": 1,
-    "authority": "Author 2026-11-11 (journal #same-parser-inside-brackets, #one-parser-everywhere-no-unwrap): the same parser inside square brackets -- a drop of more than one level without a tail cutter is REJECT 13.",
-    "diagnostic": "13@5:5"
+    "exit": 0,
+    "authority": "Rewritten 8 Dec: the former refusal 13 (a drop of more than one level without a tail cutter) is removed by the 6 Dec rule: a dedent completes any number of levels. Rewritten on 8 Dec by the 6 Dec rules (Opus): a dedent completes any number of levels; end is an ordinary node at its written level, not a tail cutter; the square glued after an operand is a Square of its own (the square rule, ce68e6434).",
+    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    Square structure fields=2\n      frame head=\"Outer\" body=structure fields=1\n        frame head=\"Inner\" body=structure fields=1\n          frame head=\"int\" body=structure fields=2\n            atom \"x\"\n            atom \"1\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n",
+    "history": "former: REJECT 13@5:5 (11 Nov, the same parser inside square brackets, no unwrap); removed by the 6 Dec rule"
   },
   {
     "path": "tests/parser/current/group_bracket_end_closes_block.lmx",
     "exit": 0,
-    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    Square structure fields=2\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n        Tail cutter trailer spelling=\"end\" fields=1\n          atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n",
-    "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input."
+    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    Square structure fields=3\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n      frame head=\"end\" body=structure fields=1\n        atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n",
+    "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input. Rewritten on 8 Dec by the 6 Dec rules (Opus): a dedent completes any number of levels; end is an ordinary node at its written level, not a tail cutter; the square glued after an operand is a Square of its own (the square rule, ce68e6434).",
+    "history": "former: the end line was a Tail cutter trailer inside Point; now end is an ordinary node at the level of Point (8 Dec)"
   },
   {
     "path": "tests/parser/current/group_index_end_closes_block.lmx",
     "exit": 0,
-    "authority": "Author 2026-11-11 (journal #same-parser-inside-brackets, #one-parser-everywhere-no-unwrap): inside the index brackets of `x[` the lines are read by the same parser; the fields stand between the atoms `[` and `]` as before.",
-    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=5\n    atom \"x\"\n    atom \"[\"\n    frame head=\"Point\" body=structure fields=1\n      frame head=\"int\" body=structure fields=2\n        atom \"x\"\n        atom \"4\"\n      Tail cutter trailer spelling=\"end\" fields=1\n        atom \"Point\"\n    frame head=\"int\" body=structure fields=2\n      atom \"y\"\n      atom \"2\"\n    atom \"]\"\n"
+    "authority": "Author 2026-11-11 (journal #same-parser-inside-brackets, #one-parser-everywhere-no-unwrap): inside the index brackets of `x[` the lines are read by the same parser; the fields stand between the atoms `[` and `]` as before. Rewritten on 8 Dec by the 6 Dec rules (Opus): a dedent completes any number of levels; end is an ordinary node at its written level, not a tail cutter; the square glued after an operand is a Square of its own (the square rule, ce68e6434).",
+    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=2\n    atom \"x\"\n    Square structure fields=3\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n      frame head=\"end\" body=structure fields=1\n        atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n",
+    "history": "former: flat atoms [ and ] with the fields between them, and the end trailer inside Point; now a Square of its own after x, and end is an ordinary node (8 Dec)"
   },
   {
     "path": "tests/parser/current/group_call_end_closes_block.lmx",
@@ -1756,10 +1759,11 @@
   },
   {
     "path": "tests/parser/current/slice_dotted_document.lmx",
-    "authority": "Grammar §§15, 30: structural source levels and bounded conditional and slice separators",
+    "authority": "Grammar §§15, 30: structural source levels and bounded conditional and slice separators Rewritten on 8 Dec by the 6 Dec rules (Opus): a dedent completes any number of levels; end is an ordinary node at its written level, not a tail cutter; the square glued after an operand is a Square of its own (the square rule, ce68e6434).",
     "exit": 0,
     "flags": true,
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"D\" body=structure fields=5 ## {COLON INLINE}\n    atom \"x\" ##\n    atom \"[\" ##\n    frame head=\"Point\" body=structure fields=1 ## [DOCUMENT] {COLON}\n      frame head=\"int\" body=structure fields=2 ## {COLON INLINE}\n        atom \"x\" ##\n        atom \"4\" ##\n      Tail cutter trailer spelling=\"end\" fields=1 ## {CUTTER COLON}\n        atom \"Point\" ##\n    frame head=\"int\" body=structure fields=2 ## [DOCUMENT] {COLON INLINE}\n      atom \"y\" ##\n      atom \"2\" ##\n    atom \"]\" ##\n"
+    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=2\n    atom \"x\"\n    Square structure fields=3\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n      frame head=\"end\" body=structure fields=1\n        atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n",
+    "history": "former: flat atoms [ and ] and the end trailer inside Point (before 8 Dec); now a Square of its own after x, end ordinary (8 Dec)"
   },
   {
     "path": "tests/parser/current/conditional_multiline_group.lmx",

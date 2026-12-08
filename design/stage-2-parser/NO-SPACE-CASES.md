@@ -40,7 +40,7 @@ built parser matches that code is not checked here.
   ```
   Tree B: derived. Code: the call-head test needs `(` directly after the head (`fields.lm2`, the `text[i] = '('`
   branch). A standalone group keeps its Structure (`paren_sole_unwraps`: `f: (x)` gives a Structure with one field).
-- Rule: grammar 13 (whitespace separates fields; nesting requires parentheses or a compact Frame).
+- Rule: html/LMX_grammar.en.md#separators, "2.3 Fields, segments and missing positions" (whitespace separates fields); html/LMX_grammar.en.md#bounded, "2.5 Boundaries inside parentheses and square brackets" (nesting requires parentheses), or html/LMX_grammar.en.md#frames, "2.1 Compact, short and vertical forms" (a compact Frame).
 - Meaning: **data grammar** (a compact Frame against two separate fields).
 - Status: **today's parse kept until the author's review.**
 
@@ -93,7 +93,7 @@ built parser matches that code is not checked here.
     atom "="
     frame head="f" body=structure fields=0
   ```
-- Rule: grammar 11 (`:=` opens no short form). The corpus records `a:=b` and `a := b` each as one atom `:=` (kept:
+- Rule: html/LMX_grammar.en.md#operators, "3.2 Operator tokens" (`:=` opens no short form). The corpus records `a:=b` and `a := b` each as one atom `:=` (kept:
   `assign_kept_frame_glued`, `assign_kept_frame_spaced`).
 - Meaning: **language** (the assignment operator is a language token).
 - Status: **today's parse kept until the author's review.** Families `spacing_assign_*` and `spacing_group_assign_*`
@@ -109,7 +109,7 @@ built parser matches that code is not checked here.
       atom "b"
   ```
 - B: `# Draft: a b` — the line is a comment. Tree B: derived; no fields.
-- Rule: grammar 9 (`#` followed by a space, a tab or the line end starts a comment; `#` written immediately before a
+- Rule: html/LMX_grammar.en.md#comments, "2.7 Comments and disabled source" (`#` followed by a space, a tab or the line end starts a comment; `#` written immediately before a
   structure disables it).
 - Meaning: **data grammar** (comment and disable are structural forms).
 - Status: **today's parse kept until the author's review.**
@@ -118,16 +118,16 @@ built parser matches that code is not checked here.
 
 - A: `#(a b)` — tree: kept, `hash_glued_group` (`frame head="#" body=structure fields=2`).
 - B: `# (a b)` — a comment; tree B: derived, no fields.
-- Rule: grammar 9 (as NS-04).
+- Rule: html/LMX_grammar.en.md#comments, "2.7 Comments and disabled source" (as NS-04).
 - Meaning: **data grammar**.
 - Status: **today's parse kept until the author's review.**
 
 ### NS-06 — adjacent ordinary strings with and without a space
 
 - A: `x: "a" "b"` — tree: kept, `quotes_adjacent_separate` (two atoms in the Frame `x`).
-- B: `x: "a""b"` — refused: a closing ordinary quote must be followed by a field boundary (grammar 6). Tree B: derived
+- B: `x: "a""b"` — refused: a closing ordinary quote must be followed by a field boundary (html/LMX_grammar.en.md#c-strings, "1.4.1 Ordinary quotes"). Tree B: derived
   (a refusal; the diagnostic is not recorded).
-- Rule: grammar 6 (adjacent ordinary string literals are separated by a space; a closing quote is followed by a field
+- Rule: html/LMX_grammar.en.md#c-strings, "1.4.1 Ordinary quotes" (adjacent ordinary string literals are separated by a space; a closing quote is followed by a field
   boundary).
 - Meaning: **language** (ordinary string literals follow the C profile).
 - Status: **today's parse kept until the author's review.** Families `spacing_string_*` (marked NS-06).
@@ -156,18 +156,18 @@ built parser matches that code is not checked here.
 ### NS-08 — a decimal against a number and a dot
 
 - A: `x: 1.2` — tree: kept, `depth_kept_number_dot_digit` (`atom "1.2"`).
-- B: `x: 1 .2` — tree: derived, two atoms `1` and `.2` in the Frame `x` (grammar 4: `.5` is a decimal form; whitespace
+- B: `x: 1 .2` — tree: derived, two atoms `1` and `.2` in the Frame `x` (html/LMX_grammar.en.md#numbers, "1.3 Numbers": `.5` is a decimal form; whitespace
   separates neighbouring numeric fields).
-- Rule: grammar 4.
+- Rule: html/LMX_grammar.en.md#numbers, "1.3 Numbers".
 - Meaning: **language** (number spelling, C99 profile).
 - Status: **today's parse kept until the author's review.**
 
 ### NS-09 — a trailing decimal point against a number and a dot
 
-- A: `x: 1.` — tree: derived, atom `1.` (grammar 4 lists `1.` among the decimal forms).
+- A: `x: 1.` — tree: derived, atom `1.` (html/LMX_grammar.en.md#numbers, "1.3 Numbers" lists `1.` among the decimal forms).
 - B: `x: 1 .` — tree: derived, atoms `1` and `.`. Nearest recorded shape: `depth_kept_dot_with_spaces` (`x: a . b`
   gives the atom `.`).
-- Rule: grammar 4 (decimal forms) and grammar 28 (`.(` is the only dot form that binds to what follows).
+- Rule: html/LMX_grammar.en.md#numbers, "1.3 Numbers" (decimal forms) and html/LMX_grammar.en.md#operation-depth, "5.6 The depth modifier" (`.(` is the only dot form that binds to what follows).
 - Meaning: **language** (number spelling).
 - Status: **today's parse kept until the author's review.**
 
@@ -176,7 +176,7 @@ built parser matches that code is not checked here.
 - A: `x: c.a.b.c` — tree: kept, `depth_kept_c_surface_chain` (`atom "c.a.b.c"`).
 - B: `x: c . a` — tree: derived, atoms `c`, `.` and `a` (whitespace ends the token; nearest recorded shape:
   `depth_kept_dot_with_spaces`).
-- Rule: grammar 23 (a compact token beginning with `c.` continues to an LMX boundary; whitespace ends the token).
+- Rule: html/LMX_grammar.en.md#foreign, "7.3 Dots inside a word" (a compact token beginning with `c.` continues to an LMX boundary; whitespace ends the token).
 - Meaning: **language** (the C gateway is a profile boundary).
 - Status: **today's parse kept until the author's review.**
 
@@ -186,7 +186,7 @@ built parser matches that code is not checked here.
   `depth_kept_explicit_after_number`.
 - B: `x: . (a)` — tree: derived. The Frame `x` has two fields: the atom `.`, then a Structure with one field `a`
   (`paren_sole_unwraps` keeps a group as a Structure).
-- Rule: grammar 28 (the modifier is the immediate pair `.(`); grammar 15 (in the ordinary lexical mode the leading zone
+- Rule: html/LMX_grammar.en.md#operation-depth, "5.6 The depth modifier" (the modifier is the immediate pair `.(`); html/LMX_grammar.en.md#levels, "2.4 One tree, two vertical notations" (in the ordinary lexical mode the leading zone
   stops before an immediate `.(`).
 - Meaning: **language** (the modifier is an operator form).
 - Status: **today's parse kept until the author's review.**
@@ -206,7 +206,7 @@ built parser matches that code is not checked here.
 - A: `node\payload := 10` — tree: not recorded (no exit-0 corpus record has a backslash between two identifiers) and
   not derived here; the sections read do not state the path token.
 - B: `node \ payload := 10` — tree: not recorded, not derived.
-- Rule: grammar 22 (field and index chains bind tighter than prefix operators). Whether the spaced separator changes
+- Rule: html/LMX_semantics.en.md#assignment-inside-expression, "6.1 Expression grouping and demand" (the precedence table: the Postfix family, with calls, indexing and field access, is above the Prefix family). Whether the spaced separator changes
   the chain is open.
 - Meaning: **language** (field access is a language form).
 - Status: **today's parse kept until the author's review.**
@@ -222,7 +222,7 @@ built parser matches that code is not checked here.
       atom "i"
   ```
 - B: `f(a) [i]` — tree: the same as A. The spaced form writes the Square of its own (a free `[`).
-- Rule: the square rule of 8 December (commit ce68e6434); grammar 28 (the index has the same meaning with or without a space).
+- Rule: the square rule of 8 December (commit ce68e6434); html/LMX_grammar.en.md#array-slices, "5.5 Index suffixes" (the index has the same meaning with or without a space).
 - Closed in the kernel: the parser-set check of commit e84f7aaf4 (Sonnet, 8 Dec) gave one graph for both spacings under the rule of 8 Dec; the rule of 7220d6611 leaves this case open. The earlier note about the square branch in `lmx-dev/kernel-draft/kernel/fields.lm2` is superseded.
 - Meaning: **language** (the index reading is semantic, author, 8 December).
 - Status: **today's parse kept; open question for the author (8 Dec, see the review below).**
@@ -252,7 +252,7 @@ built parser matches that code is not checked here.
       atom "b"
   ```
   Tree C: derived; the dot is the atom `.`, and the name after it is its own atom (record 363, `depth_short_after_indent_refused`, has the same reading in a longer block).
-- Rule: grammar 14 (a dot after indentation spaces or tabs is an ordinary atom) and grammar 15 (dots in the canonical leading zone give levels).
+- Rule: html/LMX_grammar.en.md#levels, "2.4 One tree, two vertical notations" (a dot after indentation spaces or tabs is an ordinary atom) and html/LMX_grammar.en.md#levels, "2.4 One tree, two vertical notations" (dots in the canonical leading zone give levels).
 - Meaning: **data grammar** (levels are structure).
 - Status: **today's parse kept until the author's review.**
 
@@ -290,7 +290,7 @@ built parser matches that code is not checked here.
         atom "1"
   ```
 - B: `x: a .(1)` — the same tree (family `spacing4_dotdepth`: three variants, the third `x: a .(  1)`).
-- Rule: grammar 14 (an immediate `.(` is recognized first as an operator or function modifier) and grammar 5.6 (the modifier is a field of its own and attaches to nothing).
+- Rule: html/LMX_grammar.en.md#operation-depth, "5.6 The depth modifier" (an immediate `.(` is recognized first as an operator or function modifier) and html/LMX_grammar.en.md#operation-depth, "5.6 The depth modifier" (the modifier is a field of its own and attaches to nothing).
 - Meaning: **data grammar**.
 - Status: **derived.**
 
@@ -360,7 +360,7 @@ Under these words:
     frame head="x" body=structure fields=1
       atom "@type"
   ```
-- B: `x: @  type` — two atoms `@` and `type`; the author: «"@  type" значит другое». The ordinary `@` method keeps its bare spelling (grammar 5).
+- B: `x: @  type` — two atoms `@` and `type`; the author: «"@  type" значит другое». `@` is a plain word character (8 Dec); the author's words are in «The author's review so far (8 Dec)» above.
   ```
   structure fields=1
     frame head="x" body=structure fields=2
@@ -383,7 +383,7 @@ Under these words:
       atom "\"
       atom "field2"
   ```
-- Rule: grammar 6.1 (the backslash is an ordinary sign and a path is a stream of atoms; a75de42f3).
+- Rule: html/LMX_grammar.en.md#field-paths-and-updates, "6.1 Path steps" (the backslash is an ordinary sign and a path is a stream of atoms; a75de42f3).
 - Meaning: **data grammar** (the stream of atoms); **semantics** (the address of `field2`).
 - Status: **derived.**
 
@@ -392,10 +392,10 @@ Under these words:
 
 ### Conditional cases: not special
 
-The author's words above: the conditional reads by the same principle as a slice. Each case below is marked «not special: semantics reads it like a slice» (grammar 3.5):
+The author's words above: the conditional reads by the same principle as a slice. Each case below is marked «not special: semantics reads it like a slice» (html/LMX_grammar.en.md#conditional-slice-grammar, "3.5 The ? and : form"):
 
 - `spaced: a ? b : c` (record 269): not special: semantics reads it like a slice.
-- `bounded: a?(f:x):(g:y)` (record 269): the group (f:x) directly before the colon is the head of a Frame whose body is (g:y); not special: semantics reads it like a slice (grammar 4.1 and 3.5).
+- `bounded: a?(f:x):(g:y)` (record 269): the group (f:x) directly before the colon is the head of a Frame whose body is (g:y); not special: semantics reads it like a slice (html/LMX_grammar.en.md#paths, "4.1 The head before the colon" and html/LMX_grammar.en.md#conditional-slice-grammar, "3.5 The ? and : form").
 - `tight: a?b:c` (record 269): the colon directly after the name `b` makes a Frame head, so `b` is a Frame with the body `c`; not special: semantics reads it like a slice.
 - `return: a ? b`, `return: a ? : b`, `return: a ? b :` (records 270 to 272): not special: semantics reads it like a slice.
 - `r: flag ? values[2:6]`, `r: flag ? values[alt ? 1] : values[2]`, `r: values[flag ? 1 : : 6]`, `r: values[flag ? 1 :: 2]` (records 276 to 279): not special: semantics reads it like a slice.
@@ -406,7 +406,7 @@ The author's words above: the conditional reads by the same principle as a slice
 
 The rules applied here: `@` is a word character (the author, 8 Dec); a square glued after a word is the head `word[` (7220d6611);
 a path is a stream of atoms and its last step before a colon heads the Frame (6.1, a75de42f3); a conditional has no pairing, a
-spaced colon is an atom, and a colon directly after a name heads a Frame (grammar 3.5, f57f91719); a sign is its own atom
+spaced colon is an atom, and a colon directly after a name heads a Frame (html/LMX_grammar.en.md#conditional-slice-grammar, "3.5 The ? and : form", f57f91719); a sign is its own atom
 (html/LMX_grammar.en.md#identifiers, "1.2 Names"). Chained squares (after `]` or `)`) are not in this set: their trees come from Sonnet's set run.
 
 ### NS-22 — `@x` against `@ x`
@@ -451,7 +451,7 @@ spaced colon is an atom, and a colon directly after a name heads a Frame (gramma
 ### NS-27 — `arr[i]: x` (a square followed by a colon)
 
 - A: `arr[i]: x` — a Frame whose head is the text `arr[i]` and whose body is `x`.
-- Rule: a square glued after a word and followed by a colon is a head, as `a[1]@: p x` (257) (grammar 4.1).
+- Rule: a square glued after a word and followed by a colon is a head, as `a[1]@: p x` (257) (html/LMX_grammar.en.md#paths, "4.1 The head before the colon").
 - Meaning: **data grammar**.
 - Status: **derived (8 Dec).**
 
@@ -481,7 +481,7 @@ spaced colon is an atom, and a colon directly after a name heads a Frame (gramma
 
 - A: `[3]int: x` — the head `[3]int` with the body `x`.
 - B: `[3] int: x` — a free square `[3]`, then the Frame `int` with the body `x`: two fields at the root.
-- Rule: a prefix square glued before its name is part of the head; the spaced square is free (grammar 4.1, 7220d6611).
+- Rule: a prefix square glued before its name is part of the head; the spaced square is free (html/LMX_grammar.en.md#paths, "4.1 The head before the colon", 7220d6611).
 - Meaning: **data grammar**.
 - Status: **derived (8 Dec).**
 
@@ -524,7 +524,7 @@ spaced colon is an atom, and a colon directly after a name heads a Frame (gramma
 
 - A: `x: a?b:c` and B: `x: a ? b: c` — the colon directly after the name `b` heads the Frame `b` with the body `c`; three body fields.
 - C: `x: a ?b :c` — the spaced colon is the atom `:`; five body fields.
-- Rule: grammar 3.5 (f57f91719): no pairing; a spaced colon is an atom; a colon after a name heads a Frame.
+- Rule: html/LMX_grammar.en.md#conditional-slice-grammar, "3.5 The ? and : form" (f57f91719): no pairing; a spaced colon is an atom; a colon after a name heads a Frame.
 - Meaning: **language**: not special, semantics reads it like a slice.
 - Status: **derived (8 Dec).**
 
@@ -539,7 +539,7 @@ spaced colon is an atom, and a colon directly after a name heads a Frame (gramma
 ### NS-39 — `x: a ? 1 : 2 : 3`
 
 - A: `x: a ? 1 : 2 : 3` — every colon is an atom: seven body fields.
-- Rule: grammar 3.5: spaced colons are atoms; the semantic analysis pairs them.
+- Rule: html/LMX_grammar.en.md#conditional-slice-grammar, "3.5 The ? and : form": spaced colons are atoms; the semantic analysis pairs them.
 - Meaning: **language**: not special, semantics reads it like a slice.
 - Status: **derived (8 Dec).**
 

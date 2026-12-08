@@ -83,6 +83,8 @@ FIXTURE_EXPECTATIONS = {
     "recursive_walk_tree": {"total": 31},
     "string_array_length": {"count": 3},
     "array_literal_record": {"total": 2},
+    "string_pointer_record": {"total": 98},
+    "string_pointer_write": {"total": 120},
     "named_current_then_positional": {"value": 12},
     "helper_tree_active_owner": {"value": 7},
 }

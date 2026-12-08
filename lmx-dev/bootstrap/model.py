@@ -578,6 +578,17 @@ def declaration(stmt: Statement, scope: Scope, program: Program | None = None,
     return Field(name, type_, init, scope, stmt, index)
 
 
+def string_pointer_record(type_: Type, init: Expr) -> bool:
+    """A pointer declared with a string literal of its own element TYPE is a record to the char array in the arena that
+    holds the string (the author, 8 December: the array's length is fixed, [n]char, and its contents are writable). Another
+    element TYPE is not admitted: the declaration keeps its tree, and the translator refuses the string."""
+    node = bare(init)
+    if node.kind != "string" or type_.kind != "pointer" or not isinstance(type_.target, Type):
+        return False
+    element = "wchar_t" if node.value.startswith("L") else "char"
+    return type_.target.kind == "scalar" and type_.target.name == element
+
+
 def _c_layout_receiver(stmt: Statement) -> bool:
     return [token.text for token in stmt.tokens] == ["sys", "\\", "c", "\\", "layout", ":"]
 

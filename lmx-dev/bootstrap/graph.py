@@ -311,6 +311,8 @@ class GraphEmitter:
         if field.init is None:
             absent = self.backend.static_type(f'lm_absent_type(e, {descriptor})')
             self.line(f'{target} = lm_record(e, {absent}, 0, 1, NULL);')
+        elif typ.kind == 'pointer' and bare(field.init).kind == 'string':
+            self.string_pointer(field, target)
         else:
             native = self.backend.ctype(typ)
             if typ.kind == 'pointer' and self.backend.address_value(bare(field.init)) is None:
@@ -326,6 +328,24 @@ class GraphEmitter:
             self.line(f'{target} = lm_record(e, {descriptor}, sizeof({var}), LM_ALIGN({native}), &{var});')
         self.name(target, field.name)
         return True
+
+    def string_pointer(self, field: Field, target: str) -> None:
+        """A string given to a pointer (the record rule of 8 December): a [n]char array in the arena, whose TYPE stands right
+        before its bytes, and the pointer record whose value is the address of those bytes. The bytes come from the C literal
+        without its NUL, so the count is the string's length. The array's length is fixed; its contents are writable."""
+        typ = field.type
+        literal = bare(field.init).value
+        native = self.backend.ctype(typ.target)
+        count = string_length(literal, abi=self.backend.abi)
+        text = self.temp('text')
+        self.line(f'{native} {text}[] = {literal};')
+        array_type = Type('array', '', typ.target, (count,))
+        value = self.temp('text_value')
+        self.line(f'{native} *{value} = lm_record(e, {self.backend.type_ref(array_type)}, {count} * sizeof({native}), LM_ALIGN({native}), {text});')
+        pointer = self.backend.ctype(typ)
+        var = self.temp('field')
+        self.line(f'{pointer} {var} = {value};')
+        self.line(f'{target} = lm_record(e, {self.backend.type_ref(typ)}, sizeof({var}), LM_ALIGN({pointer}), &{var});')
 
     def array_terminal(self, field: Field, target: str, parent: str) -> bool:
         typ = field.type

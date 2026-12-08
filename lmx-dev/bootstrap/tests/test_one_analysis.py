@@ -249,13 +249,16 @@ class RecordOrTree(unittest.TestCase):
     def test_literal_values_are_records_and_expressions_are_trees_for_both_passes(self):
         backend, keep = self.translated("return: 0")
         self.assertEqual({name: backend.terminal(field) for name, field in keep.fields.items()},
-                         {"minus": True, "grouped": True, "sum": False, "plus": False, "text": False})
+                         {"minus": True, "grouped": True, "sum": False, "plus": False, "text": True})
         for name in ("minus", "grouped"):
             with self.subTest(name):
                 self.translated(f"return: probe\\Keep\\{name}")
-        # a string taken by a pointer place is a tree for both; a record instance holds the address it was built with
+        # the string given to the pointer `text` is a record to a [3]char array in the arena (PORT.md, the record rule of
+        # 8 December; LMX_blog/2026-12-08-record-when-it-compiles.md): it is ready, and its element is read through the
+        # record. The string of the Box instance is a record too, and its address is the one it was built with.
+        self.translated("return: probe\\Keep\\text[1]")
         self.translated("Box: b\n        return: b\\s[0]")
-        for name in ("sum", "plus", "text"):
+        for name in ("sum", "plus"):
             with self.subTest(name), self.assertRaises(BootstrapError) as raised:
                 self.translated(f"return: probe\\Keep\\{name}")
             self.assertEqual(raised.exception.message, f"read of uninitialized place {name!r}")

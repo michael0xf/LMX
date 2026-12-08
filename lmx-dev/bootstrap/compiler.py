@@ -12,7 +12,8 @@ import json
 import re
 
 from model import (Type, Scope, Field, Signature, Program, analyze, declaration,
-                   member_owner, method_parameters, parse_type, pointer_signature, resolve, unqualified)
+                   member_owner, method_parameters, parse_type, pointer_signature, resolve, string_pointer_record,
+                   unqualified)
 from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, expr_path, literal_value
 from runtime import PRELUDE
 from numeric import NumericABI, guard_c
@@ -419,8 +420,13 @@ class Backend:
         if init is None:
             return True
         if field.type.kind == "pointer":
-            return self.address_value(init) is not None
+            return self.address_value(init) is not None or self.string_record(field, init)
         return bool(literal_value(init)) and init.kind != "string"
+
+    def string_record(self, field: Field, init: Expr) -> bool:
+        """A string given to a pointer is a record when the pointer's target is the string's element TYPE (the translator's
+        admission of the string as a pointer to its characters). GraphEmitter.string_pointer builds the [n]char array."""
+        return string_pointer_record(field.type, init)
 
     def array_record(self, field: Field) -> bool:
         """An Array with a literal initializer is a record when the translator admits the literal as its TYPE, with the

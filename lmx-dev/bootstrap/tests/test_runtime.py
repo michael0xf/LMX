@@ -548,16 +548,31 @@ class PointerValueRanges(unittest.TestCase):
                 self.assertIs(Backend(program, abi).terminal(program.roots[0].fields['big']), record,
                               f'{model} {number}')
 
-    def test_a_character_or_string_literal_given_to_a_pointer_is_a_tree(self):
+    def test_a_character_literal_given_to_a_pointer_is_a_tree(self):
         from compiler import Backend
         from model import analyze
 
         abi = NumericABI.for_model('lp64')
-        text = "P:\n    @int: ch 'a'\n    @char: str \"abc\"\n    return: int\n    run:\n        return: 0\n"
-        program = analyze([('pointer_text.lm2', text)], abi=abi, entry='P\\run')
+        text = "P:\n    @int: ch 'a'\n    return: int\n    run:\n        return: 0\n"
+        program = analyze([('pointer_char.lm2', text)], abi=abi, entry='P\\run')
+        self.assertFalse(Backend(program, abi).terminal(program.roots[0].fields['ch']))
+
+    def test_a_string_literal_given_to_a_char_pointer_is_a_record(self):
+        # PORT.md, the record rule of 8 December (the author): the string pointer is a record to a [n]char array in the
+        # arena, whose length is fixed and whose TYPE stands right before its value. A string of another element TYPE is
+        # not admitted.
+        from compiler import Backend
+        from model import analyze
+
+        abi = NumericABI.for_model('lp64')
+        text = ("P:\n    @char: str \"abc\"\n    @wchar_t: wide L\"ab\"\n    @int: other \"abc\"\n"
+                "    return: int\n    run:\n        return: 0\n")
+        program = analyze([('pointer_string.lm2', text)], abi=abi, entry='P\\run')
         backend = Backend(program, abi)
-        for name in ('ch', 'str'):
-            self.assertFalse(backend.terminal(program.roots[0].fields[name]), name)
+        fields = program.roots[0].fields
+        self.assertTrue(backend.terminal(fields['str']))
+        self.assertTrue(backend.terminal(fields['wide']))
+        self.assertFalse(backend.terminal(fields['other']))
 
 
 class ArrayLiteralRecords(unittest.TestCase):

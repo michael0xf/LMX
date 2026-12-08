@@ -15,7 +15,7 @@ import time
 from compiler import ensure_typed
 from ctables import SIZE, STRUCTURE_REFERENCE
 from model import (Field, Program, Scope, Signature, Type, c_member_base, member_owner, method_parameters,
-                   parse_type, resolve)
+                   parse_type, resolve, string_pointer_record)
 from semantic import ASSIGNMENTS, LOGICAL
 from syntax import BootstrapError, Expr, Statement, bare, destination_root, is_destination, literal_value
 
@@ -713,8 +713,10 @@ class _Analysis:
             target = (self.graph_place(item) if item.type.kind == "record"
                       and place.space in {"data", "fallback"} else place)
             cell = Cell(True, value=Value(target, item.type))
-        # a string taken by a pointer place is converted to an address: the written field holds no ready value
-        elif literal_value(item.init) and not (place.space == "graph" and bare(item.init).kind == "string"):
+        # a string given to a pointer is a record (the record rule of 8 December); any other string taken by a pointer place
+        # is converted to an address, and the written field holds no ready value
+        elif literal_value(item.init) and not (place.space == "graph" and bare(item.init).kind == "string"
+                                               and not string_pointer_record(item.type, item.init)):
             cell = Cell(True, value=Value(type=item.type))
         elif item.init is not None and not graph:
             cell = Cell(False, item.init, item.scope, Value(type=item.type))

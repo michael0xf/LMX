@@ -432,8 +432,9 @@
   {
     "path": "tests/parser/current/group_disabled_item.lmx",
     "exit": 0,
-    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=3\n      atom \"a\"\n      Inactive disabled \"b:\"\n      atom \"d\"\n",
-    "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input."
+    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=4\n      atom \"a\"\n      atom \"%\"\n      frame head=\"b\" body=structure fields=1\n        atom \"c\"\n      atom \"d\"\n",
+    "authority": "DERIVED by hand, not run. Grammar 2.7 after commit 2c3a040b9: a percent sign at the start of an item with no left operand is the atom %; % does not disable (the remainder sign only). The line % b: is the colon Frame b with its vertical child c one level deeper; the dedent completes that body, so d is a sibling in the group (grammar 2.5 and section 5.5, html/LMX_grammar.en.md). The group after D: keeps one field holding a, %, frame b and d.",
+    "history": "former: the disabled placeholder of the withdrawn percent rule (before 8 Dec)"
   },
   {
     "path": "tests/parser/current/group_lost_paren_after.lmx",
@@ -522,32 +523,33 @@
   {
     "path": "tests/parser/current/disabled_lost_paren.lmx",
     "exit": 1,
-    "authority": "Author 2026-11-11 (journal #lost-bracket-comment-in-mix-scanner); grammar, section 9: the light check of a disabled item keeps the balance of bounded forms -- a lost parenthesis is REJECT 33 there too.",
+    "authority": "DERIVED: the stray closing sign after the leading % stays a refusal, code 33, at the column of the stray sign. Commit 2c3a040b9: % is only the remainder atom and no longer disables; the item before the stray sign is ordinary.",
     "diagnostic": "33@1:8"
   },
   {
     "path": "tests/parser/current/disabled_lost_bracket.lmx",
     "exit": 1,
-    "authority": "Author 2026-11-11 (journal #lost-bracket-comment-in-mix-scanner); grammar, section 9: a lost square bracket in a disabled item -- REJECT 33.",
+    "authority": "DERIVED: the stray closing sign after the leading % stays a refusal, code 33, at the column of the stray sign. Commit 2c3a040b9: % is only the remainder atom and no longer disables; the item before the stray sign is ordinary.",
     "diagnostic": "33@1:8"
   },
   {
     "path": "tests/parser/current/disabled_lost_bracket_in_call.lmx",
     "exit": 1,
-    "authority": "Author 2026-11-11 (journal #lost-bracket-comment-in-mix-scanner); grammar, section 9: a lost square bracket inside a call of a disabled item -- REJECT 33.",
+    "authority": "DERIVED: the stray closing sign after the leading % stays a refusal, code 33, at the column of the stray sign. Commit 2c3a040b9: % is only the remainder atom and no longer disables; the item before the stray sign is ordinary.",
     "diagnostic": "33@1:10"
   },
   {
     "path": "tests/parser/current/disabled_lost_paren_in_bracket_form.lmx",
     "exit": 1,
-    "authority": "Author 2026-11-11 (journal #lost-bracket-comment-in-mix-scanner); grammar, section 9: a lost parenthesis inside a bracket form of a disabled item -- REJECT 33.",
+    "authority": "DERIVED: the stray closing sign after the leading % stays a refusal, code 33, at the column of the stray sign. Commit 2c3a040b9: % is only the remainder atom and no longer disables; the item before the stray sign is ordinary.",
     "diagnostic": "33@1:9"
   },
   {
     "path": "tests/parser/current/disabled_balanced_forms.lmx",
     "exit": 0,
-    "authority": "Grammar, section 9: a disabled item with balanced nested forms passes the light check and is kept as one inactive placeholder.",
-    "stdout_exact": "structure fields=1\n  Inactive disabled \"x: f(a, [b, (c)]) [d]\"\n"
+    "authority": "DERIVED by hand, not run. The leading % is the atom (commit 2c3a040b9). The square [d] follows a space, so it is a standalone Square structure (html/LMX_grammar.en.md section 5.5.1; the field boundary includes horizontal space). Inside the compact call f(a, [b, (c)]) the comma separates fields; [b, (c)] is a Square structure holding b and the group (c).",
+    "stdout_exact": "structure fields=2\n  atom \"%\"\n  frame head=\"x\" body=structure fields=2\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      Square structure fields=2\n        atom \"b\"\n        structure fields=1\n          atom \"c\"\n    Square structure fields=1\n      atom \"d\"\n",
+    "history": "former: the disabled placeholder of the withdrawn percent rule (before 8 Dec)"
   },
   {
     "authority": "x: a {#)} b: Rule 2c3a040b9 (commit 2c3a040b9, grammar 2.7; Opus, 8 Dec): a # followed by a non-space, here #), is neither a comment nor a disabling sign, so it is refused as an unexpected character in a field list (code 6, the diagnostic table DIAGNOSTICS.md, D066) at the #. Code 6 is the closest existing code; to confirm with Opus. The former expectation read the glued # as a comment. Column 7 is the #.",
@@ -576,8 +578,9 @@
   {
     "path": "tests/parser/current/disabled_mark_comment.lmx",
     "exit": 0,
-    "authority": "Author 2026-11-11 (journal #lost-bracket-comment-in-mix-scanner): the light check of a disabled item passes a mark with a comment whole; the comment after it runs to the end of the line.",
-    "stdout_exact": "structure fields=1\n  Inactive disabled \"x: a {# c} b\"\n"
+    "authority": "DERIVED by hand, not run. The leading % is the atom (commit 2c3a040b9). Inside the braces the spaced hash starts a comment that ends at the closing brace (grammar 2.7, html/LMX_grammar.en.md:554); the Mix document is empty (MIX structure fields=0, as the record of index 92). The trailing spaced hash is a comment and is not printed (flags are not set).",
+    "stdout_exact": "structure fields=2\n  atom \"%\"\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    MIX structure fields=0\n    atom \"b\"\n",
+    "history": "former: the disabled placeholder of the withdrawn percent rule (before 8 Dec)"
   },
   {
     "path": "tests/parser/current/mark_inline_body_wrapped_once.lmx",
@@ -642,7 +645,7 @@
   {
     "path": "tests/parser/current/disabled_lost_brace.lmx",
     "exit": 1,
-    "authority": "Author 2026-11-11 (journal #lost-bracket-comment-in-mix-scanner); executor's answer R27, item 2; grammar, section 9: a lost brace in a disabled item -- REJECT 33.",
+    "authority": "DERIVED: the stray closing sign after the leading % stays a refusal, code 33, at the column of the stray sign. Commit 2c3a040b9: % is only the remainder atom and no longer disables; the item before the stray sign is ordinary.",
     "diagnostic": "33@1:8"
   },
   {
@@ -763,8 +766,9 @@
   {
     "path": "tests/parser/current/string_mark_disabled_item.lmx",
     "exit": 0,
-    "authority": "Grammar, section 9: a disabled item is checked lightly and kept as one inactive placeholder; its strings are not walked for marks.",
-    "stdout_exact": "structure fields=1\n  Inactive disabled \"x: \"a{)}b\"\"\n"
+    "authority": "DERIVED by hand, not run. The leading % is the atom (commit 2c3a040b9). Braces inside a string are text, not a mark (grammar 2.8.3, html/LMX_grammar.en.md:592-596): the string atom keeps its literal with its own quotes and no MIX line is printed.",
+    "stdout_exact": "structure fields=2\n  atom \"%\"\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a{)}b\"\"\n",
+    "history": "former: the disabled placeholder of the withdrawn percent rule (before 8 Dec)"
   },
   {
     "path": "tests/parser/current/string_mark_non_bmp_character.lmx",
@@ -775,23 +779,23 @@
   {
     "path": "tests/parser/imported/01-old-worked/tests/brace_mark_string_payload.lmx",
     "exit": 0,
-    "authority": "The saved P0 string-mark correction; the imported input remains unchanged. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec); the dump file is the former one with the trailer node made an ordinary sibling; the former file is in history at the commit named there.",
-    "stdout_file": "tests/parser/previous-l1/goldens/brace_mark_string_payload.stdout",
-    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was the file tests/parser/previous-l1/goldens/brace_mark_string_payload.stdout; git show 2ec1f193a:tests/parser/previous-l1/goldens/brace_mark_string_payload.stdout gives it."
+    "authority": "DERIVED by hand, not run. Imported test tests/parser/imported/01-old-worked/tests/brace_mark_string_payload.lmx under the current rules: the archived golden tests/parser/previous-l1/goldens/brace_mark_string_payload.stdout (not edited) minus its two MIX lines under the string atom (marks inside a string are text, grammar 2.8.3). Written inline here.",
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was the file tests/parser/previous-l1/goldens/brace_mark_string_payload.stdout; git show 2ec1f193a:tests/parser/previous-l1/goldens/brace_mark_string_payload.stdout gives it. Current rules (8 Dec): the archived golden is not edited; this inline expectation differs from it in the MIX lines under string atoms (marks inside a string are text).",
+    "stdout_exact": "structure fields=2\n  frame head=\"root\" body=structure fields=1\n    frame head=\"text\" body=structure fields=1\n      atom \"\"keep {mark} inside string\"\"\n  frame head=\"end\" body=structure fields=1\n    atom \"root\"\n"
   },
   {
     "path": "tests/parser/imported/02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmx",
     "exit": 0,
-    "authority": "The saved P0 string-mark correction; the imported input remains unchanged. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec); the dump file is the former one with the trailer node made an ordinary sibling; the former file is in history at the commit named there.",
-    "stdout_file": "tests/parser/previous-l1/goldens/l1_p0_mix_string_boundary.stdout",
-    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was the file tests/parser/previous-l1/goldens/l1_p0_mix_string_boundary.stdout; git show 2ec1f193a:tests/parser/previous-l1/goldens/l1_p0_mix_string_boundary.stdout gives it."
+    "authority": "DERIVED by hand, not run. Imported test tests/parser/imported/02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmx under the current rules: the archived golden (not edited) minus the MIX lines under string atoms (marks inside a string are text, grammar 2.8.3). Written inline here.",
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was the file tests/parser/previous-l1/goldens/l1_p0_mix_string_boundary.stdout; git show 2ec1f193a:tests/parser/previous-l1/goldens/l1_p0_mix_string_boundary.stdout gives it. Current rules (8 Dec): the archived golden is not edited; this inline expectation differs from it in the MIX lines under string atoms (marks inside a string are text).",
+    "stdout_exact": "structure fields=2\n  frame head=\"root\" body=structure fields=5\n    MIX structure fields=1\n      frame head=\"meta\" body=structure fields=2\n        atom \"\"broken { stays in string\"\"\n        frame head=\"after\" body=structure fields=1\n          atom \"ok\"\n    frame head=\"balanced\" body=structure fields=1\n      atom \"\"keep {mark: nested} exact\"\"\n    frame head=\"quoted_close\" body=structure fields=1\n      atom \"\"keep {text: \\\"}\\\" tail} exact\"\"\n    frame head=\"unclosed\" body=structure fields=1\n      atom \"\"keep {unclosed exact\"\"\n    frame head=\"after\" body=structure fields=1\n      atom \"survives\"\n  frame head=\"end\" body=structure fields=1\n    atom \"root\"\n"
   },
   {
     "path": "tests/parser/imported/01-old-worked/tests/t0.lmx",
     "exit": 0,
-    "authority": "The saved P0 string-mark correction; the imported input remains unchanged. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec); the dump file is the former one with the trailer node made an ordinary sibling; the former file is in history at the commit named there.",
-    "stdout_file": "tests/parser/previous-l1/goldens/t0.stdout",
-    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was the file tests/parser/previous-l1/goldens/t0.stdout; git show 2ec1f193a:tests/parser/previous-l1/goldens/t0.stdout gives it."
+    "authority": "DERIVED by hand, not run. Imported test tests/parser/imported/01-old-worked/tests/t0.lmx under the current rules: the archived golden (not edited) minus its five MIX lines under string atoms (marks inside a string are text, grammar 2.8.3). Written inline here.",
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was the file tests/parser/previous-l1/goldens/t0.stdout; git show 2ec1f193a:tests/parser/previous-l1/goldens/t0.stdout gives it. Current rules (8 Dec): the archived golden is not edited; this inline expectation differs from it in the MIX lines under string atoms (marks inside a string are text).",
+    "stdout_exact": "structure fields=6\n  MIX structure fields=1\n    frame head=\"style\" body=structure fields=1\n      atom \"system\"\n  frame head=\"dataset\" body=structure fields=2\n    atom \"harvest\"\n    structure fields=1\n      frame head=\"meta\" body=structure fields=11\n        MIX structure fields=1\n          frame head=\"style\" body=structure fields=1\n            atom \"title\"\n        MIX structure fields=1\n          frame head=\"color\" body=structure fields=1\n            atom \"blue\"\n        frame head=\"title\" body=structure fields=1\n          atom \"\"Regional harvest report\"\"\n        MIX structure fields=1\n          frame head=\"style\" body=structure fields=1\n            atom \"date\"\n        frame head=\"season\" body=structure fields=1\n          atom \"2026\"\n        MIX structure fields=1\n          frame head=\"end\" body=structure fields=1\n            atom \"title\"\n        frame head=\"month\" body=structure fields=1\n          atom \"April\"\n        MIX structure fields=1\n          frame head=\"end\" body=structure fields=1\n            atom \"date\"\n        frame head=\"source\" body=structure fields=2\n          frame head=\"organization\" body=structure fields=1\n            atom \"`Field Bureau`\"\n          frame head=\"system\" body=structure fields=1\n            atom \"`manual survey`\"\n        frame head=\"location\" body=structure fields=3\n          MIX structure fields=1\n            frame head=\"color\" body=structure fields=1\n              atom \"green\"\n          frame head=\"country\" body=structure fields=1\n            atom \"Uruguay\"\n          frame head=\"region\" body=structure fields=1\n            atom \"`north field group`\"\n        frame head=\"note\" body=structure fields=2\n          MIX structure fields=1\n            frame head=\"color\" body=structure fields=1\n              atom \"blue\"\n          structure fields=1\n            atom \"\"This part is {color: red} marked {end} document data over ordinary Structures.\"\"\n  structure fields=1\n    MIX structure fields=1\n      frame head=\"end\" body=structure fields=1\n        atom \"blue\"\n  structure fields=2\n    frame head=\"table\" body=structure fields=2\n      frame head=\"columns\" body=structure fields=5\n        structure fields=1\n          frame head=\"int\" body=structure fields=1\n            atom \"id\"\n        structure fields=1\n          frame head=\"Text\" body=structure fields=1\n            atom \"region\"\n        structure fields=1\n          frame head=\"Text\" body=structure fields=1\n            atom \"crop\"\n        structure fields=1\n          frame head=\"real\" body=structure fields=1\n            atom \"tons\"\n        structure fields=1\n          frame head=\"decimal\" body=structure fields=1\n            atom \"moisture\"\n      frame head=\"rows\" body=structure fields=20\n        atom \"1\"\n        atom \"`north field`\"\n        atom \"wheat\"\n        atom \"12.50\"\n        atom \"0.14\"\n        atom \"2\"\n        atom \"`south field`\"\n        atom \"corn\"\n        atom \"8.75\"\n        atom \"0.19\"\n        atom \"3\"\n        atom \"`east ridge`\"\n        atom \"barley\"\n        atom \"10.00\"\n        atom \"0.16\"\n        atom \"4\"\n        atom \"`river lowland`\"\n        atom \"rice\"\n        atom \"21.30\"\n        atom \"0.22\"\n    MIX structure fields=1\n      frame head=\"end\" body=structure fields=1\n        atom \"green\"\n  frame head=\"end\" body=structure fields=1\n    atom \"harvest\"\n  MIX structure fields=1\n    frame head=\"end\" body=structure fields=1\n      atom \"system\"\n"
   },
   {
     "path": "tests/parser/imported/01-old-worked/tests/test4.lmx",

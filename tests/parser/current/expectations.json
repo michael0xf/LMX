@@ -2900,9 +2900,10 @@
     "path": "tests/parser/current/parts_split_dotted_prefix.lmx",
     "parts": "lines",
     "exit": 0,
-    "authority": "DERIVED by hand, not run. The former diagnostic 5@2:1 was the former P0 refusal of the lines split; the parser never refuses .(E) (grammar 5.6; Opus, 8 Dec), and the source has no other error, so exit 0 holds. The stored PARTS line is kept; its counts are unverified until a run. The diagnostic key is removed.",
+    "authority": "DERIVED by hand, not run. The group opened at 2:1 is never closed by the data grammar: its continuation .(3)+ 2 starts at level 0 (an immediate .( starts a modifier and does not raise the level counter, grammar 15), so it is not deeper than the opening line (grammar 14). The refusal is the unclosed parenthesized form, as in records 440 and 451. The depth modifier .(E) itself is not refused (grammar 5.6). The stored PARTS line is kept; its counts are unverified until a run.",
     "stdout_exact": "PARTS parts 5 need-more 2 readings 1 equal 1 moves 3\n",
-    "history": "former: diagnostic 5@2:1 (former P0 refusal of the lines split; superseded: the parser never refuses .(E), 8 Dec)"
+    "history": "former: diagnostic 5@2:1 (former P0 refusal of the lines split); 8 Dec the diagnostic was removed for the reason that the parser never refuses .(E); restored 8 Dec (Haiku): the cause is the continuation rule of grammar 14, not .(E)",
+    "diagnostic": "5@2:1"
   },
   {
     "path": "tests/parser/current/parts_newline_in_string.lmx",

@@ -142,32 +142,34 @@
 
 ### Код 6 — задаётся и ожидается
 
+Статус 8 декабря: строки ниже с пометкой «отказ при компиляции» перенесены из парсера в семантику времени компиляции. Парсер читает точку в слове и `a.b` как слово, голый `c.`/`py.` как атом, а условную форму — только по правилу пары `?` и `:`. Записи с exit 1 пересмотрятся по списку Соннета (отказ → дерево).
+
 Сообщения:
 
-- `surface head without a name after its prefix` (D036, строка 2882)
+- `surface head without a name after its prefix` (D036, строка 2882) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
 - `a third slice separator in an index` (D037, строка 3090)
-- `unexpected dot before a designator; write .(expression)op for depth` (D049, строка 3925)
+- `unexpected dot before a designator; write .(expression)op for depth` (D049, строка 3925) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
 - `depth decorator without an operation designator` (D050, строка 3979)
-- `conditional question without its colon before the separator` (D056, строка 4421)
+- `conditional question without its colon before the separator` (D056, строка 4421) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
 - `unexpected character in field list` (D066, строка 5039)
-- `empty conditional else-arm` (D109, строка 7541; D112, строка 7558)
-- `conditional question without a condition` (D110, строка 7546)
-- `empty conditional then-arm` (D111, строка 7554)
-- `empty conditional else-arm before a separator` (D113, строка 7562)
-- `conditional colon without an else arm` (D114, строка 7574)
-- `conditional question without its colon` (D115, строка 7578)
+- `empty conditional else-arm` (D109, строка 7541; D112, строка 7558) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
+- `conditional question without a condition` (D110, строка 7546) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
+- `empty conditional then-arm` (D111, строка 7554) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
+- `empty conditional else-arm before a separator` (D113, строка 7562) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
+- `conditional colon without an else arm` (D114, строка 7574) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
+- `conditional question without its colon` (D115, строка 7578) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
 - `slice separator requires its expression projection` (D121, строка 8511)
-- `conditional operator requires its expression projection` (D122, строка 8516)
+- `conditional operator requires its expression projection` (D122, строка 8516) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
 - `bare := requires its Expression projection` (D123, строка 8526)
 - `operand depth requires its expression projection` (D124, строка 8533)
 
 Записи, которые ожидают код:
 
 - `assign_colon_space_equal_refused` — `tests/parser/current/assign_colon_space_equal_refused.lmx`, exit 1, ожидание `6@1:9`, record 415
-- `conditional_missing_colon` — `tests/parser/current/conditional_missing_colon.lmx`, exit 1, ожидание `6@1:11`, record 270
-- `conditional_missing_else` — `tests/parser/current/conditional_missing_else.lmx`, exit 1, ожидание `6@1:15`, record 272
-- `conditional_missing_then` — `tests/parser/current/conditional_missing_then.lmx`, exit 1, ожидание `6@1:13`, record 271
-- `depth_dotted_head_refused` — `tests/parser/current/depth_dotted_head_refused.lmx`, exit 1, ожидание `6@1:2`, record 364
+- `conditional_missing_colon` — `tests/parser/current/conditional_missing_colon.lmx`, exit 1, ожидание `6@1:11`, record 270 — 8 декабря: отказ при компиляции, не парсера; ожидание меняется по списку Соннета (отказ → дерево)
+- `conditional_missing_else` — `tests/parser/current/conditional_missing_else.lmx`, exit 1, ожидание `6@1:15`, record 272 — 8 декабря: отказ при компиляции, не парсера; ожидание меняется по списку Соннета (отказ → дерево)
+- `conditional_missing_then` — `tests/parser/current/conditional_missing_then.lmx`, exit 1, ожидание `6@1:13`, record 271 — 8 декабря: отказ при компиляции, не парсера; ожидание меняется по списку Соннета (отказ → дерево)
+- `depth_dotted_head_refused` — `tests/parser/current/depth_dotted_head_refused.lmx`, exit 1, ожидание `6@1:2`, record 364 — 8 декабря: отказ при компиляции, не парсера; ожидание меняется по списку Соннета (отказ → дерево)
 - `depth_joined_call_head_refused` — `tests/parser/current/depth_joined_call_head_refused.lmx`, exit 1, ожидание `6@1:5`, record 357
 - `depth_joined_call_refused` — `tests/parser/current/depth_joined_call_refused.lmx`, exit 1, ожидание `6@1:8`, record 355
 - `depth_joined_double_colon_refused` — `tests/parser/current/depth_joined_double_colon_refused.lmx`, exit 1, ожидание `6@1:5`, record 353
@@ -181,7 +183,7 @@
 - `depth_joined_operator_refused` — `tests/parser/current/depth_joined_operator_refused.lmx`, exit 1, ожидание `6@1:5`, record 352
 - `depth_joined_path_refused` — `tests/parser/current/depth_joined_path_refused.lmx`, exit 1, ожидание `6@1:5`, record 351
 - `depth_line_bracket_group_kept` — `tests/parser/current/depth_line_bracket_group_kept.lmx`, exit 1, ожидание `6@1:10`, record 425
-- `depth_mix_mark_dotted_refused` — `tests/parser/current/depth_mix_mark_dotted_refused.lmx`, exit 1, ожидание `6@1:6`, record 366
+- `depth_mix_mark_dotted_refused` — `tests/parser/current/depth_mix_mark_dotted_refused.lmx`, exit 1, ожидание `6@1:6`, record 366 — 8 декабря: отказ при компиляции, не парсера; ожидание меняется по списку Соннета (отказ → дерево)
 - `depth_root_joined_refused` — `tests/parser/current/depth_root_joined_refused.lmx`, exit 1, ожидание `6@1:2`, record 365
 - `depth_short_after_indent_refused` — `tests/parser/current/depth_short_after_indent_refused.lmx`, exit 1, ожидание `6@3:5`, record 363
 - `depth_short_double_colon_refused` — `tests/parser/current/depth_short_double_colon_refused.lmx`, exit 1, ожидание `6@1:3`, record 344
@@ -212,17 +214,17 @@
 - `foreign_empty_paren_c` — `tests/parser/current/foreign_empty_paren_c.lmx`, exit 1, ожидание `6@1:6`, record 463
 - `foreign_empty_paren_py` — `tests/parser/current/foreign_empty_paren_py.lmx`, exit 1, ожидание `6@1:7`, record 464
 - `foreign_empty_paren_py` — `tests/parser/current/foreign_empty_paren_py.lmx`, exit 0, ожидание `6@1:7`, record 476
-- `foreign_empty_space_c` — `tests/parser/current/foreign_empty_space_c.lmx`, exit 1, ожидание `6@1:6`, record 465
-- `foreign_empty_space_dot_c` — `tests/parser/current/foreign_empty_space_dot_c.lmx`, exit 1, ожидание `6@1:6`, record 466
-- `foreign_empty_space_dot_py` — `tests/parser/current/foreign_empty_space_dot_py.lmx`, exit 1, ожидание `6@1:7`, record 467
+- `foreign_empty_space_c` — `tests/parser/current/foreign_empty_space_c.lmx`, exit 1, ожидание `6@1:6`, record 465 — 8 декабря: отказ при компиляции, не парсера; ожидание меняется по списку Соннета (отказ → дерево)
+- `foreign_empty_space_dot_c` — `tests/parser/current/foreign_empty_space_dot_c.lmx`, exit 1, ожидание `6@1:6`, record 466 — 8 декабря: отказ при компиляции, не парсера; ожидание меняется по списку Соннета (отказ → дерево)
+- `foreign_empty_space_dot_py` — `tests/parser/current/foreign_empty_space_dot_py.lmx`, exit 1, ожидание `6@1:7`, record 467 — 8 декабря: отказ при компиляции, не парсера; ожидание меняется по списку Соннета (отказ → дерево)
 - `foreign_empty_space_dot_py` — `tests/parser/current/foreign_empty_space_dot_py.lmx`, exit 0, ожидание `6@1:7`, record 480
-- `foreign_empty_space_py` — `tests/parser/current/foreign_empty_space_py.lmx`, exit 1, ожидание `6@1:7`, record 468
+- `foreign_empty_space_py` — `tests/parser/current/foreign_empty_space_py.lmx`, exit 1, ожидание `6@1:7`, record 468 — 8 декабря: отказ при компиляции, не парсера; ожидание меняется по списку Соннета (отказ → дерево)
 - `foreign_not_prefix` — `tests/parser/current/foreign_not_prefix.lmx`, exit 1, ожидание `6@1:7`, record 470
 - `operand_depth_missing_designator` — `tests/parser/current/operand_depth_missing_designator.lmx`, exit 1, ожидание `6@1:7`, record 268
-- `slice_cannot_close_inner_conditional` — `tests/parser/current/slice_cannot_close_inner_conditional.lmx`, exit 1, ожидание `6@1:22`, record 277
-- `slice_cannot_close_outer_conditional` — `tests/parser/current/slice_cannot_close_outer_conditional.lmx`, exit 1, ожидание `6@1:9`, record 276
-- `slice_cannot_supply_conditional_else` — `tests/parser/current/slice_cannot_supply_conditional_else.lmx`, exit 1, ожидание `6@1:22`, record 278
-- `slice_double_separator_cannot_close_conditional` — `tests/parser/current/slice_double_separator_cannot_close_conditional.lmx`, exit 1, ожидание `6@1:16`, record 279
+- `slice_cannot_close_inner_conditional` — `tests/parser/current/slice_cannot_close_inner_conditional.lmx`, exit 1, ожидание `6@1:22`, record 277 — 8 декабря: отказ при компиляции, не парсера; ожидание меняется по списку Соннета (отказ → дерево)
+- `slice_cannot_close_outer_conditional` — `tests/parser/current/slice_cannot_close_outer_conditional.lmx`, exit 1, ожидание `6@1:9`, record 276 — 8 декабря: отказ при компиляции, не парсера; ожидание меняется по списку Соннета (отказ → дерево)
+- `slice_cannot_supply_conditional_else` — `tests/parser/current/slice_cannot_supply_conditional_else.lmx`, exit 1, ожидание `6@1:22`, record 278 — 8 декабря: отказ при компиляции, не парсера; ожидание меняется по списку Соннета (отказ → дерево)
+- `slice_double_separator_cannot_close_conditional` — `tests/parser/current/slice_double_separator_cannot_close_conditional.lmx`, exit 1, ожидание `6@1:16`, record 279 — 8 декабря: отказ при компиляции, не парсера; ожидание меняется по списку Соннета (отказ → дерево)
 - `slice_too_many_separators` — `tests/parser/current/slice_too_many_separators.lmx`, exit 1, ожидание `6@1:16`, record 275
 
 ### Код 8 — задаётся, ни одной записью не ожидается

@@ -752,7 +752,8 @@ def mark_method(caller: Scope, target: Scope, token) -> None:
     target.is_method = True
 
 
-def _mark_calls(expr: Expr, scope: Scope) -> None:
+def _mark_calls(expr: Expr, scope: Scope, mark: bool = True) -> None:
+    """Resolve the call targets of an expression; `mark` makes each target a method (completion marks reached code only)."""
     if expr.kind == "call" and expr.args:
         # the code of every block is walked here, reached or not: an actual that is no expression is refused now unless
         # an operator may read it as a TYPE
@@ -771,9 +772,10 @@ def _mark_calls(expr: Expr, scope: Scope) -> None:
                 if isinstance(target, Scope):
                     if target.program is not None and target in target.program.c_registry_scopes:
                         raise BootstrapError("C layout facts are not executable methods in this bootstrap slice", expr.token)
-                    mark_method(scope, target, expr.token)
+                    if mark:
+                        mark_method(scope, target, expr.token)
     for arg in expr.args:
-        _mark_calls(arg, scope)
+        _mark_calls(arg, scope, mark)
 
 
 def _record_call(scope: Scope, callee: Expr, path: str, target) -> None:
@@ -799,7 +801,7 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
                 or id(stmt) in program.data_forms or _top_index(stmt.tokens, "::") is not None):
             continue
         if id(stmt) in program.code_calls:
-            _mark_calls(program.code_calls[id(stmt)], scope)
+            _mark_calls(program.code_calls[id(stmt)], scope, mark=False)
             continue
         colon = head_colon(stmt.tokens)
         head = stmt.tokens[0].text if stmt.tokens else ""
@@ -826,7 +828,7 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
         else:
             expr = program.statement_expression(stmt)
         if expr is not None:
-            _mark_calls(expr, scope)
+            _mark_calls(expr, scope, mark=False)
         if stmt.children:
             _validate_block(stmt.children, scope, program, direct=False)
 
@@ -1113,7 +1115,6 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
                     target = resolve(scope, path)
                     if isinstance(target, Scope):
                         program.formed.add(target)
-                        mark_method(scope, target, item.init.token)
             if item.init is not None:
                 _formed_references(item.init, scope, program)
 

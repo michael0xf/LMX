@@ -8,7 +8,7 @@ declarations. Neither DATA nor CODE requires a word on a multilevel dedent.
 from __future__ import annotations
 
 from semantic import Result, UNKNOWN, analyse, place_of
-from syntax import BootstrapError, Statement, application, bare, destination_root, head_colon
+from syntax import BootstrapError, Expr, Statement, application, bare, destination_root, head_colon
 
 
 def head(stmt: Statement) -> list[str] | None:
@@ -163,6 +163,9 @@ def prepare_roles(program, entry: str | None) -> None:
                     target = None
                 if isinstance(target, Scope):
                     program.formed.add(target)
+                    if code_statement(target):
+                        # a method whose reference is formed in reached code can be called through it: it is reached
+                        mark_method(scope, target, expr.token)
         if expr.kind == "binary" and expr.value == ":=":
             root = destination_root(expr.args[0])
             if places is not None and bare(expr.args[0]) is root and root.kind == "name":
@@ -299,8 +302,11 @@ def prepare_roles(program, entry: str | None) -> None:
                     argument = program.expression(stmt.tokens[2:])
                 except BootstrapError:
                     argument = None
-                if (argument is not None and argument.kind == "name"
-                        and isinstance(CompletionTyping(program, field_fact, scope).lookup(argument), Field)):
+                place = argument
+                while place is not None and place.kind == "unary" and place.value == "@" and place.args:
+                    place = place.args[0]   # a reference to a place is a value too: `@x` is not a TYPE when x is a field
+                if (place is not None and place.kind == "name"
+                        and isinstance(CompletionTyping(program, field_fact, scope).lookup(place), Field)):
                     return True
                 try:
                     parse_type(stmt.tokens[2:], scope, program)
@@ -313,15 +319,67 @@ def prepare_roles(program, entry: str | None) -> None:
                 return True
         return False
 
+    # The call-tree rule: the DATA of a block marks methods only when reached code reads it. A block is consumed when a
+    # reached method names it (or a field of it), and every owner of a reached method is consumed, since its fields
+    # and defaults are emitted with the method. The DATA of any other block marks nothing.
+    consumed = set()
+    walked = set()
+
+    def named_paths(statements):
+        """The name tokens of each written path (names joined by `\\`), nested blocks included."""
+        for stmt in statements:
+            tokens = stmt.tokens
+            index = 0
+            while index < len(tokens):
+                if tokens[index].kind != "name":
+                    index += 1
+                    continue
+                parts = [tokens[index]]
+                index += 1
+                while index + 1 < len(tokens) and tokens[index].text == "\\" and tokens[index + 1].kind == "name":
+                    parts.append(tokens[index + 1])
+                    index += 2
+                yield parts
+            yield from named_paths(stmt.children)
+
+    def consume_target(target):
+        if isinstance(target, Field):
+            consumed.add(target.scope)
+        elif isinstance(target, Scope):
+            consumed.add(target)
+
+    def consume_named(scope):
+        # DATA fields are not registered until the inventory pass, so each name is read with the completion's own
+        # lexical lookup (field_fact), not with resolve; a later segment is a member of the earlier one.
+        for parts in named_paths(scope.statements):
+            target = CompletionTyping(program, field_fact, scope).lookup(Expr("name", parts[0].text, [], parts[0]))
+            for token in parts[1:]:
+                if target is None:
+                    break
+                consume_target(target)
+                owner = member_owner(target.type) if isinstance(target, Field) else target
+                target = None if owner is None else (field_fact(owner, token.text) or owner.children.get(token.text))
+            consume_target(target)
+
+    def consume_owners(scope):
+        owner = scope.parent
+        while owner is not None:
+            consumed.add(owner)
+            owner = owner.parent
+
     while True:
-        before = {scope for scope in program.scopes if scope.is_method}
+        before = ({scope for scope in program.scopes if scope.is_method}, set(consumed))
         prune_code_declarations()
         for scope in list(program.scopes):
             if scope in program.c_registry_scopes:
                 continue
             if scope.is_method:
+                if scope not in walked:
+                    walked.add(scope)
+                    consume_named(scope)
+                consume_owners(scope)
                 code(scope.statements, scope)
-            else:
+            elif scope in consumed:
                 for stmt in scope.statements:
                     if id(stmt) in program.by_node or _top_index(stmt.tokens, "::") is not None:
                         continue
@@ -333,7 +391,7 @@ def prepare_roles(program, entry: str | None) -> None:
                     except BootstrapError:
                         continue
                     note_initializer(item, scope)
-        after = {scope for scope in program.scopes if scope.is_method}
+        after = ({scope for scope in program.scopes if scope.is_method}, set(consumed))
         if after == before:
             break
     prune_code_declarations()

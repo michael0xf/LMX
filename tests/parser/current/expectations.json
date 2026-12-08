@@ -3781,14 +3781,14 @@
   {
     "path": "tests/parser/current/spacing_semicolon_1.lmx",
     "exit": 0,
-    "authority": "grammar 11: a semicolon completes the current form and separators are not significant around it. Canonical: assign_call_semicolon_segments.",
+    "authority": "grammar 15: a semicolon completes the current short form at its scan depth; grammar 13: whitespace separates fields, so the spaces around the semicolon add no field (derived). Canonical: assign_call_semicolon_segments.",
     "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=2 ## {COMPACT}\n    structure fields=3 ## [SEMICOLON]\n      atom \"a\" ##\n      atom \":=\" ##\n      atom \"1\" ## [SEP]\n    structure fields=3 ##\n      atom \"b\" ##\n      atom \":=\" ##\n      atom \"2\" ##\n",
     "history": "added by Opus, 8 Dec, spacing families"
   },
   {
     "path": "tests/parser/current/spacing_semicolon_2.lmx",
     "exit": 0,
-    "authority": "grammar 11: a semicolon completes the current form and separators are not significant around it. Canonical: assign_call_semicolon_segments.",
+    "authority": "grammar 15: a semicolon completes the current short form at its scan depth; grammar 13: whitespace separates fields, so the spaces around the semicolon add no field (derived). Canonical: assign_call_semicolon_segments.",
     "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=2 ## {COMPACT}\n    structure fields=3 ## [SEMICOLON]\n      atom \"a\" ##\n      atom \":=\" ##\n      atom \"1\" ## [SEP]\n    structure fields=3 ##\n      atom \"b\" ##\n      atom \":=\" ##\n      atom \"2\" ##\n",
     "history": "added by Opus, 8 Dec, spacing families"
   },
@@ -3904,7 +3904,7 @@
   {
     "path": "tests/parser/current/spacing_assign_1.lmx",
     "exit": 0,
-    "authority": "grammar 2 and 21: := is one operator token; a:=b has the same tree as a := b (assign_kept_frame_glued). Canonical: assign_kept_frame_spaced.",
+    "authority": "the corpus records a:=b and a := b each as one atom ':=' (assign_kept_frame_glued, assign_kept_frame_spaced); grammar 11: := opens no short form. Canonical: assign_kept_frame_spaced.",
     "stdout_exact": "structure fields=3 ##\n  atom \"a\" ##\n  atom \":=\" ##\n  atom \"b\" ##\n",
     "history": "added by Opus, 8 Dec, spacing families",
     "catalogue": "NS-03"
@@ -3912,7 +3912,7 @@
   {
     "path": "tests/parser/current/spacing_assign_2.lmx",
     "exit": 0,
-    "authority": "grammar 2 and 21: := is one operator token; a:=b has the same tree as a := b (assign_kept_frame_glued). Canonical: assign_kept_frame_spaced.",
+    "authority": "the corpus records a:=b and a := b each as one atom ':=' (assign_kept_frame_glued, assign_kept_frame_spaced); grammar 11: := opens no short form. Canonical: assign_kept_frame_spaced.",
     "stdout_exact": "structure fields=3 ##\n  atom \"a\" ##\n  atom \":=\" ##\n  atom \"b\" ##\n",
     "history": "added by Opus, 8 Dec, spacing families",
     "catalogue": "NS-03"
@@ -3920,7 +3920,7 @@
   {
     "path": "tests/parser/current/spacing_assign_3.lmx",
     "exit": 0,
-    "authority": "grammar 2 and 21: := is one operator token; a:=b has the same tree as a := b (assign_kept_frame_glued). Canonical: assign_kept_frame_spaced.",
+    "authority": "the corpus records a:=b and a := b each as one atom ':=' (assign_kept_frame_glued, assign_kept_frame_spaced); grammar 11: := opens no short form. Canonical: assign_kept_frame_spaced.",
     "stdout_exact": "structure fields=3 ##\n  atom \"a\" ##\n  atom \":=\" ##\n  atom \"b\" ##\n",
     "history": "added by Opus, 8 Dec, spacing families",
     "catalogue": "NS-03"
@@ -3928,7 +3928,7 @@
   {
     "path": "tests/parser/current/spacing_group_assign_1.lmx",
     "exit": 0,
-    "authority": "grammar 2: the left side of := may be an unnamed Structure of places; grammar 14: spaces inside a bounded form are not fields. Canonical: assign_group_call_spaced.",
+    "authority": "grammar 14: a nonempty group followed by := supplies the left side of an elementwise write; grammar 13: whitespace separates fields, so spaces inside the group add none (derived). Canonical: assign_group_call_spaced.",
     "stdout_exact": "structure fields=3 ##\n  structure fields=3 ##\n    atom \"a\" ##\n    atom \"b\" ##\n    atom \"c\" ##\n  atom \":=\" ##\n  frame head=\"f\" body=structure fields=0 ## {COMPACT}\n",
     "history": "added by Opus, 8 Dec, spacing families",
     "catalogue": "NS-03"
@@ -3936,7 +3936,7 @@
   {
     "path": "tests/parser/current/spacing_group_assign_2.lmx",
     "exit": 0,
-    "authority": "grammar 2: the left side of := may be an unnamed Structure of places; grammar 14: spaces inside a bounded form are not fields. Canonical: assign_group_call_spaced.",
+    "authority": "grammar 14: a nonempty group followed by := supplies the left side of an elementwise write; grammar 13: whitespace separates fields, so spaces inside the group add none (derived). Canonical: assign_group_call_spaced.",
     "stdout_exact": "structure fields=3 ##\n  structure fields=3 ##\n    atom \"a\" ##\n    atom \"b\" ##\n    atom \"c\" ##\n  atom \":=\" ##\n  frame head=\"f\" body=structure fields=0 ## {COMPACT}\n",
     "history": "added by Opus, 8 Dec, spacing families",
     "catalogue": "NS-03"
@@ -3958,7 +3958,7 @@
   {
     "path": "tests/parser/current/spacing_colon_1.lmx",
     "exit": 0,
-    "authority": "grammar 10: a colon admits a bare head; horizontal whitespace separates the fields of the tail. Canonical: t233_f14_spaced_both_sides.",
+    "authority": "grammar 10: a colon admits a bare head; the space after the colon is not located in the grammar (open, NS-02). Canonical: t233_f14_spaced_both_sides.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"@\"\n    atom \"b\"\n",
     "history": "added by Opus, 8 Dec, spacing families",
     "catalogue": "NS-02"
@@ -3966,7 +3966,7 @@
   {
     "path": "tests/parser/current/spacing_empty_square_1.lmx",
     "exit": 0,
-    "authority": "grammar 14: spaces inside an empty bracket are not fields; the empty square has no fields. Canonical: t233_d17_empty_square_space.",
+    "authority": "grammar 13: whitespace separates fields, and a square with no content has no field (derived; the canonical record is an empty Square with zero fields). Canonical: t233_d17_empty_square_space.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=0\n",
     "history": "added by Opus, 8 Dec, spacing families"
   }

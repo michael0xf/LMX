@@ -1648,8 +1648,9 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
     common_composed_head
                         ::= ? a complete retained head with its written
-                            prefixes and base; path steps and index
-                            suffixes stay separate fields (5.7, 6.1) ?
+                            prefixes, base and the squares glued to
+                            it, as `@` is; path steps stay separate
+                            fields (5.7, 6.1) ?
 
     bare_atom_body      ::= name
                             one ordinary atom with no attached body

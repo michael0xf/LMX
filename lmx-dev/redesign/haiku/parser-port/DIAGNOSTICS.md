@@ -180,7 +180,6 @@
 - `depth_joined_lib_path_refused` — `tests/parser/current/depth_joined_lib_path_refused.lmx`, exit 0, ожидание: дерево, record 361 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `depth_joined_name_refused` — `tests/parser/current/depth_joined_name_refused.lmx`, exit 0, ожидание: дерево, record 350 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `depth_joined_number_tail_refused` — `tests/parser/current/depth_joined_number_tail_refused.lmx`, exit 1, ожидание `6@1:7`, record 358
-- `depth_joined_operator_refused` — `tests/parser/current/depth_joined_operator_refused.lmx`, exit 0, ожидание: дерево, record 352 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `depth_joined_path_refused` — `tests/parser/current/depth_joined_path_refused.lmx`, exit 0, ожидание: дерево, record 351 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `depth_line_bracket_group_kept` — `tests/parser/current/depth_line_bracket_group_kept.lmx`, exit 1, ожидание `6@1:10`, record 425
 - `depth_mix_mark_dotted_refused` — `tests/parser/current/depth_mix_mark_dotted_refused.lmx`, exit 0, ожидание: дерево, record 366 — 8 декабря: отказ при компиляции; запись переписана в дерево
@@ -310,6 +309,7 @@
 Записи, которые ожидают код:
 
 - `t236_q09_string_postfix` — `tests/parser/current/t236_q09_string_postfix.lmx`, exit 1, ожидание `18@1:9`, record 256
+- `depth_joined_operator_refused` — `tests/parser/current/depth_joined_operator_refused.lmx`, exit 1, ожидание `18@1:6`, record 352 — NS-19 (8 декабря): отказ сохранён до решения автора
 
 ### Код 19 — задаётся и ожидается
 

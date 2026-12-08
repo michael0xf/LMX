@@ -289,6 +289,15 @@ built parser matches that code is not checked here.
 - Meaning: **data grammar**.
 - Status: **derived.**
 
+### NS-19 — a quoted token glued to a word or to a dot, against a quoted token after a space
+
+- A: `x: a.`op`` (record 352, `depth_joined_operator_refused`) — refused: code 18, «missing separator before quoted token», at the backtick (1:6). Kept until the author's review (Opus, 8 Dec).
+- A′: `x: a`op`` — the same refusal without the dot, at 1:5. No record yet.
+- B: `x: a `op`` — two fields, `a` and the exact name `` `op` ``; the space is the separator (grammar 10).
+- Rule: the head loop of the reference P0 (`dev/l2src_sandbox/p0_parser.lm2`, the check for a quoted token inside a head) reports the missing separator at the start of the quoted token; the dot is no separator.
+- Meaning: **data grammar** (a quoted token glued to a word is a structure the data grammar cannot read).
+- Status: **refused, kept until the author's review.**
+
 ## Families that touch these entries
 
 The spacing families are records in `tests/parser/current/expectations.json` with the history «added by Opus, 8 Dec, spacing families» or «added by Haiku, 8 Dec, spacing families». Each family has one canonical record, and every variant carries that record's tree as its expectation. The canonical trees are the recorded trees of the named records, copied as they stand, with one exception: `t233_e06_index_name`, whose tree follows the square rule (commit ce68e6434); its family copies are updated to it. The parser-set check (`ParserSetCheck`) reads `lmx-dev/kernel-draft/tests/parser-set-reference.txt`, which Sonnet's `parser_set_samples.py` builds from `expectations.json`; Sonnet reported that the first 29 spacing records pass there (559 cases, 8 Dec). The growth families (`spacing2_*`, 103 sources in 28 families, commit 46d9150ab) wait for that regeneration. A variant whose expectation depends on an open entry carries the field `catalogue` with that identifier.

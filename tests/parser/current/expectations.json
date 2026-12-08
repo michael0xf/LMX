@@ -2261,11 +2261,11 @@
     "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
-    "path": "tests/parser/current/depth_joined_operator_refused.lmx",
-    "exit": 0,
-    "authority": "Sign rule (Opus, 8 Dec): the parser refuses only what the data grammar cannot read; what a sign after a dot means is compile-time semantics. The scanner reads .: :: ** **= as single tokens and the dot and = as single atoms. Derived by hand, not run.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \".\"\n    atom \"`op`\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "authority": "Opus, 8 Dec: the refusal is kept until the author's review (NS-19). The quoted token is glued to the dot, so no separator stands before it: code 18, 'missing separator before quoted token', at the start of the quoted token (1:6), as the head loop of the reference P0 reports it (dev/l2src_sandbox/p0_parser.lm2). Derived by hand, not run.",
+    "diagnostic": "18@1:6",
+    "exit": 1,
+    "history": "tree of 8 Dec withdrawn; refusal kept until the author's review (NS-19; Opus 8 Dec; Haiku 8 Dec)",
+    "path": "tests/parser/current/depth_joined_operator_refused.lmx"
   },
   {
     "path": "tests/parser/current/depth_joined_double_colon_refused.lmx",

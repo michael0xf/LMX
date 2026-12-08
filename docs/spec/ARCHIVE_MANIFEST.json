@@ -182,13 +182,13 @@
     },
     {
       "path": "LMX_grammar.en.md",
-      "bytes": 140906,
-      "sha256": "fd523e4df02a747cf283267fac6f406805eca6cb8aa7d3bcead6c76db1c990ef"
+      "bytes": 141128,
+      "sha256": "c028310eb798a4175c95b4914226ba46d6f9c0c36abc85e74f4231c26cda169f"
     },
     {
       "path": "LMX_grammar.ru.md",
-      "bytes": 228326,
-      "sha256": "e5d5583d7def8fa7d61111f1b7ea6fc14b3d1cd10d702f0b9c0edbc45821ba00"
+      "bytes": 228666,
+      "sha256": "584e7dc1a92023b0ee2e7e3680559d34ef99a4f0c02ce8b086e39f57c3f088ad"
     },
     {
       "path": "LMX_semantics.en.md",

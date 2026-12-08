@@ -156,9 +156,12 @@ ParserStreamCheck:
         @P0Document: document
         int: comments
         return: @char
-        # the tree, comments shown where asked, or `REFUSED code line:column message`
+        # the clean graph (the parser's, then Builder's value or tree, as sys\fromLmx reads it), comments shown where
+        # asked, or `REFUSED code line:column message`
         rendered:
             if: document\code = 0
+                if: Builder\arena_root\graph(arena document\root) != 0
+                    return: 0
                 if: comments != 0
                     return: GraphDump\arena_structure\print_comments(arena document\root)
                 return: GraphDump\arena_structure\print(arena document\root)

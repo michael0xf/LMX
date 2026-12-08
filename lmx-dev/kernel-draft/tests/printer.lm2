@@ -242,8 +242,8 @@ PrinterCheck:
         size_t: count
         @char: label
         return: int
-        # the graph of a source that reads, printed and read again: 0 where the two are equal, 1 where not, 2 where the
-        # source is refused
+        # the clean graph of a source that reads, as sys\fromLmx reads it, printed and read again: 0 where the two are
+        # equal, 1 where not, 2 where the source is refused
         trip:
             @P0Document: first Parser\arena_source_count\parse(arena source count)
             if: first = 0
@@ -253,6 +253,8 @@ PrinterCheck:
             Parser\document\close(first)
             if: refused != 0
                 return: 2
+            if: Builder\arena_root\graph(arena graph) != 0
+                return: 1
             @lmx: text sys\toLmx(graph)
             if: text = 0
                 Platform\text\line(label)
@@ -262,7 +264,7 @@ PrinterCheck:
             if: second = 0
                 return: 1
             int: same 0
-            if: second\code = 0
+            if: second\code = 0 && Builder\arena_root\graph(arena second\root) = 0
                 same := PrinterCheck\arena_left_right\equal(arena graph second\root)
             if: same != 0
                 Parser\document\close(second)

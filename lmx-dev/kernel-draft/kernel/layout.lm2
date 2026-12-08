@@ -590,5 +590,9 @@ layout:
         size_t: at
         size_t: column
         @char: text
+    # a Structure the walk of Builder has open and the next of its slots
+    BuilderStep:
+        @lmx: structure
+        size_t: next
 end: layout
 sys\c\layout:

@@ -120,6 +120,18 @@ Names:
             if: key = 0
                 return: 1
             return: Names\arena_head_index_key_value\add(arena roots\slot_names roots\slot_index key record)
+        # the row of a slot holds another name from now on: a declaration record takes the name it declares in place of
+        # its head
+        rename:
+            if: arena = 0 || arena\root = 0 || slot = 0 || record = 0
+                return: 1
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: row Names\head_index_key\find(roots\slot_names roots\slot_index slot)
+            if: row = 0
+                return: 1
+            @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
+            fields\value := record
+            return: 0
     ---
     arena_structure:
         @KernelArena: arena

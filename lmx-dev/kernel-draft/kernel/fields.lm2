@@ -913,12 +913,10 @@ Fields:
         @P0Context: context
         @P0Context: run
         return: int
-        # the parts of a run as fields: parts joined as a path are one field with a composite name
+        # the parts of a run as fields: parts joined by a \ are one field with a composite name; a [...] joins only inside
+        # such a path, so that a[i] and a [i] are one graph
         atoms:
             @P0Body: parts run\body
-            # a [...] joins only inside a glued path, one with a \: a[i] and a [i] are one graph
-            if: Fields\document_body_to_int\path(document parts) = 0
-                Fields\document_body\detached(document parts)
             # a run whose first piece is attached continues the field before it, as the \p of f(x)\p
             if: parts\count != 0U && (parts\fields[0]\flags & Fields\flag\attached) != 0 && context\body\count != 0U && context\body\fields[context\body\count - 1U]\name != document\stream\modifier
                 @P0Body: whole Parser\document_to_ref_P0Body\body(document)
@@ -943,10 +941,13 @@ Fields:
                 size_t: stop first + 1U
                 while: stop < parts\count && (parts\fields[stop]\flags & Fields\flag\attached) != 0
                     stop := stop + 1U
-                @P0Field: only parts\fields + first
-                if: stop = first + 1U
-                    if: Parser\document_body_value_name\field(document, context\body, only\value, only\name) != 0
-                        return: Parser\document_to_int\out_of_memory(document)
+                if: stop = first + 1U || Fields\document_body_first_stop_to_int\path(document parts first stop) = 0
+                    size_t: apart first
+                    while: apart < stop
+                        @P0Field: only parts\fields + apart
+                        if: Parser\document_body_value_name\field(document, context\body, only\value, only\name) != 0
+                            return: Parser\document_to_int\out_of_memory(document)
+                        apart := apart + 1U
                     ---
                 else:
                     @P0Body: joined Parser\document_to_ref_P0Body\body(document)
@@ -992,10 +993,17 @@ Fields:
             @P0Field: part body\fields + i
             part\name := Parser\document_head_to_ref_lmx\disabled(document part\name)
             return: part\name = 0
-        # whether a \ stands among the parts of a run: a glued path
+    ---
+    document_body_first_stop_to_int:
+        @P0Document: document
+        @P0Body: body
+        size_t: first
+        size_t: stop
+        return: int
+        # whether a \ stands among those parts of a run: a glued path
         path:
-            size_t: i 0U
-            while: i < body\count
+            size_t: i first
+            while: i < stop
                 @lmx: name body\fields[i]\name
                 if: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(document\arena) && length(name) != 0U && \(cast: (@char) name\storage) = '\\'
                     return: 1
@@ -1084,15 +1092,6 @@ Fields:
     document_body:
         @P0Document: document
         @P0Body: body
-        # the squares of a run that is no path stand on their own, as their spaced form writes them
-        detached:
-            size_t: i 0U
-            while: i < body\count
-                @P0Field: part body\fields + i
-                if: part\name = document\stream\square
-                    part\flags := part\flags - (part\flags & Fields\flag\attached)
-                i := i + 1U
-            ---
         # The conditional boundaries of one level (grammar, conditionals): a ? needs its condition and a : both arms, no
         # separator between them. A : with no ? open is an atom of its own. The first fault waits until the whole source
         # is read.

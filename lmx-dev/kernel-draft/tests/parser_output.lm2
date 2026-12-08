@@ -341,7 +341,11 @@ ParserOutputCheck:
             structure:
                 @P0Body: body Parser\document_to_ref_P0Body\body(document)
                 text_body\fill(text body)
-                return: Parser\document_body_to_ref_lmx\close(document body)
+                # as sys\fromLmx reads: the output of the parser, then Builder's value or tree
+                @lmx: made Parser\document_body_to_ref_lmx\close(document body)
+                if: made = 0 || Builder\arena_root\graph(arena made) != 0
+                    return: 0
+                return: made
         ---
         # the fields inside the one Frame text writes
         frame:

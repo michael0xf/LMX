@@ -1,0 +1,288 @@
+include: "<stddef.h>"
+
+# The pass of sys\fromLmx over the graph the parser read: value or tree. The builder of the clean graph analyses the
+# primitive types, arrays of primitives included (the author, 8 December): a Frame whose head writes a system TYPE and
+# whose body that TYPE admits becomes the record of its value under the declared name, and every other named Structure
+# is registered with its slot. The parser itself knows no TYPE.
+Builder:
+    arena_root:
+        @KernelArena: arena
+        @lmx: root
+        return: int
+        # every Structure after those inside it, its values and composite names alike, walked on a stack so that no depth
+        # of the graph overflows; 0 when done
+        graph:
+            if: arena = 0 || root = 0
+                return: 1
+            size_t: capacity 64U
+            @BuilderStep: steps (cast: (@BuilderStep) Memory\count_size\allocate(capacity sizeof(BuilderStep)))
+            if: steps = 0
+                return: 1
+            steps[0]\structure := root
+            steps[0]\next := 0U
+            size_t: count 1U
+            int: failed 0
+            while: count != 0U && failed = 0
+                @BuilderStep: step steps + (count - 1U)
+                @lmx: at step\structure
+                if: step\next < length(at)
+                    @@: slot (cast: (@@) at\storage) + step\next
+                    step\next := step\next + 1U
+                    if: count + 2U > capacity
+                        @BuilderStep: grown (cast: (@BuilderStep) Memory\count_size\allocate(2U * capacity, sizeof(BuilderStep)))
+                        if: grown = 0
+                            failed := 1
+                            continue
+                        Memory\destination_source_count\copy(grown steps count * sizeof(BuilderStep))
+                        Memory\address\free(steps)
+                        steps := grown
+                        capacity := 2U * capacity
+                    ---
+                    @lmx: name Names\arena_slot\lookup(arena slot)
+                    if: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
+                        steps[count]\structure := name
+                        steps[count]\next := 0U
+                        count := count + 1U
+                    if: Records\value\type_of((cast: (@byte) \slot)) = Types\arena_to_ref_lmx\structure(arena)
+                        steps[count]\structure := (cast: (@lmx) \slot)
+                        steps[count]\next := 0U
+                        count := count + 1U
+                    continue
+                count := count - 1U
+                failed := Builder\arena_structure\settle(arena at)
+            Memory\address\free(steps)
+            return: failed
+    ---
+    arena_structure:
+        @KernelArena: arena
+        @lmx: structure
+        return: int
+        # the slots of a Structure whose inner ones are done: a declaration its TYPE admits becomes its record under the
+        # declared name, any other named Structure is registered with its slot
+        settle:
+            @@: slots (cast: (@@) structure\storage)
+            size_t: i 0U
+            while: i < length(structure)
+                @lmx: name Names\arena_slot\lookup(arena @slots[i])
+                if: name = 0 || Records\value\type_of((cast: (@byte) slots[i])) != Types\arena_to_ref_lmx\structure(arena)
+                    i := i + 1U
+                    continue
+                @lmx: type Builder\arena_head\type(arena name)
+                @lmx: declared 0
+                @byte: record 0
+                if: type != 0
+                    record := Builder\arena_body_type_out_name\record(arena, (cast: (@lmx) slots[i]), type, @declared)
+                if: record = 0
+                    if: Names\arena_structure_slot\register(arena, (cast: (@lmx) slots[i]), @slots[i]) != 0
+                        return: 1
+                    ---
+                else:
+                    slots[i] := record
+                    if: Names\arena_slot_record\rename(arena @slots[i] declared) != 0
+                        return: 1
+                    @lmx: made Records\value\type_of(record)
+                    @KernelTypeFields: made_fields (cast: (@KernelTypeFields) made\storage)
+                    if: made_fields\family = Types\arena_to_ref_lmx\structure(arena) || made_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                        sys\changeParent((cast: (@lmx) record) structure)
+                    ---
+                i := i + 1U
+            return: 0
+    ---
+    arena_head:
+        @KernelArena: arena
+        @lmx: head
+        return: @lmx
+        # the system TYPE a head writes: a name of the set, or one after @ and [...] of literal extents, the parts read
+        # from the name outward; 0 for any other head
+        type:
+            if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
+                return: Builder\arena_word\base(arena head)
+            if: length(head) = 0U
+                return: 0
+            @@: slots (cast: (@@) head\storage)
+            size_t: i length(head) - 1U
+            @lmx: made Builder\arena_word\base(arena Names\arena_slot\lookup(arena @slots[i]))
+            while: made != 0 && i > 0U
+                size_t: ats Builder\word\ats(Names\arena_slot\lookup(arena @slots[i - 1U]))
+                if: ats != 0U
+                    made := Builder\arena_type_count\pointers(arena made ats)
+                    i := i - 1U
+                    continue
+                # adjacent squares are the axes of one Array
+                size_t: first i
+                while: first > 0U && Admission\arena_value_name\square(arena, (cast: (@byte) slots[first - 1U]), Names\arena_slot\lookup(arena @slots[first - 1U])) != 0
+                    first := first - 1U
+                if: first = i
+                    return: 0
+                made := Builder\arena_element_slots_count\array(arena, made, @slots[first], i - first)
+                i := first
+            return: made
+    ---
+    arena_word:
+        @KernelArena: arena
+        @lmx: word
+        return: @lmx
+        # a head word as a TYPE: a run of @ is a bare pointer taken as often as written, else a system TYPE
+        base:
+            if: word = 0
+                return: 0
+            size_t: ats Builder\word\ats(word)
+            if: ats != 0U
+                return: Builder\arena_type_count\pointers(arena, Types\arena_to_ref_lmx\pointer(arena), ats - 1U)
+            return: Types\arena_spelling\system(arena word)
+    ---
+    word:
+        @lmx: word
+        return: size_t
+        # the number of @ of a word of @ alone, else 0
+        ats:
+            if: word = 0
+                return: 0U
+            @char: bytes (cast: (@char) word\storage)
+            size_t: i 0U
+            while: i < length(word) && bytes[i] = '@'
+                i := i + 1U
+            if: i != length(word)
+                return: 0U
+            return: i
+    ---
+    arena_type_count:
+        @KernelArena: arena
+        @lmx: type
+        size_t: count
+        return: @lmx
+        # count pointers to type; a pointer to void is the bare @, one canonical form for one type
+        pointers:
+            @lmx: made type
+            size_t: left count
+            if: left != 0U && made = Literal\arena_spelled\system(arena "void")
+                made := Types\arena_to_ref_lmx\pointer(arena)
+                left := left - 1U
+            while: made != 0 && left != 0U
+                made := Types\arena_item\pointer(arena made)
+                left := left - 1U
+            return: made
+    ---
+    arena_element_slots_count:
+        @KernelArena: arena
+        @lmx: element
+        @@: squares
+        size_t: count
+        return: @lmx
+        # the Array of element with the axes of count squares, each empty (an unwritten extent) or one integer literal
+        array:
+            @lmx: axes Graph\arena_parent_count\create(arena 0 count)
+            if: axes = 0
+                return: 0
+            @@: extents (cast: (@@) axes\storage)
+            size_t: i 0U
+            while: i < count
+                extents[i] := Builder\arena_square\extent(arena, (cast: (@lmx) squares[i]))
+                if: extents[i] = 0
+                    return: 0
+                i := i + 1U
+            return: Types\arena_element_axes\intern(arena element axes)
+    ---
+    arena_square:
+        @KernelArena: arena
+        @lmx: square
+        return: @byte
+        extent:
+            if: length(square) = 0U
+                return: Records\arena_description\intern(arena Types\arena_to_ref_lmx\absent_size(arena))
+            if: length(square) != 1U
+                return: 0
+            @@: only (cast: (@@) square\storage)
+            @byte: written (cast: (@byte) only[0])
+            if: Admission\arena_value\number(arena written) = 0
+                return: 0
+            @lmx: literal Records\value\type_of(written)
+            @KernelTypeFields: literal_fields (cast: (@KernelTypeFields) literal\storage)
+            if: Types\item_to_ref_lmx\numeric((cast: (@lmx) \literal_fields\target)) = Types\arena_to_ref_lmx\floating_class(arena)
+                return: 0
+            return: Types\arena_type_record_negate\exact(arena Types\arena_to_ref_lmx\size(arena) written 0)
+    ---
+    arena_value_name:
+        @KernelArena: arena
+        @byte: value
+        @lmx: name
+        return: int
+        # a declared name is any word, bare or exact (grammar, identifiers); the portable form of the names of compiled
+        # methods is a check of compilation
+        declared_name:
+            if: name = 0 || Records\value\type_of(value) != Types\arena_to_ref_lmx\name(arena)
+                return: 0
+            if: Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena) || length(name) = 0U
+                return: 0
+            char: first \(cast: (@char) name\storage)
+            return: first = '`' || Scan\character\is_word_start_byte(first) != 0
+    ---
+    arena_body_type_out_name:
+        @KernelArena: arena
+        @lmx: body
+        @lmx: type
+        @@lmx: out_name
+        return: @byte
+        # The record of a declaration of type: one name, then nothing, one literal value or the [...] of an Array's
+        # elements, admitted by the translator's own functions (Admission); 0 keeps the tree
+        record:
+            if: length(body) = 0U || length(body) > 3U
+                return: 0
+            @@: slots (cast: (@@) body\storage)
+            @lmx: declared Names\arena_slot\lookup(arena @slots[0])
+            if: Builder\arena_value_name\declared_name(arena, (cast: (@byte) slots[0]), declared) = 0
+                return: 0
+            \out_name := declared
+            if: length(body) = 1U
+                return: Admission\arena_type\uninitialized(arena type)
+            size_t: written 1U
+            @lmx: written_name Names\arena_slot\lookup(arena @slots[1])
+            if: length(body) = 2U && Admission\arena_value_name\square(arena, (cast: (@byte) slots[1]), written_name) != 0
+                return: Admission\arena_type_square\elements(arena, type, (cast: (@lmx) slots[1]))
+            int: negate 0
+            if: length(body) = 3U
+                if: Admission\arena_value_name\minus(arena, (cast: (@byte) slots[1]), written_name) = 0
+                    return: 0
+                negate := 1
+                written := 2U
+                written_name := Names\arena_slot\lookup(arena @slots[2])
+            ---
+            @byte: literal Builder\arena_value_name_negate\literal_value(arena, (cast: (@byte) slots[written]), written_name, @negate)
+            if: literal = 0
+                return: 0
+            return: Admission\arena_type_literal_negate\record(arena type literal negate)
+    ---
+    arena_value_name_negate:
+        @KernelArena: arena
+        @byte: value
+        @lmx: name
+        @int: negate
+        return: @byte
+        # the literal a value writes: a literal record, or one inside a group (which is transparent), after one minus at
+        # most
+        literal_value:
+            @byte: written value
+            @lmx: written_name name
+            # into the groups, one by one
+            while: written_name = 0
+                @lmx: type Records\value\type_of(written)
+                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+                if: Admission\arena_value\number(arena written) != 0 || type_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    return: written
+                if: type_fields\family != Types\arena_to_ref_lmx\structure(arena)
+                    break
+                @lmx: group (cast: (@lmx) written)
+                if: length(group) = 0U || length(group) > 2U
+                    break
+                @@: slots (cast: (@@) group\storage)
+                size_t: at 0U
+                if: length(group) = 2U
+                    if: \negate != 0 || Admission\arena_value_name\minus(arena, (cast: (@byte) slots[0]), Names\arena_slot\lookup(arena @slots[0])) = 0
+                        break
+                    \negate := 1
+                    at := 1U
+                ---
+                written := (cast: (@byte) slots[at])
+                written_name := Names\arena_slot\lookup(arena @slots[at])
+            return: 0
+end: Builder

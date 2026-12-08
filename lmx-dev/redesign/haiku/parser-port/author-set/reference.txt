@@ -9713,6 +9713,42 @@ structure fields=25
   frame head="+" body=structure fields=1 ## {INLINE DEPTH}
     atom "3"
   atom "2"
+=== tests/parser/current/operand_depth_designators_without_line6.lmx | tree | rc=0 | selftest_ok=True
+structure fields=22
+  atom "a"
+  atom "`.operator`"
+  atom "b"
+  atom "a"
+  atom "+"
+  frame head="c.field" body=structure fields=1
+    atom "b"
+  frame head="@(N)c.FILE" body=structure fields=1
+    atom "p"
+  atom "1"
+  frame head="+" body=structure fields=1 ## {INLINE DEPTH}
+    atom "3"
+  atom "2"
+  frame head="+" body=structure fields=1 ## {INLINE DEPTH}
+    atom "2"
+  atom "3"
+  atom "1"
+  frame head="+" body=structure fields=1 ## {INLINE DEPTH}
+    atom "3"
+  atom "2"
+  frame head="+" body=structure fields=1 ## {INLINE DEPTH}
+    atom "2"
+  atom "3"
+  atom "a"
+  frame head="Lib\op" body=structure fields=1 ## {INLINE DEPTH}
+    frame head="probe" body=structure fields=4
+      atom "j"
+      atom "["
+      atom "0"
+      atom "]"
+  atom "b"
+  frame head="+" body=structure fields=1 ## {INLINE DEPTH}
+    atom "3"
+  atom "2"
 === tests/parser/current/operand_depth_missing_designator.lmx | refused | rc=1 | selftest_ok=False
 P0 parse error 6 at 1:7: depth decorator without an operation designator
 === tests/parser/current/operand_depth_one_tokens.lmx | tree | rc=0 | selftest_ok=True

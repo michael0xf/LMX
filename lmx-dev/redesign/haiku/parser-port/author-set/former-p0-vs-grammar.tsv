@@ -46,3 +46,4 @@ tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__
 tests/parser/current/assign_call_spaced_fields.lmx	559	A	['  frame head="f" body=structure fields=6'] | ['  frame head="f" body=structure fields=1']
 tests/parser/current/assign_call_comma_fields.lmx	560	A+C	['  frame head="f" body=structure fields=2'] | ['  frame head="f" body=structure fields=1']
 tests/parser/current/assign_call_semicolon_segments.lmx	561	A	['    structure fields=3'] | ['    frame head="a" body=structure fields=1 ## [SEMICOLON] {INLINE SEPCLOSED ASSIGN}']
+tests/parser/current/operand_depth_designators_without_line6.lmx	562	D+U	['structure fields=30'] | ['structure fields=22']

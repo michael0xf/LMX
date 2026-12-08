@@ -18,9 +18,9 @@ Python-затравки. Этап плана — [этап 2](../../work_plan.md
 ## Решения
 
 1. **Источник.** Переносится прежний P0 на lm2 из замороженной стадии (`493f3d277`): `p0_parser.lm2`, `p0_scan.lm2`,
-   `p0_text.lm2`, `p0_own.lm2` из `dev/pointer_forms/sonnet/s5/src/l2src/` — эта стадия собирала s5;
-   `selfbuild/src/l2src/` держит более старую копию ([P0-SCOPE](../../lmx-dev/redesign/sonnet/parser-port/P0-SCOPE.md),
-   Sonnet, `74fef8435`). JS-парсер и разбор Python-затравки образцом не служат. Вторая проверка грамматики — прежний
+   `p0_text.lm2`, `p0_own.lm2` по слоям рецепта s5: `p0_parser` — `dev/pointer_forms/sonnet/src/l2src/`, `p0_scan` —
+   `dev/pointer_forms/sonnet/s5/src/l2src/`, `p0_text` — `tree1c`, `p0_own` — `selfbuild/`; `p0_parser` в `selfbuild/`
+   старее ([P0-SCOPE](../../lmx-dev/redesign/sonnet/parser-port/P0-SCOPE.md), раздел 1, Sonnet, `74fef8435`). JS-парсер и разбор Python-затравки образцом не служат. Вторая проверка грамматики — прежний
    бинарник P0, как сейчас для черновика; проверка ожиданий — набор автора `tests/parser`. Известные расхождения
    прежнего P0 с действующей грамматикой: проверка закрытия уровней, роли trailer'ов и короткая форма после
    `:=`. В них прав набор с ожиданиями из грамматики, а не прогон.

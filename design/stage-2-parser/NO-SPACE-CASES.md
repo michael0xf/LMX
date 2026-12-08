@@ -326,6 +326,11 @@ The spacing families are records in `tests/parser/current/expectations.json` wit
 | dotsign | 4 | `spacing4_dotsign_1` | NS-17 |
 | dotdepth | 3 | `spacing4_dotdepth_1` | NS-18 |
 | paths | 4 | `spacing4_paths_1` | — |
+| at word | 7 | `spacing5_at_1` | NS-22 to NS-25 |
+| square glued | 11 | `spacing5_sq_1` | NS-26 to NS-32 |
+| path stream | 8 | `spacing5_path_1` | NS-33 to NS-36 |
+| conditional | 6 | `spacing5_cond_1` | NS-37 to NS-39 |
+| sign atoms | 7 | `spacing5_sign_1` | NS-40 to NS-44 |
 
 Which family variants fail today was not run. The marks show which catalogue question a failure would belong to.
 
@@ -396,3 +401,181 @@ The author's words above: the conditional reads by the same principle as a slice
 - `r: flag ? values[2:6]`, `r: flag ? values[alt ? 1] : values[2]`, `r: values[flag ? 1 : : 6]`, `r: values[flag ? 1 :: 2]` (records 276 to 279): not special: semantics reads it like a slice.
 - `conditional: values[flag ? 1 : 2 : 6]` over several lines (record 280) and `r: (flag ? 1 : 2)` over several lines (record 282): not special: semantics reads it like a slice.
 - `y: a ? (b) : c`, `y: a ? (b c) : d`, `y: a ? ((b)) : c` (records 332 to 334): not special: semantics reads it like a slice.
+
+## New no-space cases of 8 Dec (the rules of the day)
+
+The rules applied here: `@` is a word character (the author, 8 Dec); a square glued after a word is the head `word[` (7220d6611);
+a path is a stream of atoms and its last step before a colon heads the Frame (6.1, a75de42f3); a conditional has no pairing, a
+spaced colon is an atom, and a colon directly after a name heads a Frame (grammar 3.5, f57f91719); a sign is its own atom
+(grammar 10). Chained squares (after `]` or `)`) are not in this set: their trees come from Sonnet's set run.
+
+### NS-22 — `@x` against `@ x`
+
+- A: `x: @x` — one atom `@x` in the body of x.
+- B: `x: @ x` — two atoms `@` and `x`.
+- Rule: `@` is a word character, so `@x` is one word and `@ x` is two (the author, 8 Dec).
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-23 — `@@x` and `x@y` (the `@` inside a word)
+
+- A: `x: @@x` — one atom `@@x`.
+- B: `x: x@y` — one atom `x@y`.
+- Rule: `@` is a word character; a word takes every character that is not forbidden (the author, 8 Dec).
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-24 — the prefix heads `@(2)int: p` and `@[]int: a`
+
+- A: `@(2)int: p` — the head `@(2)int` printed as its text, with the body `p`.
+- B: `@[]int: a` — the head `@[]int` printed as its text, with the body `a`.
+- Rule: a prefix composite head keeps its text (as `[]@int` and `[5]T` in 285 and 295); `@` is a word character.
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-25 — `a\@b`
+
+- A: `a\@b` — the atoms `a`, `\` and `@b`; the last step is one word.
+- Rule: a path is a stream of atoms (6.1); `@b` is one word (8 Dec).
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-26 — `arr[i]` against `@arr[i]`
+
+- A: `x: arr[i]` — the head `arr[` with the body `i`.
+- B: `x: @arr[i]` — the head `@arr[` with the body `i`: the `@` belongs to the word.
+- Rule: a square glued after a word is the head `word[` (7220d6611); `@arr` is one word.
+- Meaning: **language** (the index reading is semantic; kept).
+- Status: **derived (8 Dec).**
+
+### NS-27 — `arr[i]: x` (a square followed by a colon)
+
+- A: `arr[i]: x` — a Frame whose head is the text `arr[i]` and whose body is `x`.
+- Rule: a square glued after a word and followed by a colon is a head, as `a[1]@: p x` (257) (grammar 4.1).
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-28 — `a[i]\b` (a square followed by a path step)
+
+- A: `x: a[i]\b` — the head `a[` with the body `i`, then the atoms `\` and `b`.
+- Rule: a square glued after a word is its head (7220d6611); the backslash is an ordinary sign (6.1).
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-29 — `a\[i]b` against `a\ [i] b`
+
+- A: `x: a\[i]b` — the atoms `a` and `\`, the square `[i]` as the prefix of `b` (a Square structure), and the atom `b`.
+- B: `x: a\ [i] b` — the same four fields: a spaced square after a sign is free.
+- Rule: a square glued before a word stays with the word as a composite-head prefix (7220d6611).
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-30 — `#a[i] y`
+
+- A: `#a[i] y` — the head `#a[` with the body `i`, then the atom `y`: two fields at the root.
+- Rule: `#` glued to a name is part of the word, as `#Draft` (564); the square glued after the word is its head.
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-31 — `[3]int: x` against `[3] int: x`
+
+- A: `[3]int: x` — the head `[3]int` with the body `x`.
+- B: `[3] int: x` — a free square `[3]`, then the Frame `int` with the body `x`: two fields at the root.
+- Rule: a prefix square glued before its name is part of the head; the spaced square is free (grammar 4.1, 7220d6611).
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-32 — nested `a[b[c]]`
+
+- A: `x: a[b[c]]` — the head `a[` whose body is the head `b[` with the body `c`.
+- Rule: a square glued after a word is its head at every level (7220d6611).
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-33 — `a\b` against `a \ b` (a path in a body)
+
+- A: `x: a\b`; B: `x: a \ b` — the same three atoms.
+- Rule: a path is a stream of atoms; spaces around the backslash make no difference (6.1).
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-34 — a path in a call
+
+- A: `f(a\b)`; B: `f(a \ b)` — the Frame `f` with the body of three atoms.
+- Rule: a path is a stream of atoms inside any bounded form (6.1).
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-35 — a path before a colon
+
+- A: `a\b: x`; B: `a \ b: x` — the atoms `a` and `\`, then the Frame `b` with the body `x`.
+- Rule: the last step before a colon heads the Frame (6.1).
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-36 — a path with an exact name
+
+- A: a\`x y`; B: a \ `x y` — the atoms `a`, `\` and the exact name `` `x y` `` (one atom).
+- Rule: an exact name is one atom; spaces around the backslash make no difference (6.1).
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-37 — conditionals: `a?b:c`, `a ? b: c` against `a ?b :c`
+
+- A: `x: a?b:c` and B: `x: a ? b: c` — the colon directly after the name `b` heads the Frame `b` with the body `c`; three body fields.
+- C: `x: a ?b :c` — the spaced colon is the atom `:`; five body fields.
+- Rule: grammar 3.5 (f57f91719): no pairing; a spaced colon is an atom; a colon after a name heads a Frame.
+- Meaning: **language**: not special, semantics reads it like a slice.
+- Status: **derived (8 Dec).**
+
+### NS-38 — conditionals inside a square and inside a call
+
+- A: `x: values[a?b:c]` — the head `values[` with the body `a`, `?` and the Frame `b`.
+- B: `f(a?b:c)` — the Frame `f` with the same three body fields.
+- Rule: as NS-37; the colon after a name heads a Frame in a square and in a call alike.
+- Meaning: **language**: not special, semantics reads it like a slice.
+- Status: **derived (8 Dec).**
+
+### NS-39 — `x: a ? 1 : 2 : 3`
+
+- A: `x: a ? 1 : 2 : 3` — every colon is an atom: seven body fields.
+- Rule: grammar 3.5: spaced colons are atoms; the semantic analysis pairs them.
+- Meaning: **language**: not special, semantics reads it like a slice.
+- Status: **derived (8 Dec).**
+
+### NS-40 — `1 +2`
+
+- A: `1 +2` — the atoms `1`, `+` and `2`; no unary atom is formed.
+- Rule: a sign is its own atom and a leading sign is an operator atom; spaces only separate fields (grammar 10). The author cancelled the formatting idea for unary operators (8 Dec).
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-41 — `- x` against `-x`
+
+- A: `- x` — the atoms `-` and `x`.
+- B: `-x` — the same two atoms.
+- Rule: a leading sign is an operator atom; the space changes nothing.
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-42 — `!a`
+
+- A: `!a` — the atoms `!` and `a`.
+- Rule: `!` is a sign atom of its own.
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-43 — `i--` against `i --`
+
+- A: `i--` — the atoms `i` and `--`.
+- B: `i --` — the same two atoms.
+- Rule: the double minus is one token; the space changes nothing.
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**
+
+### NS-44 — `a--b`
+
+- A: `a--b` — the atoms `a`, `--` and `b`.
+- Rule: the double minus is one token between two words.
+- Meaning: **data grammar**.
+- Status: **derived (8 Dec).**

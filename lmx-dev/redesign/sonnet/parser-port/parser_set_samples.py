@@ -1,9 +1,10 @@
-r"""The expected results of tests/parser_set.lm2: the records of the author's parser set that step 4 carries.
+r"""The expected results of tests/parser_set.lm2: the records of the author's parser set that steps 4 and 5 carry.
 
 usage: python -I -B parser_set_samples.py REPO_ROOT OUT_FILE
 
-The records are those of tests/parser/current/expectations.json that haiku/parser-port/author-set/steps.tsv gives step 4;
-the records of AWAITING are left out, each with its reason. An expected tree is the record's tree without the spellings
+The records are those of tests/parser/current/expectations.json that haiku/parser-port/author-set/steps.tsv gives steps
+4 and 5; the records of AWAITING, the rows of the former Mix scan and the trees with marks inside strings are left out,
+each with its reason. An expected tree is the record's tree without the spellings
 the graph does not keep (PORT, answer 1): the `##` tails and the `Postfix` word; a string written as the value it holds
 (grammar 1.4: a backslash before a line end splices it out; in multiline quotes or a block of N, an interior run of
 M > N loses one); the value of a declaration record written canonically (PORT: its base, suffix or character form is not
@@ -25,6 +26,15 @@ import sys
 AWAITING: dict[int, str] = dict.fromkeys(
     (167, 267, 273, 274, 275, 328, 413, 414, 415),
     "the general reading of squares and headless colons (8 December) changes its tree; the record is being rewritten")
+AWAITING.update(dict.fromkeys(
+    (55, 56, 57, 223, 227, 228, 280, 281, 282, 299, 385, 426, 427, 428, 437, 449),
+    "paused by the step 5 audit: the new square rules change its tree"))
+AWAITING.update(dict.fromkeys(
+    (69, 88, 93, 124), "% disables only a Structure it is glued to (8 December); the record is being rewritten"))
+AWAITING.update(dict.fromkeys(
+    (445, 446), "the refusal 22 of an unterminated % block is removed: a dedent or the end closes it"))
+# marks inside a string stay in its text, and the graph holds nothing beside the string (8 December)
+STRING_MARK = re.compile(r"^\s*MIX at \d+ ", re.M)
 INTEGERS = {"int", "uint", "short", "ushort", "long", "ulong", "longlong", "ulonglong", "size_t", "ssize_t", "uchar",
             "schar", "intptr_t", "uintptr_t", "ptrdiff_t", "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t",
             "uint32_t", "int64_t", "uint64_t"}
@@ -85,7 +95,7 @@ def main(argv: list[str]) -> None:
     table = root / "lmx-dev/redesign/haiku/parser-port/author-set/steps.tsv"
     parts, left = [], {}
     with table.open(encoding="utf-8") as handle:
-        rows = [row for row in csv.DictReader(handle, delimiter="\t") if row["step"] == "4"]
+        rows = [row for row in csv.DictReader(handle, delimiter="\t") if row["step"] in ("4", "5")]
     for row in rows:
         number = int(row["record"])
         record = expectations[number]
@@ -98,6 +108,12 @@ def main(argv: list[str]) -> None:
         if text is None and "stdout_file" in record:
             # bytes as written: the former tool's text mode made each line end of a token CR CR LF
             text = (root / record["stdout_file"]).read_bytes().decode("utf-8")
+        if row["kind"] == "MIX":
+            left[number] = "the former tool's rows of its Mix scan, which is no tree"
+            continue
+        if record["exit"] == 0 and text and STRING_MARK.search(text):
+            left[number] = "a mark inside a string stays in its text; the record is being rewritten"
+            continue
         if "parts" in record and row["kind"] != "WAIT":
             mode = 1
         if row["kind"] == "PARTS" or record["exit"] != 0:

@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# The author's parser set as step 4 carries it (design stage-2-parser, PORT). Each case of parser-set-reference.txt
+# The author's parser set as steps 4 and 5 carry it (design stage-2-parser, PORT). Each case of parser-set-reference.txt
 # (lmx-dev/redesign/sonnet/parser-port/parser_set_samples.py) names a source of tests/parser; it is parsed and its graph
 # printed as the former P0 printed trees, or its refusal as `REFUSED code line:column` -- read whole, in every split of
 # parts, or waiting at the written place. Every failing source is printed with its record number, the first three with

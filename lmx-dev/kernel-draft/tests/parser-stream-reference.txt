@@ -555,15 +555,279 @@ structure fields=4
     atom "0"
   frame head="until" body=structure fields=1
     atom "y"
-== later_mix 4 63 0
-{a}
-REFUSED 100 1:1 not carried yet: Mix and % elements are step 5
-== later_off 4 63 0
-% x
-REFUSED 100 1:1 not carried yet: Mix and % elements are step 5
 == double_equals 5 49 0
 == x
 REFUSED 6 1:1 unexpected character in field list
+== group_lines 35 170 0
+D: (
+    a
+    b
+        c
+    d
+)
+structure fields=1
+  frame head="D" body=structure fields=1
+    structure fields=4
+      atom "a"
+      atom "b"
+      structure fields=1
+        atom "c"
+      atom "d"
+== group_dots 15 113 0
+D: (
+. a
+. b
+)
+structure fields=1
+  frame head="D" body=structure fields=1
+    structure fields=2
+      atom "a"
+      atom "b"
+== group_comma 16 141 0
+f(a + 1,
+    b)
+structure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=3
+      atom "a"
+      atom "+"
+      atom "1"
+    atom "b"
+== group_nested 24 146 0
+f(g(a
+        b)
+    c)
+structure fields=1
+  frame head="f" body=structure fields=2
+    frame head="g" body=structure fields=2
+      atom "a"
+      atom "b"
+    atom "c"
+== group_blank 20 83 0
+f: (1
+      
+    2)
+REFUSED 5 2:1 blank line inside an unclosed form (the opening delimiter is at 1:4)
+== group_shallow 23 67 0
+D: (
+        a
+    b
+)
+REFUSED 13 3:5 bounded form continuation must stay inside the form
+== mix_mark 4 57 0
+{a}
+structure fields=1
+  MIX structure fields=1
+    atom "a"
+== mix_inline 18 168 0
+x: {color: red} a
+structure fields=1
+  frame head="x" body=structure fields=2
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "red"
+    atom "a"
+== mix_waits 19 128 0
+a:
+    b
+{m}
+    c
+structure fields=1
+  frame head="a" body=structure fields=3
+    atom "b"
+    MIX structure fields=1
+      atom "m"
+    atom "c"
+== mix_end 13 115 0
+a:
+    b
+{m}
+structure fields=1
+  frame head="a" body=structure fields=2
+    atom "b"
+    MIX structure fields=1
+      atom "m"
+== mix_blank 17 177 0
+a:
+{m}
+
+    b: 1
+structure fields=3
+  frame head="a" body=structure fields=0
+  MIX structure fields=1
+    atom "m"
+  structure fields=1
+    frame head="b" body=structure fields=1
+      atom "1"
+== mix_leading 9 115 0
+a:
+{c} b
+structure fields=1
+  frame head="a" body=structure fields=2
+    MIX structure fields=1
+      atom "c"
+    atom "b"
+== mix_dashes 12 79 0
+a
+--- {m}
+b
+structure fields=3
+  atom "a"
+  MIX structure fields=1
+    atom "m"
+  atom "b"
+== mix_comment 12 113 0
+f(a {#)} b)
+structure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    MIX structure fields=0
+    atom "b"
+== mix_empty 6 87 0
+x: {}
+structure fields=1
+  frame head="x" body=structure fields=1
+    MIX structure fields=0
+== mix_spaced 15 136 0
+{ x }
+y: ( z
+)
+structure fields=2
+  MIX structure fields=1
+    atom "x"
+  frame head="y" body=structure fields=1
+    structure fields=1
+      atom "z"
+== mix_multiline 22 251 0
+x: {p: (q
+   r)}
+y: 1
+structure fields=2
+  frame head="x" body=structure fields=1
+    MIX structure fields=1
+      frame head="p" body=structure fields=1
+        structure fields=2
+          atom "q"
+          atom "r"
+  frame head="y" body=structure fields=1
+    atom "1"
+== off_item 3 41 0
+%x
+structure fields=2
+  atom "%"
+  atom "x"
+== off_spaced 7 84 0
+% x: 1
+structure fields=2
+  atom "%"
+  frame head="x" body=structure fields=1
+    atom "1"
+== off_frame 8 85 0
+%x: 1
+y
+structure fields=2
+  frame head="%x" body=structure fields=1
+    atom "1"
+  atom "y"
+== off_block 79 321 0
+%Draft:
+    title: "Draft"
+    pages: 12
+Published:
+    title: "First edition"
+structure fields=2
+  frame head="%Draft" body=structure fields=2
+    frame head="title" body=structure fields=1
+      atom ""Draft""
+    frame head="pages" body=structure fields=1
+      atom "12"
+  frame head="Published" body=structure fields=1
+    frame head="title" body=structure fields=1
+      atom ""First edition""
+== off_headless 8 63 0
+% a b
+c
+structure fields=4
+  atom "%"
+  atom "a"
+  atom "b"
+  atom "c"
+== off_remainder 21 160 0
+%Draft: 1
+x %(y + 1)
+structure fields=4
+  frame head="%Draft" body=structure fields=1
+    atom "1"
+  atom "x"
+  atom "%"
+  structure fields=3
+    atom "y"
+    atom "+"
+    atom "1"
+== off_composite 9 76 0
+%a\\b: 1
+structure fields=1
+  frame head="%a\b" body=structure fields=1
+    atom "1"
+== off_anonymous 9 97 0
+%(a b) c
+structure fields=2
+  frame head="%" body=structure fields=2
+    atom "a"
+    atom "b"
+  atom "c"
+== off_after_comma 13 129 0
+%f(a), %g: 1
+structure fields=2
+  frame head="%f" body=structure fields=1
+    atom "a"
+  frame head="%g" body=structure fields=1
+    atom "1"
+== off_in_call 11 131 0
+f(a, %(b))
+structure fields=1
+  frame head="f" body=structure fields=2
+    atom "a"
+    frame head="%" body=structure fields=1
+      atom "b"
+== off_declaration 10 89 0
+%int: x 5
+structure fields=1
+  frame head="%int" body=structure fields=2
+    atom "x"
+    atom "5"
+== off_nested 18 171 0
+%x: f
+    %y: 1
+z
+structure fields=2
+  frame head="%x" body=structure fields=2
+    atom "f"
+    structure fields=1
+      frame head="%y" body=structure fields=1
+        atom "1"
+  atom "z"
+== off_group 37 176 0
+D: (
+    a
+    %b:
+        c
+    d
+)
+structure fields=1
+  frame head="D" body=structure fields=1
+    structure fields=3
+      atom "a"
+      frame head="%b" body=structure fields=1
+        atom "c"
+      atom "d"
+== off_empty 2 30 0
+%
+structure fields=1
+  atom "%"
+== off_lost 10 45 0
+%x: a ) b
+REFUSED 33 1:7 unmatched closing parenthesis
 == comment_places 37 176 1
 # top
 D:
@@ -729,3 +993,39 @@ structure fields=2
 structure fields=2
   comment "  two  spaces"
   comment ""
+== comment_group 24 122 1
+f(a, # one
+    b) # two
+structure fields=2
+  frame head="f" body=structure fields=3
+    atom "a"
+    comment " one"
+    atom "b"
+  comment " two"
+== comment_disabled 14 102 1
+%x: 1 # off
+y
+structure fields=3
+  frame head="%x" body=structure fields=1
+    atom "1"
+  comment " off"
+  atom "y"
+== comment_mix 18 164 1
+x: {a # in
+    b}
+structure fields=1
+  frame head="x" body=structure fields=1
+    MIX structure fields=3
+      atom "a"
+      comment " in"
+      structure fields=1
+        atom "b"
+== comment_before_mark 10 83 1
+{a}
+# c
+x
+structure fields=3
+  MIX structure fields=1
+    atom "a"
+  comment " c"
+  atom "x"

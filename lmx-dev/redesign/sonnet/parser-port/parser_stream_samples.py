@@ -98,11 +98,96 @@ GRAMMAR = {
                   '  frame head="end" body=structure fields=1\n    atom "f"\n'
                   '  frame head="return" body=structure fields=1\n    atom "0"\n'
                   '  frame head="until" body=structure fields=1\n    atom "y"\n'),
-    # the forms of step 5 are refused until they are carried
-    "later_mix": ("{a}\n", "REFUSED 100 1:1 not carried yet: Mix and % elements are step 5\n"),
-    "later_off": ("% x\n", "REFUSED 100 1:1 not carried yet: Mix and % elements are step 5\n"),
     # == is no operator, so no token (grammar 3.2), where the former P0 splits it into two atoms
     "double_equals": ("== x\n", "REFUSED 6 1:1 unexpected character in field list\n"),
+    # a bracket group of several lines is read as a document of its own (grammar 2.5)
+    "group_lines": ("D: (\n    a\n    b\n        c\n    d\n)\n",
+                    'structure fields=1\n  frame head="D" body=structure fields=1\n    structure fields=4\n'
+                    '      atom "a"\n      atom "b"\n      structure fields=1\n        atom "c"\n      atom "d"\n'),
+    "group_dots": ("D: (\n. a\n. b\n)\n",
+                   'structure fields=1\n  frame head="D" body=structure fields=1\n    structure fields=2\n'
+                   '      atom "a"\n      atom "b"\n'),
+    "group_comma": ("f(a + 1,\n    b)\n",
+                    'structure fields=1\n  frame head="f" body=structure fields=2\n    structure fields=3\n'
+                    '      atom "a"\n      atom "+"\n      atom "1"\n    atom "b"\n'),
+    "group_nested": ("f(g(a\n        b)\n    c)\n",
+                     'structure fields=1\n  frame head="f" body=structure fields=2\n'
+                     '    frame head="g" body=structure fields=2\n      atom "a"\n      atom "b"\n    atom "c"\n'),
+    # a blank line closes no bracket (grammar 16), and a line left of the group's first leaves it
+    "group_blank": ("f: (1\n      \n    2)\n",
+                    "REFUSED 5 2:1 blank line inside an unclosed form (the opening delimiter is at 1:4)\n"),
+    "group_shallow": ("D: (\n        a\n    b\n)\n",
+                      "REFUSED 13 3:5 bounded form continuation must stay inside the form\n"),
+    # Mix marks are documents of their own, each a Structure named { among the fields (grammar 2.8)
+    "mix_mark": ("{a}\n", 'structure fields=1\n  MIX structure fields=1\n    atom "a"\n'),
+    "mix_inline": ("x: {color: red} a\n",
+                   'structure fields=1\n  frame head="x" body=structure fields=2\n    MIX structure fields=1\n'
+                   '      frame head="color" body=structure fields=1\n        atom "red"\n    atom "a"\n'),
+    "mix_waits": ("a:\n    b\n{m}\n    c\n",
+                  'structure fields=1\n  frame head="a" body=structure fields=3\n    atom "b"\n'
+                  '    MIX structure fields=1\n      atom "m"\n    atom "c"\n'),
+    "mix_end": ("a:\n    b\n{m}\n",
+                'structure fields=1\n  frame head="a" body=structure fields=2\n    atom "b"\n'
+                '    MIX structure fields=1\n      atom "m"\n'),
+    "mix_blank": ("a:\n{m}\n\n    b: 1\n",
+                  'structure fields=3\n  frame head="a" body=structure fields=0\n  MIX structure fields=1\n'
+                  '    atom "m"\n  structure fields=1\n    frame head="b" body=structure fields=1\n      atom "1"\n'),
+    "mix_leading": ("a:\n{c} b\n",
+                    'structure fields=1\n  frame head="a" body=structure fields=2\n    MIX structure fields=1\n'
+                    '      atom "c"\n    atom "b"\n'),
+    "mix_dashes": ("a\n--- {m}\nb\n",
+                   'structure fields=3\n  atom "a"\n  MIX structure fields=1\n    atom "m"\n  atom "b"\n'),
+    "mix_comment": ("f(a {#)} b)\n",
+                    'structure fields=1\n  frame head="f" body=structure fields=3\n    atom "a"\n'
+                    '    MIX structure fields=0\n    atom "b"\n'),
+    "mix_empty": ("x: {}\n", 'structure fields=1\n  frame head="x" body=structure fields=1\n    MIX structure fields=0\n'),
+    # spaces after { are no indentation, where the former P0 opened a level (levels inside braces begin at zero)
+    "mix_spaced": ("{ x }\ny: ( z\n)\n",
+                   'structure fields=2\n  MIX structure fields=1\n    atom "x"\n  frame head="y" body=structure fields=1\n'
+                   '    structure fields=1\n      atom "z"\n'),
+    "mix_multiline": ("x: {p: (q\n   r)}\ny: 1\n",
+                      'structure fields=2\n  frame head="x" body=structure fields=1\n    MIX structure fields=1\n'
+                      '      frame head="p" body=structure fields=1\n        structure fields=2\n'
+                      '          atom "q"\n          atom "r"\n  frame head="y" body=structure fields=1\n    atom "1"\n'),
+    # a % glued to a Structure where a prefix stands disables it and goes into its name; elsewhere it is the sign
+    # (grammar 2.7)
+    "off_item": ("%x\n", 'structure fields=2\n  atom "%"\n  atom "x"\n'),
+    "off_spaced": ("% x: 1\n", 'structure fields=2\n  atom "%"\n  frame head="x" body=structure fields=1\n    atom "1"\n'),
+    "off_frame": ("%x: 1\ny\n",
+                  'structure fields=2\n  frame head="%x" body=structure fields=1\n    atom "1"\n  atom "y"\n'),
+    "off_block": ('%Draft:\n    title: "Draft"\n    pages: 12\nPublished:\n    title: "First edition"\n',
+                  'structure fields=2\n  frame head="%Draft" body=structure fields=2\n'
+                  '    frame head="title" body=structure fields=1\n      atom ""Draft""\n'
+                  '    frame head="pages" body=structure fields=1\n      atom "12"\n'
+                  '  frame head="Published" body=structure fields=1\n'
+                  '    frame head="title" body=structure fields=1\n      atom ""First edition""\n'),
+    "off_headless": ("% a b\nc\n",
+                     'structure fields=4\n  atom "%"\n  atom "a"\n  atom "b"\n  atom "c"\n'),
+    "off_remainder": ("%Draft: 1\nx %(y + 1)\n",
+                      'structure fields=4\n  frame head="%Draft" body=structure fields=1\n    atom "1"\n  atom "x"\n'
+                      '  atom "%"\n  structure fields=3\n    atom "y"\n    atom "+"\n    atom "1"\n'),
+    "off_composite": ("%a\\b: 1\n",
+                      'structure fields=1\n  frame head="%a\\b" body=structure fields=1\n    atom "1"\n'),
+    "off_anonymous": ("%(a b) c\n",
+                      'structure fields=2\n  frame head="%" body=structure fields=2\n    atom "a"\n    atom "b"\n'
+                      '  atom "c"\n'),
+    "off_after_comma": ("%f(a), %g: 1\n",
+                        'structure fields=2\n  frame head="%f" body=structure fields=1\n    atom "a"\n'
+                        '  frame head="%g" body=structure fields=1\n    atom "1"\n'),
+    "off_in_call": ("f(a, %(b))\n",
+                    'structure fields=1\n  frame head="f" body=structure fields=2\n    atom "a"\n'
+                    '    frame head="%" body=structure fields=1\n      atom "b"\n'),
+    "off_declaration": ("%int: x 5\n",
+                        'structure fields=1\n  frame head="%int" body=structure fields=2\n    atom "x"\n    atom "5"\n'),
+    "off_nested": ("%x: f\n    %y: 1\nz\n",
+                   'structure fields=2\n  frame head="%x" body=structure fields=2\n    atom "f"\n'
+                   '    structure fields=1\n      frame head="%y" body=structure fields=1\n        atom "1"\n'
+                   '  atom "z"\n'),
+    "off_group": ("D: (\n    a\n    %b:\n        c\n    d\n)\n",
+                  'structure fields=1\n  frame head="D" body=structure fields=1\n    structure fields=3\n'
+                  '      atom "a"\n      frame head="%b" body=structure fields=1\n        atom "c"\n      atom "d"\n'),
+    "off_empty": ("%\n", 'structure fields=1\n  atom "%"\n'),
+    "off_lost": ("%x: a ) b\n", "REFUSED 33 1:7 unmatched closing parenthesis\n"),
 }
 # comments are fields named # (PORT): each source with its tree, comments shown
 COMMENTS = {
@@ -151,6 +236,18 @@ COMMENTS = {
                      'structure fields=2\n  frame head="a" body=structure fields=1\n    atom "b"\n  comment " head"\n'),
     "comment_spaces": ("#  two  spaces \t\r\n#\n",
                        'structure fields=2\n  comment "  two  spaces"\n  comment ""\n'),
+    "comment_group": ("f(a, # one\n    b) # two\n",
+                      'structure fields=2\n  frame head="f" body=structure fields=3\n    atom "a"\n'
+                      '    comment " one"\n    atom "b"\n  comment " two"\n'),
+    "comment_disabled": ("%x: 1 # off\ny\n",
+                         'structure fields=3\n  frame head="%x" body=structure fields=1\n    atom "1"\n'
+                         '  comment " off"\n  atom "y"\n'),
+    "comment_mix": ("x: {a # in\n    b}\n",
+                    'structure fields=1\n  frame head="x" body=structure fields=1\n    MIX structure fields=3\n'
+                    '      atom "a"\n      comment " in"\n      structure fields=1\n        atom "b"\n'),
+    "comment_before_mark": ("{a}\n# c\nx\n",
+                            'structure fields=3\n  MIX structure fields=1\n    atom "a"\n  comment " c"\n'
+                            '  atom "x"\n'),
 }
 TAIL = re.compile(r"\s##(?:\s+(?:\{[^{}]*\}|\[[^\[\]]*\]))*\s*$")
 BLOCK = re.compile(r'atom "(={3,})[ \t]*\n(?:(.*?)\n)?\1"\n', re.DOTALL)

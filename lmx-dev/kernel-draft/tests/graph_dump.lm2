@@ -3,8 +3,8 @@ include: "<stdio.h>"
 
 # The clean graph printed as the former P0 dumped its tree (structure fields=N, frame head="H" body=structure fields=N,
 # atom "T"), to compare the two: a declaration record is written out as its Frame, a composite name as its flat atoms,
-# a comment is left out (design stage-2-parser, STEP2-PLAN 5), or shown as comment "T" where print_comments asks. The
-# answer is a new string, freed by the caller.
+# a Mix mark as MIX structure, a % block as the Frame its name writes; a comment is left out (design stage-2-parser,
+# STEP2-PLAN 5), or shown as comment "T" where print_comments asks. The answer is a new string, freed by the caller.
 GraphDump:
     arena_structure:
         @KernelArena: arena
@@ -260,9 +260,13 @@ GraphDump:
                         if: name_word\equals(name "[")
                             word\add("Square structure fields=")
                         else:
-                            word\add("frame head=\"")
-                            head_text\add(name)
-                            word\add("\" body=structure fields=")
+                            if: name_word\equals(name "{")
+                                word\add("MIX structure fields=")
+                            else:
+                                word\add("frame head=\"")
+                                head_text\add(name)
+                                word\add("\" body=structure fields=")
+                            ---
                         ---
                     decimal\add((cast: (ulonglong) counted\fields(body)))
                     word\add("\n")
@@ -658,10 +662,11 @@ GraphDump:
                     @lmx: name Names\arena_slot\lookup(arena @parts[i])
                     words\add(name)
                     if: Records\value\type_of((cast: (@byte) parts[i])) = Types\arena_to_ref_lmx\structure(arena)
-                        if: name = 0
+                        int: square name_word\equals(name "[")
+                        if: square = 0
                             word\add("(")
                         inline_text\add((cast: (@lmx) parts[i]))
-                        if: name = 0
+                        if: square = 0
                             word\add(")")
                         else:
                             word\add("]")

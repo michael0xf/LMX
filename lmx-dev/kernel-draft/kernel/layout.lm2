@@ -140,6 +140,8 @@ layout:
         # the field where the part after the last separator starts, and whether commas part the list since its last ;
         size_t: part_start
         int: commas
+        # the Structure a % precedes, which takes the % into its name
+        int: disabled
     # an open level of a stream: its body, the head of a Frame (0 for an anonymous Structure), and the slot of the owner
     # body that takes its Structure when it closes (no owner: the root, or no level at all); hard once an item of the next
     # line has joined it; a Frame that had a tail on its line (tail) takes its later lines as one Structure (wrap)
@@ -152,10 +154,11 @@ layout:
         int: tail
         @P0Body: wrap
         size_t: wrap_slot
-    # a comment waiting for the next item, with the level of its own indentation
+    # a comment or a Mix mark waiting for the next item, with the level of its line and the name its field takes
     P0Comment:
         @byte: record
         size_t: level
+        @lmx: name
     # an open ( or [ of a layout line with the indent of the line it stands on
     P0Delimiter:
         size_t: indent
@@ -241,6 +244,45 @@ layout:
         @lmx: square
         @lmx: hash
         @lmx: modifier
+        @lmx: brace
+        @lmx: percent
+        # a stream read inside another: the outer one, the bytes [start, limit) of the source, and the column of start
+        @P0Stream: under
+        size_t: start
+        size_t: limit
+        size_t: start_column
+        # what it reads (Parser\form): the source, a bracket group or a Mix document
+        int: form
+        # of a bracket group: the kind of its fields, the prefix of the line of its bracket, whether a line has given
+        # the column of its level 0, and the comma parts its lines share
+        int: item_kind
+        size_t: group_indent
+        size_t: group_dots
+        int: based
+        size_t: part_start
+        int: commas
+        # the form an item or a line leaves to be read in a stream of its own
+        @P0Context: nested
+        # the layout line being read, and its marks still to read before its event
+        size_t: line_start
+        size_t: line_end
+        size_t: line_number
+        size_t: line_column
+        size_t: marks_at
+        size_t: marks_end
+        size_t: marks_level
+        int: waiting
+        int: event_kind
+        size_t: event_level
+        size_t: event_offset
+        size_t: event_count
+        size_t: event_column
+        # the last line has been read
+        int: at_end
+        # the item whose fields are being read, and the place on the context stack of the Structure a % disables, 0 none
+        size_t: item_level
+        @P0Body: item_body
+        size_t: disable
     KernelChunk:
         @KernelChunk: next
         size_t: capacity

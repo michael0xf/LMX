@@ -190,8 +190,129 @@ Scan:
             while: stop > start && (Text\value\is_horizontal_space(text[stop - 1U]) || text[stop - 1U] = '\r')
                 stop := stop - 1U
             return: stop
-        # where the trailing comment of the last line starts: a # outside quoted tokens whose physical line runs to
-        # end_index; end_index where none does. A brace of Mix (step 5) ends the search.
+        # past the } of the Mix mark whose { is at start, its strings, characters, names, comments, blocks and inner marks
+        # passed whole; 0 where it never closes
+        mark_end:
+            const: @char: source text
+            size_t: end end_index
+            size_t: i start
+            size_t: depth 0U
+            while: i < end
+                size_t: past Scan\text_end_index_start_to_size_t\protected_end(source end i)
+                if: past > i
+                    i := past
+                    continue
+                if: source[i] = '{'
+                    depth := depth + 1U
+                if: source[i] = '}' && depth != 0U
+                    depth := depth - 1U
+                    if: depth = 0U
+                        return: i + 1U
+                    ---
+                i := i + 1U
+            return: 0U
+        # past a token a mark passes whole: a *** or === block, a string, a character, an exact name, or a comment up to
+        # its line break or the }; start where none begins there
+        protected_end:
+            const: @char: source text
+            size_t: end end_index
+            size_t: first start
+            char: here source[first]
+            if: (here = '=' || here = '*') && Scan\text_index_to_int\index_is_line_start(source first) != 0
+                size_t: past Scan\text_end_index_start_to_size_t\fence_block_end(source end first)
+                if: past > first
+                    return: past
+                ---
+            if: Text\text_byte_count_index\starts_python_string(source end first) != 0
+                size_t: after 0U
+                if: Scan\text_end_index_start_out_end\find_python_string_end(source end first @after) = 0
+                    return: end
+                return: after
+            size_t: prefixed Scan\text_end_index_start_to_size_t\scan_c_prefixed_quote_token(source end first)
+            if: prefixed > first
+                return: prefixed
+            if: here = '\''
+                return: Scan\text_end_index_start_to_size_t\scan_c_char_token(source end first)
+            size_t: i first
+            if: here = '#'
+                while: i < end && Text\value\is_line_break(source[i]) = 0 && source[i] != '}'
+                    i := i + 1U
+                return: i
+            if: here != '"' && here != '`'
+                return: first
+            i := first + 1U
+            while: i < end
+                if: here = '"' && source[i] = '\\'
+                    size_t: width 0U
+                    if: i + 1U < end
+                        width := Text\source_byte_count_index\line_break_width_at(source, end, i + 1U)
+                    if: width != 0U
+                        i := i + 1U + width
+                    else:
+                        i := i + 2U
+                    ---
+                    continue
+                if: here = '`' && source[i] = '`' && i + 1U < end && source[i + 1U] = '`'
+                    i := i + 2U
+                    continue
+                i := i + 1U
+                if: source[i - 1U] = here
+                    break
+                ---
+            if: i > end
+                i := end
+            return: i
+        # past a *** or === block whose fence line starts at start, or start where no fence line stands there; end_index
+        # where it never closes
+        fence_block_end:
+            const: @char: source text
+            size_t: end end_index
+            size_t: first start
+            char: sign source[first]
+            size_t: line_end Scan\text_end_index_start_to_size_t\find_physical_line_end(source end first)
+            size_t: count 0U
+            while: first + count < line_end && source[first + count] = sign
+                count := count + 1U
+            int: opens 0
+            if: sign = '='
+                opens := Scan\text_start_end_index_count_to_int\match_block_string_fence_line(source first line_end count)
+            else:
+                opens := Scan\text_start_end_index_count_to_int\match_raw_comment_fence_line(source first line_end count)
+            if: opens = 0
+                return: first
+            size_t: at line_end
+            while: at < end
+                at := at + Text\source_byte_count_index\line_break_width_at(source end at)
+                size_t: current Scan\text_end_index_start_to_size_t\find_physical_line_end(source end at)
+                int: closes 0
+                if: sign = '='
+                    closes := Scan\text_start_end_index_count_to_int\match_block_string_fence_line(source at current count)
+                else:
+                    closes := Scan\text_start_end_index_count_to_int\match_raw_comment_fence_line(source at current count)
+                if: closes != 0
+                    if: current >= end
+                        return: end
+                    return: current + Text\source_byte_count_index\line_break_width_at(source end current)
+                at := current
+            return: end
+        # past the closed marks that begin at start, with spaces between them; start where none does
+        mark_run_end:
+            const: @char: source text
+            size_t: end end_index
+            size_t: run start
+            size_t: i start
+            while: i < end && source[i] = '{'
+                size_t: past Scan\text_end_index_start_to_size_t\mark_end(source end i)
+                if: past = 0U
+                    break
+                run := past
+                i := past
+                while: i < end && Text\value\is_horizontal_space(source[i]) != 0
+                    i := i + 1U
+                ---
+            return: run
+        # where the trailing comment of the last line starts: a # outside quoted tokens and closed marks whose physical
+        # line runs to end_index; end_index where none does
         comment_start:
             size_t: i start
             while: i < end_index
@@ -223,8 +344,13 @@ Scan:
                             break
                         ---
                     continue
+                # a # inside a mark is the mark's own comment
                 if: here = '{'
-                    return: end_index
+                    size_t: past Scan\text_end_index_start_to_size_t\mark_end(text end_index i)
+                    if: past != 0U
+                        i := past
+                        continue
+                    ---
                 if: here = '#'
                     if: Scan\text_end_index_start_to_size_t\find_physical_line_end(text end_index i) = end_index
                         return: i
@@ -262,6 +388,12 @@ Scan:
                     return: 0
                 i := i + 1U
             return: 1
+        # nothing but spaces and a comment from start to end_index
+        line_rest_is_comment:
+            size_t: i start
+            while: i < end_index && Text\value\is_horizontal_space(text[i]) != 0
+                i := i + 1U
+            return: i >= end_index || text[i] = '#'
         # the sign .: alone, the assignment family as a token of its own
         dot_operator_at:
             if: start + 1U >= end_index || text[start] != '.' || text[start + 1U] != ':'
@@ -495,8 +627,6 @@ Scan:
         int: fence 1
         int: too_long 2
         int: trailing_text 3
-        # a Mix mark after the dashes, step 5
-        int: mark 4
     limit:
         size_t: fence 80U
     column:
@@ -561,8 +691,13 @@ Scan:
                     continue
                 if: text[i] = '#'
                     return: Scan\dash\fence
+                # Mix marks after the dashes
                 if: text[i] = '{'
-                    return: Scan\dash\mark
+                    size_t: past Scan\text_end_index_start_to_size_t\mark_end(text byte_count i)
+                    if: past != 0U
+                        i := past
+                        continue
+                    ---
                 return: Scan\dash\trailing_text
             return: Scan\dash\fence
         dash_fence_status_after_comment_trim:
@@ -1006,6 +1141,9 @@ Scan:
             if: Scan\text_byte_count_incomplete_layout_from\layout_scan_prefix(text byte_count incomplete layout next) = Scan\answer\more
                 return: Scan\answer\more
             size_t: content layout\prefix_offset
+            # a blank line closes no bracket, so the line ends before it with the bracket open
+            if: layout\prefix_dots = 0U && (content >= byte_count || Text\value\is_line_break(text[content]) != 0)
+                return: Scan\answer\done
             @P0Delimiter: top layout\delimiters + layout\depth - 1U
             int: closer content < byte_count && ((top\sign = '(' && text[content] = ')') || (top\sign = '[' && text[content] = ']'))
             if: closer = 0 && Scan\indent_dots_base_indent_base_dots\layout_prefix_is_deeper(layout\prefix_indent layout\prefix_dots top\indent top\dots) = 0
@@ -1228,9 +1366,18 @@ Scan:
             if: \cursor >= end_index || Text\value\is_quoted_token_boundary(slice\text[\cursor]) != 0
                 return: 1
             return: Scan\document_slice_index_code_message_to_int\refused(document, slice, \cursor, 18, "missing separator after quoted token")
-        # one quoted or commented token at the cursor, which moves past it; 2 where none starts there
+        # a Mix mark from its { at the cursor, which moves past it
+        marked:
+            size_t: past Scan\text_end_index_start_to_size_t\mark_end(slice\text, end_index, \cursor)
+            if: past = 0U
+                return: Scan\document_slice_index_code_message_to_int\refused(document, slice, \cursor, 31, "unterminated brace mark")
+            \cursor := past
+            return: 1
+        # one quoted or commented token or a mark at the cursor, which moves past it; 2 where none starts there
         skipped:
             @char: text slice\text
+            if: text[\cursor] = '{'
+                return: marked()
             if: text[\cursor] = '#'
                 while: \cursor < end_index && Text\value\is_line_break(text[\cursor]) = 0
                     \cursor := \cursor + 1U
@@ -1258,8 +1405,6 @@ Scan:
             size_t: depth 0U
             size_t: i open
             while: i < end_index
-                if: text[i] = '{'
-                    return: mix()
                 int: token Scan\document_slice_end_cursor_to_int\skipped(document slice end_index @i)
                 if: token != 2
                     if: token = 0
@@ -1284,8 +1429,6 @@ Scan:
             size_t: parens 0U
             size_t: i open
             while: i < end_index
-                if: text[i] = '{'
-                    return: mix()
                 int: token Scan\document_slice_end_cursor_to_int\skipped(document slice end_index @i)
                 if: token != 2
                     if: token = 0
@@ -1313,8 +1456,6 @@ Scan:
                     ---
                 i := i + 1U
             return: Scan\document_slice_index_code_message_to_int\refused(document, slice, open, 5, "unclosed index bracket form")
-        mix:
-            return: Scan\document_slice_index_code_message_to_int\refused(document, slice, open, Parser\refusal\not_carried, "not carried yet: Mix and % elements are step 5")
     ---
     document_slice_end_start_index_to_int:
         @P0Document: document

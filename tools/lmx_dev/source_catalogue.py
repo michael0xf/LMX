@@ -25,6 +25,14 @@ CREATE INDEX IF NOT EXISTS node_head ON node(head);
 CREATE INDEX IF NOT EXISTS decl_name ON decl(name);
 CREATE INDEX IF NOT EXISTS ref_name ON ref(name);
 CREATE INDEX IF NOT EXISTS csym_name ON csym(cName);
+-- Every column that references another table is indexed: ON DELETE CASCADE/SET NULL looks the referring rows up
+-- by it, and without the index deleting one file's nodes scans decl and ref once per node (130 s for 13.6k nodes).
+CREATE INDEX IF NOT EXISTS decl_node ON decl(node);
+CREATE INDEX IF NOT EXISTS decl_scope ON decl(scope);
+CREATE INDEX IF NOT EXISTS ref_node ON ref(node);
+CREATE INDEX IF NOT EXISTS ref_decl ON ref(decl);
+CREATE INDEX IF NOT EXISTS csym_decl ON csym(decl);
+CREATE INDEX IF NOT EXISTS diag_file ON diag(file);
 '''
 PHASES = {'syntax': 0, 'static': 1, 'translate': 2}
 

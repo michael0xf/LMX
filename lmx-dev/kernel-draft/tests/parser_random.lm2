@@ -124,6 +124,7 @@ ParserRandomCheck:
                 if: st_mode[top] = 0U && kind = 10U && last = 0U
                     kind := 0U
                 field\run(kind, depth, top)
+            return: text_used
         # one field of the body on top: its text goes to the source, its dump lines to the expected dump
         ---
         field:

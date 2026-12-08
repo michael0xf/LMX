@@ -164,6 +164,10 @@ def lex(text: str, source: str = "<input>", *,
             advance("\r\n" if text.startswith("\r\n", pos) else ch)
             continue
         if ch == "#":
+            # a comment # has a space, a tab or the line end after it; any other # disables a Structure or is an error
+            if text[pos + 1:pos + 2] not in ("", " ", "\t", "\r", "\n"):
+                raise BootstrapError("a # without a space after it is outside the bootstrap subset: a comment is # "
+                                     "and a space", Token("op", ch, line, column, source))
             ending = re.search(r"[\r\n]", text[pos:])
             end = len(text) if ending is None else pos + ending.start()
             if comments is not None:
@@ -174,8 +178,6 @@ def lex(text: str, source: str = "<input>", *,
         location = Token("op", ch, line, column, source)
         if column == 1 and ch == '*' and re.match(r'\*{3,80}[ \t]*(?:\r\n|\r|\n|$)', text[pos:]):
             raise BootstrapError("raw file comments are outside the bootstrap subset", location)
-        if ch == '%' and text[pos - column + 1:pos].strip(' \t') == '':
-            raise BootstrapError("disabled source with % is outside the bootstrap subset", location)
         if ch == "\0":
             raise BootstrapError("NUL outside a text literal", location)
         if ch == "`":

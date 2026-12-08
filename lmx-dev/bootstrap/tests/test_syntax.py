@@ -56,9 +56,10 @@ class LexicalTests(unittest.TestCase):
     def test_unimplemented_comment_forms_are_explicitly_rejected(self):
         with self.assertRaisesRegex(BootstrapError, 'raw file comments'):
             parse_source('***\nanything\n***\n', 'raw.lm2')
-        with self.assertRaisesRegex(BootstrapError, 'disabled source with %'):
-            parse_source('A:\n    % int: hidden 1\n', 'disabled.lm2')
-        self.assertEqual([token.text for token in lex('x % 2')], ['x', '%', '2'])
+        for source in ('A:\n    #int: hidden 1\n', 'x #(y)\n', 'x #)\n', 'x #abc\n'):
+            with self.assertRaisesRegex(BootstrapError, 'a # without a space after it'):
+                parse_source(source, 'disabled.lm2')
+        self.assertEqual([token.text for token in lex('x % 2 # tail\n#\n%y')], ['x', '%', '2', '%', 'y'])
 
     def test_composite_symbols_remain_whole(self):
         self.assertEqual([t.text for t in lex('a := b; X :: @D; a <<= 2')],

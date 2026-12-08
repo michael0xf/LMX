@@ -4695,5 +4695,344 @@
     "authority": "grammar 9: a line holding only # is a comment line that leaves no field and no level. Derived by hand, not run (8 Dec).",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
     "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dsfcall_1.lmx",
+    "exit": 0,
+    "authority": "grammar 32 (the separator rule): repeated comma boundaries retain missing positions, so f(a,,b) has one PositionalSkip between a and b; spaces around the commas change nothing (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=3\n      atom \"a\"\n      PositionalSkip atom \"\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dsfcall_2.lmx",
+    "exit": 0,
+    "authority": "grammar 32 (the separator rule): repeated comma boundaries retain missing positions, so f(a,,b) has one PositionalSkip between a and b; spaces around the commas change nothing (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=3\n      atom \"a\"\n      PositionalSkip atom \"\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dsfcall_3.lmx",
+    "exit": 0,
+    "authority": "grammar 32 (the separator rule): repeated comma boundaries retain missing positions, so f(a,,b) has one PositionalSkip between a and b; spaces around the commas change nothing (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=3\n      atom \"a\"\n      PositionalSkip atom \"\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dsfcall_4.lmx",
+    "exit": 0,
+    "authority": "grammar 32 (the separator rule): repeated comma boundaries retain missing positions, so f(a,,b) has one PositionalSkip between a and b; spaces around the commas change nothing (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=3\n      atom \"a\"\n      PositionalSkip atom \"\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dsffield_1.lmx",
+    "exit": 0,
+    "authority": "grammar 32 (the separator rule) in a short form: x: a,,b keeps one missing position; spaces around the commas change nothing (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    PositionalSkip atom \"\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dsffield_2.lmx",
+    "exit": 0,
+    "authority": "grammar 32 (the separator rule) in a short form: x: a,,b keeps one missing position; spaces around the commas change nothing (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    PositionalSkip atom \"\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dsffield_3.lmx",
+    "exit": 0,
+    "authority": "grammar 32 (the separator rule) in a short form: x: a,,b keeps one missing position; spaces around the commas change nothing (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    PositionalSkip atom \"\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dsftriple_1.lmx",
+    "exit": 0,
+    "authority": "grammar 32 (the separator rule): each repeated comma boundary retains one missing position; f(a,,,b) keeps two (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=4\n      atom \"a\"\n      PositionalSkip atom \"\"\n      PositionalSkip atom \"\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dsftriple_2.lmx",
+    "exit": 0,
+    "authority": "grammar 32 (the separator rule): each repeated comma boundary retains one missing position; f(a,,,b) keeps two (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=4\n      atom \"a\"\n      PositionalSkip atom \"\"\n      PositionalSkip atom \"\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dssfcall_1.lmx",
+    "exit": 0,
+    "authority": "grammar 32: repeated spaces alone create no omission; f(a  b) has two fields, as f(a b) has (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dssfcall_2.lmx",
+    "exit": 0,
+    "authority": "grammar 32: repeated spaces alone create no omission; f(a  b) has two fields, as f(a b) has (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dssfcall_3.lmx",
+    "exit": 0,
+    "authority": "grammar 32: repeated spaces alone create no omission; f(a  b) has two fields, as f(a b) has (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dssffield_1.lmx",
+    "exit": 0,
+    "authority": "grammar 32: repeated spaces alone create no omission in a short form either (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dssffield_2.lmx",
+    "exit": 0,
+    "authority": "grammar 32: repeated spaces alone create no omission in a short form either (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dssffield_3.lmx",
+    "exit": 0,
+    "authority": "grammar 32: repeated spaces alone create no omission in a short form either (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotcompact_1.lmx",
+    "exit": 0,
+    "authority": "grammar 28: the only depth modifier is .(expression), written immediately before the operation; the parser stores it as a Frame headed by . whose body is the expression; spaces inside the parentheses add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\".\" body=structure fields=1\n      atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotcompact_2.lmx",
+    "exit": 0,
+    "authority": "grammar 28: the only depth modifier is .(expression), written immediately before the operation; the parser stores it as a Frame headed by . whose body is the expression; spaces inside the parentheses add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\".\" body=structure fields=1\n      atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotcompact_3.lmx",
+    "exit": 0,
+    "authority": "grammar 28: the only depth modifier is .(expression), written immediately before the operation; the parser stores it as a Frame headed by . whose body is the expression; spaces inside the parentheses add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\".\" body=structure fields=1\n      atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotcompact_4.lmx",
+    "exit": 0,
+    "authority": "grammar 28: the only depth modifier is .(expression), written immediately before the operation; the parser stores it as a Frame headed by . whose body is the expression; spaces inside the parentheses add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\".\" body=structure fields=1\n      atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotword_1.lmx",
+    "exit": 0,
+    "authority": "grammar 5: the parser takes as a bare name whatever the data grammar does not use for its own structure; a dot inside a word is part of one name (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a.b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)",
+    "catalogue": "NS-16"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotword_2.lmx",
+    "exit": 0,
+    "authority": "grammar 5: the parser takes as a bare name whatever the data grammar does not use for its own structure; a dot inside a word is part of one name (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a.b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)",
+    "catalogue": "NS-16"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotword_3.lmx",
+    "exit": 0,
+    "authority": "grammar 5: the parser takes as a bare name whatever the data grammar does not use for its own structure; a dot inside a word is part of one name (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a.b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)",
+    "catalogue": "NS-16"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotchain_1.lmx",
+    "exit": 0,
+    "authority": "grammar 5: a dotted word is one bare name, as a.b is (Opus, 8 Dec); trailing spaces and a space after the colon add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a.b.c\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)",
+    "catalogue": "NS-16"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotchain_2.lmx",
+    "exit": 0,
+    "authority": "grammar 5: a dotted word is one bare name, as a.b is (Opus, 8 Dec); trailing spaces and a space after the colon add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a.b.c\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)",
+    "catalogue": "NS-16"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotchain_3.lmx",
+    "exit": 0,
+    "authority": "grammar 5: a dotted word is one bare name, as a.b is (Opus, 8 Dec); trailing spaces and a space after the colon add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a.b.c\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)",
+    "catalogue": "NS-16"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotcolon_1.lmx",
+    "exit": 0,
+    "authority": "grammar 2 and 28: .: is one token, a separate slice assignment, so a.: x has the atoms a, .: and x at the root; spaces after the token add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=3\n  atom \"a\"\n  atom \".:\"\n  atom \"x\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotcolon_2.lmx",
+    "exit": 0,
+    "authority": "grammar 2 and 28: .: is one token, a separate slice assignment, so a.: x has the atoms a, .: and x at the root; spaces after the token add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=3\n  atom \"a\"\n  atom \".:\"\n  atom \"x\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotcolon_3.lmx",
+    "exit": 0,
+    "authority": "grammar 2 and 28: .: is one token, a separate slice assignment, so a.: x has the atoms a, .: and x at the root; spaces after the token add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=3\n  atom \"a\"\n  atom \".:\"\n  atom \"x\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotcolon_4.lmx",
+    "exit": 0,
+    "authority": "grammar 2 and 28: .: is one token, a separate slice assignment, so a.: x has the atoms a, .: and x at the root; spaces after the token add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=3\n  atom \"a\"\n  atom \".:\"\n  atom \"x\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotlevel_1.lmx",
+    "exit": 0,
+    "authority": "grammar 15: the canonical leading zone holds dots, spaces and tabs; the dot count gives the level, and spaces after the dots add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)",
+    "catalogue": "NS-15"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotlevel_2.lmx",
+    "exit": 0,
+    "authority": "grammar 15: the canonical leading zone holds dots, spaces and tabs; the dot count gives the level, and spaces after the dots add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)",
+    "catalogue": "NS-15"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotlevel_3.lmx",
+    "exit": 0,
+    "authority": "grammar 15: the canonical leading zone holds dots, spaces and tabs; the dot count gives the level, and spaces after the dots add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)",
+    "catalogue": "NS-15"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotlevel_4.lmx",
+    "exit": 0,
+    "authority": "grammar 15: the canonical leading zone holds dots, spaces and tabs; the dot count gives the level, and spaces after the dots add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)",
+    "catalogue": "NS-15"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotlevel2_1.lmx",
+    "exit": 0,
+    "authority": "grammar 15: two dots are the second level; y is the body of x and a is the body of y (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"y\" body=structure fields=1\n      atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotlevel2_2.lmx",
+    "exit": 0,
+    "authority": "grammar 15: two dots are the second level; y is the body of x and a is the body of y (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"y\" body=structure fields=1\n      atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_dotlevel2_3.lmx",
+    "exit": 0,
+    "authority": "grammar 15: two dots are the second level; y is the body of x and a is the body of y (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"y\" body=structure fields=1\n      atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_signstart_1.lmx",
+    "exit": 0,
+    "authority": "grammar 10 and 15: each physical line of a vertical body holds its fields; + is an operator token, one atom; spaces and tabs before it add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"+\"\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_signstart_2.lmx",
+    "exit": 0,
+    "authority": "grammar 10 and 15: each physical line of a vertical body holds its fields; + is an operator token, one atom; spaces and tabs before it add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"+\"\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_signstart_3.lmx",
+    "exit": 0,
+    "authority": "grammar 10 and 15: each physical line of a vertical body holds its fields; + is an operator token, one atom; spaces and tabs before it add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"+\"\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_signstart_4.lmx",
+    "exit": 0,
+    "authority": "grammar 10 and 15: each physical line of a vertical body holds its fields; + is an operator token, one atom; spaces and tabs before it add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"+\"\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_signend_1.lmx",
+    "exit": 0,
+    "authority": "grammar 10 and 15: a physical newline at the same level begins a new field, and P0 does not join lines; the trailing + is an atom of its own line. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"+\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_signend_2.lmx",
+    "exit": 0,
+    "authority": "grammar 10 and 15: a physical newline at the same level begins a new field, and P0 does not join lines; the trailing + is an atom of its own line. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"+\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_signend_3.lmx",
+    "exit": 0,
+    "authority": "grammar 10 and 15: a physical newline at the same level begins a new field, and P0 does not join lines; the trailing + is an atom of its own line. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"+\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_signend_4.lmx",
+    "exit": 0,
+    "authority": "grammar 10 and 15: a physical newline at the same level begins a new field, and P0 does not join lines; the trailing + is an atom of its own line. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"+\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_signalone_1.lmx",
+    "exit": 0,
+    "authority": "grammar 10 and 15: a line holding only + is one field of the vertical body. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"+\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_signalone_2.lmx",
+    "exit": 0,
+    "authority": "grammar 10 and 15: a line holding only + is one field of the vertical body. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"+\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing3_signalone_3.lmx",
+    "exit": 0,
+    "authority": "grammar 10 and 15: a line holding only + is one field of the vertical body. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"+\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
   }
 ]

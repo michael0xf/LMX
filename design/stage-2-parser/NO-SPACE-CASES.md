@@ -222,6 +222,35 @@ built parser matches that code is not checked here.
 - Meaning: **language** (the index reading is semantic, author, 8 December).
 - Status: **today's parse kept until the author's review.**
 
+### NS-15 — a level dot at column 0 against a dot after indentation
+
+- A: `x:` then the line `. a` (the dot at column 0)
+  ```
+  structure fields=1
+    frame head="x" body=structure fields=1
+      atom "a"
+  ```
+  Tree A: derived; the dot is a level marker (family `spacing3_dotlevel`).
+- B: `x:` then the line `    . a` (the dot after four spaces)
+  ```
+  structure fields=1
+    frame head="x" body=structure fields=2
+      atom "."
+      atom "a"
+  ```
+  Tree B: derived; the dot after indentation is an ordinary atom.
+- Rule: grammar 14 (a dot after indentation spaces or tabs is an ordinary atom) and grammar 15 (dots in the canonical leading zone give levels).
+- Meaning: **data grammar** (levels are structure).
+- Status: **today's parse kept until the author's review.**
+
+### NS-16 — a dotted word against a spaced dot
+
+- A: `x: a.b` — tree: derived, one atom `a.b` (families `spacing3_dotword`, `spacing3_dotchain`).
+- B: `x: a . b` — tree: kept, `depth_kept_dot_with_spaces` (atoms `a`, `.`, `b`).
+- Rule: grammar 5 (the bare name is whatever the data grammar does not use for its own structure) and grammar 10 (horizontal whitespace separates fields).
+- Meaning: **data grammar** (the space makes separate fields).
+- Status: **today's parse kept until the author's review.**
+
 ## Families that touch these entries
 
 The spacing families are records in `tests/parser/current/expectations.json` with the history «added by Opus, 8 Dec, spacing families». Each family has one canonical record, and every variant carries that record's tree as its expectation. The canonical trees are the recorded trees of the named records, copied as they stand, with one exception: `t233_e06_index_name`, whose tree follows the square rule (commit ce68e6434); its family copies are updated to it. The parser-set check (`ParserSetCheck`) reads `lmx-dev/kernel-draft/tests/parser-set-reference.txt`, which Sonnet's `parser_set_samples.py` builds from `expectations.json`; Sonnet reported that the first 29 spacing records pass there (559 cases, 8 Dec). The growth families (`spacing2_*`, 103 sources in 28 families, commit 46d9150ab) wait for that regeneration. A variant whose expectation depends on an open entry carries the field `catalogue` with that identifier.

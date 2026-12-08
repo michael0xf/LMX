@@ -77,7 +77,7 @@ transpose отделён от adjoint, пороговая псевдообрат
 | M029 | `cross` | P | Proposal only; adjugate is not adjoint, permanent not determinant; cross starts with dimension three. No new general implementation inferred. |
 | M030 | `kron` | S | Kronecker shape products checked; uses existing composite-axis mapping, no hidden leading-axis broadcast. |
 | M031 | `[*]` с явным сопряжением входа | S/P | Conjugation explicit. Added complex-float A^H A candidate; native double Gram conjf narrowing blocks family-wide promotion. Bilinear A^T A remains distinct. |
-| M032 | Внешнее произведение `[* ()]` | S | Outer product has no contraction and creates (m,n); no invented reduction accumulator. |
+| M032 | Внешнее произведение `[*: ()]` | S | Outer product has no contraction and creates (m,n); no invented reduction accumulator. |
 | M033 | `lu` | S | A[p,:]=LU, reduced factor dimensions and final permutation defined. Singular factorization may succeed but ordinary solve must reject unusable factors. liquid P=I cannot implement general pivoted LU. |
 | M034 | `qr` | S | Reduced/full rectangular Q/R, column permutation and conjugate orthogonality explicit. CMINPACK compact reflectors/rdiag/ipvt must be converted; liquid square QR and fixed-point full-rank domains limited. |
 | M035 | `lq` | P | Proposal only; LQ/RQ/QL require declared factor order and shapes, possible composition through admitted QR not an already connected backend. |

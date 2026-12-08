@@ -139,29 +139,29 @@ An input axis appears in at most one relation. Canonical output order is retaine
 
 ```lmx
 @: matrix A [*] B
-@: outer A [* ()] B
-@: sums A [+ ()] B
-@: shortest A [+ 1:0; reduce := min] B
+@: outer A [*: ()] B
+@: sums A [+: ()] B
+@: shortest A [+: 1:0; reduce := min] B
 # [6 7; 8 9]
 ```
 
-Absent rules select the named method's default; present empty rules select no links. Therefore `A [*] B` is automatic matrix multiplication and `A [* ()] B` is an outer product. `A [+ ()] B` combines all independent pairs by addition. Binary contraction uses a separately chosen reducer; `+` alone does not mean min-plus. With no reduced axes, default reducer/state configuration is unused and no identity is requested; an explicitly supplied inappropriate reduce actual is diagnosed.
+Absent rules select the named method's default; present empty rules select no links. Therefore `A [*] B` is automatic matrix multiplication and `A [*: ()] B` is an outer product. `A [+: ()] B` combines all independent pairs by addition. Binary contraction uses a separately chosen reducer; `+` alone does not mean min-plus. With no reduced axes, default reducer/state configuration is unused and no identity is requested; an explicitly supplied inappropriate reduce actual is diagnosed.
 
 Unary arithmetic is distinct from the geometry-only `[*]` forms:
 
 ```lmx
 [2][3]int: M [1 2 3; 4 5 6]
-@: rowSums [+ 1:] M
+@: rowSums [+: 1:] M
 # [6 15]
-@: rowProducts [* 1:] M
+@: rowProducts [*: 1:] M
 # [6 120]
-@: traceValue [+ 0:1] A
+@: traceValue [+: 0:1] A
 # 5
-@: diagonalProduct [* 0:1] A
+@: diagonalProduct [*: 0:1] A
 # 4
-@: diagonal [* 0=1] A
+@: diagonal [*: 0=1] A
 # [1 4]
-@: transposed [* -> 1, 0] M
+@: transposed [*: -> 1, 0] M
 # [1 4; 2 5; 3 6]
 ```
 

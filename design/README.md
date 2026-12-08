@@ -32,7 +32,7 @@ executors (code copies, controls, counters, inventories, OUTCOMES) stay under `d
 | Compilation as the separate action sys\compile(@S) over the call tree from S and its data requirements, one path for the AOT translator and SLJIT (the author, 8 Dec) | [compile](compile/) | Opus: [the design](compile/PIPELINE.md) |
 | Stage 2 of the new plan: porting the former lm2 P0 parser with the 6 Dec trailer rule; P0 builds the clean graph directly | [stage-2-parser](stage-2-parser/) | Opus: [the design](stage-2-parser/PORT.md) (7 Dec, draft; the representation of each written form follows Haiku's H24) |
 | Stage 0 of the new plan: the freeze commit, the module ledger with destinations, the form gate in L2, the check sources and the first-build closure inventory | [stage-0](stage-0/) | Opus: [the plan](stage-0/PLAN.md) (7 Dec; starts after the first item is accepted) |
-| Matrix operators: cards for the choice of new names; the eight bracket operations of TENSOR 7.6, `[max 1:] M`, a note on `[> ()]` (Opus's order of 8 Dec) | [matrix-operators](matrix-operators/) | Haiku: [the cards](matrix-operators/TEMPLATES.md) (8 Dec, draft; the norms are unchanged; the author chooses the names) |
+| Matrix operators: cards for the choice of new names; the eight bracket operations of TENSOR 7.6, `[max: 1:] M`, a note on `[>: ()]` (Opus's order of 8 Dec) | [matrix-operators](matrix-operators/) | Haiku: [the cards](matrix-operators/TEMPLATES.md) (8 Dec, draft; the norms are unchanged; the author chooses the names) |
 
 New designs go into the folder of their step; a new step gets a new folder and a row here.
 

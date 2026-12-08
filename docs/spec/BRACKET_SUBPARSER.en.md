@@ -74,7 +74,7 @@ The common lexer/parser recognizes complete tokens before testing a current-leve
 | Indexed rule | Current rule separators `:`, `=`, `*`, comma, `;`, `->`, final `]` according to rule position | Full axis expressions; nested expression groups shield their operators |
 | Options or output order | Their ordinary current-level option/list boundaries and final `]` | Complete named actuals, method references and permutation expressions |
 
-The rule grammar owns a relation token only in the position where that relation is expected. To use a relation token as part of an axis expression, enclose that expression in an ordinary group: `A [* (axis * 2):(other + 1)] B`. The group is parsed by the full common parser; no special arithmetic evaluator is introduced. Options such as `reduce := @min` are ordinary named arguments, so their `:=` is not an axis colon.
+The rule grammar owns a relation token only in the position where that relation is expected. To use a relation token as part of an axis expression, enclose that expression in an ordinary group: `A [*: (axis * 2):(other + 1)] B`. The group is parsed by the full common parser; no special arithmetic evaluator is introduced. Options such as `reduce := @min` are ordinary named arguments, so their `:=` is not an axis colon.
 
 `a[flag ? 1 : 2:6]` has start expression `flag ? 1 : 2` and stop expression `6`. `a[(f :: int -> int):end]` preserves the nested signature syntax if its receiving contract admits the resulting value; parsing alone does not make it a valid integer bound. A bound expression beginning with `{` similarly delegates the complete Mix region; its type is checked by the receiving contract after parsing. More than two top-level slice colons is a slice syntax error.
 
@@ -111,16 +111,16 @@ The following distinctions must survive graph construction:
 | Source | `axisRules` | Selected contract after normal method resolution |
 | --- | --- | --- |
 | `A [*] B` | Absent | Whole/default matrix multiplication |
-| `A [* -> 1 0] B` | Absent | The same multiplication, then its output permutation |
-| `A [* ()] B` | Present empty list | Indexed outer product |
-| `A [* 1:0] B` | Present rule list | Indexed multiply-and-sum |
-| `A [+ 1:0; reduce := @min] B` | Present rule list | Indexed addition with explicit minimum reduction |
+| `A [*: -> 1 0] B` | Absent | The same multiplication, then its output permutation |
+| `A [*: ()] B` | Present empty list | Indexed outer product |
+| `A [*: 1:0] B` | Present rule list | Indexed multiply-and-sum |
+| `A [+: 1:0; reduce := @min] B` | Present rule list | Indexed addition with explicit minimum reduction |
 | `A [/] B` | Absent | Declared right solve |
-| `A [/ 0=0] B` | Present rule list | Declared indexed scalar/cell division |
-| `[+ 1:] A` | Present rule list | Unary sum along axis 1 |
-| `[* 1:] A` | Present rule list | Unary product along axis 1 |
+| `A [/: 0=0] B` | Present rule list | Declared indexed scalar/cell division |
+| `[+: 1:] A` | Present rule list | Unary sum along axis 1 |
+| `[*: 1:] A` | Present rule list | Unary product along axis 1 |
 
-An arrow or named options alone do not manufacture an axis list. Presence is an ordinary Structure-field property. The exact identifier `` `[* 1:0]` `` is one literal name and is not reparsed into a method and rules. The grouper receives a prepared designator/configuration graph, not a bracket string.
+An arrow or named options alone do not manufacture an axis list. Presence is an ordinary Structure-field property. The exact identifier `` `[*: 1:0]` `` is one literal name and is not reparsed into a method and rules. The grouper receives a prepared designator/configuration graph, not a bracket string.
 
 ## 7. Shared outer wrapper
 
@@ -144,7 +144,7 @@ This is LMX source for project acceptance. The documentation does not create a s
 ## 8. Required acceptance observations
 
 - Record one entry per structural pair and one return after its own `]` on success. Exercise distinct `[op` and `[ op]` productions through that entry.
-- `A [*] B`, `A [* ()] B` and `A [* -> 1 0] B` keep their three different configuration states.
+- `A [*] B`, `A [*: ()] B` and `A [*: -> 1 0] B` keep their three different configuration states.
 - `a[lo():hi():step()]` stores three complete expression occurrences without evaluating them.
 - `a[flag ? lo() : mid():hi()]` does not split the conditional's colon.
 - `a[::2]`, `a[::-1]`, `a[(f :: int -> int):end]` and `a[index := 2]` keep their contextual token boundaries.
@@ -215,6 +215,6 @@ Run each pair from the same initial state. Compare its selected method and argum
 | Place and access chain | In `[2][2][2]int` linear index 5 and `[1][0][1]` select the same place. Compare with successive `\` steps in Structure, `plane[i][:]`, and `v[-1]` versus `v[-1:]`. Do not execute an invalid physical access in native L2. |
 | Recognition and configuration | Test full designators in `A [\] B`, `A [/] B`, `A [*] B` and `A [**] n`. Distinguish axis-rule, slice and conditional colons. Compare `A [*1:0] B` with `A [*f():f2(args)] B` when the calls return 1 and 0. Check one `*` designator, two full axis expressions including `f2`'s arguments, and one relation token. Both counters stay at zero during parsing. On demand, each call executes once under the selected method’s contract and the result matches the constant form. Apply the same checks to explicitly grouped axis expressions and a computed named actual. |
 | Method and result | For `A=[1 2; 3 4]` and `B=[5 6; 7 8]` the bracket product and explicit call give `[19 22; 43 50]`. Elementwise `A * B` gives `[5 12; 21 32]`. Explicit `()` gives an outer product with 16 elements. Test permutation without axisRules, `i:j`, `i=j`, `i*j`, unary reduction and explicit depth. A user designator with a path or exact name takes both forms through its declared profile. |
-| Codec and routes | Compare boundaries and roles in the original and restored `fromLmx(toLmx(S))` graphs, including NAME and the source occurrence expression. Compare target, result, effect order and cause of failure in the interpreter and native routes. The explicit receiver has a four-byte key; `` `[* 1:0]` `` remains one exact name. |
+| Codec and routes | Compare boundaries and roles in the original and restored `fromLmx(toLmx(S))` graphs, including NAME and the source occurrence expression. Compare target, result, effect order and cause of failure in the interpreter and native routes. The explicit receiver has a four-byte key; `` `[*: 1:0]` `` remains one exact name. |
 
 The source parser and shared graph preparation belong to grammar acceptance. Execution of access and codec state restoration are checked in the kernel stage. Numerical profiles follow tensor acceptance.

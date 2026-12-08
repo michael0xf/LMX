@@ -576,9 +576,9 @@ Lookup uses the same visibility and ready operation descriptions as expression a
 <a id="array-operations"></a>
 ### 6.4. Array operations
 
-Ordinary Array expressions reuse scalar operations element by element. `a * b + e`, comparison `=`, and assignment `:=` follow their Array contracts. `.:` performs **slice assignment with broadcasting**: RHS axes align with the destination from the right, and each extent must match or be 1 while the destination shape stays fixed. See the [detailed slice contract](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values). Matrix multiplication has the distinct spelling `A [*] B`, and `A [* ()] B` forms an outer product.
+Ordinary Array expressions reuse scalar operations element by element. `a * b + e`, comparison `=`, and assignment `:=` follow their Array contracts. `.:` performs **slice assignment with broadcasting**: RHS axes align with the destination from the right, and each extent must match or be 1 while the destination shape stays fixed. See the [detailed slice contract](../docs/spec/TERNARY_AND_SLICES.en.md#slice-values). Matrix multiplication has the distinct spelling `A [*] B`, and `A [*: ()] B` forms an outer product.
 
-Binary indexed `i:j` combines a pair operation with a reducer, an operation that folds the produced values; only multiplication defaults to addition. `[+ axis:]` sums and `[* axis:]` multiplies. Whole `[/]` and `[\]` solve their declared equations; indexed division is a separately selected operation. Shape comes from the type and access description, rather than pointer depth or an inferred array of rows.
+Binary indexed `i:j` combines a pair operation with a reducer, an operation that folds the produced values; only multiplication defaults to addition. `[+: axis:]` sums and `[*: axis:]` multiplies. Whole `[/]` and `[\]` solve their declared equations; indexed division is a separately selected operation. Shape comes from the type and access description, rather than pointer depth or an inferred array of rows.
 
 The slice `source[start:stop:step]`, including `[::-1]`, uses the [common grammar and consumption rules](LMX_grammar.en.md#conditional-slice-grammar). In VALUE position it keeps its copying contract. A standalone View is an ordinary Array whose system parent specifies its source and access context. Axis maps and numerical options are ordinary Structures and method references.
 
@@ -596,16 +596,16 @@ A square operation distinguishes an absent axis list from an explicitly empty li
 | Form | Axis list | Action |
 | --- | --- | --- |
 | `A [*] B` | Absent | Ordinary matrix multiplication |
-| `A [* -> 1 0] B` | Absent | The same multiplication with output axes permuted |
-| `A [* ()] B` | Explicitly empty | Outer product |
-| `A [* 1:0] B` | Present | Indexed product with summation |
+| `A [*: -> 1 0] B` | Absent | The same multiplication with output axes permuted |
+| `A [*: ()] B` | Explicitly empty | Outer product |
+| `A [*: 1:0] B` | Present | Indexed product with summation |
 | `A [/] B` | Absent | Whole-Array right solve |
-| `A [/ 0=0] B` | Present | Indexed division under its selected contract |
-| `[+ 1:] A` or `[* 1:] A` | Present | Sum or product along axis 1 |
+| `A [/: 0=0] B` | Present | Indexed division under its selected contract |
+| `[+: 1:] A` or `[*: 1:] A` | Present | Sum or product along axis 1 |
 
-Axes are numbered from zero. `1:0` links the left Array’s axis 1 to the right Array’s axis 0 and reduces results over their shared coordinate. An explicit `reduce := min` parameter selects minimum instead of the product’s default summation. `0=0` retains the shared coordinate in the result, while `-> 1 0` swaps two output axes. Options and output permutation alone do not create an axis list. Unary `[* -> ...] A` uses its own geometry contract.
+Axes are numbered from zero. `1:0` links the left Array’s axis 1 to the right Array’s axis 0 and reduces results over their shared coordinate. An explicit `reduce := min` parameter selects minimum instead of the product’s default summation. `0=0` retains the shared coordinate in the result, while `-> 1 0` swaps two output axes. Options and output permutation alone do not create an axis list. Unary `[*: -> ...] A` uses its own geometry contract.
 
-Bracket notation and the explicit method form `` `[]` `` follow the common method and argument selection rules. Backticks belong to the exact name: its bytes are `60 5B 5D 60`. The exact name `` `[* 1:0]` `` denotes one complete key, rather than a parameterized operation. A depth modifier supplies a parameter without changing the base method’s name. A Structure backed by `[]@` participates through its actual element types; a returned Array occupies one argument position.
+Bracket notation and the explicit method form `` `[]` `` follow the common method and argument selection rules. Backticks belong to the exact name: its bytes are `60 5B 5D 60`. The exact name `` `[*: 1:0]` `` denotes one complete key, rather than a parameterized operation. A depth modifier supplies a parameter without changing the base method’s name. A Structure backed by `[]@` participates through its actual element types; a returned Array occupies one argument position.
 
 <a id="matrix-operations"></a>
 #### 6.4.2. Matrix operations

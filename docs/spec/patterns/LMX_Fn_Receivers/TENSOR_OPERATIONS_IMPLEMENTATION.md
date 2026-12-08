@@ -172,8 +172,8 @@ reassociation, automatic FMA, precision changes and conversion of all values to
 double. IEEE flags, NaN, signed zero, overflow and first-record tie rules follow
 the chosen methods.
 
-Unary `[+ axis:]` sums and `[* axis:]` multiplies. Unary `[+ i:j]` sums a diagonal;
-`[* i:j]` multiplies it. Non-reducing `[* -> order]` and `[* i=j]` retain geometric
+Unary `[+: axis:]` sums and `[*: axis:]` multiplies. Unary `[+: i:j]` sums a diagonal;
+`[*: i:j]` multiplies it. Non-reducing `[*: -> order]` and `[*: i=j]` retain geometric
 permutation/diagonal contracts. Pair kernel and reducer are independent: product
 uses `*`/`+`, min-plus uses `+`/`min`, Boolean product uses `&`/`|`, GF(2) uses
 `&`/`^` on the corresponding admitted domain. No pair is guessed from a symbol.

@@ -207,7 +207,7 @@ indexed profile. Absent `axisRules` and a present empty structure are distinct:
 the former preserves automatic matmul for `[*]`, the latter is an outer plan.
 The common source executor is `FxArrayIndexed`, with a `term` method and a
 separate `reduce`, initializer, `mapToState`, `finish`, empty and stop contract.
-Unary `[+ axis:]` sums, unary `[* axis:]` multiplies; geometry has no reduction.
+Unary `[+: axis:]` sums, unary `[*: axis:]` multiplies; geometry has no reduction.
 The adapter normalizes prefix/infix logical arguments inside the selected method,
 not by changing the parser's maximum-one-left rule.
 

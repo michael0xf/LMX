@@ -24,8 +24,8 @@
 Обычные арифметика, сравнения и обновления работают поэлементно. `*` и `[*]`
 различаются выбором Map и whole матричного профиля. Явные `[op rules]` выбирают
 индексный kernel с независимо объявленным reducer. Бинарный `*` может иметь
-default суммирования; для `+`, `&`, `^` reducer не угадывается. `[+ 1:]` — сумма,
-`[* 1:]` — произведение, `[+ 0:1]` — след. Пустые axisRules дают внешнее
+default суммирования; для `+`, `&`, `^` reducer не угадывается. `[+: 1:]` — сумма,
+`[*: 1:]` — произведение, `[+: 0:1]` — след. Пустые axisRules дают внешнее
 произведение и не совпадают с отсутствующим списком в `[*]`.
 
 **left, depth, right** сохраняют отсутствие actual. `.(depth)` задаёт глубину обхода внешних осей; 0 означает максимум. `.op` не является
@@ -97,11 +97,11 @@ Production parser/translator/runtime: **NOT_RUN**.
 | `=` | `[=]` | whole-linear-algebra | VALUE | `selected declared whole profile` |
 | `!=` | `[!=]` | whole-linear-algebra | VALUE | `selected declared whole profile` |
 | `op` | `[op axisRules; options -> outputOrder]` | explicit-indexed-profile | VALUE | `FxArrayIndexed\apply + FxArrayIndexedCell\at` |
-| `+` | `[+ 1:]` | unary-sum | VALUE | `ordinary selected index/geometry profile` |
-| `*` | `[* 1:]` | unary-product | VALUE | `ordinary selected index/geometry profile` |
-| `+` | `[+ 0:1]` | trace-sum | VALUE | `ordinary selected index/geometry profile` |
-| `*` | `[* 0=1]` | diagonal-view | VALUE | `ordinary selected index/geometry profile` |
-| `*` | `[* -> 1,0]` | permutation-view | VALUE | `ordinary selected index/geometry profile` |
+| `+` | `[+: 1:]` | unary-sum | VALUE | `ordinary selected index/geometry profile` |
+| `*` | `[*: 1:]` | unary-product | VALUE | `ordinary selected index/geometry profile` |
+| `+` | `[+: 0:1]` | trace-sum | VALUE | `ordinary selected index/geometry profile` |
+| `*` | `[*: 0=1]` | diagonal-view | VALUE | `ordinary selected index/geometry profile` |
+| `*` | `[*: -> 1,0]` | permutation-view | VALUE | `ordinary selected index/geometry profile` |
 | `fuse` | `fuse` | minimum-scalar-map-fresh-result | RAW | `FxFusePrepared\run` |
 | `?:` | `?:` | lazy-conditional | VALUE, RAW, RAW | `existing conditional demand` |
 | `slice` | `slice` | signed-strided-slice | VALUE, VALUE | `shared slice normalization` |

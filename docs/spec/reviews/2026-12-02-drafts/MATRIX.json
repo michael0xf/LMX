@@ -157,7 +157,7 @@
       "id": "M014",
       "name": "`trace`",
       "action": "След",
-      "contract": "Сумма диагонали; общий индексный договор `[+ 0:1]`",
+      "contract": "Сумма диагонали; общий индексный договор `[+: 0:1]`",
       "catalogue_status": "S",
       "review": "Square trace, ordered diagonal sum without conjugation; empty trace zero.",
       "production_lmx": "NOT_RUN"
@@ -317,7 +317,7 @@
     },
     {
       "id": "M032",
-      "name": "Внешнее произведение `[* ()]`",
+      "name": "Внешнее произведение `[*: ()]`",
       "action": "Все попарные произведения",
       "contract": "Для векторов форм `(m)` и `(n)` результат `(m,n)`",
       "catalogue_status": "S",

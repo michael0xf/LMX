@@ -1107,7 +1107,7 @@ values[:] := 0
 matrix[:][:] .: row
 ```
 
-Backticks preserve one exact token with all its bytes. The bare operation `+` has a one-byte name, and `` `+` `` gives a different name. Exact `` `[* 1:0]` `` remains a literal name. The depth decoration is not added to the name. Backticks do not choose VALUE/TYPE/RAW/PLACE or make a Structure callable. [Operation forms](OPERATION_FORMS.md).
+Backticks preserve one exact token with all its bytes. The bare operation `+` has a one-byte name, and `` `+` `` gives a different name. Exact `` `[*: 1:0]` `` remains a literal name. The depth decoration is not added to the name. Backticks do not choose VALUE/TYPE/RAW/PLACE or make a Structure callable. [Operation forms](OPERATION_FORMS.md).
 
 ### Square whole and indexed operations
 
@@ -1118,15 +1118,15 @@ Bracket notation and an [explicit call of the exact method `` `[]` ``](BRACKET_S
 | Form | Axis list | Meaning |
 | --- | --- | --- |
 | `A [*] B` | Absent | Declared default matrix multiplication |
-| `A [* -> 1 0] B` | Absent | Same default multiplication, output permutation |
-| `A [* ()] B` | Present empty | Explicit indexed outer product |
-| `A [* 1:0] B` | Present | Indexed product with default summation |
-| `A [+ 1:0; reduce := min] B` | Present | Indexed addition with explicit reducer min |
+| `A [*: -> 1 0] B` | Absent | Same default multiplication, output permutation |
+| `A [*: ()] B` | Present empty | Explicit indexed outer product |
+| `A [*: 1:0] B` | Present | Indexed product with default summation |
+| `A [+: 1:0; reduce := min] B` | Present | Indexed addition with explicit reducer min |
 | `A [/] B` | Absent | Whole right solve |
-| `A [/ 0=0] B` | Present | Declared indexed division |
-| `[+ 1:] A` / `[* 1:] A` | Present | Unary sum / product |
+| `A [/: 0=0] B` | Present | Declared indexed division |
+| `[+: 1:] A` / `[*: 1:] A` | Present | Unary sum / product |
 
-An option or `->` alone does not create axisRules. A unary `[* -> ...] A` uses its explicitly declared geometry contract. Source names and operand preparation do not select an algorithm by trial execution. Ordinary `*` remains elementwise for Arrays; matrix multiplication is `[*]`. Structure `[]@` participates in ordinary Array expressions with actual element types and is not an opaque-type exception. A returned Array remains one argument rather than becoming extra right actuals.
+An option or `->` alone does not create axisRules. A unary `[*: -> ...] A` uses its explicitly declared geometry contract. Source names and operand preparation do not select an algorithm by trial execution. Ordinary `*` remains elementwise for Arrays; matrix multiplication is `[*]`. Structure `[]@` participates in ordinary Array expressions with actual element types and is not an opaque-type exception. A returned Array remains one argument rather than becoming extra right actuals.
 
 ### Lexical boundary of `.(` and delegated regions
 

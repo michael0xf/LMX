@@ -927,7 +927,7 @@ The builder decides what a square Structure is. The bracket means that a slice, 
 
 An empty group `()` and an absent group are retained separately. An output part `->` or setting field does not supply an empty group in place of an absent one.
 
-Exact `` `[* 1:0]` `` is one identifier, including its backticks; its square characters create no separate region. The behavior of compact square operations is described in the [section on square operations](LMX_semantics.en.md#whole-indexed-square-operations).
+Exact `` `[*: 1:0]` `` is one identifier, including its backticks; its square characters create no separate region. The behavior of compact square operations is described in the [section on square operations](LMX_semantics.en.md#whole-indexed-square-operations).
 
 <a id="field-paths-and-updates"></a>
 ## 6. Paths and assignment notation

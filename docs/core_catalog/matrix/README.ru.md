@@ -104,7 +104,7 @@
 
 [linmath-каталог](../catalog/base_linmath.lmx), [тела](../bindings/math.lm2#L34179), target `LMX::linmath`; [pinned header](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h).
 
-`mat4x4` — `float`, четыре столбца `vec4`. `mat4x4_mul` использует временную матрицу, поэтому точное alias выхода со входом допустимо внутри native API. `mat4x4_transpose` прямо требует раздельных буферов. `mat4x4_mul_vec4` нельзя автоматически считать безопасным при перекрытии v/result. `mat4x4_invert` не возвращает singular status. `mat4x4_from_vec3_mul_outer` строит специальную 4×4 форму из vec3: это не общий `[* ()]` с результатом `(m,n)`.
+`mat4x4` — `float`, четыре столбца `vec4`. `mat4x4_mul` использует временную матрицу, поэтому точное alias выхода со входом допустимо внутри native API. `mat4x4_transpose` прямо требует раздельных буферов. `mat4x4_mul_vec4` нельзя автоматически считать безопасным при перекрытии v/result. `mat4x4_invert` не возвращает singular status. `mat4x4_from_vec3_mul_outer` строит специальную 4×4 форму из vec3: это не общий `[*: ()]` с результатом `(m,n)`.
 
 [cglm-каталог](../catalog/extras_cglm.lmx), [тела](../bindings/math.lm2#L8980), target `LMX::cglm`; pinned [types.h](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/types.h) и [mat4.h](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/mat4.h).
 

@@ -53,6 +53,7 @@
 | `4bcd2320b` | неиспользуемая таблица комментариев убрана из ядра (комментарии — поля `#`, PORT, шаг 2, решение 5) | PASS 15/15 (цель `linux`, `lp64`), `verification-20261208-014045-dfc3b0d951aa` | 534 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
 | `12c9072fe` (с `0f82fc908`) | этап 2, шаг 2: строка имени держит запись — привязка записи, перенос делит канонические строки и копирует Structure частей, удержание читает тип | PASS 15/15 (цель `linux`, `lp64`), `verification-20261208-015629-ec0c20acb4a2` | 534 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
 | `be73464bd` (с `1b09ee6e2`) | этап 2, шаг 2: контекст типов — одна namespace-Structure системных TYPE; первичные `name`, `decimal`, `hex`, `octal`, `quoted`; сборщик спрашивает описание, без списков | PASS 15/15 (цель `linux`, `lp64`), `verification-20261208-021333-6a6a8ee09072` | 565 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
+| `98a2e3096` (с `1f35cd9ab`) | этап 2, шаг 2: поле `numeric` описания типа (четыре первичные метки) и одно точное преобразование литерала в значение TYPE; `@int: p 0` — дерево (PORT, решения 6–7) | PASS 15/15 (цель `linux`, `lp64`), `verification-20261208-022833-907e0ea5b610` | 562 | 3: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck`; два `-Wsign-compare` в `Types\arena_type_record_negate` (unsigned long long против int) — передано Sonnet на исправление |
 
 Отчёты в клоне WSL: `build2/kernel-draft/verification-20261206-234420-e5408d704333/` (FAIL),
 `build2/kernel-draft/verification-20261207-004708-864059e0cef9/` (PASS),

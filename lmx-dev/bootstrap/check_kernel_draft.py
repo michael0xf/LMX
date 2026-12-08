@@ -4,12 +4,18 @@
 This is temporary verification tooling. The service translation phase executes
 neither a C compiler nor LMX; native compilation and execution are separate,
 explicit steps of this driver. It never reads src/ or updates a service permit.
+
+Each chosen case is translated on its own: the entry is the case's program
+(CASES[name]) through the draft closure of that entry, then compiled and run
+before the next case starts; translations never run in parallel (author, 8 Dec:
+«приёмку черновика переводить по случаям, а не одной программой на все 18»).
 """
 
 from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+import ctypes
 import hashlib
 import json
 import math
@@ -21,6 +27,7 @@ import signal
 import subprocess
 import sys
 from threading import Event
+import threading
 import time
 import uuid
 
@@ -61,8 +68,71 @@ EXPECTED_EXIT = {"deadline_expiry": {"linux": -signal.SIGABRT, "win": 3}}
 # Cases whose ASAN run also detects leaks (a ptraced host cannot run LeakSanitizer: then this case fails, visibly).
 LEAK_CHECKED = ("thread",)
 
+# The acceptance source file. It is a source of every case closure, no longer one translated program: the earlier
+# dispatcher DraftAcceptance\run that reached all cases at once is not translated any more.
+ACCEPTANCE_SOURCE = "lmx-dev/kernel-draft/tests/acceptance.lm2"
 ACCEPTANCE_ENTRY = "DraftAcceptance\\run"
 DEADLINE_DIAGNOSTIC = "the overall close deadline expired with the close still running"
+
+
+class MemoryStatus(ctypes.Structure):
+    _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+
+
+def physical_memory():
+    """Total and available physical memory in bytes on Windows; None on other systems."""
+    if os.name != "nt":
+        return None
+    status = MemoryStatus()
+    status.dwLength = ctypes.sizeof(MemoryStatus)
+    if not ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)):
+        return None
+    return status.ullTotalPhys, status.ullAvailPhys
+
+
+class MemorySampler:
+    """Samples system-wide physical memory while one translation runs (Windows only; None elsewhere)."""
+
+    def __init__(self) -> None:
+        self.total = None
+        self.lowest_free = None
+        self.stop_event = Event()
+        self.thread = None
+
+    def sample(self) -> None:
+        status = physical_memory()
+        if status is None:
+            return
+        total, free = status
+        self.total = total
+        self.lowest_free = free if self.lowest_free is None else min(self.lowest_free, free)
+
+    def start(self) -> None:
+        if os.name != "nt":
+            return
+        self.sample()
+        self.thread = threading.Thread(target=self.loop, daemon=True)
+        self.thread.start()
+
+    def loop(self) -> None:
+        while not self.stop_event.wait(0.25):
+            self.sample()
+
+    def stop(self) -> dict | None:
+        if self.thread is None:
+            return None
+        self.stop_event.set()
+        self.thread.join(10)
+        self.sample()
+        if self.total is None or self.lowest_free is None:
+            return None
+        return {"scope": "system-wide physical memory", "samplingSeconds": 0.25,
+                "totalMb": round(self.total / 2 ** 20), "lowestFreeMb": round(self.lowest_free / 2 ** 20),
+                "peakUsedMb": round((self.total - self.lowest_free) / 2 ** 20)}
 
 
 def utc_now() -> str:
@@ -88,10 +158,11 @@ def git_state() -> dict:
     return result
 
 
-def source_inventory(selected: str, runner: Runner, target: dict | None = None) -> tuple[dict, dict]:
+def source_inventory(entry: str, runner: Runner, target: dict | None = None) -> tuple[dict, dict]:
+    """Closure request and watched-file digests for one entry point (a case program or the acceptance entry)."""
     draft = ROOT / "lmx-dev/kernel-draft"
     source = draft / "tests/acceptance.lm2"
-    request = source_set(ROOT, source, ACCEPTANCE_ENTRY, target)
+    request = source_set(ROOT, source, entry, target)
     if request["manifest"] != str(draft / "bootstrap-check.json"):
         raise ValueError("The draft check must use its explicit bootstrap-check.json closure")
     sources = [Path(name) for name in request["sources"]]
@@ -104,6 +175,17 @@ def source_inventory(selected: str, runner: Runner, target: dict | None = None) 
         watched.append(runner.config)
     inventory = {str(path.relative_to(ROOT)): sha(path) for path in sorted(set(watched))}
     return request, inventory
+
+
+def run_inventory(entries: list[str], runner: Runner, target: dict | None = None) -> dict:
+    """Digests of every file watched by any of the given entries; one path must have one digest."""
+    merged: dict = {}
+    for entry in entries:
+        _, part = source_inventory(entry, runner, target)
+        for path, digest in part.items():
+            if merged.setdefault(path, digest) != digest:
+                raise ValueError(f"{path} has two different digests across the cases")
+    return merged
 
 
 def inventory_hash(inventory: dict) -> str:
@@ -172,14 +254,16 @@ def verified_artifacts(service: dict, request: dict, before: dict, directory: Pa
             raise ValueError("A service artifact changed after its receipt was verified")
         if label == "receipt" and json.loads(destination.read_bytes()) != service:
             raise ValueError("The service receipt changed during copying")
-        copies[label] = {"path": str(destination), "sha256": digest, "origin": str(origin)}
+        copies[label] = {"path": str(destination), "sha256": digest, "bytes": destination.stat().st_size,
+                         "origin": str(origin)}
     return copies
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=tuple(CASES), action="append", dest="cases",
-                        help="Run a selected program in its own process; repeatable. One shared translation checks the complete manifest closure.")
+                        help="Run a selected program in its own process; repeatable. Each chosen case is translated "
+                             "on its own, one after another, through its own draft closure.")
     parser.add_argument("--cc", default=os.environ.get("CC", "cc"),
                         help="One GCC/Clang executable or path (default: CC, then cc); not a shell command.")
     parser.add_argument("--no-sanitizers", action="store_true", help="Disable ASAN/UBSAN; record that reduced coverage.")
@@ -201,6 +285,7 @@ def main(argv=None) -> int:
     if target is not None and (args.target_os == "win") != (os.name == "nt"):
         parser.error("--target-os must name the host platform: the verified executable runs on this host")
     chosen = list(dict.fromkeys(args.cases or CASES))
+    entries = [CASES[name] for name in chosen]
     run_id = datetime.now(timezone.utc).strftime("verification-%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:12]
     output = ROOT / "build2/kernel-draft" / run_id
     output.mkdir(parents=True, exist_ok=False)
@@ -215,6 +300,9 @@ def main(argv=None) -> int:
               "directory": str(output), "startedUtc": utc_now(), "result": "notRun", "stale": None,
               "python": {"executable": sys.executable, "version": sys.version},
               "platform": platform.platform(), "gitBefore": git_state(), "cases": [],
+              "translation": {"mode": "per case, one at a time",
+                              "rule": "приёмка переводит каждый случай отдельно (автор, 8 декабря)",
+                              "source": ACCEPTANCE_SOURCE},
               "coverage": "Draft component programs, not generation B1/B2/B3 or a self-build.",
               "sanitizers": {"enabled": not args.no_sanitizers,
                              "options": [] if args.no_sanitizers else ["address", "undefined"],
@@ -222,12 +310,13 @@ def main(argv=None) -> int:
                              "note": "Leaks are detected only in the leakCheck cases; no leak proof is claimed for the others."}}
     for name in chosen:
         report["cases"].append({"case": name, "entry": CASES[name], "result": "notRun"})
-    before = None
+    before_run = None
     try:
-        request, before = source_inventory(chosen[0], runner, target)
-        report["target"] = {"dataModel": request["data_model"], "targetOs": request["target_os"]}
-        report.update(sourceManifest=request["manifest"], sourceFiles=request["sources"],
-                      inputsBefore=before, inputsBeforeSha256=inventory_hash(before))
+        first, _ = source_inventory(entries[0], runner, target)
+        report["target"] = {"dataModel": first["data_model"], "targetOs": first["target_os"]}
+        before_run = run_inventory(entries, runner, target)
+        report.update(sourceManifest=first["manifest"], inputsBefore=before_run,
+                      inputsBeforeSha256=inventory_hash(before_run))
         compiler = shutil.which(args.cc)
         if compiler is None:
             raise ValueError("--cc/CC must name an available GCC/Clang executable, without shell arguments")
@@ -243,16 +332,6 @@ def main(argv=None) -> int:
                               "versionProcess": version}
         write_json(report_path, report)
         print("Report: " + str(report_path), flush=True)
-        directory = output / "build"
-        directory.mkdir()
-        print("all: lmx-dev translate", flush=True)
-        service = runner.run("check:translate", str(ROOT / "lmx-dev/kernel-draft/tests/acceptance.lm2"),
-                             cancel=cancel, closure=NAME, entry=ACCEPTANCE_ENTRY, target=target)
-        write_json(directory / "service-result.json", service)
-        report["service"] = service
-        artifacts = verified_artifacts(service, request, before, directory)
-        report["artifacts"] = artifacts
-        executable = directory / ("program.exe" if os.name == "nt" else "program")
         flags = ["-std=c99", "-O0", "-g0", "-Wall", "-Wextra", "-Werror=implicit-function-declaration",
                  "-Wno-unused-function", "-Wno-unused-variable", "-Wno-unused-parameter", "-Wno-unused-but-set-variable"]
         if os.name != "nt":
@@ -260,30 +339,51 @@ def main(argv=None) -> int:
         if not args.no_sanitizers:
             flags += ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
         config = settings(runner)
-        with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
-            print("all: C compilation", flush=True)
-            compilation = process([compiler, *flags, artifacts["c"]["path"], "-o", str(executable)],
-                                  directory, "compile", args.timeout, cancel,
-                                  memory_floor=config.get("memory_floor_mb", 0))
-            report["compilation"] = compilation
-            if not passed(compilation) or not executable.is_file():
-                raise ValueError("Native C compilation did not complete successfully")
-            binary = {"path": str(executable), "sha256": sha(executable)}
-            report["executable"] = binary
         for case in report["cases"]:
             if cancel.is_set():
                 case.update(result="notRun", message="Verification cancelled")
                 continue
             name = case["case"]
+            entry = CASES[name]
             directory = output / name
             directory.mkdir()
             case["directory"] = str(directory)
-            case["executable"] = binary
-            case["dispatcher"] = ACCEPTANCE_ENTRY
             try:
-                _, current = source_inventory(name, runner, target)
-                if current != before or sha(executable) != binary["sha256"]:
-                    raise ValueError("Source/producer bytes or the shared executable changed before this case")
+                case_request, before_case = source_inventory(entry, runner, target)
+                case["sourceManifest"] = case_request["manifest"]
+                case["sourceFiles"] = case_request["sources"]
+                case["inputsBeforeSha256"] = inventory_hash(before_case)
+                print(name + ": lmx-dev translate (" + entry + ")", flush=True)
+                sampler = MemorySampler()
+                sampler.start()
+                started = time.monotonic()
+                try:
+                    service = runner.run("check:translate", str(ROOT / ACCEPTANCE_SOURCE),
+                                         cancel=cancel, closure=NAME, entry=entry, target=target)
+                finally:
+                    peak = sampler.stop()
+                case["translation"] = {"entry": entry, "seconds": round(time.monotonic() - started, 3),
+                                       "memory": peak}
+                write_json(directory / "service-result.json", service)
+                case["service"] = service
+                artifacts = verified_artifacts(service, case_request, before_case, directory)
+                case["artifacts"] = artifacts
+                executable = directory / ("program.exe" if os.name == "nt" else "program")
+                with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
+                    print(name + ": C compilation", flush=True)
+                    compilation = process([compiler, *flags, artifacts["c"]["path"], "-o", str(executable)],
+                                          directory, "compile", args.timeout, cancel,
+                                          memory_floor=config.get("memory_floor_mb", 0))
+                    log_text = Path(compilation["log"]).read_text(encoding="utf-8", errors="replace")
+                    compilation["warnings"] = sum(1 for line in log_text.splitlines() if "warning:" in line)
+                    case["compilation"] = compilation
+                    if not passed(compilation) or not executable.is_file():
+                        raise ValueError("Native C compilation did not complete successfully")
+                    binary = {"path": str(executable), "sha256": sha(executable), "bytes": executable.stat().st_size}
+                    case["executable"] = binary
+                _, current = source_inventory(entry, runner, target)
+                if current != before_case or sha(executable) != binary["sha256"]:
+                    raise ValueError("Source/producer bytes or this case's executable changed before its execution")
                 environment = dict(os.environ)
                 environment["LMX_KERNEL_TEST_CASE"] = name
                 environment["LMX_KERNEL_TEST_ROOT"] = str(ROOT)
@@ -291,7 +391,7 @@ def main(argv=None) -> int:
                     environment["ASAN_OPTIONS"] = "detect_leaks=" + ("1" if name in LEAK_CHECKED else "0")
                     environment["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
                 native_argv = [str(executable)]
-                expected_exit = EXPECTED_EXIT.get(name, {}).get(request["target_os"], 0)
+                expected_exit = EXPECTED_EXIT.get(name, {}).get(case_request["target_os"], 0)
                 native_timeout = args.timeout
                 if name in EXPECTED_EXIT:
                     native_timeout = min(args.timeout, 5.0)
@@ -315,9 +415,10 @@ def main(argv=None) -> int:
                     if DEADLINE_DIAGNOSTIC not in output_text:
                         raise ValueError("Deadline probe aborted without the expected watchdog diagnostic")
                     case["deadlineDiagnostic"] = DEADLINE_DIAGNOSTIC
-                _, current = source_inventory(name, runner, target)
-                if current != before or sha(executable) != binary["sha256"]:
-                    raise ValueError("Source/producer bytes or the shared executable changed during this case")
+                _, after_case = source_inventory(entry, runner, target)
+                case["stale"] = after_case != before_case or sha(executable) != binary["sha256"]
+                if case["stale"]:
+                    raise ValueError("Source/producer bytes or this case's executable changed during this case")
                 case["result"] = "passed"
             except Exception as error:
                 case.update(result="failed", message=str(error))
@@ -327,8 +428,9 @@ def main(argv=None) -> int:
         report["message"] = str(error)
     finally:
         try:
-            _, after = source_inventory(chosen[0], runner)
-            report.update(inputsAfter=after, inputsAfterSha256=inventory_hash(after), stale=before != after)
+            after_run = run_inventory(entries, runner, target)
+            report.update(inputsAfter=after_run, inputsAfterSha256=inventory_hash(after_run),
+                          stale=before_run is None or before_run != after_run)
         except Exception as error:
             report.update(stale=True, inputCheckError=str(error))
         report.update(finishedUtc=utc_now(), gitAfter=git_state(), cancelled=cancel.is_set())

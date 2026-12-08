@@ -197,7 +197,7 @@ busy markers и ограничения памяти.
 ```sh
 python -B tools/lmx_dev/entry.py --config build2/lmx_dev/acceptance-source-config.json check lmx-dev/kernel-draft/tests/acceptance.lm2 --phase syntax --entry 'DraftAcceptance\run'
 python -B tools/lmx_dev/entry.py --config build2/lmx_dev/acceptance-source-config.json check lmx-dev/kernel-draft/tests/acceptance.lm2 --phase static --entry 'DraftAcceptance\run'
-python -B tools/lmx_dev/entry.py --config build2/lmx_dev/acceptance-source-config.json check lmx-dev/kernel-draft/tests/acceptance.lm2 --phase translate --entry 'DraftAcceptance\run'
+python -B tools/lmx_dev/entry.py --config build2/lmx_dev/acceptance-source-config.json check lmx-dev/kernel-draft/tests/acceptance.lm2 --phase translate --entry '<entry случая из CASES, например MemoryCheck\run>'  # по одному случаю, см. ниже
 python -B lmx-dev/bootstrap/check_kernel_draft.py --config build2/lmx_dev/acceptance-source-config.json --timeout 900
 ```
 
@@ -205,10 +205,17 @@ python -B lmx-dev/bootstrap/check_kernel_draft.py --config build2/lmx_dev/accept
 семантический lowering; translate выдаёт C и closure manifest. Эти фазы не запускают
 LMX-программы или C-компилятор. Общий catalogue использует результат того же прохода.
 
-[Нативный драйвер](../bootstrap/check_kernel_draft.py) получает один подтверждённый перевод
-`DraftAcceptance\run`, один раз компилирует C и исполняет каждый выбранный case отдельным
-процессом. `LMX_KERNEL_TEST_CASE` выбирает ветвь обычного LMX dispatcher; исходный entry case
-сохраняется в расписке. Выходы находятся в уникальном каталоге `build2/kernel-draft/`.
+Приёмка переводит каждый случай отдельно (автор, 8 декабря): entry перевода — программа этого случая
+(`CASES[name]` в драйвере, например `MemoryCheck\run`), через тот же `check:translate` и тот же draft
+closure. Переводы идут один за другим, никогда параллельно. Сразу после перевода случай компилируется
+теми же флагами и исполняется с прежними ожиданиями кодов выхода и настройками ASan; LeakSanitizer
+только у `thread`. `tests/acceptance.lm2` остаётся источником, но не переводимым entry. Инвентаризация
+исходников проверяется до и после каждого случая и на весь прогон. `--case` выбирает случаи.
+
+[Нативный драйвер](../bootstrap/check_kernel_draft.py) для каждого случая записывает в отчёт результат
+службы, артефакты (путь, sha256, размер), компиляцию (лог, число предупреждений), исполняемый файл,
+результат запуска и секунды перевода с пиковой памятью (на Windows — системная память во время перевода).
+Выходы находятся в уникальном каталоге `build2/kernel-draft/`, по каталогу на случай.
 По умолчанию включены AddressSanitizer и UndefinedBehaviorSanitizer; LeakSanitizer — только у случая `thread`.
 Служба, компиляция и исполнение соблюдают общий machine lock; legacy permit не требуется.
 

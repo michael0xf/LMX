@@ -1439,8 +1439,9 @@
   {
     "path": "tests/parser/current/t233_e06_index_name.lmx",
     "exit": 0,
-    "authority": "P0 preserves the written nonempty index region and its internal Structure/field boundaries. Array construction in TYPE uses complete prefixes. This unchanged expected tree is a historical structural observation, not a new runtime/type-admission result.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"[\"\n    atom \"i\"\n    atom \"]\"\n"
+    "authority": "Square after a name (the author's rule of 7220d6611; NS-07): a glued [ is glued to its head, so a[i] is the Structure named a[ with the body i; a spaced [ is a free [. Derived by hand, not run; Sonnet's set run is the check of the printed head form.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"a[\" body=structure fields=1\n      atom \"i\"\n",
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is a head"
   },
   {
     "path": "tests/parser/current/t233_e09_separate_arrays_path.lmx",
@@ -1683,9 +1684,9 @@
   },
   {
     "path": "tests/parser/current/conditional_fields.lmx",
-    "authority": "Conditional rule (Opus, f57f91719; grammar 3.5) and group head (grammar 4.1): the parser has no ?/: pairing rule; ? and a spaced : are atoms; a colon directly after a name, or after a group, makes a Frame head. In tight (a?b:c) the colon after b makes the Frame b with the body c; in bounded (a?(f:x):(g:y)) the group (f:x) directly before the colon is the head, and the body (g:y) is one group field. The other lines have spaced colons or colons after a closing bracket with a space. Derived by hand, not run.",
+    "authority": "Conditional rule (Opus, f57f91719; grammar 3.5) and group head (grammar 4.1): the parser has no ?/: pairing rule; ? and a spaced : are atoms; a colon directly after a name, or after a group, makes a Frame head. In tight (a?b:c) the colon after b makes the Frame b with the body c; in bounded (a?(f:x):(g:y)) the group (f:x) directly before the colon is the head, printed (f(x)) (the clean graph keeps no spelling, Sonnet 8 Dec), and the body (g:y) is one group field. The other lines have spaced colons or colons after a closing bracket with a space. Derived by hand, not run.",
     "exit": 0,
-    "stdout_exact": "structure fields=8\n  frame head=\"tight\" body=structure fields=3\n    atom \"a\"\n    atom \"?\"\n    frame head=\"b\" body=structure fields=1\n      atom \"c\"\n  frame head=\"spaced\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \":\"\n    atom \"c\"\n  frame head=\"leftNested\" body=structure fields=9\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \"?\"\n    atom \"c\"\n    atom \":\"\n    atom \"d\"\n    atom \":\"\n    atom \"e\"\n  frame head=\"rightNested\" body=structure fields=9\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \":\"\n    atom \"c\"\n    atom \"?\"\n    atom \"d\"\n    atom \":\"\n    atom \"e\"\n  frame head=\"bounded\" body=structure fields=3\n    atom \"a\"\n    atom \"?\"\n    frame head=\"(f:x)\" body=structure fields=1\n      structure fields=1\n        frame head=\"g\" body=structure fields=1\n          atom \"y\"\n  frame head=\"compact\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    frame head=\"f\" body=structure fields=5\n      atom \"b\"\n      atom \"?\"\n      atom \"c\"\n      atom \":\"\n      atom \"d\"\n    atom \":\"\n    frame head=\"g\" body=structure fields=1\n      atom \"e\"\n  frame head=\"signature\" body=structure fields=7\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \"::\"\n    atom \"T\"\n    atom \":\"\n    atom \"c\"\n  frame head=\"emptyGroups\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    structure fields=0\n    atom \":\"\n    structure fields=0\n",
+    "stdout_exact": "structure fields=8\n  frame head=\"tight\" body=structure fields=3\n    atom \"a\"\n    atom \"?\"\n    frame head=\"b\" body=structure fields=1\n      atom \"c\"\n  frame head=\"spaced\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \":\"\n    atom \"c\"\n  frame head=\"leftNested\" body=structure fields=9\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \"?\"\n    atom \"c\"\n    atom \":\"\n    atom \"d\"\n    atom \":\"\n    atom \"e\"\n  frame head=\"rightNested\" body=structure fields=9\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \":\"\n    atom \"c\"\n    atom \"?\"\n    atom \"d\"\n    atom \":\"\n    atom \"e\"\n  frame head=\"bounded\" body=structure fields=3\n    atom \"a\"\n    atom \"?\"\n    frame head=\"(f(x))\" body=structure fields=1\n      structure fields=1\n        frame head=\"g\" body=structure fields=1\n          atom \"y\"\n  frame head=\"compact\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    frame head=\"f\" body=structure fields=5\n      atom \"b\"\n      atom \"?\"\n      atom \"c\"\n      atom \":\"\n      atom \"d\"\n    atom \":\"\n    frame head=\"g\" body=structure fields=1\n      atom \"e\"\n  frame head=\"signature\" body=structure fields=7\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \"::\"\n    atom \"T\"\n    atom \":\"\n    atom \"c\"\n  frame head=\"emptyGroups\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    structure fields=0\n    atom \":\"\n    structure fields=0\n",
     "history": "pairing rule withdrawn (f57f91719; Haiku, 8 Dec); bounded: the group before a glued colon is a head (grammar 4.1; Sonnet's check, Haiku 8 Dec)"
   },
   {
@@ -1907,7 +1908,7 @@
     "exit": 0,
     "authority": "Common P0: square and round groups share segments, and nested calls, indexes and protected text keep their own bounds",
     "stdout_file": "tests/parser/current/semicolon_nested_segments.tree",
-    "history": "8 Dec (Opus, Sonnet): values[1;2] is a Square of its own after values (the square rule); the extra structure level of fields=2 is removed; the spaced form values [1;2] has the same tree."
+    "history": "former: 8 Dec (Opus, Sonnet): values[1;2] is a Square of its own after values (the square rule); the extra structure level of fields=2 is removed; the spaced form values [1;2] has the same tree.; values[1;2] glued is a head values[ with its two segments (7220d6611; Haiku, 8 Dec; Sonnet's set run is the check)"
   },
   {
     "path": "tests/parser/current/semicolon_vertical_tail.lmx",
@@ -2307,16 +2308,18 @@
     "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
+    "authority": "Number rule (Opus, 8 Dec): 1.2 is a well-formed number, so 1.2.foo gives 1.2, ., foo. The refusal of the earlier round is withdrawn. Derived by hand, not run; Sonnet's set run gives the same.",
+    "exit": 0,
+    "history": "refusal withdrawn: a tree (Opus, 8 Dec; Haiku, 8 Dec)",
     "path": "tests/parser/current/depth_joined_number_tail_refused.lmx",
-    "exit": 1,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3; Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128): the only joined form of the depth modifier is `.(expression)op` (LMX_grammar.ru.md:1327, OPERATOR_DEPTH.ru.md:17); a dot outside every protected text that is followed by a name, an exact name, an operator or `::` and not by `(` is no form of the grammar and is refused where it is met: code 6 at the dot",
-    "diagnostic": "6@1:7"
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"1.2\"\n    atom \".\"\n    atom \"foo\"\n"
   },
   {
+    "authority": "Number rule (Opus, 8 Dec): 0x1p2 is the value 4, printed 4. (the clean graph keeps no spelling), so 0x1p2.foo gives 4., ., foo. The refusal of the earlier round is withdrawn. Derived by hand, not run; Sonnet's set run gives the same.",
+    "exit": 0,
+    "history": "refusal withdrawn: a tree (Opus, 8 Dec; Haiku, 8 Dec)",
     "path": "tests/parser/current/depth_joined_hex_tail_refused.lmx",
-    "exit": 1,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3; Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128): the only joined form of the depth modifier is `.(expression)op` (LMX_grammar.ru.md:1327, OPERATOR_DEPTH.ru.md:17); a dot outside every protected text that is followed by a name, an exact name, an operator or `::` and not by `(` is no form of the grammar and is refused where it is met: code 6 at the dot",
-    "diagnostic": "6@1:9"
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"4.\"\n    atom \".\"\n    atom \"foo\"\n"
   },
   {
     "path": "tests/parser/current/depth_joined_left_space_refused.lmx",
@@ -3880,17 +3883,17 @@
   {
     "path": "tests/parser/current/spacing_index_1.lmx",
     "exit": 0,
-    "authority": "the square rule of 8 December (commit ce68e6434): a [...] without a backslash, written after its operand, is a Square Structure of its own, so a[i] and a [i] give one graph (grammar 28). Canonical: t233_e06_index_name (its tree follows the rule).",
+    "authority": "Spaced square (the author's rule of 7220d6611; NS-07): a [ after a space is a free [, a Square of its own, after the atom a. Derived by hand, not run.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    Square structure fields=1\n      atom \"i\"\n",
-    "history": "added by Opus, 8 Dec, spacing families",
+    "history": "former: added by Opus, 8 Dec, spacing families; square rule of 7220d6611 (Haiku, 8 Dec): unchanged",
     "catalogue": "NS-07"
   },
   {
     "path": "tests/parser/current/spacing_index_2.lmx",
     "exit": 0,
-    "authority": "the square rule of 8 December (commit ce68e6434): a [...] without a backslash, written after its operand, is a Square Structure of its own, so a[i] and a [i] give one graph (grammar 28). Canonical: t233_e06_index_name (its tree follows the rule).",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    Square structure fields=1\n      atom \"i\"\n",
-    "history": "added by Opus, 8 Dec, spacing families",
+    "authority": "Square after a name (the author's rule of 7220d6611; NS-07): a glued [ is glued to its head, so a[i] is the Structure named a[ with the body i; a spaced [ is a free [. Derived by hand, not run; Sonnet's set run is the check of the printed head form.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"a[\" body=structure fields=1\n      atom \"i\"\n",
+    "history": "former: added by Opus, 8 Dec, spacing families; square rule of 7220d6611 (Haiku, 8 Dec): the glued square is a head",
     "catalogue": "NS-07"
   },
   {

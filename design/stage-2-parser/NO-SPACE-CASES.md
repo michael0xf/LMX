@@ -134,7 +134,14 @@ built parser matches that code is not checked here.
 
 ### NS-07 — an index after a name, with and without a space
 
-- A: `x: a[i]` — tree: the square rule of 8 December (commit ce68e6434) gives this tree, the same as the parser-set reference block of `t233_e06_index_name`:
+- A: `x: a[i]` — tree: the glued square is glued to its head: the Structure named `a[` with the body `i` (the author's rule of 7220d6611).
+  ```
+  structure fields=1
+    frame head="x" body=structure fields=1
+      frame head="a[" body=structure fields=1
+        atom "i"
+  ```
+- B: `x: a [i]` — tree: the atom `a` and a free `[`, a Square of its own (the spaced form).
   ```
   structure fields=1
     frame head="x" body=structure fields=2
@@ -142,11 +149,9 @@ built parser matches that code is not checked here.
       Square structure fields=1
         atom "i"
   ```
-  The record `t233_e06_index_name` in `expectations.json` still holds the earlier flat tree (`atom "["`, `atom "i"`, `atom "]"`); the rule changed its tree.
-- B: `x: a [i]` — tree: the same as A. The rule makes `a[i]` and `a [i]` one graph.
-- Rule: the square rule of 8 December (commit ce68e6434): a `[...]` without a backslash, written after its operand, is a Square Structure of its own, and the space before it changes nothing. Grammar 28: the same meaning with or without a space.
-- Meaning: **language** (the meaning of a square is decided by semantic analysis at compilation or interpretation, author, 8 December).
-- Status: **today's parse kept until the author's review.** The rule settles the graph; the case stays in the catalogue for the review. Families `spacing_index_*` (marked NS-07).
+- Rule: the author's rule of 7220d6611: `[` behaves like `@` everywhere; a `[` glued after a name is glued to its head (`arr[`), a spaced `[` is free.
+- Meaning: **language** (the author's special place, 8 Dec: kept, not split).
+- Status: **the author's special place (8 Dec).** The families `spacing_index_*` split by the rule: `spacing_index_1` (`x: a [i]`) keeps the free `[`; `spacing_index_2` (`x: a[ i ]`) and `t233_e06_index_name` (`x: a[i]`) give the head `a[`. The printed form of the head is to be checked against Sonnet's set run.
 
 ### NS-08 — a decimal against a number and a dot
 
@@ -216,11 +221,11 @@ built parser matches that code is not checked here.
     Square structure fields=1
       atom "i"
   ```
-- B: `f(a) [i]` — tree: the same as A. The spaced form writes the Square of its own, and the rule makes the two one graph.
+- B: `f(a) [i]` — tree: the same as A. The spaced form writes the Square of its own (a free `[`).
 - Rule: the square rule of 8 December (commit ce68e6434); grammar 28 (the index has the same meaning with or without a space).
-- Closed in the kernel: the parser-set check of commit e84f7aaf4 (Sonnet, 8 Dec) gives one graph for both spacings. The earlier note about the square branch in `lmx-dev/kernel-draft/kernel/fields.lm2` is superseded.
+- Closed in the kernel: the parser-set check of commit e84f7aaf4 (Sonnet, 8 Dec) gave one graph for both spacings under the rule of 8 Dec; the rule of 7220d6611 leaves this case open. The earlier note about the square branch in `lmx-dev/kernel-draft/kernel/fields.lm2` is superseded.
 - Meaning: **language** (the index reading is semantic, author, 8 December).
-- Status: **today's parse kept until the author's review.**
+- Status: **today's parse kept; open question for the author (8 Dec, see the review below).**
 
 ### NS-15 — a level dot at column 0 against a dot after indentation
 
@@ -332,6 +337,10 @@ The author's words, verbatim:
 
 > Семантический анализ может спокойно склеить @struct / field / field2 и взять адрес у field2
 
+> [N] это разновидность типа [] . Поэтому головы (name) типа "arr[" в дополнению к "[" все же нужны в графе
+
+> " [] " повторяют поведение "@" везде, их таки надо склеивать с головами и прямо так и вносить в граф "arr["
+
 Under these words:
 
 ### NS-20 — `@type` against `@  type`
@@ -368,6 +377,9 @@ Under these words:
 - Rule: grammar 6.1 (the backslash is an ordinary sign and a path is a stream of atoms; a75de42f3).
 - Meaning: **data grammar** (the stream of atoms); **semantics** (the address of `field2`).
 - Status: **derived.**
+
+- NS-07 (an index after a name): the author's special place, kept (7220d6611): `a[i]` is the Structure `a[` with the body `i`, and `a [i]` is the atom `a` and a free `[`.
+- Open question for the author (8 Dec): NS-14 (`f(a)[i]` against `f(a) [i]`) and the chained squares (`m[i][j]`, glued after `]`) keep today's parse. By the rule of 7220d6611 the glue matters there too: how should the graph mark a square glued after `]` or `)`?
 
 ### Conditional cases: not special
 

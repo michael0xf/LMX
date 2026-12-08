@@ -30,9 +30,8 @@ structure fields=4 ##
           structure fields=1 ##
             atom "b" ##
         atom ""q;r"" ## [SEP]
-      structure fields=3 ## [SEMICOLON]
-        atom "values" ##
-        Square structure fields=2 ## [SQUARE]
+      structure fields=2 ## [SEMICOLON]
+        frame head="values[" body=structure fields=2 ## {COMPACT}
           structure fields=1 ## [SEMICOLON]
             atom "1" ## [SEP]
           structure fields=1 ##

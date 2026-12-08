@@ -142,7 +142,7 @@
 
 ### Код 6 — задаётся и ожидается
 
-Статус 8 декабря (Opus): парсер отказывает только там, что не может прочитать грамматика данных (незакрытая скобка или литерал, неверная запись литерала). Смысл знаков после точки, точечных слов, голых дверей `c.`/`py.` и условной формы — семантика времени компиляции; модификатор `.(E)` парсер не отказывает (грамматика 5.6). Записи, переведённые в деревья (exit 0), помечены ниже как «отказ при компиляции». Остаются отказами записи 358–359 (`1.2.foo`, `0x1p2.foo`): запись числа — грамматика данных.
+Статус 8 декабря (Opus): парсер отказывает только там, что не может прочитать грамматика данных (незакрытая скобка или литерал, неверная запись литерала). Смысл знаков после точки, точечных слов, голых дверей `c.`/`py.` и условной формы — семантика времени компиляции; модификатор `.(E)` парсер не отказывает (грамматика 5.6). Записи, переведённые в деревья (exit 0), помечены ниже как «отказ при компиляции». Записи 358–359 (`1.2.foo`, `0x1p2.foo`) — деревья по решению Опуса: число — грамматика данных, точка после него — атом; `0x1p2` печатается как `4.`.
 
 Сообщения:
 
@@ -174,12 +174,12 @@
 - `depth_joined_call_refused` — `tests/parser/current/depth_joined_call_refused.lmx`, exit 0, ожидание: дерево, record 355 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `depth_joined_double_colon_refused` — `tests/parser/current/depth_joined_double_colon_refused.lmx`, exit 0, ожидание: дерево, record 353 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `depth_joined_group_refused` — `tests/parser/current/depth_joined_group_refused.lmx`, exit 0, ожидание: дерево, record 354 — 8 декабря: отказ при компиляции; запись переписана в дерево
-- `depth_joined_hex_tail_refused` — `tests/parser/current/depth_joined_hex_tail_refused.lmx`, exit 1, ожидание `6@1:9`, record 359
+- `depth_joined_hex_tail_refused` — `tests/parser/current/depth_joined_hex_tail_refused.lmx`, exit 0, ожидание: дерево, record 359 — 8 декабря: отказ снят (Opus)
 - `depth_joined_index_refused` — `tests/parser/current/depth_joined_index_refused.lmx`, exit 0, ожидание: дерево, record 356 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `depth_joined_left_space_refused` — `tests/parser/current/depth_joined_left_space_refused.lmx`, exit 0, ожидание: дерево, record 360 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `depth_joined_lib_path_refused` — `tests/parser/current/depth_joined_lib_path_refused.lmx`, exit 0, ожидание: дерево, record 361 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `depth_joined_name_refused` — `tests/parser/current/depth_joined_name_refused.lmx`, exit 0, ожидание: дерево, record 350 — 8 декабря: отказ при компиляции; запись переписана в дерево
-- `depth_joined_number_tail_refused` — `tests/parser/current/depth_joined_number_tail_refused.lmx`, exit 1, ожидание `6@1:7`, record 358
+- `depth_joined_number_tail_refused` — `tests/parser/current/depth_joined_number_tail_refused.lmx`, exit 0, ожидание: дерево, record 358 — 8 декабря: отказ снят (Opus)
 - `depth_joined_path_refused` — `tests/parser/current/depth_joined_path_refused.lmx`, exit 0, ожидание: дерево, record 351 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `depth_line_bracket_group_kept` — `tests/parser/current/depth_line_bracket_group_kept.lmx`, exit 1, ожидание `6@1:10`, record 425
 - `depth_mix_mark_dotted_refused` — `tests/parser/current/depth_mix_mark_dotted_refused.lmx`, exit 0, ожидание: дерево, record 366 — 8 декабря: отказ при компиляции; запись переписана в дерево

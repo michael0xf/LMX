@@ -311,5 +311,6 @@ The spacing families are records in `tests/parser/current/expectations.json` wit
 | empty_square | 1 | `t233_d17_empty_square_space` | — |
 | dotsign | 4 | `spacing4_dotsign_1` | NS-17 |
 | dotdepth | 3 | `spacing4_dotdepth_1` | NS-18 |
+| paths | 4 | `spacing4_paths_1` | — |
 
 Which family variants fail today was not run. The marks show which catalogue question a failure would belong to.

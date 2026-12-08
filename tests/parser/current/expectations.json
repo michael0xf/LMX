@@ -2214,16 +2214,16 @@
   {
     "path": "tests/parser/current/depth_short_path_refused.lmx",
     "exit": 0,
-    "authority": "Path rule (scan_head, Opus 8 Dec): a word with its path is one head, so Lib\\op after a dot is one atom, and the dot before it is the atom '.'; the depth and sign meaning is compile-time semantics. Derived by hand, not run.",
-    "stdout_exact": "structure fields=4\n  atom \"a\"\n  atom \".\"\n  atom \"Lib\\op\"\n  atom \"b\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "authority": "Path rule (Opus, a75de42f3; grammar 6.1): the backslash is an ordinary sign and a path is a stream of atoms; the dot before Lib is the atom '.' (grammar 14), so Lib, '\\', op and b are separate atoms. Derived by hand, not run.",
+    "stdout_exact": "structure fields=6\n  atom \"a\"\n  atom \".\"\n  atom \"Lib\"\n  atom \"\\\"\n  atom \"op\"\n  atom \"b\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec; the path is a stream of atoms (a75de42f3; Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/depth_short_path_exact_refused.lmx",
     "exit": 0,
-    "authority": "Path rule (scan_head, Opus 8 Dec): a word with its path is one head, so Lib\\op after a dot is one atom, and the dot before it is the atom '.'; the depth and sign meaning is compile-time semantics. Derived by hand, not run.",
-    "stdout_exact": "structure fields=4\n  atom \"a\"\n  atom \".\"\n  atom \"Lib\\`operator with spaces`\"\n  atom \"b\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "authority": "Path rule (Opus, a75de42f3; grammar 6.1): the backslash is an ordinary sign and a path is a stream of atoms; the exact name after the backslash is one atom. The dot before Lib is the atom '.' (grammar 14). Derived by hand, not run.",
+    "stdout_exact": "structure fields=6\n  atom \"a\"\n  atom \".\"\n  atom \"Lib\"\n  atom \"\\\"\n  atom \"`operator with spaces`\"\n  atom \"b\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec; the path is a stream of atoms (a75de42f3; Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/depth_short_equal_refused.lmx",
@@ -2324,9 +2324,9 @@
   {
     "path": "tests/parser/current/depth_joined_lib_path_refused.lmx",
     "exit": 0,
-    "authority": "Head rule (scan_head, Opus 8 Dec): a dotted word such as a.Lib\\T with its path is one head, and it is one atom. Derived by hand, not run.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a.Lib\\T\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "authority": "Path rule (Opus, a75de42f3; grammar 6.1 and grammar 1038): a.Lib is one dotted word; the backslash is the atom '\\' and T is the atom T. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a.Lib\"\n    atom \"\\\"\n    atom \"T\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec; the path is a stream of atoms (a75de42f3; Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/depth_short_field_start_refused.lmx",
@@ -5131,5 +5131,33 @@
     "authority": "an immediate .( starts the depth modifier and a space before the dot changes nothing (grammar 14; Opus, 8 Dec). Derived by hand, not run (Haiku, 8 Dec).",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    frame head=\".\" body=structure fields=1\n      atom \"1\"\n",
     "history": "added by Haiku, 8 Dec, spacing families (fourth growth: a dot and a sign, an immediate depth modifier)"
+  },
+  {
+    "path": "tests/parser/current/spacing4_paths_1.lmx",
+    "exit": 0,
+    "authority": "Path spacing rule (grammar 6.1, Opus a75de42f3): struct\\struct2\\field and struct \\ struct2 \\ field give one stream of atoms, so a\\b, a \\ b, a\\ b and a \\b give the same three atoms. Derived by hand, not run (Haiku, 8 Dec).",
+    "stdout_exact": "structure fields=3\n  atom \"a\"\n  atom \"\\\"\n  atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (fifth growth: paths as streams of atoms, a75de42f3)"
+  },
+  {
+    "path": "tests/parser/current/spacing4_paths_2.lmx",
+    "exit": 0,
+    "authority": "Path spacing rule (grammar 6.1, Opus a75de42f3): struct\\struct2\\field and struct \\ struct2 \\ field give one stream of atoms, so a\\b, a \\ b, a\\ b and a \\b give the same three atoms. Derived by hand, not run (Haiku, 8 Dec).",
+    "stdout_exact": "structure fields=3\n  atom \"a\"\n  atom \"\\\"\n  atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (fifth growth: paths as streams of atoms, a75de42f3)"
+  },
+  {
+    "path": "tests/parser/current/spacing4_paths_3.lmx",
+    "exit": 0,
+    "authority": "Path spacing rule (grammar 6.1, Opus a75de42f3): struct\\struct2\\field and struct \\ struct2 \\ field give one stream of atoms, so a\\b, a \\ b, a\\ b and a \\b give the same three atoms. Derived by hand, not run (Haiku, 8 Dec).",
+    "stdout_exact": "structure fields=3\n  atom \"a\"\n  atom \"\\\"\n  atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (fifth growth: paths as streams of atoms, a75de42f3)"
+  },
+  {
+    "path": "tests/parser/current/spacing4_paths_4.lmx",
+    "exit": 0,
+    "authority": "Path spacing rule (grammar 6.1, Opus a75de42f3): struct\\struct2\\field and struct \\ struct2 \\ field give one stream of atoms, so a\\b, a \\ b, a\\ b and a \\b give the same three atoms. Derived by hand, not run (Haiku, 8 Dec).",
+    "stdout_exact": "structure fields=3\n  atom \"a\"\n  atom \"\\\"\n  atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (fifth growth: paths as streams of atoms, a75de42f3)"
   }
 ]

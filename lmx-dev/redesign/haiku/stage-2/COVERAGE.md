@@ -62,6 +62,7 @@
 ## 4. Что написать (шаг, владелец, готовые данные)
 
 - `parser_output` (шаг 2): написана в b9d8463ec (`tests/parser_output.lm2`), дамп против `tests/parser-output-reference.txt`; прогон — в VERIFICATION.
+- `parser_stream` (шаг 3): написана в ecd52b297 (`tests/parser_stream.lm2`), эталон `tests/parser-stream-reference.txt`, образцы пишет `lmx-dev/redesign/sonnet/parser-port/parser_stream_samples.py`; прогон — в VERIFICATION.
 - Запись форм: равенство графа для `f(a)` и `f: a`, отступов и ограды (шаг 2 и 6).
 - Круг `sys\toLmx` — `sys\fromLmx` на принятых входах (шаг 6): проверки нет, пробы есть только в инвентаре.
 - Координата Mix по символам с не-BMP (шаг 5): проверки нет.

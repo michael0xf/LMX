@@ -129,7 +129,7 @@ tests/parser/imported/01-old-worked/tests/brace_mark_string_payload.lmx	126	759	
 tests/parser/imported/02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmx	127	765	0	equal	P0	5	5	closure_word,colon,indent,mix,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
 tests/parser/imported/01-old-worked/tests/t0.lmx	128	771	0	equal	P0	5	5	backquote,blank,closure_word,colon,dash_fence,indent,mix,paren,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
 tests/parser/imported/01-old-worked/tests/test4.lmx	129	777	0	equal	P0	5	5	backquote,blank,closure_word,colon,dash_fence,indent,mix,operator,paren,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/imported/01-old-worked/tests/test3.lmx	130	786	0	V	P0	3	4	blank,colon,indent,paren,separator	V	V13A: D107 lm_p0_parse_stream_step (step 3, rewritten): a level decrease needs no tail cutter	cause V13A
+tests/parser/imported/01-old-worked/tests/test3.lmx	130	786	0	V	P0	4	4	blank,colon,indent,paren,separator	V	V13A: D107 lm_p0_parse_stream_step (step 3, rewritten): a level decrease needs no tail cutter	cause V13A
 tests/parser/current/preserved_groups.lmx	131	790	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
 tests/parser/current/blank_01_factory.lmx	132	796	0	differs	P0	4	4	at,backslash,blank,closure_word,colon,indent,operator,paren	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
 tests/parser/current/blank_02_deep_then_root_declaration.lmx	133	802	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
@@ -156,7 +156,7 @@ tests/parser/current/blank_12b_cr.lmx	153	922	0	equal	P0	4	4	blank,colon,indent	
 tests/parser/current/blank_12c_lf.lmx	154	928	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
 tests/parser/current/blank_14_mix_only_then_blank_then_declaration.lmx	155	934	0	equal	P0	5	5	blank,colon,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
 tests/parser/current/blank_15_empty_colon_then_blank.lmx	156	940	0	equal	P0	4	4	blank,colon		3.2 find_colon, scan_head	
-tests/parser/current/blank_16_level_jump_without_blank.lmx	157	946	0	V	P0	3	4	colon,indent	V	V13A: D107 lm_p0_parse_stream_step (step 3, rewritten): a level decrease needs no tail cutter	cause V13A
+tests/parser/current/blank_16_level_jump_without_blank.lmx	157	946	0	V	P0	4	4	colon,indent	V	V13A: D107 lm_p0_parse_stream_step (step 3, rewritten): a level decrease needs no tail cutter	cause V13A
 tests/parser/current/blank_17_dots_layout_then_blank.lmx	158	952	0	equal	P0	4	4	blank,colon		3.2 find_colon, scan_head	
 tests/parser/current/blank_10b_mix_two_blocks_at_column_zero.lmx	159	958	0	equal	P0	5	5	blank,colon,indent,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
 tests/parser/current/blank_14b_pending_mix_then_blank_then_indent.lmx	160	964	0	equal	P0	5	5	blank,colon,indent,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
@@ -181,9 +181,9 @@ tests/parser/current/value_return_after_end_inside_named.lmx	178	1072	0	equal	P0
 tests/parser/current/value_return_closes_nested_named.lmx	179	1078	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
 tests/parser/current/value_return_args_in_prepared.lmx	180	1084	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
 tests/parser/current/value_return_one_level_after_block.lmx	181	1090	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_two_level_drop.lmx	182	1096	0	V	P0	3	4	closure_word,colon,indent	V	V13B: D083 lm_p0_stream_apply_item_event (step 3, rewritten): the tail-cutter target rule is dropped	cause V13B
+tests/parser/current/value_return_two_level_drop.lmx	182	1096	0	V	P0	4	4	closure_word,colon,indent	V	V13B: D083 lm_p0_stream_apply_item_event (step 3, rewritten): the tail-cutter target rule is dropped	cause V13B
 tests/parser/current/value_return_two_level_drop_with_cutter.lmx	183	1103	0	equal	P0	4	4	closure_word,colon,dash_fence,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_two_level_while.lmx	184	1109	0	V	P0	3	4	closure_word,colon,indent	V	V13B: D083 lm_p0_stream_apply_item_event (step 3, rewritten): the tail-cutter target rule is dropped	cause V13B
+tests/parser/current/value_return_two_level_while.lmx	184	1109	0	V	P0	4	4	closure_word,colon,indent	V	V13B: D083 lm_p0_stream_apply_item_event (step 3, rewritten): the tail-cutter target rule is dropped	cause V13B
 tests/parser/current/value_return_flyweight_demo.lmx	185	1116	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
 tests/parser/current/receiver_head_bare_return_is_item.lmx	186	1122	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
 tests/parser/current/path_head_value_return_is_item.lmx	187	1128	0	equal	P0	4	4	backslash,closure_word,colon,indent		3.2 find_colon, scan_head	

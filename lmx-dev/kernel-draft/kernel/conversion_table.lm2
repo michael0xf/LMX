@@ -61,6 +61,7 @@ ConversionTable:
                 candidate := (cast: (@lmx) record\next)
             ---
             return: 0
+    ---
     admits:
         @KernelArena: arena
         @lmx: from
@@ -78,6 +79,7 @@ ConversionTable:
             if: record\receiver = 0
                 return: 0
             return: 1
+    ---
     build:
         @KernelArena: arena
         return: int

@@ -1,7 +1,7 @@
 /** Source display ranges only: no HTML, source execution or syntax acceptance. */
-import Prism from "./vendor/prism-1.30.0/prism-languages.mjs?v=46";
-import { normalizeLanguage } from "./code-languages.mjs?v=46";
-export { normalizeLanguage, isPrismLanguage, isCLanguage } from "./code-languages.mjs?v=46";
+import Prism from "./vendor/prism-1.30.0/prism-languages.mjs?v=47";
+import { normalizeLanguage } from "./code-languages.mjs?v=47";
+export { normalizeLanguage, isPrismLanguage, isCLanguage } from "./code-languages.mjs?v=47";
 
 // Standard type spellings have a separate colour. An arbitrary foo_t is not
 // evidence of a typedef; neither this adapter nor Prism resolves C scopes.
@@ -94,6 +94,10 @@ Prism.languages.insertBefore("lisp", "keyword", {
   },
 });
 
+const nullLiteralKeywords = {
+  cpp: "nullptr", javascript: "null", typescript: "null", java: "null", csharp: "null", scala: "null",
+};
+
 function tokenKind(token, inherited, language) {
   if (["keyword", "builtin", "constant"].includes(token.type)
       && typeof token.content === "string" && primitiveTypes[language]?.test(token.content)) return "type";
@@ -101,7 +105,15 @@ function tokenKind(token, inherited, language) {
     case "type":
     case "class-name": return "type";
     case "keyword":
-    case "boolean": return "keyword";
+      if (token.content === nullLiteralKeywords[language]) return "constant";
+      // Unlike null, JavaScript's undefined is an ordinary, shadowable name.
+      if (["javascript", "typescript"].includes(language) && token.content === "undefined") return "name";
+      return "keyword";
+    case "boolean":
+      if (language === "go" && token.content === "_") return "name";
+      // Shell true/false are commands, not literal values.
+      return language === "bash" ? "function" : "constant";
+    case "null": return language === "json" ? "constant" : inherited;
     case "function": return "function";
     case "car": return "function";
     case "builtin":
@@ -127,9 +139,10 @@ function tokenKind(token, inherited, language) {
     case "operator": return "operator";
     case "punctuation": return "punctuation";
     case "macro-name":
-      return [token.alias].flat().includes("function") ? "function" : "name";
+      return [token.alias].flat().includes("function") ? "function" : "constant";
     case "macro": return language === "rust" ? "function" : inherited;
-    case "constant": return "name";
+    case "constant": return "constant";
+    case "environment": return "name"; // A shell environment variable can change.
     // The macro/expression containers are not one uniformly coloured range.
     // Nested strings, comments, types and numbers keep their own categories.
     default:
@@ -138,6 +151,7 @@ function tokenKind(token, inherited, language) {
         if (alias === "class-name") return "type";
         if (alias === "function") return "function";
         if (alias === "keyword") return "keyword";
+        if (alias === "constant") return "constant";
         if (alias === "comment") return "comment";
         if (alias === "operator") return "operator";
         if (alias === "punctuation") return "punctuation";

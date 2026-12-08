@@ -1,6 +1,6 @@
 # Types and implementations
 
-[Basic operators](basic.en.md) · [All operator groups](../operators.en.md) · [Document catalog](../catalog.en.md)
+[Basic operators](basic.en.md) · [All operator groups](../operators.en.md) · [Project documents LMX](../introduction.html?lang=en)
 
 <!-- BEGIN SHARED TYPE TABLE -->
 <a id="type-registry"></a>

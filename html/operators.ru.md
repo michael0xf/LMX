@@ -1,6 +1,6 @@
 # Операторы языка
 
-[Каталог документов](catalog.ru.md)
+[Документы проекта LMX](introduction.html?lang=ru)
 
 Операторы и методы Lingvamyxa (LMX) по назначению. Имена сохраняют пути из документации проекта. Для больших групп выделены отдельные тематические страницы.
 
@@ -711,4 +711,4 @@
 - [Вызовы Genann](../docs/core_catalog/bindings/genann_genann.help.lm2).
 - [Обёртка `sqrt`: проверка аргумента и обработка `NumericDomain`](../docs/core_catalog/core/wrapper_examples.lm2#L6).
 
-[Каталог документов](catalog.ru.md)
+[Документы проекта LMX](introduction.html?lang=ru)

@@ -14,12 +14,14 @@ function between(start, stop) {
 function routing(query = "") {
   const htmlDir = new URL("https://example.test/LMX/html/");
   const site = new URL("../", htmlDir);
+  const introductionUrl = new URL("introduction.html?lang=ru", htmlDir);
   const api = runInNewContext(
-    between("  function documentUrl(doc)", "\n  function operatorPath")
+    between("  function legacyCatalogDestination(url)", "\n  function backDestination")
+    + between("  function documentUrl(doc)", "\n  function operatorPath")
     + between("  function sourceLanguage(name)", "\n  const searchDescriptions")
     + between("  function linkUrl(href, source)", "\n  let sourceLinks")
     + "\n({documentUrl,sourceLanguage,linkUrl});",
-    { URL, htmlDir, site, address: new URL("read.html" + query, htmlDir), sourceLinks,
+    { URL, htmlDir, site, introductionUrl, address: new URL("read.html" + query, htmlDir), sourceLinks,
       sourceExtensions: new Set(["c", "h", "cpp", "cxx", "cc", "c++", "h++", "lm2"]),
       entries: {}, canonicalSources: {}, lang: "ru",
       patternPath: () => null, operatorPath: () => null, methodHelpPath: () => null });
@@ -36,6 +38,27 @@ test("repository search paths use the site root and explicit legacy viewer paths
   }
   const pinned = routing("?ref=" + "a".repeat(40));
   assert.equal(pinned.documentUrl("LMX_grammar.en.md").href, new URL("LMX_grammar.en.md", api.site).href);
+});
+
+test("the retired catalog routes to introduction without retaining a separate viewer entry", () => {
+  const alias = runInNewContext(between("  const requestedKey =", "  const canonicalSources =")
+    + "\n({key,entries});", { page: "reader", requested: "catalog" });
+  assert.equal(alias.key, "introduction");
+  assert.equal(alias.entries.catalog, undefined);
+  assert.equal(alias.entries.introduction[0], "html/introduction.html");
+  const api = routing();
+  for (const [source, language] of [["catalog.html?lang=en#language", "en"], ["catalog.ru.md#language", "ru"]]) {
+    const output = new URL(api.linkUrl(source, api.htmlDir));
+    assert.equal(output.pathname, "/LMX/html/introduction.html");
+    assert.equal(output.searchParams.get("lang"), language);
+    assert.equal(output.hash, "#language");
+  }
+  const external = "https://outside.test/catalog.html";
+  assert.equal(api.linkUrl(external, api.htmlDir), external);
+  const pinned = new URL(api.linkUrl("https://github.com/michael0xf/LMX/blob/" + "a".repeat(40)
+    + "/html/catalog.en.md#L3", api.htmlDir));
+  assert.equal(pinned.searchParams.get("doc"), "html/catalog.en.md");
+  assert.equal(pinned.searchParams.get("ref"), "a".repeat(40));
 });
 
 test("C/C++ raw extensions and header templates keep their precise language labels", () => {

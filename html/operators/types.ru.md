@@ -1,6 +1,6 @@
 # Типы и реализации
 
-[Базовые операторы](basic.ru.md) · [Все группы операторов](../operators.ru.md) · [Каталог документов](../catalog.ru.md)
+[Базовые операторы](basic.ru.md) · [Все группы операторов](../operators.ru.md) · [Документы проекта LMX](../introduction.html?lang=ru)
 
 <!-- BEGIN SHARED TYPE TABLE -->
 <a id="type-registry"></a>

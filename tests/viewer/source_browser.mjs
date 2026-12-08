@@ -39,7 +39,8 @@ const LMX = [
   "tests/doc_examples/src/ARROW_EXAMPLES.b18.lm3",
 ];
 const assetPaths = ["html/read.html", "html/reader.js", "html/navigation.js", "html/viewer.css",
-  "html/source-links.mjs", "html/c-highlight.mjs", "html/vendor/prism-1.30.0/prism-c.mjs",
+  "html/source-links.mjs", "html/navigation-trail.mjs", "html/c-highlight.mjs", "html/code-languages.mjs",
+  "html/vendor/prism-1.30.0/prism-languages.mjs", "lmx-dev/js-parser/highlight.mjs", "lmx-dev/js-parser/lexer.mjs",
   "html/source-files.json", CARD];
 const inputHashes = Object.fromEntries(await Promise.all(assetPaths.map(async path =>
   [path, sha256(await readFile(join(project, path)))])));
@@ -122,27 +123,43 @@ async function gitRows(path, revision, line = null, click = false) {
   if (line) await page.waitForFunction(number => [...document.querySelectorAll(".github-source-link")]
     .every(link => new URL(link.href).hash === "#L" + number), line);
   const rows = await page.locator(".github-source-link").evaluateAll(links => links.map(link => {
-    const row = link.closest(".github-source-row"), nav = link.closest("nav");
-    const before = [...nav.children].filter(node => node !== row).map(node => node.getBoundingClientRect().bottom);
-    const box = row.getBoundingClientRect();
+    const row = link.closest(".github-source-row"), shared = link.closest(".site-footer-links"), nav = link.closest("nav");
+    const version = shared?.querySelector(".viewer-version");
+    const documents = shared?.querySelector(".navigation-ancestors"), current = shared?.querySelector(".navigation-current-link");
+    const box = link.getBoundingClientRect(), versionBox = version?.getBoundingClientRect();
+    const firstBox = shared?.querySelector("a")?.getBoundingClientRect();
     return { text: link.textContent.trim(), href: link.href, hidden: row.hidden,
-      displayed: getComputedStyle(row).display !== "none", last: nav.lastElementChild === row,
-      separateLine: box.top >= Math.max(...before) - 1, top: box.top, bottom: box.bottom };
+      displayed: getComputedStyle(row).display !== "none", inline: getComputedStyle(row).display === "inline",
+      upper: !!nav?.closest(".toolbar-row"), footerCount: document.querySelectorAll(".site-footer-bottom").length,
+      versionText: version?.textContent, versionLast: shared?.lastElementChild === version,
+      currentBeforeGit: !!current && documents?.lastElementChild === current && documents.nextElementSibling === row,
+      gitBeforeVersion: row.nextElementSibling === version, separatorInside: !!row.querySelector(".separator"),
+      sharesWideLine: innerWidth < 900 || (box.top < versionBox.bottom && box.bottom > versionBox.top
+        && box.top < firstBox.bottom && box.bottom > firstBox.top && box.right <= versionBox.left),
+      horizontalOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+      top: box.top, bottom: box.bottom, versionTop: versionBox.top, versionBottom: versionBox.bottom };
   }));
-  assert.equal(rows.length, 2, "Both navigation panels contain a Git row");
+  assert.equal(rows.length, 1, "The only Git link belongs to the upper navigation panel");
   for (const row of rows) {
     assert.equal(row.text, "Git");
     assert.equal(row.hidden, false);
     assert.equal(row.displayed, true);
-    assert.equal(row.last, true, "Git is the last separate row in its navigation panel");
-    assert.equal(row.separateLine, true, "Git appears below the other navigation links");
+    assert.equal(row.inline, true, "Git uses the same inline flow as the other navigation links");
+    assert.equal(row.upper, true);
+    assert.equal(row.footerCount, 0);
+    assert.equal(row.versionText, "v47");
+    assert.equal(row.versionLast, true, "Version is last in the common navigation flow");
+    assert.equal(row.currentBeforeGit, true, "The current document is the last document entry immediately before Git");
+    assert.equal(row.gitBeforeVersion, true);
+    assert.equal(row.separatorInside, true, "An unavailable Git link hides its separator with it");
+    assert.equal(row.sharesWideLine, true, "Git and the last version stay with the other links when space permits");
+    assert.equal(row.horizontalOverflow, false);
     const href = new URL(row.href);
     assert.equal(href.origin, "https://github.com");
     assert.equal(decodeURIComponent(href.pathname), `/michael0xf/LMX/blob/${revision}/${path}`);
     assert.match(href.hash, /^#L[1-9]\d*$/);
     if (line) assert.equal(href.hash, "#L" + line);
   }
-  assert.equal(rows[0].href, rows[1].href);
   if (click) {
     await page.evaluate(() => {
       window.sourceGitClicks = [];
@@ -155,11 +172,9 @@ async function gitRows(path, revision, line = null, click = false) {
     });
     const before = page.url();
     await page.locator(".github-source-link").nth(0).click();
-    await page.locator(".github-source-link").nth(1).click();
     assert.equal(page.url(), before, "Git clicks are prevented by the test; no external navigation occurs");
     const clicked = await page.evaluate(() => window.sourceGitClicks);
-    assert.equal(clicked.length, 2);
-    assert.equal(clicked[0], clicked[1]);
+    assert.equal(clicked.length, 1);
     if (line) assert.equal(new URL(clicked[0]).hash, "#L" + line);
   }
   return rows;
@@ -229,7 +244,7 @@ try {
     assert.deepEqual(rawRequests.slice(before).map(item => item.url), [rawUrl(path)]);
     const rows = await gitRows(path, PIN, line);
     checks.push({ name: "Real Source card link opens the exact pinned file and physical line",
-      method: METHOD, label, path, revision: PIN, line, clickedUrl: href.href, loadedUrl: page.url(), gitRows: rows });
+      method: METHOD, label, path, revision: PIN, line, initialLinkUrl: href.href, loadedUrl: page.url(), gitRows: rows });
   }
 
   const implementation = await cardLink("stroud_rule.c:3543 (cn_geg_00_1)");
@@ -251,7 +266,7 @@ try {
   await page.evaluate(() => { location.hash = "line-3620"; });
   await sourceContent(BODY, rawFiles.get(rawUrl(BODY)), 3620);
   await gitRows(BODY, PIN, 3620);
-  checks.push({ name: "Both Git links follow a physical line anchor", line: 3620 });
+  checks.push({ name: "The inline Git link follows a physical line anchor", line: 3620 });
 
   await page.evaluate(() => {
     const row = document.getElementById("line-4000").getBoundingClientRect();
@@ -260,7 +275,7 @@ try {
   });
   await gitRows(BODY, PIN, 4000);
   assert.equal(await currentSourceLine(), 4000);
-  checks.push({ name: "Both Git links follow the current physical source position after scrolling", line: 4000 });
+  checks.push({ name: "The inline Git link follows the current physical source position after scrolling", line: 4000 });
 
   const query = rawFiles.get(rawUrl(BODY)).toString("utf8").split("\n")[3542].trim();
   assert.equal(rawFiles.get(rawUrl(BODY)).toString("utf8").split(query).length - 1, 1);
@@ -280,11 +295,21 @@ try {
   });
   const afterSearch = await currentSourceLine();
   await gitRows(BODY, PIN, afterSearch);
-  checks.push({ name: "Search selects the exact function and Git links track the resulting source position",
+  checks.push({ name: "Search selects the exact function and the inline Git link tracks the resulting source position",
     selectedLine, currentVisibleLine: afterSearch, query });
   const screenshot = join(output, `source-browser-${engine}.png`);
   await page.screenshot({ path: screenshot });
   report.screenshot = screenshot;
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.evaluate(() => { location.hash = "line-3620"; });
+  await sourceContent(BODY, rawFiles.get(rawUrl(BODY)), 3620);
+  const mobileRows = await gitRows(BODY, PIN, 3620);
+  const mobileScreenshot = join(output, `source-browser-${engine}-mobile.png`);
+  await page.screenshot({ path: mobileScreenshot });
+  report.mobileScreenshot = mobileScreenshot;
+  checks.push({ name: "Mobile has one upper inline Git link and the final version without a bottom panel or sideways overflow",
+    viewport: { width: 375, height: 812 }, line: 3620, gitRows: mobileRows });
+  await page.setViewportSize({ width: 1280, height: 1000 });
 
   for (const path of LMX) {
     await page.goto(reader(path, 1));
@@ -302,7 +327,9 @@ try {
   await sourceContent("local:source-browser-unknown.lm2", Buffer.from(unknown));
   const unknownRows = await page.locator(".github-source-row").evaluateAll(rows => rows.map(row =>
     ({ hidden: row.hidden, display: getComputedStyle(row).display, href: row.querySelector("a").getAttribute("href") })));
-  assert.deepEqual(unknownRows, [{ hidden: true, display: "none", href: null }, { hidden: true, display: "none", href: null }]);
+  assert.deepEqual(unknownRows, [{ hidden: true, display: "none", href: null }]);
+  assert.equal(await page.locator(".site-footer-bottom").count(), 0);
+  assert.equal(await page.locator(".site-footer-links > :last-child").textContent(), "v47");
   assert.equal(await page.locator(".doc-page").getAttribute("data-github-source-url"), null);
   checks.push({ name: "An unknown local file has no invented GitHub link", rows: unknownRows });
 

@@ -10,7 +10,7 @@ import { comparisonCases, aliasCases, loadComparisonCase } from "./language_case
 const vendor = new URL("../../html/vendor/prism-1.30.0/", import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL("LANGUAGES.json", vendor), "utf8"));
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
-const roles = /^(name|type|keyword|function|number|string|comment|preprocessor|operator|punctuation)$/;
+const roles = /^(name|type|keyword|function|number|string|comment|preprocessor|operator|punctuation|constant)$/;
 
 function checked(source, language) {
   const spans = highlightSource(source, language);
@@ -101,7 +101,7 @@ test("fence labels and actual comparison file extensions map unambiguously", () 
 const samples = {
   bash: { source: '#!/bin/sh\n# note\nsay() { printf "%s\\n" 42; }\n', probes: [["#!/bin/sh", "preprocessor"], ["note", "comment"], ["say", "function"], ["printf", "function"], ['"%s', "string"], ["42", "number"]] },
   c: { source: 'int next(void) { return 42; } // note\n', probes: [["int", "type"], ["next", "function"], ["return", "keyword"], ["42", "number"], ["note", "comment"]] },
-  cpp: { source: 'class Counter {}; bool next() { return true; }\n', probes: [["class", "keyword"], ["Counter", "type"], ["bool", "type"], ["next", "function"], ["true", "keyword"]] },
+  cpp: { source: 'class Counter {}; bool next() { return true; }\n', probes: [["class", "keyword"], ["Counter", "type"], ["bool", "type"], ["next", "function"], ["true", "constant"]] },
   csharp: { source: 'class Counter { public int Next() { return 42; } } // note\n', probes: [["class", "keyword"], ["Counter", "type"], ["int", "type"], ["Next", "function"], ["42", "number"], ["note", "comment"]] },
   ebnf: { source: 'number = "0" | "1" ; (* note *)\n', probes: [["number", "keyword"], ['"0"', "string"], ["|", "operator"], ["note", "comment"]] },
   erlang: { source: '-module(counter).\nnext(N) -> N + 42. % note\n', probes: [["next", "function"], ["42", "number"], ["note", "comment"]] },
@@ -109,7 +109,7 @@ const samples = {
   haskell: { source: 'next :: Int -> Int\nnext n = n + 42\nmessage = "x" -- note\n', probes: [["next n", "function"], ["Int", "type"], ["42", "number"], ['"x"', "string"], ["note", "comment"]] },
   java: { source: 'class Counter { int next() { return 42; } } // note\n', probes: [["class", "keyword"], ["Counter", "type"], ["int", "type"], ["next", "function"], ["42", "number"], ["note", "comment"]] },
   javascript: { source: 'const next = (n) => helper(n, 42); const s = `x${next(1)}`; // note\n', probes: [["const", "keyword"], ["helper", "function"], ["42", "number"], ["`x", "string"], ["note", "comment"]] },
-  json: { source: '{ "name": "x", "n": 42, "active": true }\n', probes: [['"name"', "name"], ['"x"', "string"], ["42", "number"], ["true", "keyword"]] },
+  json: { source: '{ "name": "x", "n": 42, "active": true }\n', probes: [['"name"', "name"], ['"x"', "string"], ["42", "number"], ["true", "constant"]] },
   julia: { source: 'struct Counter\nvalue::Int\nend\nfunction next(n::Int)\nreturn n + 42\nend\nmessage = "x" # note\n', probes: [["struct", "keyword"], ["Counter", "type"], ["Int", "type"], ["next", "function"], ["42", "number"], ['"x"', "string"], ["note", "comment"]] },
   lisp: { source: '(defclass counter () ())\n(defgeneric next (value))\n(defun emit () (format t "~a" 42)) ; note\n', probes: [["defclass", "keyword"], ["counter", "type"], ["defgeneric", "keyword"], ["next", "function"], ["emit", "function"], ['"~a"', "string"], ["42", "number"], ["note", "comment"]] },
   perl: { source: 'sub next { return 42; }\nmy $s = "x"; # note\n', probes: [["sub", "keyword"], ["next", "function"], ["42", "number"], ['"x"', "string"], ["note", "comment"]] },
@@ -180,7 +180,34 @@ test("built-in calls, objects and constructors do not all become types", () => {
   assert.equal(kindAt(source, spans, "console"), "name");
   assert.equal(kindAt(source, spans, "ordinary_t"), "name");
   const haskell = "value = Just 42";
-  assert.equal(kindAt(haskell, checked(haskell, "haskell"), "Just"), "name");
+  assert.equal(kindAt(haskell, checked(haskell, "haskell"), "Just"), "constant");
   const signature = "answer :: Int\nanswer = 42";
   assert.equal(kindAt(signature, checked(signature, "haskell"), "answer"), "name");
+});
+
+test("explicit booleans and null literals share a constant role without absorbing unrelated names", () => {
+  for (const [language, source, values] of [
+    ["cpp", "true false nullptr", ["true", "false", "nullptr"]],
+    ["python", "True False None", ["True", "False", "None"]],
+    ["javascript", "true false null undefined", ["true", "false", "null"]],
+    ["typescript", "true false null undefined", ["true", "false", "null"]],
+    ["java", "true false null", ["true", "false", "null"]],
+    ["csharp", "true false null", ["true", "false", "null"]],
+    ["scala", "true false null", ["true", "false", "null"]],
+    ["json", "[true, false, null]", ["true", "false", "null"]],
+    ["go", "true false nil _", ["true", "false", "nil"]],
+    ["rust", "true false", ["true", "false"]],
+    ["lisp", "(list nil t)", ["nil", "t)"]],
+  ]) {
+    const spans = checked(source, language);
+    for (const value of values) assert.equal(kindAt(source, spans, value), "constant", language + ": " + value);
+  }
+  for (const language of ["javascript", "typescript"]) {
+    assert.equal(kindAt("undefined", checked("undefined", language), "undefined"), "name");
+  }
+  assert.equal(kindAt("_", checked("_", "go"), "_"), "name");
+  const shell = "true; false; echo $PATH";
+  const spans = checked(shell, "bash");
+  for (const name of ["true", "false"]) assert.equal(kindAt(shell, spans, name), "function", name);
+  assert.equal(kindAt(shell, spans, "$PATH"), "name");
 });

@@ -238,9 +238,7 @@
     );
     const toolbarHeight = document.querySelector(".toolbar-row")
       ?.getBoundingClientRect().height || 0;
-    const footerHeight = document.querySelector(".site-footer-bottom")
-      ?.getBoundingClientRect().height || 0;
-    const textHeight = Math.max(lineHeight, window.innerHeight - toolbarHeight - footerHeight);
+    const textHeight = Math.max(lineHeight, window.innerHeight - toolbarHeight);
     const visibleColumns = Math.max(1, Math.floor(textWidth / characterWidth));
     const visibleRows = Math.max(1, Math.floor(textHeight / lineHeight));
     return visibleColumns * visibleRows;

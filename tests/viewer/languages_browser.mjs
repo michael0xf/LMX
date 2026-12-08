@@ -45,17 +45,24 @@ const fixture = "# Actual comparative language blocks\n" + cases.map(item =>
 const fixturePath = "html/languages-browser-actual-blocks.md";
 const assets = ["html/read.html", "html/reader.js", "html/navigation.js", "html/viewer.css",
   "html/c-highlight.mjs", "html/code-languages.mjs", "html/source-links.mjs",
+  "html/fractal.js", "html/navigation-trail.mjs",
+  "lmx-dev/js-parser/highlight.mjs", "lmx-dev/js-parser/lexer.mjs",
   "html/vendor/prism-1.30.0/prism-languages.mjs", "html/vendor/markdown-it.min.js",
   "tests/viewer/language_cases.mjs", "tests/viewer/languages_browser.mjs"];
 const sourcePaths = [...new Set([...cases.map(item => item.path), ...rawLanguageCases.map(item => item.path)])];
 const inputHashes = Object.fromEntries(await Promise.all([...assets, ...sourcePaths].map(async path =>
   [path, sha256(await readFile(join(project, path)))])));
 const palette = {
-  name: "rgb(85, 255, 85)", punctuation: "rgb(85, 255, 85)", operator: "rgb(85, 255, 85)",
+  name: "rgb(85, 255, 85)", punctuation: "rgb(170, 170, 170)", operator: "rgb(255, 85, 85)",
+  constant: "rgb(170, 85, 255)",
   number: "rgb(255, 85, 255)", function: "rgb(85, 170, 255)", keyword: "rgb(255, 255, 85)",
-  type: "rgb(85, 255, 255)", comment: "rgb(255, 170, 0)", preprocessor: "rgb(0, 255, 0)",
+  type: "rgb(85, 255, 255)", comment: "rgb(255, 170, 0)", preprocessor: "rgb(170, 170, 255)",
   string: "rgb(255, 255, 255)",
 };
+assert.equal(new Set(Object.values(palette)).size, Object.keys(palette).length, "All recognized Prism roles have unique colours");
+const lmxPalette = { name: palette.name, head: palette.type, call: palette.function, door: palette.preprocessor,
+  number: palette.number, string: palette.string, comment: palette.comment, operator: palette.operator, punctuation: palette.punctuation };
+assert.equal(new Set(Object.values(lmxPalette)).size, Object.keys(lmxPalette).length, "All recognized LMX roles have unique colours");
 // These probes come from explicit syntax in the actual examples. No inference
 // from capitalization, identifier suffixes or unknown value types is tested.
 const probes = {
@@ -96,7 +103,7 @@ await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 const origin = "http://127.0.0.1:" + server.address().port;
 const reader = doc => origin + "/LMX/html/read.html?" + new URLSearchParams({ doc, lang: "en" });
 const checks = [], pageErrors = [], externalRequests = [], renderedCases = [];
-const report = { result: "RUNNING", engine, inputHashes, palette, sourceExecution: "NOT_RUN",
+const report = { result: "RUNNING", engine, inputHashes, palette, lmxPalette, sourceExecution: "NOT_RUN",
   actualLanguageCount: comparisonCases.length, actualAliasCaseCount: aliasCases.length,
   extractedFixtureSha256: sha256(fixture), checks, renderedCases, pageErrors, externalRequests };
 let browser, page, failure;
@@ -168,8 +175,13 @@ try {
   for (const item of primaryCases) renderedCases.push(await display(blocks.nth(item.fenceIndex), item));
   assert.equal(await blocks.nth(0).textContent(), primaryFences[0].content);
   assert.equal(await blocks.nth(0).getAttribute("class"), "lmx-highlight");
-  assert.equal(await blocks.nth(0).locator(".lmx-token-head").first().evaluate(node => getComputedStyle(node).color), "rgb(175, 224, 255)");
-  checks.push("Actual Iterator EN page: seven foreign grammars with shared EGA roles; separate LMX highlighting unchanged");
+  const lmxRoles = await blocks.nth(0).locator('.lmx-token').evaluateAll(nodes => nodes.map(node => ({
+    kind: [...node.classList].find(name => name.startsWith('lmx-token-')).slice('lmx-token-'.length),
+    color: getComputedStyle(node).color,
+  })));
+  for (const role of lmxRoles) assert.equal(role.color, lmxPalette[role.kind], 'LMX/' + role.kind);
+  assert.equal(await blocks.nth(0).locator('.line-content').first().evaluate(node => getComputedStyle(node).color), lmxPalette.name);
+  checks.push("Actual Iterator EN page: seven foreign grammars and LMX share associated, distinct EGA roles; exact LMX source retained");
 
   await open(fixturePath);
   blocks = page.locator(".doc-page pre");

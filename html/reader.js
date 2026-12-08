@@ -17,10 +17,10 @@
   const address = new URL(location.href);
   const page = document.body.dataset.page;
   const requested = address.searchParams.get("doc") || "";
-  const key = page === "reader" ? requested : page;
+  const requestedKey = page === "reader" ? requested : page;
+  const key = requestedKey === "catalog" ? "introduction" : requestedKey;
   const entries = {
-    introduction: ["index.html", "html/introduction", "Introduction", "Введение"],
-    catalog: ["html/catalog.html", "html/catalog", "Catalog", "Каталог"],
+    introduction: ["html/introduction.html", "html/introduction", "Introduction", "Введение"],
     patterns: ["html/patterns.html", "html/patterns", "Design pattern comparisons", "Сравнительные примеры шаблонов проектирования"],
     examples: ["html/examples.html", "html/examples", "Source code examples", "Примеры исходного кода"],
     operators: ["html/operators.html", "html/operators", "Language operators", "Операторы языка"],
@@ -50,9 +50,9 @@
     return url;
   }
 
-  const catalogUrl = entryUrl("catalog", lang);
+  const introductionUrl = entryUrl("introduction", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const footerLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents", "Документы проекта")}</a><span class="separator">·</span><a class="catalog-link">LMX</a>${page === "reader" ? `<span class="separator">·</span><a class="operators-link">${t("Language operators", "Операторы языка")}</a>` : ""}</span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v47</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -68,28 +68,131 @@
         <button type="button" data-half-page-down>▭↓</button>
         <button type="button" data-next-page>⎘</button>
       </form>
-        <nav class="site-footer">${footerLinks}<span class="viewer-version">v46</span><span class="github-source-row" hidden><a class="github-source-link">Git</a></span></nav>
+        <nav class="site-footer">${navigationLinks}</nav>
       </div>
       <div class="document-scroll">
-        <main data-pages-root><section class="doc-page" id="page-1" data-page="1" aria-busy="true"></section></main>
+        <main data-pages-root><section class="doc-page" id="page-1" data-page="1" data-navigation-addressable="false" aria-busy="true"></section></main>
         <time class="document-modified" hidden></time>
       </div>
-      <nav class="site-footer site-footer-bottom">${footerLinks}<span class="viewer-version">v46</span><span class="github-source-row" hidden><a class="github-source-link">Git</a></span></nav>
     </div>`);
-  for (const link of document.querySelectorAll(".catalog-link")) {
-    const introduction = new URL("introduction.html", htmlDir);
-    introduction.searchParams.set("lang", lang);
-    link.href = introduction;
+  for (const link of document.querySelectorAll(".project-documents-link")) {
+    link.href = introductionUrl;
     link.title = t("Introduction", "Введение");
   }
-  for (const link of document.querySelectorAll(".project-documents-link")) link.href = catalogUrl;
-  for (const link of document.querySelectorAll(".operators-link")) link.href = entryUrl("operators", lang);
+  let navigationTrail, navigationTrailRequest;
+  function navigationTrailNotice(error) {
+    const ancestors = document.querySelector(".navigation-ancestors");
+    const message = document.createElement("span");
+    message.className = "navigation-trail-error";
+    message.setAttribute("role", "status");
+    message.textContent = t(" · Navigation history is unavailable", " · История переходов недоступна");
+    ancestors.replaceChildren(message);
+    console.warn("Navigation history could not be restored", error);
+  }
+
+  function renderNavigationAncestors(initializeCurrent = false) {
+    if (!navigationTrail) return;
+    const ancestors = document.querySelector(".navigation-ancestors");
+    ancestors.replaceChildren();
+    try {
+      const options = { htmlDir, language: lang, patternDocuments, positionHash: location.hash,
+        initialHash: section.dataset.navigationArrivalHash || address.hash,
+        title: section.dataset.navigationTitle || document.title,
+        addressableCurrent: section.dataset.navigationAddressable === "true" };
+      if (initializeCurrent) {
+        const url = navigationTrail.initializeCurrentArrival(location.href, options);
+        if (url !== location.href) history.replaceState(history.state, "", url);
+      }
+      document.querySelector(".project-documents-link").href = navigationTrail.projectDocumentsLink(location.href,
+        options);
+      const documents = navigationTrail.ancestorLinks(location.href, options);
+      const current = navigationTrail.currentPageLink(location.href, options);
+      if (current) documents.push(current);
+      for (const entry of documents) {
+        const separator = document.createElement("span");
+        separator.className = "separator";
+        separator.textContent = "·";
+        const link = document.createElement("a");
+        link.className = entry.current ? "navigation-current-link" : "navigation-ancestor-link";
+        if (entry.current) link.setAttribute("aria-current", "page");
+        link.href = entry.href;
+        link.textContent = entry.title;
+        link.title = entry.title;
+        ancestors.append(separator, link);
+      }
+    } catch (error) { navigationTrailNotice(error); }
+  }
+
+  function navigationDestination(href, { projectDocuments = false, currentPage = false, destinationTitle = "" } = {}) {
+    if (!navigationTrail) return href;
+    let destination = new URL(href, location.href);
+    if (destination.origin !== site.origin || !destination.pathname.startsWith(site.pathname)) return href;
+    const positionHash = window.captureReaderPosition?.() || location.hash;
+    try {
+      const options = {
+        currentUrl: location.href, htmlDir, language: lang, positionHash, patternDocuments,
+        title: section.dataset.navigationTitle || document.title,
+        destinationTitle,
+        addressableCurrent: section.dataset.navigationAddressable === "true"
+      };
+      if (projectDocuments) destination = new URL(navigationTrail.projectDocumentsLink(location.href, options));
+      if (currentPage) {
+        const current = navigationTrail.currentPageLink(location.href, options);
+        if (current) destination = new URL(current.href);
+      }
+      return navigationTrail.withNavigationTrail(destination.href, options);
+    } catch (error) {
+      navigationTrailNotice(error);
+      return href;
+    }
+  }
+
+  function loadNavigationTrail() {
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=47", htmlDir).href)
+      .then(module => {
+        navigationTrail = module;
+        renderNavigationAncestors();
+        const carryPosition = event => {
+          const link = event.target.closest?.("a[href]");
+          if (!link || link.hasAttribute("download") || link.getAttribute("href").startsWith("#")) return;
+          link.href = navigationDestination(link.href, {
+            projectDocuments: link.classList.contains("project-documents-link"),
+            currentPage: link.classList.contains("navigation-current-link"),
+            destinationTitle: link.textContent.trim()
+          });
+        };
+        // Update the real href before normal, modified, middle-button or menu
+        // navigation; every tab carries its own context in its URL.
+        for (const type of ["pointerdown", "click", "auxclick", "contextmenu"]) {
+          document.addEventListener(type, carryPosition, true);
+        }
+        return module;
+      }).catch(error => {
+        navigationTrail = null;
+        document.querySelector(".navigation-ancestors")?.replaceChildren();
+        console.warn("Navigation trail could not be loaded", error);
+        return null;
+      });
+    return navigationTrailRequest;
+  }
+
+  function legacyCatalogDestination(url) {
+    if (url.origin !== htmlDir.origin) return null;
+    const markdown = ["en", "ru"].find(code => url.pathname === new URL("catalog." + code + ".md", htmlDir).pathname);
+    if (!markdown && url.pathname !== new URL("catalog.html", htmlDir).pathname) return null;
+    const result = new URL(introductionUrl);
+    const language = markdown || url.searchParams.get("lang");
+    if (language === "en" || language === "ru") result.searchParams.set("lang", language);
+    result.hash = url.hash;
+    return result;
+  }
+
   function backDestination(referrer) {
     try {
       const previous = new URL(referrer);
-      if (/^https?:$/.test(previous.protocol)) return previous;
+      if (/^https?:$/.test(previous.protocol)) return legacyCatalogDestination(previous) || previous;
     } catch {}
-    return catalogUrl;
+    return introductionUrl;
   }
 
   function followBack(event) {
@@ -113,8 +216,10 @@
     el.title = labels[i];
   });
   controls.querySelector("[data-search-all]").addEventListener("click", async () => {
-    const { searchPageUrl } = await import(new URL("site-search.mjs", htmlDir).href);
-    location.href = searchPageUrl(controls.querySelector("[data-find-input]").value, { htmlDir, language: lang }).href;
+    const { searchPageUrl } = await import(new URL("site-search.mjs?v=47", htmlDir).href);
+    const query = controls.querySelector("[data-find-input]").value.trim();
+    const destinationTitle = t("Search all project files", "Поиск по всем файлам проекта") + (query ? ": " + query : "");
+    location.href = navigationDestination(searchPageUrl(query, { htmlDir, language: lang }).href, { destinationTitle });
   });
   const languages = controls.querySelector(".language-switch");
   let patternRequest = false;
@@ -308,10 +413,6 @@
       "Lingvamyxa (LMX) is a self-hosted actor language for live programming. Explore its graph-based data model, grammar and design pattern comparisons.",
       "Lingvamyxa (LMX) — самоприменимый акторный язык для программирования в ходе исполнения. Введение в модель данных, грамматику языка и примеры реализации шаблонов."
     ],
-    "catalog": [
-      "Documentation for Lingvamyxa (LMX): grammar, semantics, practical examples and an operator reference in English and Russian.",
-      "Документация Lingvamyxa (LMX) на русском и английском языках: грамматика, семантика, практические примеры и справочник операторов."
-    ],
     "patterns": [
       "Compare implementations of 131 design patterns and algorithms in Lingvamyxa (LMX) and other languages, with code listings and comparison tables.",
       "Сравнение 131 примера реализации шаблонов и алгоритмов на Lingvamyxa (LMX) и других языках. Исходные тексты, условия сравнения и таблицы размеров."
@@ -387,6 +488,8 @@
       return sourceLinks.sourceReaderUrl(reference, { htmlUrl: htmlDir, language: lang }).href;
     }
     if (!url.href.startsWith(site.href)) return url.href;
+    const introduction = legacyCatalogDestination(url);
+    if (introduction) return introduction.href;
     for (const [name, entry] of Object.entries(entries)) {
       for (const language of ["en", "ru"]) {
         const sources = [entry[1], canonicalSources[name]].filter(Boolean);
@@ -435,7 +538,7 @@
   let cHighlighting;
   function loadCHighlighting() {
     if (!cHighlighting) {
-      cHighlighting = import(new URL("c-highlight.mjs?v=46", htmlDir).href).catch(error => {
+      cHighlighting = import(new URL("c-highlight.mjs?v=47", htmlDir).href).catch(error => {
         console.warn("Source highlighting could not be loaded", error);
         return null;
       });
@@ -446,7 +549,7 @@
   let codeLanguages;
   function loadCodeLanguages() {
     if (!codeLanguages) {
-      codeLanguages = import(new URL("code-languages.mjs?v=46", htmlDir).href).catch(error => {
+      codeLanguages = import(new URL("code-languages.mjs?v=47", htmlDir).href).catch(error => {
         console.warn("Source-language routing could not be loaded", error);
         return null;
       });
@@ -508,8 +611,17 @@
       if (!pre) return;
       const contents = document.createRange();
       contents.selectNodeContents(pre);
-      if (range.compareBoundaryPoints(Range.START_TO_START, contents) > 0
-          || range.compareBoundaryPoints(Range.END_TO_END, contents) < 0) return;
+      if (range.compareBoundaryPoints(Range.START_TO_START, contents) > 0) return;
+      if (range.compareBoundaryPoints(Range.END_TO_END, contents) < 0) {
+        // Chromium Select All can stop before the final line separator when
+        // the source is the page's last selectable content. Admit only that
+        // text-equivalent EOF boundary, never an unselected source suffix.
+        if (!pre.contains(range.endContainer)) return;
+        const remainder = document.createRange();
+        remainder.setStart(range.endContainer, range.endOffset);
+        remainder.setEnd(pre, pre.childNodes.length);
+        if (!/^[\r\n]*$/.test(remainder.toString())) return;
+      }
       text = pre.textContent;
     } else return;
     // Browser-rendered selection text can discard a final LF or normalize CRLF.
@@ -646,8 +758,9 @@
     for (const row of document.querySelectorAll(".github-source-row")) row.hidden = true;
   }
 
-  async function show(text, source, modified, markdown = true, pattern = null, operator = null, sourceName = source.pathname, githubSourceUrl = null) {
+  async function show(text, source, modified, markdown = true, pattern = null, operator = null, sourceName = source.pathname, githubSourceUrl = null, addressableCurrent = true) {
     section.dataset.rawSource = String(!markdown);
+    section.dataset.navigationAddressable = String(addressableCurrent);
     const language = sourceLanguage(sourceName);
     const linkedSource = !markdown && /^(c|h|c99|inc|inl|cc|cpp|c\+\+|cxx|hh|hpp|h\+\+|hxx|lmx|lm1|lm2|lm3)$/.test(language);
     setGithubSource(linkedSource ? githubSourceUrl : null);
@@ -669,6 +782,11 @@
       section.replaceChildren(pre);
     }
     updateSearchMetadata(pattern, operator);
+    let sourceTitle = sourceName.split("/").pop();
+    try { sourceTitle = decodeURIComponent(sourceTitle); } catch {}
+    section.dataset.navigationTitle = known ? title
+      : (markdown && section.querySelector("h1")?.textContent.trim()) || sourceTitle;
+    renderNavigationAncestors(true);
     await numberRows();
     const date = new Date(modified || NaN);
     if (!Number.isNaN(date.getTime())) {
@@ -684,6 +802,8 @@
 
   function filePicker(message) {
     setGithubSource(null);
+    section.dataset.navigationAddressable = "false";
+    delete section.dataset.navigationTitle;
     document.querySelector('meta[name="robots"]').content = "noindex, follow";
     section.textContent = "";
     section.setAttribute("aria-busy", "false");
@@ -697,25 +817,58 @@
       const file = input.files[0];
       if (!file) return;
       document.title = file.name + " · LMX";
-      await show(await file.text(), htmlDir, file.lastModified, /\.md$/i.test(file.name), null, null, file.name);
+      await show(await file.text(), htmlDir, file.lastModified, /\.md$/i.test(file.name), null, null, file.name, null, false);
     });
     label.append(input);
     section.append(label);
   }
 
   async function load() {
+    await loadNavigationTrail();
     if (page === "reader" && requested === "search") {
-      const { mountSiteSearch } = await import(new URL("site-search.mjs", htmlDir).href);
+      const { mountSiteSearch } = await import(new URL("site-search.mjs?v=47", htmlDir).href);
       const query = address.searchParams.get("q") || "";
       controls.querySelector("[data-find-input]").value = query;
-      document.title = t("Search all project files", "Поиск по всем файлам проекта") + " · LMX";
+      const searchTitle = t("Search all project files", "Поиск по всем файлам проекта") + (query ? ": " + query : "");
+      document.title = searchTitle + " · LMX";
+      section.dataset.navigationTitle = searchTitle;
+      section.dataset.navigationAddressable = "true";
+      renderNavigationAncestors(true);
       document.querySelector('meta[name="robots"]').content = "noindex, follow";
       section.replaceChildren();
-      const search = mountSiteSearch({ container: section, query, language: lang, htmlDir });
+      const search = mountSiteSearch({ container: section, query, language: lang, htmlDir,
+        initialLimit: address.searchParams.get("shown"),
+        onLimitChange(limit) {
+          const url = new URL(location.href);
+          url.searchParams.set("shown", String(limit));
+          history.replaceState(history.state, "", url.href);
+          renderNavigationAncestors();
+        }
+      });
       window.addEventListener("pagehide", () => search.cancel(), { once: true });
       section.setAttribute("aria-busy", "false");
-      startNavigation(document.querySelector("main"));
-      search.finished.catch(error => console.warn("Site search failed", error));
+      const navigation = startNavigation(document.querySelector("main"));
+      // A returned search page can still be shorter than its saved position
+      // until results arrive. Restore once after completion unless the reader
+      // has already chosen another position or control in the meantime.
+      let restorePending = Boolean(address.hash);
+      const cancelRestore = () => { restorePending = false; };
+      const events = ["pointerdown", "wheel", "keydown", "touchstart"];
+      const cleanupRestore = () => {
+        for (const type of events) document.removeEventListener(type, cancelRestore, true);
+        window.removeEventListener("hashchange", cancelRestore);
+        window.removeEventListener("pagehide", abandonRestore);
+      };
+      const abandonRestore = () => { cancelRestore(); cleanupRestore(); };
+      if (restorePending) {
+        for (const type of events) document.addEventListener(type, cancelRestore, true);
+        window.addEventListener("hashchange", cancelRestore);
+        window.addEventListener("pagehide", abandonRestore, { once: true });
+      }
+      search.finished.then(() => {
+        cleanupRestore();
+        if (restorePending) navigation.restorePosition(address.hash);
+      }).catch(error => { cleanupRestore(); console.warn("Site search failed", error); });
       return;
     }
     if (!known && !requested) return filePicker();
@@ -735,6 +888,7 @@
         history.replaceState(null, "", normalized);
       }
       const github = links.sourceGitHubUrl(loaded.reference);
+      section.dataset.navigationArrivalHash = loaded.reference.hash || address.hash;
       await show(loaded.text, loaded.url, loaded.modified, /\.md$/i.test(reference.path), null, null, reference.path, github?.href);
       return;
     }

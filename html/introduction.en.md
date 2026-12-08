@@ -42,6 +42,12 @@ The runtime can switch on the fly between two execution modes for the same code:
 
 Unlike traditional languages, where brevity comes at the cost of control, LMX combines the expressiveness of dynamic languages with the rigor of systems languages. With explicit contracts, a type system, and pervasive low-level operations — such as taking an address (@) — LMX code across a set of 23 basic GoF patterns is, on average, 10.8% shorter than Python code without type annotations:
 
-[Comparative examples of design pattern implementations in LMX](patterns.en.md)
-
-[Source code examples](examples.en.md) — calls, binding, arrays, expressions and failure handling.
+1. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
+2. [Grammar](read.html?doc=grammar&lang=en) — how to write data, expressions and Mix markup.
+3. [Semantics](read.html?doc=semantics&lang=en) — values, types, calls and execution.
+4. [Semantics through examples](read.html?doc=guide&lang=en) — from declarations to changes in a running program.
+5. [Types and implementations](read.html?doc=operators%2Ftypes.en.md&lang=en) — primitive types and their implementation code.
+6. [Source code examples](examples.html?lang=en) — calls, binding, arrays, expressions and failure handling.
+7. [Language operators](operators.html?lang=en) — basic operators and a reference organized by group.
+8. [Project repository](https://github.com/michael0xf/LMX)
+9. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

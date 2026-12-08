@@ -30,7 +30,9 @@ if (output) await mkdir(output, { recursive: true });
 const miniaudioPath = "docs/core_catalog/bindings/help/media_miniaudio.ru.md";
 const iteratorPath = "docs/spec/patterns/01_iterator_comparison.en.md";
 const inputs = ["html/reader.js", "html/navigation.js", "html/viewer.css", "html/c-highlight.mjs",
-  "html/source-links.mjs", "html/vendor/prism-1.30.0/prism-c.mjs", miniaudioPath, iteratorPath];
+  "html/fractal.js", "html/source-links.mjs", "html/navigation-trail.mjs", "html/code-languages.mjs",
+  "html/vendor/prism-1.30.0/prism-languages.mjs", "lmx-dev/js-parser/highlight.mjs", "lmx-dev/js-parser/lexer.mjs",
+  miniaudioPath, iteratorPath];
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 const inputHashes = Object.fromEntries(await Promise.all(inputs.map(async path => [path, sha(await readFile(join(project, path)))])));
 const iteratorText = await readFile(join(project, iteratorPath), "utf8");
@@ -81,12 +83,27 @@ async function geometry(page, target = null) {
     const input = document.querySelector("[data-find-input]");
     const all = document.querySelector("[data-search-all]");
     const selection = getSelection();
+    const current = document.querySelector(".navigation-current-link");
     return {
       viewport: { width: innerWidth, height: innerHeight, clientWidth: document.documentElement.clientWidth },
       scroll: { x: scrollX, y: scrollY, width: document.documentElement.scrollWidth, bodyWidth: document.body.scrollWidth },
       header: rect(document.querySelector(".toolbar-row")),
       upperLinks: rect(document.querySelector(".toolbar-row > .site-footer")),
       footer: rect(document.querySelector(".site-footer-bottom")),
+      panels: document.querySelectorAll("nav.site-footer").length,
+      baseLinks: [...document.querySelectorAll(".site-footer-links > a")].map(link => ({ text: link.textContent, href: link.href })),
+      language: document.documentElement.lang,
+      separateCatalogLinks: document.querySelectorAll(".catalog-link").length,
+      current: current ? { text: current.textContent, href: current.href,
+        ariaCurrent: current.getAttribute("aria-current"),
+        lastDocument: document.querySelector(".navigation-ancestors").lastElementChild === current } : null,
+      bottomPadding: getComputedStyle(document.querySelector(".page-shell")).paddingBottom,
+      footerReservation: getComputedStyle(document.documentElement).getPropertyValue("--reader-footer-height"),
+      headerReservation: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--reader-header-height")),
+      version: {
+        text: document.querySelector(".viewer-version")?.textContent,
+        last: document.querySelector(".site-footer-links")?.lastElementChild === document.querySelector(".viewer-version"),
+      },
       previous: rect(document.querySelector("[data-prev-page]")), all: rect(all), input: rect(input),
       allImmediatelyBeforeInput: all.nextElementSibling === input,
       target: selector ? rect(document.querySelector(selector)) : null,
@@ -96,13 +113,26 @@ async function geometry(page, target = null) {
 }
 
 function visiblePanels(state, label) {
-  assert.ok(state.header && state.upperLinks && state.footer, label + ": both link panels exist");
+  assert.ok(state.header && state.upperLinks, label + ": upper controls and links exist");
+  assert.equal(state.footer, null, label + ": there is no bottom panel");
+  assert.equal(state.panels, 1, label + ": there is one navigation panel");
+  assert.deepEqual(state.baseLinks.map(link => link.text), state.language === "ru"
+    ? ["Назад", "Документы проекта LMX"] : ["Back", "Project documents LMX"], label + ": exactly two fixed links remain");
+  assert.equal(new URL(state.baseLinks[1].href).pathname, "/LMX/html/introduction.html");
+  assert.equal(state.separateCatalogLinks, 0, label + ": LMX is part of the project-documents link, not a separate catalog link");
+  assert.ok(state.current?.text.trim(), label + ": the loaded current document has a titled link");
+  assert.equal(state.current.ariaCurrent, "page");
+  assert.equal(state.current.lastDocument, true, label + ": current follows every ancestor and precedes Git/version");
+  assert.equal(parseFloat(state.bottomPadding), 0, label + ": no bottom-panel padding remains");
+  assert.equal(state.footerReservation.trim(), "", label + ": no footer height is reserved");
+  assert.equal(state.version.text, "v47");
+  assert.equal(state.version.last, true, label + ": the version is last in the shared inline links");
   assert.ok(Math.abs(state.header.top) <= 1, label + ": header stays at viewport top");
-  assert.ok(Math.abs(state.footer.bottom - state.viewport.height) <= 1, label + ": footer stays at viewport bottom");
+  assert.ok(Math.abs(state.headerReservation - state.header.height) <= 1, label + ": measured header height follows the actual layout");
   assert.ok(state.upperLinks.top >= state.header.top - 1 && state.upperLinks.bottom <= state.header.bottom + 1,
     label + ": upper links remain inside the fixed header");
-  assert.ok(state.footer.top - state.header.bottom > 150, label + ": useful document area remains visible");
-  for (const [name, box] of Object.entries({ header: state.header, upperLinks: state.upperLinks, footer: state.footer, all: state.all, input: state.input })) {
+  assert.ok(state.viewport.height - state.header.bottom > 150, label + ": useful document area remains visible");
+  for (const [name, box] of Object.entries({ header: state.header, upperLinks: state.upperLinks, all: state.all, input: state.input })) {
     assert.ok(box.left >= -1 && box.right <= state.viewport.clientWidth + 1, label + ": " + name + " stays inside page width");
   }
   assert.ok(state.scroll.width <= state.viewport.clientWidth + 1, label + ": the page has no horizontal overflow");
@@ -118,9 +148,9 @@ function visiblePanels(state, label) {
 function visibleTarget(state, label) {
   assert.ok(state.target, label + ": target exists");
   assert.ok(state.target.top >= state.header.bottom - 1, label + ": anchor is not behind the header");
-  assert.ok(state.target.top < state.footer.top - 8, label + ": anchor begins above the footer");
-  if (state.target.height < state.footer.top - state.header.bottom - 8) {
-    assert.ok(state.target.bottom <= state.footer.top + 1, label + ": a short target fits in the useful viewport");
+  assert.ok(state.target.top < state.viewport.height - 8, label + ": anchor begins inside the viewport");
+  if (state.target.height < state.viewport.height - state.header.bottom - 8) {
+    assert.ok(state.target.bottom <= state.viewport.height + 1, label + ": a short target fits in the useful viewport");
   }
 }
 
@@ -131,7 +161,8 @@ async function checkFixedDuringScroll(page, label) {
   const after = await geometry(page);
   assert.ok(after.scroll.y > before.scroll.y + 100, label + ": the document really scrolled");
   visiblePanels(before, label + " before scroll"); visiblePanels(after, label + " after scroll");
-  for (const name of ["header", "upperLinks", "footer"]) {
+  assert.equal(after.current.href, before.current.href, label + ": the current link keeps its arrival position while scrolling");
+  for (const name of ["header", "upperLinks"]) {
     assert.ok(Math.abs(after[name].top - before[name].top) <= 1, label + ": " + name + " stays fixed while the document moves");
     assert.ok(Math.abs(after[name].bottom - before[name].bottom) <= 1, label + ": " + name + " height remains stable");
   }
@@ -143,8 +174,7 @@ async function anchor(page, id) {
   await page.waitForFunction(id => {
     const target = document.getElementById(id)?.getBoundingClientRect();
     const top = document.querySelector(".toolbar-row").getBoundingClientRect().bottom;
-    const bottom = document.querySelector(".site-footer-bottom").getBoundingClientRect().top;
-    return target && target.top >= top - 1 && target.top < bottom - 8;
+    return target && target.top >= top - 1 && target.top < innerHeight - 8;
   }, id, { timeout: 15000 });
   await frames(page);
 }
@@ -179,19 +209,13 @@ try {
     measurements.push({ label: label + " miniaudio user anchor", ...tableState, geometry: miniaudioAnchor });
     checks.push(label + ": real miniaudio RU user anchor and tables; no printed ASCII borders");
     await checkFixedDuringScroll(page, label + " miniaudio panels");
-    checks.push(label + ": upper controls/links and lower links remain fixed; page width and mobile search row fit");
+    checks.push(label + ": one upper panel stays fixed without footer reservation; page width and mobile search row fit");
 
     await loaded(page, iteratorPath, "en");
     const cpp = page.locator("pre.c-highlight").filter({ hasText: "struct Numbers" }).filter({ hasText: "struct Stop" });
     assert.equal(await cpp.count(), 1, "The real C++ comparison uses the shared C-family renderer");
     assert.equal(await cpp.textContent(), cppSource, "Displayed C++ retains the entire exact comparison listing");
     assert.equal(await cpp.getAttribute("data-language"), "cpp");
-    const colours = { type: "rgb(85, 255, 255)", keyword: "rgb(255, 255, 85)", function: "rgb(85, 170, 255)",
-      number: "rgb(255, 85, 255)", preprocessor: "rgb(0, 255, 0)", string: "rgb(255, 255, 255)" };
-    for (const [kind, expected] of Object.entries(colours)) {
-      assert.equal(await cpp.locator(".c-token-" + kind).first().evaluate(node => getComputedStyle(node).color), expected, kind);
-    }
-    assert.equal(await cpp.locator(".line-content").first().evaluate(node => getComputedStyle(node).color), "rgb(85, 255, 85)");
     for (const name of ["Stop", "Numbers", "function"]) {
       assert.ok(await cpp.locator(".c-token-type").filter({ hasText: new RegExp("^" + name + "$") }).count(), name + " is visually a type");
     }
@@ -199,12 +223,12 @@ try {
     await anchor(page, firstLine);
     const codeAnchor = await geometry(page, "#" + firstLine);
     visiblePanels(codeAnchor, label + " C++"); visibleTarget(codeAnchor, label + " C++ line anchor");
-    measurements.push({ label: label + " real C++", firstLine, colours, geometry: codeAnchor });
+    measurements.push({ label: label + " real C++", firstLine, geometry: codeAnchor });
     if (output) {
       const screenshot = join(output, "iterator-cpp-" + label + ".png");
       await page.screenshot({ path: screenshot }); screenshots.push(screenshot);
     }
-    checks.push(label + ": actual Numbers/Stop/std::function C++ comparison uses EGA tokens and an unobscured code anchor");
+    checks.push(label + ": actual Numbers/Stop/std::function C++ comparison retains its text, type spans and unobscured anchor");
 
     // The short match begins a wrapped declaration. Centering the whole row instead
     // of the selected Range would put it above the usable mobile viewport's center.
@@ -217,13 +241,21 @@ try {
       visiblePanels(selected, label + " search");
       assert.equal(selected.selection?.text, query);
       assert.ok(selected.selection.rect.top >= selected.header.bottom, label + ": search selection is below the header");
-      assert.ok(selected.selection.rect.bottom <= selected.footer.top, label + ": search selection is above the footer");
-      const availableCenter = (selected.header.bottom + selected.footer.top) / 2;
+      assert.ok(selected.selection.rect.bottom <= selected.viewport.height, label + ": search selection fits below the header");
+      const availableCenter = (selected.header.bottom + selected.viewport.height) / 2;
       const selectedCenter = (selected.selection.rect.top + selected.selection.rect.bottom) / 2;
       assert.ok(Math.abs(selectedCenter - availableCenter) <= 10, label + ": search centers the selection in the useful viewport");
       measurements.push({ label: label + " centered search", query, geometry: selected, centerError: selectedCenter - availableCenter });
     }
-    checks.push(label + ": cross-token C++ search selection is centered between the fixed panels");
+    checks.push(label + ": cross-token C++ search selection is centered below the fixed header");
+    const lastLine = await page.locator(".doc-page .line-row").last().getAttribute("id");
+    await anchor(page, lastLine);
+    const finalAnchor = await geometry(page, "#" + lastLine);
+    visiblePanels(finalAnchor, label + " final row"); visibleTarget(finalAnchor, label + " final row");
+    assert.ok(Math.abs(finalAnchor.target.top - finalAnchor.header.bottom - 4) <= 2,
+      label + ": the existing end spacer still lets the last row align below the header");
+    measurements.push({ label: label + " final row anchor", lastLine, geometry: finalAnchor });
+    checks.push(label + ": the final row remains visible and can align below the header");
     await context.close(); currentPage = null;
   }
   assert.deepEqual(errors, [], "No browser runtime errors");

@@ -5,7 +5,7 @@
 [semantics](../../html/LMX_semantics.en.md), the
 [semantics through examples](../../html/LMX_semantics_guide.en.md), the
 [operators](../../html/operators.en.md), the [pattern comparisons](../../html/patterns.en.md) and the
-[catalogue](../../html/catalog.en.md). The information of `docs/spec` is duplicated there. A statement of
+[source code examples](../../html/examples.en.md). The information of `docs/spec` is duplicated there. A statement of
 `docs/spec` that differs from them is reported with both places. The kernel is written from scratch by the
 design of 6 December 2026: [architecture](CORE.md#kernel-from-scratch) ·
 [coding instruction](L2_L3_CODING_INSTRUCTION.md#from-c-scheme).

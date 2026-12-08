@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {runInNewContext} from 'node:vm';
 import {normalizeQuery, normalizeText, trigrams, candidateShards, searchDocument, resultUrl, readPackedJSON} from '../../html/site-search-core.mjs';
-import {searchPageUrl, mountSiteSearch} from '../../html/site-search.mjs';
+import {searchPageUrl, mountSiteSearch, shownResultLimit} from '../../html/site-search.mjs';
 import {markdownDocument, buildIndex, checkIndex} from '../../tools/build_site_search.mjs';
 
 const source = text => ({path:'src/example.c', title:'example.c', kind:'source', text, sections:[]});
@@ -160,6 +160,29 @@ function domFixture() {
   const find=(key,node=container)=>{if(Object.hasOwn(node.dataset||{},key))return node;for(const child of node.childNodes||[])if(typeof child!=='string'){const found=find(key,child);if(found)return found;}};
   return {container,workers,workerFactory,find,restore(){globalThis.document=oldDocument;globalThis.window=oldWindow;}};
 }
+
+test('A validated shown limit restores results beyond the first page and reports user expansion',async()=>{
+  for(const value of [null,'',0,49,51,'00100','1e2',-50,'x','9007199254741000']) assert.equal(shownResultLimit(value),50);
+  assert.equal(shownResultLimit('100'),100);assert.equal(shownResultLimit(150),150);
+  const f=domFixture();
+  try{
+    const htmlDir=new URL('https://example.test/LMX/html/'),limits=[];
+    const emit=worker=>{
+      worker.emit({type:'manifest',coverage:{documents:70}});
+      for(let index=0;index<70;index++)worker.emit({type:'result',result:{path:'docs/result-'+index+'.md',title:'Result '+index,
+        kind:'markdown',anchor:'actual',matches:1,before:'',match:'needle',after:''}});
+      worker.emit({type:'complete'});
+    };
+    const restored=mountSiteSearch({...f,query:'needle',htmlDir,initialLimit:'100',onLimitChange:limit=>limits.push(limit)});
+    emit(f.workers[0]);await restored.finished;
+    assert.equal(f.find('siteSearchResults').childNodes.length,70);assert.deepEqual(limits,[]);
+    const first=mountSiteSearch({...f,query:'needle',htmlDir,initialLimit:'51',onLimitChange:limit=>limits.push(limit)});
+    emit(f.workers[1]);await first.finished;
+    assert.equal(f.find('siteSearchResults').childNodes.length,50);
+    f.find('siteSearchMore').click();
+    assert.equal(f.find('siteSearchResults').childNodes.length,70);assert.deepEqual(limits,[100]);
+  }finally{f.restore();}
+});
 
 test('Empty search does not start a worker; safe result text and pagination remain literal',async()=>{
   const f=domFixture();

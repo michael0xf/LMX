@@ -5,7 +5,8 @@ present in the project comparisons and grammar examples. **C and C++ have
 separate grammars**: C labels and `.c`/`.h` files use `Prism.languages.c`;
 C++ labels and `.cpp`/`.hpp` files use `Prism.languages.cpp`. Their visual
 roles share the same EGA-like palette with the other comparison languages.
-LMX continues to use its own renderer and palette.
+LMX continues to use its own renderer, with corresponding roles using the same
+EGA colours. Its lexical categories and source parsing are unchanged.
 
 `prism-languages.mjs` contains 20 unmodified upstream components, including
 the required `core` and `clike` dependencies, in dependency order. It is
@@ -26,7 +27,7 @@ compatibility artifact; the active reader uses the new bundle.
 The wrapper places Prism in a private browser-like object with `manual: true`
 and `disableWorkerMessageHandler: true`. It exposes no global `Prism`, DOM
 auto-highlighting, worker message handler or CommonJS side effect.
-The reader imports the adapter and registry with `?v=46`; the new bundle has a
+The reader imports the adapter and registry with `?v=47`; the new bundle has a
 distinct URL, so it cannot accidentally reuse a cached C/C++-only bundle.
 
 ## Languages and routing
@@ -107,24 +108,67 @@ Haskell function definitions. A Haskell value's type signature alone does not
 establish that the value is a function. General scope or type inference is not
 performed. These are display grammars, not compilers or language validators.
 
+Recognized symbolic constants and object-like macro names retain a separate
+`constant` role. Function-like macro names retain the function role. Boolean
+values and explicit null literals use the constant role too; shell `true` and
+`false` remain commands, Go's `_` remains a name, and JavaScript `undefined`
+remains an ordinary name. Shell environment names are not treated as constants.
+Prism's classifications are lexical display hints, not proof that a binding is
+immutable or that a macro expands to a value.
+
+Unknown identifiers keep the name colour. For example, the uses of `fdb_db_t`
+and `FDB_BYTE_WRITTEN` in FlashDB's `src/fdb_utils.c` stay ordinary names:
+their declarations are in `inc/fdb_def.h` and `inc/fdb_low_lvl.h`, respectively.
+The reader does not resolve includes, imports or external declarations, and does
+not infer a C type from `_t` or a C constant from capital letters. Changing the
+palette distinguishes the roles that were recognized; it does not invent
+missing semantic information.
+
 ## Colours
 
 | Category | CSS colour |
 | --- | --- |
 | Numbers | `#FF55FF` |
 | Functions, including function-like macro names | `#55AAFF` |
-| Ordinary names, operators and punctuation | `#55FF55` |
+| Ordinary names | `#55FF55` |
+| Operators | `#FF5555` |
+| Punctuation | `#AAAAAA` |
+| Recognized symbolic constants, literal values and object-like macro names | `#AA55FF` |
 | Keywords | `#FFFF55` |
 | Types | `#55FFFF` |
 | Comments | `#FFAA00` |
-| Preprocessor directive words and `#` | `#00FF00` |
+| Preprocessor directive words and `#` | `#AAAAFF` |
 | Strings, character literals and include paths | `#FFFFFF` |
 
-These saturated, EGA-like colours are shared by all 18 Prism languages. Nested
+All eleven recognized Prism roles have distinct colours. Names, punctuation,
+operators and directive words no longer collapse into green. These saturated,
+EGA-like colours are shared by all 18 Prism languages. Nested
 expressions inside macros and interpolated strings retain their own token
 categories. C/C++ keep the existing `c-highlight` / `c-token-*` classes; other
 languages use `prism-highlight` / `prism-token-*` with the same role names. In
-print, source text is black. Both sets are separate from the LMX classes.
+print, source text is black. Both sets remain separate from the LMX classes.
+
+### LMX roles
+
+LMX uses nine distinct colours with the same associations for ordinary names,
+calls, numbers, strings, comments, operators and punctuation:
+
+| LMX role | Meaning recognized by the existing display lexer | Colour |
+| --- | --- | --- |
+| `name` | Ordinary name | `#55FF55` |
+| `call` | Name followed by `(` on the same line, with optional horizontal whitespace | `#55AAFF` |
+| `number` | Numeric literal | `#FF55FF` |
+| `string` | String or character literal | `#FFFFFF` |
+| `comment` | Comment text | `#FFAA00` |
+| `operator` | Operator spelling | `#FF5555` |
+| `punctuation` | Structural punctuation | `#AAAAAA` |
+| `head` | Name followed by a single `:` on the same line, with optional horizontal whitespace | `#55FFFF` |
+| `door` | Qualified foreign spelling starting with `c.` or `py.` | `#AAAAFF` |
+
+The head colour identifies the written structural head; it does not assert that
+the name is a type or declaration. A door may select foreign fields or calls.
+Neither category performs name lookup. Plain and unsupported source text keeps
+its terminal-green fallback.
 
 ## Reproduce the bundle
 
@@ -147,6 +191,7 @@ From the repository root:
 ```sh
 node --test tests/viewer/prism_c.test.mjs tests/viewer/prism_languages.test.mjs tests/viewer/reader_tables.test.mjs tests/viewer/reader_routing.test.mjs lmx-dev/js-parser/tests/viewer.test.mjs tests/viewer/navigation_large_source.test.mjs
 node tests/viewer/prism_browser.mjs
+node tests/viewer/prism_browser.mjs --palette-only --browser chromium --output-dir build2/viewer-v47-palette
 node tests/viewer/languages_browser.mjs --browser chromium --output-dir build2/viewer-languages-chromium
 ```
 

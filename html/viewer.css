@@ -1,5 +1,5 @@
 /* Reader styles from the LastContact homepage. */
-html { --terminal-green: #50ff66; --reader-header-height: 80px; --reader-footer-height: 38px; --reader-scrollbar-width: 0px; background: #02091d; color: cyan; overflow-y: scroll; scrollbar-gutter: stable; scrollbar-width: auto; scrollbar-color: #72849b #02091d; scroll-padding-top: calc(var(--reader-header-height) + 4px); scroll-padding-bottom: calc(var(--reader-footer-height) + 4px); }
+html { --terminal-green: #50ff66; --reader-header-height: 80px; --reader-scrollbar-width: 0px; background: #02091d; color: cyan; overflow-y: scroll; scrollbar-gutter: stable; scrollbar-width: auto; scrollbar-color: #72849b #02091d; scroll-padding-top: calc(var(--reader-header-height) + 4px); }
 ::-webkit-scrollbar, html::-webkit-scrollbar, body::-webkit-scrollbar { width: 32px; height: 12px; }
 ::-webkit-scrollbar:vertical, html::-webkit-scrollbar:vertical, body::-webkit-scrollbar:vertical { width: 32px; }
 ::-webkit-scrollbar:horizontal, html::-webkit-scrollbar:horizontal, body::-webkit-scrollbar:horizontal { height: 12px; }
@@ -12,28 +12,25 @@ html { --terminal-green: #50ff66; --reader-header-height: 80px; --reader-footer-
 }
 body { margin: 0; padding: 0; background: #02091d; color: cyan; font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 16px; font-weight: 500; line-height: 1.42; }
 .fractal-background { position: fixed; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
-.page-shell { position: relative; z-index: 1; width: 100%; min-height: 100vh; box-sizing: border-box; padding-top: var(--reader-header-height); padding-bottom: var(--reader-footer-height); background: rgba(2, 9, 29, 0.32); }
+.page-shell { position: relative; z-index: 1; width: 100%; min-height: 100vh; box-sizing: border-box; padding-top: var(--reader-header-height); background: rgba(2, 9, 29, 0.32); }
 .toolbar-row { position: fixed; top: 0; left: 0; right: var(--reader-scrollbar-width); z-index: 20; min-width: 0; padding-top: env(safe-area-inset-top, 0px); background: #02091d; border-bottom: 1px solid rgba(232, 232, 232, 0.18); }
 .toolbar-cell { min-width: 0; }
 .document-row, .document-cell { min-width: 0; }
 .document-scroll { padding: 8px; box-sizing: border-box; }
-.document-scroll::after { content: ""; display: block; height: max(0px, calc(100vh - var(--reader-header-height) - var(--reader-footer-height) - 1.5em)); }
+.document-scroll::after { content: ""; display: block; height: max(0px, calc(100vh - var(--reader-header-height) - 1.5em)); }
 main { max-width: 1180px; margin: 0 auto; }
 .doc-page { padding-top: 0; margin: 0; }
 .doc-page + .doc-page { border-top: 0; padding-top: 0; }
 .page-label { display: none; }
-.viewer-version { flex: 0 0 auto; color: cyan; font-size: 0.78em; line-height: inherit; opacity: 0.42; text-align: right; padding: 0 0.25ch; white-space: nowrap; user-select: none; }
+.viewer-version { display: inline-block; margin-left: 1.5ch; color: cyan; font-size: 0.78em; line-height: inherit; opacity: 0.42; padding: 0 0.25ch; white-space: nowrap; user-select: none; }
 .document-modified { display: block; max-width: 1180px; margin: 8px auto 0; box-sizing: border-box; color: cyan; font-size: 0.78em; line-height: inherit; opacity: 0.42; padding-right: 0.25ch; text-align: right; user-select: none; }
-.site-footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; row-gap: 0; width: fit-content; max-width: min(760px, calc(100% - 16px)); margin: 0 auto 10px; padding: 6px 10px; box-sizing: border-box; color: cyan; font-size: 0.875em; line-height: 1.55; text-align: center; }
+.site-footer { position: relative; z-index: 1; width: fit-content; max-width: calc(100% - 16px); margin: 0 auto 10px; padding: 6px 10px; box-sizing: border-box; color: cyan; font-size: 0.875em; line-height: 1.55; text-align: center; }
 .site-footer-links { min-width: 0; text-align: center; }
-.site-footer a { color: cyan; text-underline-offset: 0.2em; }
+.site-footer a { color: cyan; text-underline-offset: 0.2em; white-space: nowrap; }
+.site-footer .navigation-ancestor-link, .site-footer .navigation-current-link { white-space: normal; overflow-wrap: anywhere; }
 .site-footer .separator { padding: 0 0.6ch; opacity: 0.55; }
-.site-footer .viewer-version { margin-left: auto; }
 .toolbar-row > .site-footer { margin-block: 0; padding-block: 3px 5px; }
-.site-footer-bottom { position: fixed; inset: auto var(--reader-scrollbar-width) 0 0; z-index: 20; width: auto; max-width: none; margin: 0; padding-bottom: max(6px, env(safe-area-inset-bottom, 0px)); justify-content: center; background: #02091d; border-top: 1px solid rgba(232, 232, 232, 0.18); }
-.site-footer-bottom .site-footer-links { margin-inline: auto; }
-.site-footer-bottom .viewer-version { margin-left: 0; }
-.github-source-row { display: block; flex: 0 0 100%; text-align: center; }
+.github-source-row { display: inline; white-space: nowrap; }
 .github-source-row[hidden] { display: none; }
 .story-continue { display: block; max-width: 1180px; margin: 6px auto 14px; box-sizing: border-box; padding: 0 0.25ch; color: cyan; font-size: 0.95em; text-align: left; text-underline-offset: 0.2em; }
 pre { margin: 0; font: inherit; tab-size: 4; }
@@ -86,7 +83,7 @@ pre { margin: 0; font: inherit; tab-size: 4; }
 .site-search button:hover { background: #171c20; }
 .site-search button:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 .site-search [hidden] { display: none; }
-@media print { html { scroll-padding: 0; } body { background: #fff; color: #000; } .fractal-background { display: none; } .page-shell { background: transparent; padding: 0; } .document-scroll { padding: 0; } .document-scroll::after { display: none; } .toolbar-row, .site-footer-bottom { display: none !important; } .doc-page { break-after: auto; page-break-after: auto; border-top: 0 !important; margin-bottom: 0; } .doc-page:last-child { break-after: auto; page-break-after: auto; } .page-label { display: none; } }
+@media print { html { scroll-padding: 0; } body { background: #fff; color: #000; } .fractal-background { display: none; } .page-shell { background: transparent; padding: 0; } .document-scroll { padding: 0; } .document-scroll::after { display: none; } .toolbar-row { display: none !important; } .doc-page { break-after: auto; page-break-after: auto; border-top: 0 !important; margin-bottom: 0; } .doc-page:last-child { break-after: auto; page-break-after: auto; } .page-label { display: none; } }
 @media (max-width: 700px) { body { font-size: 14px; } .document-scroll { padding: 6px; } .doc-page { margin-bottom: 8px; } .find-bar { gap: 2px; padding: 2px; } .find-bar button { min-width: 36px; height: 32px; padding: 5px 4px; } .find-bar [data-prev-page], .find-bar [data-next-page] { padding-top: 0; padding-bottom: 0; } }
 @media (max-width: 700px) { .search-notice { left: 6px; right: 6px; max-width: none; text-align: center; } }
 @media print { .image-block { width: 100%; margin-left: 0; transform: none; } }
@@ -119,35 +116,26 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
   content-visibility: auto;
   contain-intrinsic-block-size: auto calc(var(--source-chunk-lines) * 1lh);
 }
-/* Source tokens use the reader's existing palette, independently of row numbers. */
-.doc-page pre.lmx-highlight .line-content { color: lightyellow; }
+/* EGA channel values (00/55/AA/FF), shared by the roles in LMX and Prism.
+   Structural heads and foreign names keep LMX's existing lexical categories.
+   Each recognized role within a language has its own colour. */
 .doc-page pre.terminal-source .line-content { color: var(--terminal-green); }
-.lmx-token-name { color: lightyellow; }
-.lmx-token-head { color: #AFE0FF; }
-.lmx-token-call { color: lightgreen; }
-.lmx-token-door { color: cyan; }
-.lmx-token-number { color: #ffddee; }
-.lmx-token-string { color: lightgreen; }
-.lmx-token-comment { color: #ffcc99; }
-.lmx-token-operator { color: #ffee99; }
-.lmx-token-punctuation { color: cyan; }
-/* Prism languages share a saturated EGA-style palette. Names and punctuation
-   are green; function names are blue. Unwrapped names inherit the base colour. */
+.doc-page pre.lmx-highlight .line-content,
 .doc-page pre.c-highlight .line-content,
 .doc-page pre.prism-highlight .line-content,
+.lmx-token-name,
 .c-token-name,
-.c-token-operator,
-.c-token-punctuation,
-.prism-token-name,
-.prism-token-operator,
-.prism-token-punctuation { color: #55FF55; }
-.c-token-number, .prism-token-number { color: #FF55FF; }
-.c-token-function, .prism-token-function { color: #55AAFF; }
+.prism-token-name { color: #55FF55; }
+.lmx-token-number, .c-token-number, .prism-token-number { color: #FF55FF; }
+.lmx-token-call, .c-token-function, .prism-token-function { color: #55AAFF; }
 .c-token-keyword, .prism-token-keyword { color: #FFFF55; }
-.c-token-type, .prism-token-type { color: #55FFFF; }
-.c-token-comment, .prism-token-comment { color: #FFAA00; }
-.c-token-preprocessor, .prism-token-preprocessor { color: #00FF00; }
-.c-token-string, .prism-token-string { color: #FFFFFF; }
+.lmx-token-head, .c-token-type, .prism-token-type { color: #55FFFF; }
+.lmx-token-comment, .c-token-comment, .prism-token-comment { color: #FFAA00; }
+.lmx-token-door, .c-token-preprocessor, .prism-token-preprocessor { color: #AAAAFF; }
+.lmx-token-string, .c-token-string, .prism-token-string { color: #FFFFFF; }
+.lmx-token-operator, .c-token-operator, .prism-token-operator { color: #FF5555; }
+.lmx-token-punctuation, .c-token-punctuation, .prism-token-punctuation { color: #AAAAAA; }
+.c-token-constant, .prism-token-constant { color: #AA55FF; }
 .doc-page img { max-width: 100%; height: auto; }
 .doc-page ul, .doc-page ol { padding-inline-start: 2ch; }
 .doc-page li > :is(ul,ol) { margin-bottom: 0; }

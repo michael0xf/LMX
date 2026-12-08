@@ -46,6 +46,7 @@ C_READER_ASSETS = tuple(Path("html") / name for name in (
 SEARCH_ASSETS = tuple(Path("html") / name for name in (
     "site-search.mjs", "site-search-core.mjs", "site-search-worker.mjs"))
 SOURCE_LINK_ASSETS = (Path("html/source-links.mjs"), Path("html/source-files.json"))
+NAVIGATION_TRAIL_ASSETS = (Path("html/navigation-trail.mjs"),)
 SOURCE_FILES_MANIFEST = Path("html/source-files.json")
 SEARCH_INDEX = Path("html/search-index")
 METHOD_HELP_DIR = Path("docs/core_catalog/bindings/help")
@@ -217,7 +218,7 @@ def check_reader_modules():
     """Check the reader's canonical JS dependencies outside html/."""
     filters = jekyll_filters()
     errors = {}
-    for relative in (*READER_MODULES, *C_READER_ASSETS, *SEARCH_ASSETS, *SOURCE_LINK_ASSETS):
+    for relative in (*READER_MODULES, *C_READER_ASSETS, *SEARCH_ASSETS, *SOURCE_LINK_ASSETS, *NAVIGATION_TRAIL_ASSETS):
         if not (ROOT / relative).is_file():
             errors[relative] = "module does not exist"
         elif blocked := jekyll_blocked_at(relative, filters):
@@ -225,7 +226,7 @@ def check_reader_modules():
     if errors:
         details = "\n".join(f"  {name}: {reason}" for name, reason in sorted(errors.items()))
         raise ValueError("GitHub Pages cannot publish the reader modules:\n" + details)
-    return len(READER_MODULES) + len(C_READER_ASSETS) + len(SEARCH_ASSETS) + len(SOURCE_LINK_ASSETS)
+    return len(READER_MODULES) + len(C_READER_ASSETS) + len(SEARCH_ASSETS) + len(SOURCE_LINK_ASSETS) + len(NAVIGATION_TRAIL_ASSETS)
 
 
 def published_git_files(root=None, filters=None, candidates=None):
@@ -1118,6 +1119,62 @@ def linked_documents(seeds, base, filters=None):
     return sorted(published)
 
 
+def sitemap_document(base):
+    """Canonical bilingual sitemap, independently of expensive publication gates."""
+    manifest = json.loads((ROOT / "html/patterns-documents.json").read_text())
+    ET.register_namespace("", SITEMAP)
+    ET.register_namespace("xhtml", XHTML)
+    tree = ET.Element(f"{{{SITEMAP}}}urlset")
+
+    def add_pair(paths):
+        urls = {lang: urljoin(base, path) for lang, path in paths.items()}
+        for url in urls.values():
+            entry = ET.SubElement(tree, f"{{{SITEMAP}}}url")
+            ET.SubElement(entry, f"{{{SITEMAP}}}loc").text = url
+            for lang, alternate in urls.items():
+                ET.SubElement(entry, f"{{{XHTML}}}link", rel="alternate", hreflang=lang, href=alternate)
+
+    languages = ("en", "ru")
+    add_pair({"en": "./", "ru": "?lang=ru"})
+    for name in ("introduction", "patterns", "examples", "operators"):
+        add_pair({lang: f"html/{name}.html?lang={lang}" for lang in languages})
+
+    docs = []
+    for reader_id, book in (("semantics", "semantics"), ("grammar", "grammar"), ("guide", "semantics_guide")):
+        add_pair({lang: f"html/read.html?doc={reader_id}&lang={lang}" for lang in languages})
+        docs.extend(f"docs/spec/LMX_{book}.{lang}.md" for lang in languages)
+    operator_pages = sorted({source.relative_to(ROOT / "html").as_posix().rsplit(".", 2)[0]
+                             for source in (ROOT / "html/operators").rglob("*.md")
+                             if source.name.endswith((".en.md", ".ru.md"))})
+    for page in operator_pages:
+        paths = {}
+        for lang in languages:
+            name = f"{page}.{lang}.md"
+            docs.append("html/" + name)
+            paths[lang] = "html/read.html?" + urlencode({"doc": name, "lang": lang})
+        add_pair(paths)
+    for source in sorted(method_help_sources()):
+        paths = {}
+        for lang in languages:
+            name = method_help_document(source, lang).as_posix()
+            docs.append(name)
+            paths[lang] = "html/read.html?" + urlencode({"doc": name, "lang": lang})
+        add_pair(paths)
+    for pattern in manifest:
+        paths = {}
+        for lang in languages:
+            name = pattern.removesuffix(".md") + ".en.md" if lang == "en" else pattern
+            source = "docs/spec/patterns/" + name
+            docs.append(source)
+            paths[lang] = "html/read.html?" + urlencode({"doc": source, "lang": lang})
+        add_pair(paths)
+    for name in docs:
+        if not (ROOT / name).is_file():
+            raise FileNotFoundError(ROOT / name)
+    ET.indent(tree, space="  ")
+    return ET.tostring(tree, encoding="utf-8", xml_declaration=True) + b"\n", docs
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -1133,6 +1190,8 @@ def main():
     mode.add_argument("--check-source-files", action="store_true", help="check source provenance without changing files")
     mode.add_argument("--refresh-search-index", action="store_true", help="build or incrementally update the published full-text index")
     mode.add_argument("--check-search-index", action="store_true", help="verify search input/output hashes without reparsing documents")
+    mode.add_argument("--refresh-sitemap", action="store_true", help="regenerate only the canonical bilingual sitemap")
+    mode.add_argument("--check-sitemap", action="store_true", help="check canonical sitemap bytes without changing files")
     parser.add_argument("--search-report", type=Path)
     parser.add_argument("--source-files-report", type=Path)
     parser.add_argument("--implementation-report", type=Path,
@@ -1155,6 +1214,17 @@ def main():
     sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
                     if line.startswith("Sitemap: ")]
     base = urljoin(sitemap_url, "./")
+    if args.refresh_sitemap or args.check_sitemap:
+        content, docs = sitemap_document(base)
+        path = ROOT / "sitemap.xml"
+        changed = not path.is_file() or path.read_bytes() != content
+        if args.check_sitemap and changed:
+            raise ValueError("Sitemap is stale; run --refresh-sitemap")
+        if args.refresh_sitemap and changed:
+            path.write_bytes(content)
+        print(json.dumps({"result": "PASS", "documents": len(docs), "urls": len(ET.fromstring(content)),
+                          "bytes": len(content), "sha256": hashlib.sha256(content).hexdigest(), "changed": changed}))
+        return
     if args.check_method_help:
         count = check_method_help_pages()
         print(f"PASS: {count} full method references have complete anchors and are allowed by _config.yml")
@@ -1203,59 +1273,7 @@ def main():
     target = output or ROOT
     target.mkdir(parents=True, exist_ok=True)
     # Both GitHub Pages and a staged site use the same explicit publication rules.
-    manifest = json.loads((ROOT / "html/patterns-documents.json").read_text())
-    ET.register_namespace("", SITEMAP)
-    ET.register_namespace("xhtml", XHTML)
-    tree = ET.Element(f"{{{SITEMAP}}}urlset")
-
-    def add_pair(paths):
-        urls = {lang: urljoin(base, path) for lang, path in paths.items()}
-        for url in urls.values():
-            entry = ET.SubElement(tree, f"{{{SITEMAP}}}url")
-            ET.SubElement(entry, f"{{{SITEMAP}}}loc").text = url
-            for lang, alternate in urls.items():
-                ET.SubElement(entry, f"{{{XHTML}}}link", rel="alternate", hreflang=lang, href=alternate)
-
-    languages = ("en", "ru")
-    add_pair({"en": "./", "ru": "?lang=ru"})
-    for name in ("catalog", "patterns", "examples", "operators"):
-        add_pair({lang: f"html/{name}.html?lang={lang}" for lang in languages})
-
-    docs = []
-    for reader_id, book in (("semantics", "semantics"), ("grammar", "grammar"), ("guide", "semantics_guide")):
-        add_pair({lang: f"html/read.html?doc={reader_id}&lang={lang}" for lang in languages})
-        docs.extend(f"docs/spec/LMX_{book}.{lang}.md" for lang in languages)
-    operator_pages = sorted({source.relative_to(ROOT / "html").as_posix().rsplit(".", 2)[0]
-                             for source in (ROOT / "html/operators").rglob("*.md")
-                             if source.name.endswith((".en.md", ".ru.md"))})
-    for page in operator_pages:
-        paths = {}
-        for lang in languages:
-            name = f"{page}.{lang}.md"
-            docs.append("html/" + name)
-            paths[lang] = "html/read.html?" + urlencode({"doc": name, "lang": lang})
-        add_pair(paths)
-    for source in sorted(method_help_sources()):
-        paths = {}
-        for lang in languages:
-            name = method_help_document(source, lang).as_posix()
-            docs.append(name)
-            paths[lang] = "html/read.html?" + urlencode({"doc": name, "lang": lang})
-        add_pair(paths)
-    for pattern in manifest:
-        paths = {}
-        for lang in languages:
-            name = pattern.removesuffix(".md") + ".en.md" if lang == "en" else pattern
-            source = "docs/spec/patterns/" + name
-            docs.append(source)
-            # Site-root doc= avoids ../ which Bitbucket CloudFront blocks in query strings.
-            paths[lang] = "html/read.html?" + urlencode({"doc": source, "lang": lang})
-        add_pair(paths)
-
-    for name in docs:
-        source = ROOT / name
-        if not source.is_file():
-            raise FileNotFoundError(source)
+    sitemap_content, docs = sitemap_document(base)
     refresh_source_files()
     search_inputs = search_publication_inputs()
     run_site_search(report=args.search_report, inputs=search_inputs)
@@ -1303,10 +1321,7 @@ def main():
         for name in ("index.html", "404.html", "robots.txt"):
             shutil.copy2(ROOT / name, target / name)
         shutil.copytree(ROOT / "html", target / "html", dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))
-    ET.indent(tree, space="  ")
-    with (target / "sitemap.xml").open("wb") as stream:
-        ET.ElementTree(tree).write(stream, encoding="utf-8", xml_declaration=True)
-        stream.write(b"\n")
+    (target / "sitemap.xml").write_bytes(sitemap_content)
 
 
 if __name__ == "__main__":

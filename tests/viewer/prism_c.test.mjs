@@ -14,7 +14,7 @@ function checked(source, language = "c") {
   for (const span of spans) {
     assert.equal(span.start, offset);
     assert.ok(Number.isInteger(span.end) && span.end > offset && span.end <= source.length);
-    assert.match(span.kind, /^(name|type|keyword|function|number|string|comment|preprocessor|operator|punctuation)$/);
+    assert.match(span.kind, /^(name|type|keyword|function|number|string|comment|preprocessor|operator|punctuation|constant)$/);
     offset = span.end;
   }
   assert.equal(offset, source.length);
@@ -132,7 +132,8 @@ test("C++ class, enum, standard function, raw strings and literals retain their 
     + 'auto value = helper<Numbers>(0b1010\'0101); char16_t c = u\'x\';\r\n';
   const spans = checked(source, "cpp");
   for (const value of ["Stop", "Numbers", "function", "void", "bool", "char16_t"]) assert.equal(kindAt(source, spans, value), "type", value);
-  for (const value of ["class", "final", "enum", "true", "const", "auto"]) assert.equal(kindAt(source, spans, value), "keyword", value);
+  for (const value of ["class", "final", "enum", "const", "auto"]) assert.equal(kindAt(source, spans, value), "keyword", value);
+  assert.equal(kindAt(source, spans, "true"), "constant");
   assert.equal(kindAt(source, spans, "helper"), "function");
   assert.equal(kindAt(source, spans, "0b1010'0101"), "number");
   for (const value of ["u8R", "<b>return 42</b>", "last", "u'x'"]) assert.equal(kindAt(source, spans, value), "string", value);
@@ -163,4 +164,25 @@ test("all UTF-16 text and physical line endings survive incomplete C and empty i
     'char *s = "unterminated\r\nint x = 1;\r\n', '"😀\ud800\u00a0"\r\n', "#define X(a) a \\\r\n  + 1\r\n",
     "<img onerror=alert(1)>\0/* literal */"]) checked(source);
   assert.throws(() => highlightSource(null), TypeError);
+});
+
+test("C object macro names, recognized constants, operators and punctuation keep distinct roles", () => {
+  const source = '#define VALUE 42\n#define FN(x) ((x) + 1)\nint result = EOF;\n';
+  const spans = checked(source);
+  for (const name of ["VALUE", "EOF"]) assert.equal(kindAt(source, spans, name), "constant", name);
+  assert.equal(kindAt(source, spans, "FN"), "function");
+  assert.equal(kindAt(source, spans, "result"), "name");
+  assert.equal(kindAt(source, spans, "="), "operator");
+  assert.equal(kindAt(source, spans, ";"), "punctuation");
+  assert.equal(kindAt(source, spans, "#define"), "preprocessor");
+});
+
+test("FlashDB external typedef and macro uses remain unresolved without inventing name semantics", () => {
+  const path = new URL('../../third_party/lmx_c99_compact/vendor/flashdb/src/fdb_utils.c', import.meta.url);
+  const source = readFileSync(path, 'utf8');
+  const spans = checked(source);
+  for (const name of ["fdb_db_t", "FDB_BYTE_WRITTEN"]) assert.equal(kindAt(source, spans, name), "name", name);
+  const ordinary = "int invented_t = 1; int UNRESOLVED_NAME = 2; int true = 3;";
+  const ordinarySpans = checked(ordinary);
+  for (const name of ["invented_t", "UNRESOLVED_NAME", "true"]) assert.equal(kindAt(ordinary, ordinarySpans, name), "name", name);
 });

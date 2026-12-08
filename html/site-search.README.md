@@ -7,6 +7,56 @@ document opens. Results arrive progressively, one entry per matching file, with
 an occurrence count, a matching excerpt and a link to its location. The page
 shows 50 results at a time and can be cancelled.
 
+## Ancestor links (viewer v47)
+
+The fixed **Back** and **Project documents LMX** links are followed by the
+pages visited along the current route and the current page as the last document
+link, before **Git** and the version. The project link opens the single
+`introduction.html` landing document. For `A → B → C`, page C has links to A
+and B at their departure positions, then C at its original arrival position.
+Returning to B keeps only the prefix before B and makes B the current item;
+returning to A clears that prefix. Navigation captures the current page/line
+when the link is activated, including a click before the scrolling debounce.
+Ancestor links preserve each saved edition and source revision. An ordinary
+destination keeps its own explicit query and anchor.
+
+The route travels in the `trail` URL parameter as base64url-encoded UTF-8 JSON
+tuples `[cleanRelativeViewerRef, positionWithoutHash, plainTitle]`. Stored refs
+contain no nested trail, find query or fragment. Reloading or opening a new tab
+therefore preserves the route without shared storage or referrer inference.
+The separate `arrival` parameter contains `[plainTitle, positionWithoutHash]`
+in the same base64url UTF-8 encoding. The title comes from the clicked link;
+a direct visit uses the loaded document title and initial anchor. Scrolling
+does not change the current link's arrival position. On a deeper departure,
+that item becomes an ancestor with the same title and the latest departure
+position. Ancestor refs never contain `arrival`, so neither parameter nests.
+Source-file links use the same rule, and the current introduction is displayed
+even though its saved bookmark is hidden from the ancestor list.
+The **all** search, dynamic search results and source cards use the same rule.
+Restoring a search position waits for its results and yields to user interaction.
+The validated `shown` query value preserves batches revealed with **Show next
+50**, so returning from a later result also restores the rows needed at that
+position.
+
+Page identity ignores position and UI language. The reader's actual entry
+aliases and paired Markdown editions identify the same page; an unrelated
+unsuffixed document remains distinct. Explicit source revisions and different
+search queries identify different pages. Leaving introduction stores its edition
+and departure position as the first tuple of the same trail. This bookmark is
+hidden from the dynamic links; the fixed **Project documents LMX** link restores
+it and clears the route. A direct visit without a saved introduction position
+uses the start of that document. Historical catalog links followed inside the
+viewer and the `read.html?doc=catalog` alias resolve to introduction; there is no
+separate catalog page or server redirect for the removed file. Local file-picker documents are
+not stored as recoverable ancestors. Raw Source/Git links, other sites and bare
+fragments keep their normal behavior.
+
+Titles are plain text, limited to 240 Unicode characters. There is no silent
+depth limit or removal of old ancestors. Malformed context or a payload exceeding
+64 KiB is reported with a short navigation notice; the document and ordinary
+links remain usable. The helper accepts only known same-site viewer routes and
+validated source paths, revisions and positions.
+
 ## Search contents and locations
 
 The corpus is the complete text surface admitted by the site's existing Jekyll

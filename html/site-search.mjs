@@ -2,6 +2,11 @@ import {resultUrl} from './site-search-core.mjs?v=46';
 
 const mounted = new WeakMap();
 let nextId = 0;
+export function shownResultLimit(value) {
+  const text = String(value ?? '');
+  const number = /^[1-9]\d*$/.test(text) ? Number(text) : NaN;
+  return Number.isSafeInteger(number) && number >= 50 && number % 50 === 0 ? number : 50;
+}
 export function searchPageUrl(query, {htmlDir = new URL('./', import.meta.url), language = 'en'} = {}) {
   const url = new URL('read.html', htmlDir);
   url.searchParams.set('doc', 'search');
@@ -10,7 +15,7 @@ export function searchPageUrl(query, {htmlDir = new URL('./', import.meta.url), 
   return url;
 }
 
-export function mountSiteSearch({container, query, language = 'en', htmlDir = new URL('./', import.meta.url), workerFactory = url => new Worker(url, {type: 'module'})}) {
+export function mountSiteSearch({container, query, language = 'en', htmlDir = new URL('./', import.meta.url), initialLimit = 50, onLimitChange = () => {}, workerFactory = url => new Worker(url, {type: 'module'})}) {
   mounted.get(container)?.cancel();
   const ru = language === 'ru', t = (en, russian) => ru ? russian : en;
   query = String(query ?? '').trim();
@@ -31,7 +36,7 @@ export function mountSiteSearch({container, query, language = 'en', htmlDir = ne
   const more = element('button', 'site-search-more'); more.type = 'button'; more.hidden = true; more.dataset.siteSearchMore = '';
   root.append(heading, request, scope, status, cancel, results, more); container.replaceChildren(root);
   container.dataset.rawSource = 'false'; container.setAttribute('aria-busy', 'false');
-  let worker, done = false, shown = 0, limit = 50, finish;
+  let worker, done = false, shown = 0, limit = shownResultLimit(initialLimit), finish;
   const found = [], id = ++nextId;
   const finished = new Promise(resolve => { finish = resolve; });
   const complete = state => {
@@ -65,7 +70,7 @@ export function mountSiteSearch({container, query, language = 'en', htmlDir = ne
     more.hidden = shown === found.length;
     more.textContent = t('Show next 50', 'Показать следующие 50') + ' (' + shown + '/' + found.length + ')';
   }
-  more.addEventListener('click', () => { limit += 50; showMore(); });
+  more.addEventListener('click', () => { limit += 50; showMore(); onLimitChange(limit); });
   cancel.addEventListener('click', controller.cancel);
   window.addEventListener('pagehide', controller.cancel, {once: true});
   if (!query) {

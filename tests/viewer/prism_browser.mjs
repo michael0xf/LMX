@@ -21,6 +21,7 @@ const outputIndex = process.argv.indexOf("--output-dir");
 const output = outputIndex < 0 ? null : resolve(process.argv[outputIndex + 1]);
 const engineIndex = process.argv.indexOf("--browser");
 const engine = engineIndex < 0 ? "chromium" : process.argv[engineIndex + 1];
+const paletteOnly = process.argv.includes("--palette-only");
 assert.ok(["chromium", "firefox"].includes(engine), "Supported test browsers: chromium, firefox");
 if (output) await mkdir(output, { recursive: true });
 const source = [
@@ -37,9 +38,10 @@ const source = [
   "    wchar_t *wide = L\"wide string\";",
   "    return helper(SCALE(3));",
   "}",
+  "#define BYTE_WRITTEN 0x00",
   "",
 ].join("\r\n");
-const lmx = 'root:\n    int: x 42\n    run:\n        return: c.f(x) # note\n';
+const lmx = 'root:\n    int: x 42\n    text: "value"\n    run:\n        local(x + 1)\n        return: c.f(x) # note\n';
 const other = 'first = "literal <script>"\n\n    second = 42\nlast = "😀"\n';
 const cpp = '#include <functional>\nstruct Stop {};\nstruct Numbers {\n    int position = 0;\n    int next() {\n        if (position >= 3) throw Stop{};\n        return ++position;\n    }\n};\nint demo() { Numbers numbers; return numbers.next(); }\n';
 const markdown = "# Viewer regression\n\n```C99\n" + source.replaceAll("\r\n", "\n")
@@ -125,16 +127,18 @@ try {
   assert.equal(await page.locator("#line-12 .line-content").textContent(), "    return helper(SCALE(3));\r\n");
   assert.equal(await page.evaluate(() => Object.hasOwn(window, "Prism")), false);
   const colours = {
-    ".line-content": "rgb(85, 255, 85)", ".c-token-punctuation": "rgb(85, 255, 85)",
+    ".line-content": "rgb(85, 255, 85)", ".c-token-punctuation": "rgb(170, 170, 170)",
+    ".c-token-operator": "rgb(255, 85, 85)", ".c-token-constant": "rgb(170, 85, 255)",
     ".c-token-number": "rgb(255, 85, 255)", ".c-token-function": "rgb(85, 170, 255)",
     ".c-token-keyword": "rgb(255, 255, 85)", ".c-token-type": "rgb(85, 255, 255)",
-    ".c-token-comment": "rgb(255, 170, 0)", ".c-token-preprocessor": "rgb(0, 255, 0)",
+    ".c-token-comment": "rgb(255, 170, 0)", ".c-token-preprocessor": "rgb(170, 170, 255)",
     ".c-token-string": "rgb(255, 255, 255)",
   };
+  assert.equal(new Set(Object.values(colours)).size, Object.keys(colours).length, "All eleven recognized source roles have distinct colours");
   for (const [selector, expected] of Object.entries(colours)) {
     assert.equal(await page.locator("pre.c-highlight " + selector).first().evaluate(node => getComputedStyle(node).color), expected, selector);
   }
-  checks.push("C source, line anchor, exact CRLF/final newline, safe DOM and all eight palette colours");
+  checks.push("C source, line anchor, exact CRLF/final newline, safe DOM and all eleven distinct palette colours");
 
   await page.evaluate(() => {
     const range = document.createRange(); range.selectNodeContents(document.querySelector("pre"));
@@ -175,7 +179,26 @@ try {
   assert.equal(await blocks.nth(0).textContent(), source.replaceAll("\r\n", "\n"));
   assert.equal(await blocks.nth(1).textContent(), lmx);
   assert.equal(await blocks.nth(1).getAttribute("class"), "lmx-highlight");
-  assert.equal(await blocks.nth(1).locator(".lmx-token-head").first().evaluate(node => getComputedStyle(node).color), "rgb(175, 224, 255)");
+  const lmxColours = {
+    ".line-content": colours[".line-content"], ".lmx-token-call": colours[".c-token-function"],
+    ".lmx-token-head": colours[".c-token-type"], ".lmx-token-door": colours[".c-token-preprocessor"],
+    ".lmx-token-number": colours[".c-token-number"], ".lmx-token-string": colours[".c-token-string"],
+    ".lmx-token-comment": colours[".c-token-comment"], ".lmx-token-operator": colours[".c-token-operator"],
+    ".lmx-token-punctuation": colours[".c-token-punctuation"],
+  };
+  assert.equal(new Set(Object.values(lmxColours)).size, Object.keys(lmxColours).length, "All nine LMX roles have distinct colours");
+  for (const [selector, expected] of Object.entries(lmxColours)) {
+    assert.equal(await blocks.nth(1).locator(selector).first().evaluate(node => getComputedStyle(node).color), expected, selector);
+  }
+  const lmxScreenshot = paletteOnly && output ? join(output, "lmx-ega-v47.png") : null;
+  if (lmxScreenshot) {
+    await blocks.nth(1).locator('.line-row').first().evaluate(node => { location.hash = '#' + node.id; });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      for (let index = 0; index < 3; index++) await new Promise(resolve => requestAnimationFrame(resolve));
+    });
+    await page.screenshot({ path: lmxScreenshot });
+  }
   for (let i = 2; i < 4; i++) {
     assert.equal(await blocks.nth(i).textContent(), other);
     assert.equal(await blocks.nth(i).getAttribute("class"), "prism-highlight");
@@ -237,7 +260,7 @@ try {
     return results;
   });
   assert.deepEqual(ignoredSelections, [false, false, false, false]);
-  checks.push("C99, C++, Python and JavaScript fences share the EGA meanings; LMX retains its palette");
+  checks.push("C99, C++, Python and JavaScript share eleven EGA roles; LMX uses nine distinct associated EGA roles");
   checks.push("Prism and green text listings copy exact multiline text with blank and final lines");
   checks.push("LMX source copy stays exact; prose, multiple blocks, textarea and contenteditable retain native copy handling");
 
@@ -249,37 +272,39 @@ try {
   }
   checks.push("Local file picker detects .C/.H and preserves source text");
 
-  await loaded(page, 'third_party/prism-reader-test/chunks.c', '#line-1001');
-  await exactText(page, chunkedSource);
-  assert.equal(await page.locator('pre .source-chunk').count(), 2);
-  const target = await page.locator('#line-1001').boundingBox();
-  assert.ok(target.y >= 0 && target.y < 1080, 'A line after a deferred chunk must be visible');
-  await page.evaluate(() => {
-    document.activeElement.blur();
-    const range = document.createRange();
-    range.setStartBefore(document.getElementById('line-1000'));
-    range.setEndAfter(document.getElementById('line-1001'));
-    const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
-  });
-  await page.keyboard.press('Control+C');
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), chunkComment + chunkFunction);
-  await page.evaluate(() => {
-    const range = document.createRange(); range.selectNodeContents(document.querySelector('pre'));
-    const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
-  });
-  await page.keyboard.press('Control+C');
-  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), chunkedSource);
-  await page.locator('[data-find-input]').fill('return 42');
-  await page.locator('[data-find-input]').press('Enter');
-  await page.waitForFunction(() => getSelection()?.toString() === 'return 42');
-  await page.waitForFunction(() => {
-    const box = document.getElementById('line-1001').getBoundingClientRect();
-    return box.top >= 0 && box.top < innerHeight;
-  });
-  await page.emulateMedia({media:'print'});
-  assert.equal(await page.locator('.source-chunk').first().evaluate(node => getComputedStyle(node).contentVisibility), 'visible');
-  await page.emulateMedia({media:'screen'});
-  checks.push('Large C chunks retain exact full and cross-chunk copying, search, physical anchors and complete print layout');
+  if (!paletteOnly) {
+    await loaded(page, 'third_party/prism-reader-test/chunks.c', '#line-1001');
+    await exactText(page, chunkedSource);
+    assert.equal(await page.locator('pre .source-chunk').count(), 2);
+    const target = await page.locator('#line-1001').boundingBox();
+    assert.ok(target.y >= 0 && target.y < 1080, 'A line after a deferred chunk must be visible');
+    await page.evaluate(() => {
+      document.activeElement.blur();
+      const range = document.createRange();
+      range.setStartBefore(document.getElementById('line-1000'));
+      range.setEndAfter(document.getElementById('line-1001'));
+      const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
+    });
+    await page.keyboard.press('Control+C');
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), chunkComment + chunkFunction);
+    await page.evaluate(() => {
+      const range = document.createRange(); range.selectNodeContents(document.querySelector('pre'));
+      const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
+    });
+    await page.keyboard.press('Control+C');
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), chunkedSource);
+    await page.locator('[data-find-input]').fill('return 42');
+    await page.locator('[data-find-input]').press('Enter');
+    await page.waitForFunction(() => getSelection()?.toString() === 'return 42');
+    await page.waitForFunction(() => {
+      const box = document.getElementById('line-1001').getBoundingClientRect();
+      return box.top >= 0 && box.top < innerHeight;
+    });
+    await page.emulateMedia({media:'print'});
+    assert.equal(await page.locator('.source-chunk').first().evaluate(node => getComputedStyle(node).contentVisibility), 'visible');
+    await page.emulateMedia({media:'screen'});
+    checks.push('Large C chunks retain exact full and cross-chunk copying, search, physical anchors and complete print layout');
+  }
 
   for (const failure of ["load", "tokenize"]) {
     const failed = await browser.newContext();
@@ -294,56 +319,63 @@ try {
   }
   checks.push("A failed lazy module load or tokenizer preserves all visible source text");
 
-  const largePath = "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h";
-  const large = await readFile(join(project, largePath), "utf8");
-  const largePage = await context.newPage();
-  await largePage.addInitScript(() => {
-    window.readerPerformance = { ticks: 0, longestGapMs: 0, longTasks: [] };
-    let previous = performance.now();
-    setInterval(() => {
-      const now = performance.now();
-      readerPerformance.longestGapMs = Math.max(readerPerformance.longestGapMs, now - previous);
-      readerPerformance.ticks++; previous = now;
-    }, 16);
-    if (PerformanceObserver.supportedEntryTypes.includes("longtask")) {
-      new PerformanceObserver(list => {
-        for (const entry of list.getEntries()) readerPerformance.longTasks.push(entry.duration);
-      }).observe({ type: "longtask", buffered: true });
+  let perf = null;
+  if (!paletteOnly) {
+    const largePath = "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h";
+    const large = await readFile(join(project, largePath), "utf8");
+    const largePage = await context.newPage();
+    await largePage.addInitScript(() => {
+      window.readerPerformance = { ticks: 0, longestGapMs: 0, longTasks: [] };
+      let previous = performance.now();
+      setInterval(() => {
+        const now = performance.now();
+        readerPerformance.longestGapMs = Math.max(readerPerformance.longestGapMs, now - previous);
+        readerPerformance.ticks++; previous = now;
+      }, 16);
+      if (PerformanceObserver.supportedEntryTypes.includes("longtask")) {
+        new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) readerPerformance.longTasks.push(entry.duration);
+        }).observe({ type: "longtask", buffered: true });
+      }
+    });
+    const started = performance.now();
+    await loaded(largePage, largePath);
+    const elapsed = performance.now() - started;
+    await exactText(largePage, large);
+    const measurement = await largePage.evaluate(() => ({ ...readerPerformance,
+      lines: document.querySelectorAll("pre .line-row").length,
+      tokens: document.querySelectorAll("pre .c-token").length,
+      heapUsedBytes: performance.memory?.usedJSHeapSize ?? null,
+    }));
+    assert.ok(measurement.ticks > 1, "Large-source rendering must yield to the browser");
+    assert.ok(measurement.longestGapMs < 5000, "Large-source rendering blocked the browser for five seconds");
+    let dom = null;
+    if (engine === "chromium") {
+      const cdp = await context.newCDPSession(largePage);
+      dom = await cdp.send("Memory.getDOMCounters");
+      await cdp.detach();
     }
-  });
-  const started = performance.now();
-  await loaded(largePage, largePath);
-  const elapsed = performance.now() - started;
-  await exactText(largePage, large);
-  const measurement = await largePage.evaluate(() => ({ ...readerPerformance,
-    lines: document.querySelectorAll("pre .line-row").length,
-    tokens: document.querySelectorAll("pre .c-token").length,
-    heapUsedBytes: performance.memory?.usedJSHeapSize ?? null,
-  }));
-  assert.ok(measurement.ticks > 1, "Large-source rendering must yield to the browser");
-  assert.ok(measurement.longestGapMs < 5000, "Large-source rendering blocked the browser for five seconds");
-  let dom = null;
-  if (engine === "chromium") {
-    const cdp = await context.newCDPSession(largePage);
-    dom = await cdp.send("Memory.getDOMCounters");
-    await cdp.detach();
+    perf = { path: largePath, bytes: Buffer.byteLength(large), sha256: createHash("sha256").update(large).digest("hex"),
+      elapsedMs: Math.round(elapsed), ...measurement, dom };
+    await largePage.close();
+    checks.push("Actual 695 KB SQLite header: full source retained, responsive batches and measured memory");
   }
-  const perf = { path: largePath, bytes: Buffer.byteLength(large), sha256: createHash("sha256").update(large).digest("hex"),
-    elapsedMs: Math.round(elapsed), ...measurement, dom };
-  await largePage.close();
-  checks.push("Actual 695 KB SQLite header: full source retained, responsive batches and measured memory");
 
-  const screenshotSource = "third_party/lmx_c99_compact/examples/upstream/genann/example1.c";
-  await loaded(page, screenshotSource);
+  const screenshotSource = paletteOnly ? "third_party/lmx_c99_compact/vendor/flashdb/src/fdb_utils.c"
+    : "third_party/lmx_c99_compact/examples/upstream/genann/example1.c";
+  await loaded(page, screenshotSource, paletteOnly ? "#line-185" : "");
   await exactText(page, await readFile(join(project, screenshotSource), "utf8"));
-  await page.evaluate(() => { getSelection().removeAllRanges(); scrollTo(0, 0); });
-  const screenshot = output ? join(output, "prism-c-reader.png") : null;
+  await page.evaluate(paletteOnly => { getSelection().removeAllRanges(); if (!paletteOnly) scrollTo(0, 0); }, paletteOnly);
+  const screenshot = output ? join(output, paletteOnly ? "flashdb-v47.png" : "prism-c-reader.png") : null;
   if (screenshot) await page.screenshot({ path: screenshot });
-  checks.push("Actual upstream Genann C example renders all requested token categories");
+  checks.push(paletteOnly ? "Actual FlashDB source retains text with separated operator and punctuation colours"
+    : "Actual upstream Genann C example renders all requested token categories");
   assert.deepEqual(errors, []);
   assert.equal(requests.some(url => !url.startsWith(origin + "/")), false, "Reader must not fetch a CDN");
   const report = { result: "PASS", engine, browser: await browser.version(), checks, palette: colours,
-    performance: perf, screenshot, screenshotSource, sourceExecution: "NOT_RUN",
+    lmxPalette: lmxColours, paletteOnly, performance: perf, screenshot, screenshotSource,
+    lmxScreenshot, lmxScreenshotSource: lmxScreenshot ? "html/prism-test.md (nine-role display fixture)" : null,
+    sourceExecution: "NOT_RUN",
     clipboard: { rawDOMExact: true, sourceCopyIncludingCRLFAndFinalNewlineExact: true },
     network: "Local HTTP only; no CDN", pageErrors: errors };
   if (output) await writeFile(join(output, "browser-verification.json"), JSON.stringify(report, null, 2) + "\n");

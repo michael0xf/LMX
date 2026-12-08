@@ -1,6 +1,6 @@
 # Language operators
 
-[Document catalog](catalog.en.md)
+[Project documents LMX](introduction.html?lang=en)
 
 Lingvamyxa (LMX) operators and methods, grouped by purpose. Names retain their paths from the project documentation. Large groups have separate subject pages.
 
@@ -711,4 +711,4 @@ Examples with initialized inputs and templates whose values come from the caller
 - [Genann calls](../docs/core_catalog/bindings/genann_genann.help.lm2).
 - [A `sqrt` wrapper: argument validation and handling `NumericDomain`](../docs/core_catalog/core/wrapper_examples.lm2#L6).
 
-[Document catalogue](catalog.en.md)
+[Project documents LMX](introduction.html?lang=en)

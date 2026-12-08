@@ -4,15 +4,13 @@ let readerViewportBars;
 function fitReaderViewportBars() {
   if (readerViewportBars) return readerViewportBars.update();
   const header = document.querySelector(".toolbar-row");
-  const footer = document.querySelector(".site-footer-bottom");
-  if (!header || !footer) return;
+  if (!header) return;
   let pending = false;
   const update = () => {
     const style = document.documentElement.style;
     const values = {
       "--reader-scrollbar-width": Math.max(0, window.innerWidth - document.documentElement.clientWidth),
       "--reader-header-height": Math.ceil(header.getBoundingClientRect().height),
-      "--reader-footer-height": Math.ceil(footer.getBoundingClientRect().height),
     };
     for (const [name, value] of Object.entries(values)) {
       const text = value + "px";
@@ -26,7 +24,6 @@ function fitReaderViewportBars() {
   };
   const observer = typeof ResizeObserver === "function" ? new ResizeObserver(schedule) : null;
   observer?.observe(header);
-  observer?.observe(footer);
   window.addEventListener("resize", schedule);
   window.visualViewport?.addEventListener("resize", schedule);
   readerViewportBars = { update, observer };
@@ -81,7 +78,6 @@ function startNavigation(root) {
 
   const normalize = (value) => value.toLowerCase();
   const toolbarOffset = () => Math.ceil(document.querySelector(".toolbar-row").getBoundingClientRect().height) + 4;
-  const footerOffset = () => Math.ceil(document.querySelector(".site-footer-bottom")?.getBoundingClientRect().height || 0) + 4;
   const viewportHeight = () => Math.floor(window.visualViewport?.height || document.documentElement.clientHeight || window.innerHeight);
   const screenPageHeight = () => Math.max(1, viewportHeight());
   const screenPageNumber = () => Math.floor(window.scrollY / screenPageHeight()) + 1;
@@ -258,7 +254,7 @@ function startNavigation(root) {
   const centerTarget = (target, behavior = "auto") => {
     const rect = target.getBoundingClientRect();
     const toolbarHeight = toolbarOffset();
-    const usableHeight = Math.max(1, viewportHeight() - toolbarHeight - footerOffset());
+    const usableHeight = Math.max(1, viewportHeight() - toolbarHeight);
     const targetViewportCenter = toolbarHeight + usableHeight / 2;
     const targetCenter = rect.top + rect.height / 2;
     const top = Math.max(0, window.scrollY + targetCenter - targetViewportCenter);
@@ -446,6 +442,12 @@ function startNavigation(root) {
     replacePageHash(page, currentLineNumber(page));
   };
 
+  window.captureReaderPosition = () => {
+    window.clearTimeout(scrollHashTimer);
+    syncHashToCurrentPage();
+    return location.hash;
+  };
+
   const scrollToPageIndex = (
     index,
     behavior = "smooth",
@@ -472,7 +474,7 @@ function startNavigation(root) {
     return Math.max(0, documentHeight - viewportHeight());
   };
 
-  const pageStep = () => Math.max(1, viewportHeight() - toolbarOffset() - footerOffset());
+  const pageStep = () => Math.max(1, viewportHeight() - toolbarOffset());
   const screenStep = () => pageStep() * 2 / 3;
 
   const scrollByScreenStep = (direction) => {
@@ -541,6 +543,26 @@ function startNavigation(root) {
     });
   };
 
+  const restoreCurrentArrival = event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey
+        || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.(".navigation-current-link[href]");
+    if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+    const destination = new URL(link.href, location.href);
+    const current = new URL(location.href);
+    const query = destination.searchParams.get("find") || "";
+    if (!query.trim() || destination.origin !== current.origin || destination.pathname !== current.pathname
+        || destination.search !== current.search) return;
+    // A same-document anchor does not repeat startup find. Restore the original
+    // query from its arrival anchor instead of advancing to the next match.
+    event.preventDefault();
+    window.clearTimeout(scrollHashTimer);
+    if (destination.href !== current.href) history.pushState(history.state, "", destination.href);
+    input.value = query;
+    resetSearch();
+    openHashPage(true);
+  };
+  document.addEventListener("click", restoreCurrentArrival);
   window.addEventListener("hashchange", () => openHashPage());
   for (const link of document.querySelectorAll(".github-source-link")) {
     const currentSourceLine = () => updateGithubSourceLinks(currentLineNumber(pages[currentPageIndex()]));
@@ -554,4 +576,11 @@ function startNavigation(root) {
   const initialQuery = new URL(location.href).searchParams.get("find") || "";
   if (initialQuery) input.value = initialQuery;
   openHashPage(Boolean(initialQuery.trim()));
+  return { restorePosition(hash) {
+    window.clearTimeout(scrollHashTimer);
+    const url = new URL(location.href);
+    url.hash = hash;
+    history.replaceState(history.state, "", url.href);
+    scrollToHashTarget();
+  } };
 }

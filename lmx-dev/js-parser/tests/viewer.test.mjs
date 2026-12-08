@@ -21,6 +21,111 @@ function between(source, first, next) {
   return source.slice(start, end);
 }
 
+test('viewport measurement follows the sole upper panel without requiring a footer', () => {
+  let height = 68;
+  const header = { getBoundingClientRect: () => ({ height }) };
+  const styles = new Map();
+  const observed = [], listeners = new Map();
+  let changed;
+  const api = runInNewContext(
+    between(navigationSource, 'let readerViewportBars;', 'window.addEventListener("DOMContentLoaded"')
+      + '\n({ fitReaderViewportBars });',
+    {
+      document: {
+        querySelector(selector) {
+          assert.equal(selector, '.toolbar-row');
+          return header;
+        },
+        documentElement: { clientWidth: 1248, style: {
+          getPropertyValue: name => styles.get(name) || '',
+          setProperty: (name, value) => styles.set(name, value),
+        } },
+      },
+      window: { innerWidth: 1280, requestAnimationFrame: callback => callback(),
+        addEventListener: (name, callback) => listeners.set(name, callback),
+        visualViewport: { addEventListener() {} } },
+      ResizeObserver: class {
+        constructor(callback) { changed = callback; }
+        observe(node) { observed.push(node); }
+      },
+    },
+  );
+  api.fitReaderViewportBars();
+  assert.deepEqual(observed, [header]);
+  assert.equal(styles.get('--reader-header-height'), '68px');
+  assert.equal(styles.get('--reader-scrollbar-width'), '32px');
+  assert.equal(styles.has('--reader-footer-height'), false);
+  height = 104.5;
+  changed();
+  assert.equal(styles.get('--reader-header-height'), '105px');
+  height = 70;
+  listeners.get('resize')();
+  assert.equal(styles.get('--reader-header-height'), '70px');
+  api.fitReaderViewportBars();
+  assert.deepEqual(observed, [header], 'Repeated navigation reuses the same header observer');
+});
+
+test('raw Select All accepts a browser-trimmed final newline but not an unselected source suffix', () => {
+  for (const [suffix, inside, expected] of [
+    ['', true, true], ['\n', true, true], ['\r\n\n', true, true],
+    ['return value;\n', true, false], [' \n', true, false], ['\n', false, false],
+  ]) {
+    const end = {};
+    const pre = { textContent: 'first\r\nlast\r\n\n', childNodes: [{}], contains: node => inside && node === end };
+    const ancestor = { nodeType: Node.ELEMENT_NODE, closest: () => null };
+    const range = { commonAncestorContainer: ancestor, endContainer: end, endOffset: 4,
+      compareBoundaryPoints: () => -1 };
+    const section = { dataset: { rawSource: 'true' }, querySelector: () => pre };
+    let copied = null, prevented = false;
+    const copy = runInNewContext(
+      between(readerSource, '  function copySourceSelection(', '  async function numberRows(')
+        + '\ncopySourceSelection;',
+      { Node, section, Range: { START_TO_START: 0, END_TO_END: 2 },
+        document: { activeElement: null, createRange: () => ({ selectNodeContents() {},
+          setStart(node, offset) { assert.equal(node, end); assert.equal(offset, 4); },
+          setEnd(node, offset) { assert.equal(node, pre); assert.equal(offset, 1); },
+          toString: () => suffix }) },
+        window: { getSelection: () => ({ rangeCount: 1, isCollapsed: false, getRangeAt: () => range }) } },
+    );
+    copy({ clipboardData: { setData(type, text) { assert.equal(type, 'text/plain'); copied = text; } },
+      preventDefault() { prevented = true; } });
+    assert.equal(prevented, expected, JSON.stringify({ suffix, inside }));
+    assert.equal(copied, expected ? pre.textContent : null);
+  }
+});
+
+test('current-page self return repeats the arrival query without hijacking other link navigation', () => {
+  const arrival = 'https://example.test/LMX/html/read.html?doc=example.md&find=needle&arrival=kept#heading';
+  for (const override of [{}, {sameHash:true}, {ctrlKey:true}, {metaKey:true}, {shiftKey:true},
+    {altKey:true}, {button:1}, {defaultPrevented:true}, {target:'_blank'}, {download:true},
+    {currentLink:false}, {href:arrival.replace('example.md', 'another.md')},
+    {href:arrival.replace('example.test', 'outside.test')}, {href:arrival.replace('needle', '')}]) {
+    const location = {href:override.sameHash ? arrival : arrival.replace('#heading', '#page-5-line-18')};
+    const operations = [], input = {value:'a later query'};
+    const link = {href:override.href || arrival, target:override.target || '',
+      hasAttribute(name) {return name === 'download' && !!override.download;}};
+    const restore = runInNewContext(
+      between(navigationSource, '  const restoreCurrentArrival =', '\n  document.addEventListener("click", restoreCurrentArrival);')
+        + '\nrestoreCurrentArrival;',
+      {URL, location, input, scrollHashTimer:123,
+        window:{clearTimeout(timer) {assert.equal(timer,123);operations.push('clear');}},
+        history:{state:{preserved:true},pushState(state, unused, href) {
+          assert.equal(state.preserved,true);assert.equal(href,arrival);operations.push('push');location.href=href;
+        }},
+        resetSearch() {operations.push('reset');},
+        openHashPage(find) {assert.equal(find,true);operations.push('find');}},
+    );
+    let prevented = false;
+    restore({button:0, ...override,
+      target:{closest() {return override.currentLink === false ? null : link;}},
+      preventDefault() {prevented=true;}});
+    const accepted = Object.keys(override).length === 0 || !!override.sameHash;
+    assert.equal(prevented,accepted,JSON.stringify(override));
+    assert.deepEqual(operations,accepted ? (override.sameHash ? ['clear','reset','find'] : ['clear','push','reset','find']) : []);
+    assert.equal(input.value,accepted ? 'needle' : 'a later query');
+  }
+});
+
 class DomNode {
   constructor(type, name = '', value = '') {
     this.nodeType = type;
@@ -231,7 +336,7 @@ function readerFixture() {
   const main = document.createElement('main');
   main.append(section);
   const robots = document.createElement('meta');
-  const githubRows = [document.createElement('span'), document.createElement('span')];
+  const githubRows = [document.createElement('span')];
   document.querySelectorAll = selector => {
     if (selector === '.github-source-row') return githubRows;
     throw new Error(`Unexpected document selector: ${selector}`);
@@ -250,10 +355,11 @@ function readerFixture() {
       + between(readerSource, '  function codeLanguage(', '  async function load(')
       + '\n({ codeLanguage, sourceLine, numberRows, show, filePicker });',
     {
-      document, section, Node,
+      document, section, Node, known: false,
       htmlDir: new URL('https://example.test/LMX/html/'),
       lang: 'en', time: document.createElement('time'), t: en => en,
       updateSearchMetadata() {},
+      renderNavigationAncestors() {},
       startNavigation(root) {
         assert.equal(root, main); navigationCalls++;
         navigationGithubSources.push(section.dataset.githubSourceUrl);
@@ -748,19 +854,22 @@ test('reader URLs preserve project source paths and line anchors through the rea
 });
 
 test('back navigation uses history for ordinary clicks and retains a usable direct-entry link', () => {
-  const catalogUrl = new URL('https://example.test/LMX/html/catalog.html?lang=ru');
+  const htmlDir = new URL('https://example.test/LMX/html/');
+  const introductionUrl = new URL('introduction.html?lang=ru', htmlDir);
   let wentBack = 0;
   const history = { length: 2, back() { wentBack++; } };
   const api = runInNewContext(
-    between(readerSource, '  function backDestination(', '  for (const link of document.querySelectorAll(".back-link"))')
+    between(readerSource, '  function legacyCatalogDestination(', '  for (const link of document.querySelectorAll(".back-link"))')
       + '\n({ backDestination, followBack });',
-    { URL, catalogUrl, history },
+    { URL, htmlDir, introductionUrl, history },
   );
   const referrer = 'https://example.test/LMX/html/operators.html?lang=ru#math';
   assert.equal(api.backDestination(referrer).href, referrer);
   for (const invalid of ['', 'not a URL', 'javascript:alert(1)', 'data:text/html,test']) {
-    assert.equal(api.backDestination(invalid).href, catalogUrl.href);
+    assert.equal(api.backDestination(invalid).href, introductionUrl.href);
   }
+  assert.equal(api.backDestination('https://example.test/LMX/html/catalog.html?lang=en#language').href,
+    'https://example.test/LMX/html/introduction.html?lang=en#language');
   const click = overrides => ({ button: 0, preventDefault() { this.prevented = true; }, ...overrides });
   const normal = click();
   api.followBack(normal);
@@ -783,18 +892,21 @@ function methodHelpFixture(lang, requested) {
   const site = new URL('https://example.test/LMX/');
   const htmlDir = new URL('html/', site);
   const methodHelpDir = new URL('docs/core_catalog/bindings/help/', site);
+  const introductionUrl = new URL('introduction.html?lang=' + lang, htmlDir);
   let fetched;
   let shown;
   const api = runInNewContext(
     between(readerSource, '  const sourceExtensions =', '  let patternDocuments =')
+      + between(readerSource, '  function legacyCatalogDestination(', '  function backDestination(')
       + between(readerSource, '  function documentUrl(', '  function operatorPath(')
       + between(readerSource, '  function methodHelpPath(', '  const searchDescriptions =')
       + between(readerSource, '  function linkUrl(', '  let sourceLinks')
       + between(readerSource, '  async function load(', '  load().catch(')
       + '\n({ methodHelpPath, methodHelpSource, methodHelpReaderUrl, linkUrl, load });',
     {
-      URL, site, htmlDir, methodHelpDir, lang, requested, known: false, key: requested,
+      URL, site, htmlDir, introductionUrl, methodHelpDir, lang, requested, known: false, key: requested,
       page: 'reader', address: new URL('read.html', htmlDir), sourceLinks,
+      loadNavigationTrail: async () => {},
       loadSourceLinks: () => Promise.resolve(sourceLinks),
       entries: {}, document: {}, patternsDir: new URL('docs/spec/patterns/', site),
       patternPath: () => null, operatorPath: () => null,

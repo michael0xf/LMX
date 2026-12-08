@@ -1,25 +1,25 @@
 # Stage 2 acceptance: bullets against evidence
 
-Draft for Opus's review, revision 3, 8 Dec 2026. Basis: `main` at `988877521` (P1 checked at that head). The last WSL run is `8412acec3` (`verification-20261208-200739-28fbbf80261d`, 775 cases, 26 skipped, 20/20). The quotes are copied from `work_plan.md` by a script, not retyped.
+Draft for Opus's review, revision 4, 8 Dec 2026. Basis: `main` at `5317a0c2d`. The last WSL run is `988877521` (`verification-20261208-221223-0177ef478730`, 801 records, 21 of 21). The quotes are copied from `work_plan.md` by a script, not retyped.
 
 **Rule applied.** A bullet is *done* only when a run that checks it has passed on the current tree. *Partly done*: some code or checks exist, but a required part has no passing run on the current set. *Open*: no code or no run.
 
 **Hosts** (Opus, 8 Dec). Rows of `lmx-dev/kernel-draft/VERIFICATION.md` with the target `linux`, `lp64` are Opus's WSL runs; their folders are on WSL under `/opt/apps/LMX/build2/kernel-draft/verification-*`. The other rows are Windows runs. The rows `2d1b84fff` and `c2f0737e6` of 8 Dec state WSL in the row itself.
 
-**Result: no bullet is done.** Eleven are partly done; one is open (P5). The regenerated set (801 records, no skips, Sonnet's push) has no WSL row yet, so every partly-done bullet waits for a checked run of it. The 766-case report of 8 Dec is superseded by the 775-case run above. Opus reviews this document after that run.
+**Result: P5 is done** from the WSL run of `988877521` (`verification-20261208-221223-0177ef478730`; 21 of 21 checks, all 801 records). Eleven bullets are partly done; S2, S5 and P4 wait for the WSL run of `77046fa0e`, which Opus sends. Opus reviews this document after that run.
 
 | ID | Bullet (short) | Status | What remains (one line) |
 | --- | --- | --- | --- |
 | P1 | Parser knows no programming language; only `[`; meaning of squares, paths and indexes by semantics; types by the builder pass | partly done | Language-specific rules in `fields.lm2`, `parser.lm2`, `scan.lm2` (GENERALITY-AUDIT) not re-checked; comment pass D1 to D6 waits for Sonnet's push |
 | P2 | Bare name: every byte outside the parser's forbidden set | partly done | `@` records of `c80d51469` not yet run; record 563 expects refusal `6@1:1` |
 | P3 | Spaces that do not change the logic are allowed and give one graph | partly done | Run of the regenerated set, which includes the 39 records of `c80d51469` |
-| P4 | Every case where a missing space changes the parse is in the catalogue | partly done | No run checks completeness; NS-14 and chained squares wait for the author |
-| P5 | Parser works in its own L3 Thread; `sys\fromLmx` exchanges messages with it | open | No code; the Thread is a design note only |
+| P4 | Every case where a missing space changes the parse is in the catalogue | partly done | waiting for the WSL run of `77046fa0e`: the generator fails when a differing pair has no NS mark (NS-45 added); NS-14 and the chained squares are the author's decision (842e2652a) |
+| P5 | Parser works in its own L3 Thread; `sys\fromLmx` exchanges messages with it | done | none; the run of `988877521` is the evidence |
 | S1 | Each parser case's expectation is derived from the grammar | partly done | WSL run of the regenerated set (766 cases) |
-| S2 | Graph keeps every Frame and group; print in standard form; `{type value}` records; names to the table; builder checks grammar only | partly done | No run checks that the builder resolves no names |
+| S2 | Graph keeps every Frame and group; print in standard form; `{type value}` records; names to the table; builder checks grammar only | partly done | waiting for the WSL run of `77046fa0e`: `c6c815b6f` (undeclared names build as written) |
 | S3 | Bare name (same rule as P2) | partly done | As P2 |
 | S4 | Parser fully separate from the language; spaces allowed; catalogue; work goes on (as P3 and P4) | partly done | As P3 and P4 |
-| S5 | Name tables are not searched linearly; a large source is not quadratic | partly done | One timing at one size; no scaling check in the suite |
+| S5 | Name tables are not searched linearly; a large source is not quadratic | partly done | waiting for the WSL run of `77046fa0e`: `4201c81d4` keeps the probes per line bounded at 4000 and 16000 names |
 | S6 | `sys\toLmx` and `sys\fromLmx` agree: printed graph reads back equal | partly done | Printer round trip on the current tree (with the 39 records) not yet run |
 | S7 | `if/else/return` at one level stay neighbours; `end` is ordinary data; multi-level dedent needs no extra markers | partly done | WSL run of the regenerated set; the kernel parser needs no marker (Opus, 8 Dec) |
 
@@ -47,11 +47,11 @@ Draft for Opus's review, revision 3, 8 Dec 2026. Basis: `main` at `988877521` (P
 | A1 graph reads squares with `resolve = 1` | done | `ce68e6434`: squares are read as written; the author, 8 Dec: the square's meaning is read at compilation |
 | A2 square resolution in the reader, `call_count` | done | `ce68e6434` |
 | A3 Builder places: standalone, extent, suffix, head_suffix, step | done | `ce68e6434`: no Builder call and no `head_suffix` in fields.lm2 |
-| A3 prefix role of a square: `squared`, `based`, prefix chain | open | fields.lm2:229-230 and 501-524: a square is a prefix when a base follows it; open group 1 |
-| A4 `)[` read differently from `) [` | open | fields.lm2:225. The author's square rule (`html/LMX_grammar.en.md:928`) names `[`, or `arr[` glued after a word, and says nothing about `)[`. The audit's «a[i] and a [i] are the same (2026-12-08)» is in neither the 8 Dec blog nor the grammar; open group 2 |
+| A3 prefix role of a square: `squared`, `based`, prefix chain | kept | Opus, 8 Dec (group 1): a grammar form, the composite-head glue (grammar 4.1 to 4.2); `type_base_follows` renamed `base_follows` by Sonnet |
+| A4 glued squares: after a word, and after a closing bracket | open: decided, code pending | the author, 8 Dec: a square glued after a word is `word[` (7220d6611); a square glued after a closing bracket belongs to the item before it (842e2652a; `f(a)[i]` gives the Frame `f`, then `)[` with `i`). The claim «a[i] and a [i] are the same» is withdrawn. Code: Sonnet |
 | A5 Builder call `document_field_to_int` with an operation | done | `ce68e6434` removed the Builder call. The glue of `arr[` (fields.lm2:517) is kept by the author's square rule (`html/LMX_grammar.en.md:928`); the sign test (309) belongs to C1 |
-| A6 a closed part followed by `[`, a backtick, a word or a colon continues the expression | open | scan.lm2:1424-1433 (`ends_head`); the grammar text of 2.5 does not decide it; open group 2 |
-| A7 head start skips operators and path steps | open | scan.lm2:1571-1632 (`head_base`) and fields.lm2:598; open group 3 |
+| A6 a closed part followed by `[`, a backtick, a word or a colon continues the expression | kept | Opus, 8 Dec (group 2): grammar 4.1, «a composite head can also have a bounded base» (`@(N)(Model): q`) |
+| A7 head start skips operators and path steps | open: decided, code pending | Opus, 8 Dec (group 3): behaviour kept (grammar 3.2 to 3.3); the sign list `is_depth_operator_byte` goes; Sonnet |
 | A8 TYPE shape of arrays and pointers in the parser | done | `79c55da4b`: TYPE heads are read by the builder pass (the author's point 1 of the work plan) |
 | A9 extent and integer size of an array | done | `79c55da4b` |
 | A10 system TYPE of a head word | done | `79c55da4b` |
@@ -59,11 +59,11 @@ Draft for Opus's review, revision 3, 8 Dec 2026. Basis: `main` at `988877521` (P
 | A12 name test of a square head | done for the use; the name `[` kept | `79c55da4b` moved the test; the parser keeps the name `[` (parser.lm2:606), as the author's rule says: the parser needs only the name `[` (`html/LMX_grammar.en.md:928`) |
 | B1 `void` spelled in the parser | done | `79c55da4b` (named in its commit message) |
 | B2 counting `@` as pointers in a word | done for the count; the reading kept | `79c55da4b` removed `word_to_size_t`; `@` glued to its word is part of that word (square blog, 8 Dec, Opus's note of the author: `@type` and `@ type` differ) |
-| B3 `@` run keeps a prefix chain over atoms | open | fields.lm2:466-474 (`type_base_follows`); with A3; open group 1 |
+| B3 `@` run keeps a prefix chain over atoms | kept | Opus, 8 Dec (group 1), with A3: «[] повторяют поведение @ везде» |
 | C1 comma part holding a sign becomes a group | kept | the author, 8 Dec: «Да, правильно» (`LMX_blog/2026-12-08-comma-wraps-operator-part.md`); the comma is never stored |
 | C2 operator-sign test | done | `b0e501956`: one list of signs (`Text\value\is_sign`); `operator_sign` removed |
-| C3 depth operator bytes | open | fields.lm2:411 and scan.lm2:1591 (`is_depth_operator_byte`); no author text found; open group 3 |
-| C4 call and colon heads; no call after an operator byte | open | the colon and call forms are kept (grammar 2.1, `#frames`); the exception at fields.lm2:411 is open with C3 |
+| C3 depth operator bytes | open: decided, code pending | Opus, 8 Dec (group 3): the list goes; before `(` only a word makes a call head, from the one forbidden set; Sonnet |
+| C4 call and colon heads; no call after an operator byte | open: decided, code pending | Opus, 8 Dec (group 3): the colon and call forms kept (grammar 2.1); the exception goes with C3; Sonnet |
 | C5 `:=` and `::` tokens | kept | grammar 3.2 (`#operators`): composite symbols are read whole |
 | C6 `.:` is an atom | kept | grammar 3.2: `.:` is read whole (same section) |
 | C7 `.(E)` depth Frame and dot boundaries | kept | grammar 5.6 (`#operation-depth`): the parser never refuses `.(E)`; Opus, 8 Dec (D050) |
@@ -80,8 +80,8 @@ Draft for Opus's review, revision 3, 8 Dec 2026. Basis: `main` at `988877521` (P
 | D3 atom word rule | done | `8df0bec94`: a word is a byte outside the forbidden set (the author, 8 Dec) |
 | E1 a number is never a head | kept | the author, 8 Dec (comment at scan.lm2:338; grammar 1.3, `#numbers`) |
 | E2 spelling: decimal, octal, hex, floating | kept | grammar 1.3 (`#numbers`): ANSI C and C99 spelling |
-| E3 C TYPE of a number by suffix and magnitude | open | literal.lm2:37-80, called at read time from fields.lm2:402-408; grammar 1.3 gives only the spelling; open group 4 |
-| E4 `wchar_t` units and surrogate pairs | open | literal.lm2:5, 171-174, 277; grammar 1.4 gives the `L"..."` forms and no profile rule; open group 4 |
+| E3 C TYPE of a number by suffix and magnitude | open: decided, code pending | Opus, 8 Dec (group 4): the TYPE choice goes to the builder pass of sys\fromLmx; the parser needs no TYPE descriptor; Sonnet writes a design first |
+| E4 `wchar_t` units and surrogate pairs | open: decided, code pending | Opus, 8 Dec (group 4): the units go to the builder pass with E3; Sonnet's design first |
 | E5 quote marks and fences | kept | grammar 1.4 (`#c-strings`) |
 | E6 braces inside strings start marks | kept | grammar 2.8 (`#mix`) and 2.8.3 («Marks inside strings») |
 | E7 fault inside a string mark gives no tree and no diagnostic | kept | grammar 2.8.3, checked: «A malformed candidate inside a string is ignored as a mark without invalidating the string» |
@@ -96,15 +96,15 @@ Draft for Opus's review, revision 3, 8 Dec 2026. Basis: `main` at `988877521` (P
 | F9 Frame with a tail | kept | grammar 2.1 (`#frames`) |
 | F10 unmatched closing brackets and bounded forms | kept | grammar 2.5 (`#bounded`) |
 | F11 stream constants `step`, `phase`, `event`, `form` | kept | internal names of the stream, not source forms |
-| F12 compact pieces | partly done | the form is kept (grammar 2.5); the prefix shape is open with A3 and B3 |
+| F12 compact pieces | kept | Opus, 8 Dec (group 1): the form (grammar 2.5) and the prefix shape |
 | G callers of Builder, Admission and Types for TYPE | done | `79c55da4b` and `ce68e6434`. The parser still calls `Types` for record kinds and `Literal` for literal records (kept as data); E3 and E4 are open |
 | H1 header says the meaning is read later | done | `16b4b60e0`: the header cites `#array-rank-and-values` and says the meaning is read at compilation or interpretation |
 | H2 `%` comments in fields.lm2 | done | `16b4b60e0`: no `%` comment is left |
 | H3 «grammar 5.6» in a comment | done | `16b4b60e0`: anchor `#operation-depth` |
 | H4 «grammar 1.2-1.4» in scan.lm2 | done | `16b4b60e0`: anchors |
 | H5 «each square resolved» (parser.lm2:43) | done | `ce68e6434` |
-| H6 spec sections 14 and 22 | partly done | part 1 done: docs/spec/LMX_grammar.en.md:498 reads «semantic analysis at compilation or interpretation reads it as an index»; part 2 open: docs/spec/LMX_grammar.en.md:1242-1246 («In TYPE position, `[](3)` is a complete …»), wording for Opus |
-| H7 bare citations «grammar 2.5» | open | fields.lm2:509 and parser.lm2:522; to become `#bounded`; open group 5 |
+| H6 spec section 30 (Dynamic type-prefix counts) and the TYPE meaning | open: decided, docs task | Opus, 8 Dec (group 5): the meaning moves to the semantics book's TYPE section; the grammar keeps the retained form and a link. Part 1 (section 14, line 498) is done |
+| H7 bare citations «grammar 2.5» | done | ab62980fc: `fields.lm2:509` and `parser.lm2:522` name `#bounded`; Opus, 8 Dec (group 5). Sonnet's rewrite of the same lines goes on top |
 | I1 portable bare identifier (ASCII) | kept | the author, 8 Dec: the parser keeps the forbidden set; the portable form is checked by compilation (stage 3); `html/LMX_grammar.en.md:138` |
 | I2 `is_bare_identifier_start` | done | `8df0bec94` |
 | I3 `is_bare_identifier_rest` | done | `8df0bec94` |
@@ -114,23 +114,18 @@ Draft for Opus's review, revision 3, 8 Dec 2026. Basis: `main` at `988877521` (P
 | I7 depth operator bytes | open | the same as C3 |
 | I8 backtick starts an exact token | kept | grammar 1.2 (`#identifiers`) |
 | I9 structural bytes | kept | text.lm2; one list since `b0e501956` |
-| I10 translator: Unicode `isalnum` and `isalpha` | open (tool) | lmx-dev/bootstrap/syntax.py:225, 241, 250, 258; not the kernel; open group 5 |
-| I11 translator: C names | open (tool) | lmx-dev/bootstrap/model.py:489, 649, 662; not re-checked in this pass; open group 5 |
-| I12 catalogue path words | open (tool) | lmx-dev/bootstrap/catalogue.py:62; not re-checked in this pass; open group 5 |
+| I10 translator: Unicode `isalnum` and `isalpha` | kept | Opus, 8 Dec (group 5): no change; the bootstrap is a translator and goes away after B2/B3 |
+| I11 translator: C names | kept | Opus, 8 Dec (group 5): no change |
+| I12 catalogue path words | kept | Opus, 8 Dec (group 5): no change |
 | I13 lexer test checks the identifier classes | done | `8df0bec94` |
 | Open point 1 (grammar 14 and 22) | partly done | the same as H6 |
 | Open point 2 (bare-word set) | done | decided by the author, 8 Dec (`8df0bec94`); the portable form is stage 3 |
 | Open point 3 (dots in words, door names) | done | `b0e501956`; grammar 7.3: the door names are for compilation |
 | Open point 4 (grouping and conditionals) | partly done | conditionals done (`b0e501956`); the comma group kept (C1); C3 open; C6 to C8 kept |
 
-**Open groups for Opus's decision:**
-1. Prefix role (A3, B3, F12): fields.lm2:229-230, 466-474, 501-524. Is a base following a square or an `@` run a grammar form (kept), or a meaning (to compilation)?
-2. Attachment (A4, A6): fields.lm2:225; scan.lm2:1424-1433. The audit's 8 Dec citation for A4 is not in the 8 Dec sources. The question: the rule for `)[`, and for a closed part followed by a word.
-3. Operator bytes (A7, C3, C4, I7): fields.lm2:411; scan.lm2:18 and 1571-1632.
-4. Literal owner (E3, E4): literal.lm2:37-80 (C TYPE by suffix and magnitude); literal.lm2:5, 171-174, 277 (`wchar_t` units).
-5. Spec wording and tools (H6 part 2, H7, I10 to I12): docs/spec/LMX_grammar.en.md:1242-1246; fields.lm2:509; parser.lm2:522; lmx-dev/bootstrap/syntax.py, model.py, catalogue.py.
+**Decisions of Opus, 8 Dec** (recorded with the items in [GENERALITY-AUDIT section 7](design/stage-2-parser/GENERALITY-AUDIT.md)): group 1, prefix roles kept (A3, B3, F12); group 2, A6 kept and A4 rewritten to the author's rule (842e2652a, NS-14); group 3, operator bytes: behaviour kept, the sign list goes (A7, C3, C4, I7); group 4, literals: spelling kept in the parser, the TYPE choice to the builder pass (E3, E4); group 5, the H6 docs task, H7 done (ab62980fc), I10 to I12 kept. The code changes for groups 2 to 4 are Sonnet's.
 
-**Remains:** P1 stays partly done until the WSL run of the regenerated set (Sonnet's push) passes. The open groups above need Opus's decision; the done items need no change.
+**Remains:** P1 stays partly done: the decided code changes (groups 2 to 4, Sonnet's) are not made yet; the table states the code and its commits.
 
 ## P2 — point 2 (bare name)
 
@@ -166,19 +161,19 @@ Draft for Opus's review, revision 3, 8 Dec 2026. Basis: `main` at `988877521` (P
 **Evidence:**
 - `design/stage-2-parser/NO-SPACE-CASES.md`: NS-01 to NS-21 from earlier commits; NS-22 to NS-44 and five rows of the families table in `c80d51469`.
 
-**Remains:** No run checks that the catalogue is complete. NS-14 and chained squares wait for the author. NS-22 to NS-44 are derived by hand and not yet reviewed by the author.
+**Remains:** waiting for the WSL run of `77046fa0e`: the generator now fails when a differing pair has no NS mark, and NS-45 was added (Sonnet, P4). NS-14 and the chained squares are the author's decision (842e2652a), recorded in the catalogue. NS-22 to NS-44 are derived by hand and not yet reviewed by the author.
 
 ## P5 — point 5 (parser in its own L3 Thread)
 
 > Парсер работает в своём L3 Thread; `sys\fromLmx` обменивается с ним сообщениями.
 
-**Status:** open
+**Status:** done, from the WSL run of `988877521` (`verification-20261208-221223-0177ef478730`; VERIFICATION `5317a0c2d`: 21 of 21 checks, the parser in its own Thread, all 801 records). The Thread is started by R0, and `sys\fromLmx` asks it by message (`b5b4aad24`).
 
 **Evidence:**
 - Design only: `design/stage-2-parser/PARSER-THREAD.md` (`9ccfb72ec`); its status says no code is written before agreement.
 - `lmx-dev/kernel-draft/kernel/parser.lm2` has no reference to a Thread (grep, `988877521`). Sonnet's Thread commit is `b5b4aad24` (pushed, 19 files; not yet run). `14d16466e` is parser work on `@` and squares, not Thread work; its copy on `main` is `3ff291b0c`.
 
-**Remains:** Implementation, and a run of the parser in its own Thread with messages through `sys\fromLmx`.
+**Remains:** none for this bullet; the run is the evidence (Opus, 8 Dec).
 
 ## S1 — expectations derived from the grammar
 
@@ -206,7 +201,7 @@ Draft for Opus's review, revision 3, 8 Dec 2026. Basis: `main` at `988877521` (P
 - `9e82efdcd` (printer case): PASS 20/20, WSL, `verification-20261208-184919-569f5ca30d1d`. The printer test checks the TYPE records (`printer.lm2`, lines 3 to 4).
 - `d1eb577bb` (names in the table; strings stay data of the graph): PASS 18/18, WSL, `verification-20261208-162351-1434b6cff14c`.
 
-**Remains:** No run checks that the builder resolves no names. The printer check on the regenerated set is pending.
+**Remains:** waiting for the WSL run of `77046fa0e`: `c6c815b6f` (a check that `sys\fromLmx` resolves no names; undeclared names build as written; Sonnet, S2). The printer round trip on all 801 records is part of the `988877521` run (21 of 21).
 
 ## S3 — bare name
 
@@ -239,7 +234,7 @@ Draft for Opus's review, revision 3, 8 Dec 2026. Basis: `main` at `988877521` (P
 **Evidence:**
 - `d1eb577bb`: one bucket index over the rows of spellings, slot names and declarations; 80,000 lines of different names parse in 0.78 s, against more than 120 s for 40,000 before the change (row text). PASS 18/18, WSL, `verification-20261208-162351-1434b6cff14c`.
 
-**Remains:** One timing at one size. No check in the suite would fail on quadratic growth. A large source in one arena is not timed as its own check.
+**Remains:** waiting for the WSL run of `77046fa0e`: `4201c81d4` keeps the name-table probes per line bounded at 4000 and 16000 names, a check that a large source is not read quadratically (Sonnet, S5).
 
 ## S6 — `sys\toLmx` and `sys\fromLmx` agree
 

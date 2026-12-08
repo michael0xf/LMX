@@ -213,19 +213,18 @@ built parser matches that code is not checked here.
 
 ### NS-14 — an index after a call, glued against spaced
 
-- A: `f(a)[i]` — tree: by the square rule the Square is a sibling of the Frame `f`, after it. No record has this form, and no run was made.
+- A: `f(a)[i]` — decided by the author (8 Dec, commit 842e2652a): «"m[i][j] и f(a)[i]" -- тут пробел невозмможен, все правильно -- это следует из всех правил и поправки arr[i]» (`LMX_blog/2026-12-08-square-meaning-at-compile.md`). A square glued after a closing bracket belongs to the item before it: the tree is the Frame `f` with body `a`, then a Structure with head `)[` and body `i`.
   ```
   structure fields=2
     frame head="f" body=structure fields=1
       atom "a"
-    Square structure fields=1
+    frame head=")[" body=structure fields=1
       atom "i"
   ```
-- B: `f(a) [i]` — tree: the same as A. The spaced form writes the Square of its own (a free `[`).
-- Rule: the square rule of 8 December (commit ce68e6434); html/LMX_grammar.en.md#array-slices, "5.5 Index suffixes" (the index has the same meaning with or without a space).
-- Closed in the kernel: the parser-set check of commit e84f7aaf4 (Sonnet, 8 Dec) gave one graph for both spacings under the rule of 8 Dec; the rule of 7220d6611 leaves this case open. The earlier note about the square branch in `lmx-dev/kernel-draft/kernel/fields.lm2` is superseded.
-- Meaning: **language** (the index reading is semantic, author, 8 December).
-- Status: **today's parse kept; open question for the author (8 Dec, see the review below).**
+  The parser change for this rule is Sonnet's. Until it lands, the parser keeps the earlier tree, in which the square was a Square sibling of the Frame `f`.
+- B: `f(a) [i]` — tree: the Frame `f`, then a free Square with body `i`. The same blog entry gives Opus's summary of the spaced chain: `m[i] [j]` ends with a free `[`.
+- Rule: the square rule of 8 December (ce68e6434); 7220d6611 (a square glued to a word belongs to it); 842e2652a (a square glued after a closing bracket belongs to the item before it); html/LMX_grammar.en.md#array-slices, "5.5 Index suffixes".
+- Superseded: the earlier note that the parser-set check of e84f7aaf4 gave one graph for both spacings, and that 7220d6611 left the case open. By the author's decision the two spacings differ (Opus, 8 Dec).
 
 ### NS-15 — a level dot at column 0 against a dot after indentation
 
@@ -388,7 +387,7 @@ Under these words:
 - Status: **derived.**
 
 - NS-07 (an index after a name): the author's special place, kept (7220d6611): `a[i]` is the Structure `a[` with the body `i`, and `a [i]` is the atom `a` and a free `[`.
-- Open question for the author (8 Dec): NS-14 (`f(a)[i]` against `f(a) [i]`) and the chained squares (`m[i][j]`, glued after `]`) keep today's parse. By the rule of 7220d6611 the glue matters there too: how should the graph mark a square glued after `]` or `)`?
+- Answered by the author (8 Dec, commit 842e2652a), for NS-14 (`f(a)[i]` against `f(a) [i]`) and the chained squares (`m[i][j]`, glued after `]`): «"m[i][j] и f(a)[i]" -- тут пробел невозмможен, все правильно -- это следует из всех правил и поправки arr[i]». A square glued after a closing bracket belongs to the item before it: `m[i][j]` gives `m[` with `i`, then `][` with `j`; `f(a)[i]` gives the Frame `f`, then `)[` with `i`; `m[i] [j]` ends with a free `[`. Decided by the author; Opus, 8 Dec.
 
 ### Conditional cases: not special
 

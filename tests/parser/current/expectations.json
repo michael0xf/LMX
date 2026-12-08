@@ -262,48 +262,28 @@
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=3\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n      frame head=\"end\" body=structure fields=1\n        atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n",
     "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec; LMX_grammar parser boundary); end: head is an ordinary Frame; the tree is the former dump with the trailer node made an ordinary sibling. Former tree in history.",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n        Tail cutter trailer spelling=\"end\" fields=1\n          atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was:\nstructure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n        Tail cutter trailer spelling=\"end\" fields=1\n          atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n"
   },
   {
     "path": "tests/parser/current/parenthesis_end_closes_empty_block.lmx",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=3\n      frame head=\"Point\" body=structure fields=0\n      frame head=\"end\" body=structure fields=1\n        atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n",
     "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input. | 8 Dec, step-5 audit (Haiku): end: head is an ordinary Frame sibling of Point (memory 6 Dec, end: head is an ordinary Frame); the former dump dropped the line; the former tree is in history.",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"Point\" body=structure fields=0\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was:\nstructure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"Point\" body=structure fields=0\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n"
   },
   {
     "path": "tests/parser/current/parenthesis_end_closes_nested_block.lmx",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"Outer\" body=structure fields=3\n        frame head=\"Inner\" body=structure fields=1\n          frame head=\"int\" body=structure fields=2\n            atom \"x\"\n            atom \"1\"\n        frame head=\"end\" body=structure fields=1\n          atom \"Inner\"\n        frame head=\"int\" body=structure fields=2\n          atom \"z\"\n          atom \"3\"\n      frame head=\"end\" body=structure fields=1\n        atom \"Outer\"\n",
     "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec; LMX_grammar parser boundary); end: head is an ordinary Frame; the tree is the former dump with the trailer node made an ordinary sibling. Former tree in history.",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=1\n      frame head=\"Outer\" body=structure fields=2\n        frame head=\"Inner\" body=structure fields=1\n          frame head=\"int\" body=structure fields=2\n            atom \"x\"\n            atom \"1\"\n          Tail cutter trailer spelling=\"end\" fields=1\n            atom \"Inner\"\n        frame head=\"int\" body=structure fields=2\n          atom \"z\"\n          atom \"3\"\n        Tail cutter trailer spelling=\"end\" fields=1\n          atom \"Outer\"\n"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was:\nstructure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=1\n      frame head=\"Outer\" body=structure fields=2\n        frame head=\"Inner\" body=structure fields=1\n          frame head=\"int\" body=structure fields=2\n            atom \"x\"\n            atom \"1\"\n          Tail cutter trailer spelling=\"end\" fields=1\n            atom \"Inner\"\n        frame head=\"int\" body=structure fields=2\n          atom \"z\"\n          atom \"3\"\n        Tail cutter trailer spelling=\"end\" fields=1\n          atom \"Outer\"\n"
   },
   {
     "path": "tests/parser/current/parenthesis_end_closes_two_blocks.lmx",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=4\n      frame head=\"A\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"1\"\n      frame head=\"end\" body=structure fields=1\n        atom \"A\"\n      frame head=\"B\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"y\"\n          atom \"2\"\n      frame head=\"end\" body=structure fields=1\n        atom \"B\"\n",
     "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec; LMX_grammar parser boundary); end: head is an ordinary Frame; the tree is the former dump with the trailer node made an ordinary sibling. Former tree in history.",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"A\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"1\"\n        Tail cutter trailer spelling=\"end\" fields=1\n          atom \"A\"\n      frame head=\"B\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"y\"\n          atom \"2\"\n        Tail cutter trailer spelling=\"end\" fields=1\n          atom \"B\"\n"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was:\nstructure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"A\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"1\"\n        Tail cutter trailer spelling=\"end\" fields=1\n          atom \"A\"\n      frame head=\"B\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"y\"\n          atom \"2\"\n        Tail cutter trailer spelling=\"end\" fields=1\n          atom \"B\"\n"
   },
   {
     "path": "tests/parser/current/parenthesis_end_without_block_is_field.lmx",
@@ -346,86 +326,46 @@
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=3\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n      atom \"return\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n",
     "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec; LMX_grammar parser boundary); end: head is an ordinary Frame; the tree is the former dump with the trailer node made an ordinary sibling. Former tree in history.",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n        Tail cutter trailer spelling=\"return\" fields=0\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was:\nstructure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n        Tail cutter trailer spelling=\"return\" fields=0\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n"
   },
   {
     "path": "tests/parser/current/parenthesis_until_closes_loop.lmx",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=3\n      frame head=\"Loop\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n      frame head=\"until\" body=structure fields=3\n        atom \"n\"\n        atom \">\"\n        atom \"3\"\n      frame head=\"int\" body=structure fields=2\n        atom \"z\"\n        atom \"3\"\n",
     "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec; LMX_grammar parser boundary); end: head is an ordinary Frame; the tree is the former dump with the trailer node made an ordinary sibling. Former tree in history.",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"Loop\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n        Tail cutter trailer spelling=\"until\" fields=3\n          atom \"n\"\n          atom \">\"\n          atom \"3\"\n      frame head=\"int\" body=structure fields=2\n        atom \"z\"\n        atom \"3\"\n"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was:\nstructure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"Loop\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n        Tail cutter trailer spelling=\"until\" fields=3\n          atom \"n\"\n          atom \">\"\n          atom \"3\"\n      frame head=\"int\" body=structure fields=2\n        atom \"z\"\n        atom \"3\"\n"
   },
   {
     "path": "tests/parser/current/group_two_level_drop_refused.lmx",
     "exit": 0,
     "authority": "Author 2026-11-11 (journal #same-parser-inside-brackets): inside round brackets a level drop of more than one step without a tail cutter is a parse error -- REJECT 13 at the line that drops. | 8 Dec, step-5 audit (Haiku): the 11 Nov drop rule (REJECT 13 for a level drop without a tail cutter) is replaced by the 6 Dec rule: a dedent to any established level completes every intervening level (memory closure-rule-python-like-20261206). Former refusal in history. V case, as 182 and 184.",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "exit": 1,
-        "diagnostic": "13@5:5"
-      }
-    ],
+    "history": "Before 8 Dec (commit 2ec1f193a): exit 1; diagnostic 13@5:5 (P0 parse error 13: source level decrease must be one step unless a tail cutter is used). Former refusal, accepted by the 6 Dec rule.",
     "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"Outer\" body=structure fields=1\n        frame head=\"Inner\" body=structure fields=1\n          frame head=\"int\" body=structure fields=2\n            atom \"x\"\n            atom \"1\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n"
   },
   {
     "path": "tests/parser/current/group_bracket_two_level_drop_refused.lmx",
-    "exit": 0,
-    "authority": "Author 2026-11-11 (journal #same-parser-inside-brackets, #one-parser-everywhere-no-unwrap): the same parser inside square brackets -- a drop of more than one level without a tail cutter is REJECT 13. | 8 Dec, step-5 audit (Haiku): the 11 Nov drop rule (REJECT 13 for a level drop without a tail cutter) is replaced by the 6 Dec rule: a dedent to any established level completes every intervening level (memory closure-rule-python-like-20261206). Former refusal in history. V case, as 182 and 184.",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "exit": 1,
-        "diagnostic": "13@5:5"
-      }
-    ],
-    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    Square structure fields=2\n      frame head=\"Outer\" body=structure fields=1\n        frame head=\"Inner\" body=structure fields=1\n          frame head=\"int\" body=structure fields=2\n            atom \"x\"\n            atom \"1\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n"
+    "exit": 1,
+    "authority": "Author 2026-11-11 (journal #same-parser-inside-brackets, #one-parser-everywhere-no-unwrap): the same parser inside square brackets -- a drop of more than one level without a tail cutter is REJECT 13.",
+    "diagnostic": "13@5:5"
   },
   {
     "path": "tests/parser/current/group_bracket_end_closes_block.lmx",
     "exit": 0,
-    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    Square structure fields=3\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n      frame head=\"end\" body=structure fields=1\n        atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n",
-    "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec; LMX_grammar parser boundary); end: head is an ordinary Frame; the tree is the former dump with the trailer node made an ordinary sibling. Former tree in history.",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    Square structure fields=2\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n        Tail cutter trailer spelling=\"end\" fields=1\n          atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n"
-      }
-    ]
+    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    Square structure fields=2\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n        Tail cutter trailer spelling=\"end\" fields=1\n          atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n",
+    "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input."
   },
   {
     "path": "tests/parser/current/group_index_end_closes_block.lmx",
     "exit": 0,
-    "authority": "Author 2026-11-11 (journal #same-parser-inside-brackets, #one-parser-everywhere-no-unwrap): inside the index brackets of `x[` the lines are read by the same parser; the fields stand between the atoms `[` and `]` as before. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec; LMX_grammar parser boundary); end: head is an ordinary Frame; the tree is the former dump with the trailer node made an ordinary sibling. Former tree in history.",
-    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=6\n    atom \"x\"\n    atom \"[\"\n    frame head=\"Point\" body=structure fields=1\n      frame head=\"int\" body=structure fields=2\n        atom \"x\"\n        atom \"4\"\n    frame head=\"end\" body=structure fields=1\n      atom \"Point\"\n    frame head=\"int\" body=structure fields=2\n      atom \"y\"\n      atom \"2\"\n    atom \"]\"\n",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=5\n    atom \"x\"\n    atom \"[\"\n    frame head=\"Point\" body=structure fields=1\n      frame head=\"int\" body=structure fields=2\n        atom \"x\"\n        atom \"4\"\n      Tail cutter trailer spelling=\"end\" fields=1\n        atom \"Point\"\n    frame head=\"int\" body=structure fields=2\n      atom \"y\"\n      atom \"2\"\n    atom \"]\"\n"
-      }
-    ]
+    "authority": "Author 2026-11-11 (journal #same-parser-inside-brackets, #one-parser-everywhere-no-unwrap): inside the index brackets of `x[` the lines are read by the same parser; the fields stand between the atoms `[` and `]` as before.",
+    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=5\n    atom \"x\"\n    atom \"[\"\n    frame head=\"Point\" body=structure fields=1\n      frame head=\"int\" body=structure fields=2\n        atom \"x\"\n        atom \"4\"\n      Tail cutter trailer spelling=\"end\" fields=1\n        atom \"Point\"\n    frame head=\"int\" body=structure fields=2\n      atom \"y\"\n      atom \"2\"\n    atom \"]\"\n"
   },
   {
     "path": "tests/parser/current/group_call_end_closes_block.lmx",
     "exit": 0,
     "authority": "Author 2026-11-11 (journal #same-parser-inside-brackets): the arguments of a compact call written on several lines are read by the same parser -- `end: Point` closes the block. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec; LMX_grammar parser boundary); end: head is an ordinary Frame; the tree is the former dump with the trailer node made an ordinary sibling. Former tree in history.",
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=3\n    frame head=\"Point\" body=structure fields=1\n      frame head=\"int\" body=structure fields=2\n        atom \"x\"\n        atom \"4\"\n    frame head=\"end\" body=structure fields=1\n      atom \"Point\"\n    frame head=\"int\" body=structure fields=2\n      atom \"y\"\n      atom \"2\"\n",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    frame head=\"Point\" body=structure fields=1\n      frame head=\"int\" body=structure fields=2\n        atom \"x\"\n        atom \"4\"\n      Tail cutter trailer spelling=\"end\" fields=1\n        atom \"Point\"\n    frame head=\"int\" body=structure fields=2\n      atom \"y\"\n      atom \"2\"\n"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was:\nstructure fields=1\n  frame head=\"f\" body=structure fields=2\n    frame head=\"Point\" body=structure fields=1\n      frame head=\"int\" body=structure fields=2\n        atom \"x\"\n        atom \"4\"\n      Tail cutter trailer spelling=\"end\" fields=1\n        atom \"Point\"\n    frame head=\"int\" body=structure fields=2\n      atom \"y\"\n      atom \"2\"\n"
   },
   {
     "path": "tests/parser/current/group_inline_body_continuation.lmx",
@@ -480,24 +420,14 @@
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"f\" body=structure fields=3\n        frame head=\"Point\" body=structure fields=1\n          frame head=\"int\" body=structure fields=2\n            atom \"x\"\n            atom \"1\"\n        frame head=\"end\" body=structure fields=1\n          atom \"Point\"\n        atom \"y\"\n      atom \"z\"\n",
     "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec; LMX_grammar parser boundary); end: head is an ordinary Frame; the tree is the former dump with the trailer node made an ordinary sibling. Former tree in history.",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"f\" body=structure fields=2\n        frame head=\"Point\" body=structure fields=1\n          frame head=\"int\" body=structure fields=2\n            atom \"x\"\n            atom \"1\"\n          Tail cutter trailer spelling=\"end\" fields=1\n            atom \"Point\"\n        atom \"y\"\n      atom \"z\"\n"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was:\nstructure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"f\" body=structure fields=2\n        frame head=\"Point\" body=structure fields=1\n          frame head=\"int\" body=structure fields=2\n            atom \"x\"\n            atom \"1\"\n          Tail cutter trailer spelling=\"end\" fields=1\n            atom \"Point\"\n        atom \"y\"\n      atom \"z\"\n"
   },
   {
     "path": "tests/parser/current/group_in_mark.lmx",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  MIX structure fields=1\n    frame head=\"D\" body=structure fields=1\n      structure fields=3\n        frame head=\"Point\" body=structure fields=1\n          frame head=\"int\" body=structure fields=2\n            atom \"x\"\n            atom \"4\"\n        frame head=\"end\" body=structure fields=1\n          atom \"Point\"\n        frame head=\"int\" body=structure fields=2\n          atom \"y\"\n          atom \"2\"\n",
     "authority": "M8, author 2026-11-10 (p0-no-unwrap): keep every written sole Structure; a bare head: has an empty body. Existing block attachment, skipped fields and Mix retain their source structure. The tree was reviewed against the input. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec; LMX_grammar parser boundary); end: head is an ordinary Frame; the tree is the former dump with the trailer node made an ordinary sibling. Former tree in history.",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_exact": "structure fields=1\n  MIX structure fields=1\n    frame head=\"D\" body=structure fields=1\n      structure fields=2\n        frame head=\"Point\" body=structure fields=1\n          frame head=\"int\" body=structure fields=2\n            atom \"x\"\n            atom \"4\"\n          Tail cutter trailer spelling=\"end\" fields=1\n            atom \"Point\"\n        frame head=\"int\" body=structure fields=2\n          atom \"y\"\n          atom \"2\"\n"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was:\nstructure fields=1\n  MIX structure fields=1\n    frame head=\"D\" body=structure fields=1\n      structure fields=2\n        frame head=\"Point\" body=structure fields=1\n          frame head=\"int\" body=structure fields=2\n            atom \"x\"\n            atom \"4\"\n          Tail cutter trailer spelling=\"end\" fields=1\n            atom \"Point\"\n        frame head=\"int\" body=structure fields=2\n          atom \"y\"\n          atom \"2\"\n"
   },
   {
     "path": "tests/parser/current/group_disabled_item.lmx",
@@ -786,12 +716,7 @@
     "exit": 0,
     "authority": "Author 2026-11-11 (journal #mark-errors-and-string-marks, #mix-tree-at-character-of-atom): the content of a block string goes through the scanner; the character number is counted from the first character of the block's text. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec; LMX_grammar parser boundary); end: head is an ordinary Frame; the tree is the former dump with the trailer node made an ordinary sibling. Former tree in history.",
     "stdout_exact": "structure fields=2\n  frame head=\"doc\" body=structure fields=1\n    atom \"===\nalpha {m: 1} beta\n{) {z}\n===\"\n      MIX at 10 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 25 structure fields=1\n        atom \"z\"\n  frame head=\"end\" body=structure fields=1\n    atom \"doc\"\n",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_exact": "structure fields=1\n  frame head=\"doc\" body=structure fields=1\n    atom \"===\nalpha {m: 1} beta\n{) {z}\n===\"\n      MIX at 10 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 25 structure fields=1\n        atom \"z\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was:\nstructure fields=1\n  frame head=\"doc\" body=structure fields=1\n    atom \"===\nalpha {m: 1} beta\n{) {z}\n===\"\n      MIX at 10 structure fields=1\n        frame head=\"m\" body=structure fields=1\n          atom \"1\"\n      MIX at 25 structure fields=1\n        atom \"z\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n"
   },
   {
     "path": "tests/parser/current/string_mark_not_in_char_or_exact.lmx",
@@ -852,52 +777,28 @@
     "exit": 0,
     "authority": "The saved P0 string-mark correction; the imported input remains unchanged. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec); the dump file is the former one with the trailer node made an ordinary sibling; the former file is in history at the commit named there.",
     "stdout_file": "tests/parser/previous-l1/goldens/brace_mark_string_payload.stdout",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_file": "tests/parser/previous-l1/goldens/brace_mark_string_payload.stdout",
-        "note": "former dump of this path, in git at this commit"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was the file tests/parser/previous-l1/goldens/brace_mark_string_payload.stdout; git show 2ec1f193a:tests/parser/previous-l1/goldens/brace_mark_string_payload.stdout gives it."
   },
   {
     "path": "tests/parser/imported/02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmx",
     "exit": 0,
     "authority": "The saved P0 string-mark correction; the imported input remains unchanged. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec); the dump file is the former one with the trailer node made an ordinary sibling; the former file is in history at the commit named there.",
     "stdout_file": "tests/parser/previous-l1/goldens/l1_p0_mix_string_boundary.stdout",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_file": "tests/parser/previous-l1/goldens/l1_p0_mix_string_boundary.stdout",
-        "note": "former dump of this path, in git at this commit"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was the file tests/parser/previous-l1/goldens/l1_p0_mix_string_boundary.stdout; git show 2ec1f193a:tests/parser/previous-l1/goldens/l1_p0_mix_string_boundary.stdout gives it."
   },
   {
     "path": "tests/parser/imported/01-old-worked/tests/t0.lmx",
     "exit": 0,
     "authority": "The saved P0 string-mark correction; the imported input remains unchanged. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec); the dump file is the former one with the trailer node made an ordinary sibling; the former file is in history at the commit named there.",
     "stdout_file": "tests/parser/previous-l1/goldens/t0.stdout",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_file": "tests/parser/previous-l1/goldens/t0.stdout",
-        "note": "former dump of this path, in git at this commit"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was the file tests/parser/previous-l1/goldens/t0.stdout; git show 2ec1f193a:tests/parser/previous-l1/goldens/t0.stdout gives it."
   },
   {
     "path": "tests/parser/imported/01-old-worked/tests/test4.lmx",
     "exit": 0,
     "authority": "The saved P0 string-mark correction; the imported input remains unchanged. | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec); the dump file is the former one with the trailer node made an ordinary sibling; the former file is in history at the commit named there.",
     "stdout_file": "tests/parser/previous-l1/goldens/test4.stdout",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_file": "tests/parser/previous-l1/goldens/test4.stdout",
-        "note": "former dump of this path, in git at this commit"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was the file tests/parser/previous-l1/goldens/test4.stdout; git show 2ec1f193a:tests/parser/previous-l1/goldens/test4.stdout gives it."
   },
   {
     "authority": "AGENTS.md line 9 and work_plan.md anchor parser-semantic-closure-20261206 (line 208), the author's order of 6 December: «Indentation completes any number of levels in DATA and CODE; explicit closing markers are optional everywhere.» html/LMX_grammar.en.md line 434 (section 2.6): a decrease to an established level is sufficient in DATA and CODE, and the parser retains written return forms as fields. The tree is that of this source with one fence line `. ---` inserted before line 26 (the level-1 line `. print`): the former P0 accepts the fenced source entirely, and the fence adds no field (html/LMX_grammar.en.md line 450), the same method as record 182 with record 183. So the two-level drop at line 26 is the only refusal of the former P0.",
@@ -1191,12 +1092,7 @@
     "exit": 0,
     "authority": "ledger R134 and R135 (variant D), grammar section 17: a terminal return at the opening level of the DECLARATION of a named Structure (a simple new name, sub, fm), right after its body, is appended to that body and closes it; after a CALL -- a control word, a path, a word of the language's receivers -- it belongs to the enclosing body; the same as parenthesis_bare_return_closes_block with a value: the Structure the return stands in is an anonymous group, not a named Frame (N and R agree). | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec; LMX_grammar parser boundary); end: head is an ordinary Frame; the tree is the former dump with the trailer node made an ordinary sibling. Former tree in history.",
     "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=3\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"size_t\" body=structure fields=2\n          atom \"x\"\n          atom \"4U\"\n      frame head=\"return\" body=structure fields=1\n        atom \"9\"\n      frame head=\"size_t\" body=structure fields=2\n        atom \"y\"\n        atom \"2U\"\n",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"size_t\" body=structure fields=2\n          atom \"x\"\n          atom \"4U\"\n        Tail cutter trailer spelling=\"return\" fields=1\n          atom \"9\"\n      frame head=\"size_t\" body=structure fields=2\n        atom \"y\"\n        atom \"2U\"\n"
-      }
-    ]
+    "history": "Before 8 Dec (commit 2ec1f193a) the expected dump was:\nstructure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"size_t\" body=structure fields=2\n          atom \"x\"\n          atom \"4U\"\n        Tail cutter trailer spelling=\"return\" fields=1\n          atom \"9\"\n      frame head=\"size_t\" body=structure fields=2\n        atom \"y\"\n        atom \"2U\"\n"
   },
   {
     "path": "tests/parser/current/value_return_after_end_inside_named.lmx",
@@ -1849,16 +1745,10 @@
   },
   {
     "path": "tests/parser/current/slice_dotted_document.lmx",
-    "authority": "Grammar §§15, 30: structural source levels and bounded conditional and slice separators | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec; LMX_grammar parser boundary); end: head is an ordinary Frame; the tree is the former dump with the trailer node made an ordinary sibling. Former tree in history.",
+    "authority": "Grammar §§15, 30: structural source levels and bounded conditional and slice separators",
     "exit": 0,
     "flags": true,
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"D\" body=structure fields=6 ## {COLON INLINE}\n    atom \"x\" ##\n    atom \"[\" ##\n    frame head=\"Point\" body=structure fields=1 ## [DOCUMENT] {COLON}\n      frame head=\"int\" body=structure fields=2 ## {COLON INLINE}\n        atom \"x\" ##\n        atom \"4\" ##\n    frame head=\"end\" body=structure fields=1 ## [DOCUMENT] {COLON}\n      atom \"Point\" ##\n    frame head=\"int\" body=structure fields=2 ## [DOCUMENT] {COLON INLINE}\n      atom \"y\" ##\n      atom \"2\" ##\n    atom \"]\" ##\n",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_exact": "structure fields=1 ##\n  frame head=\"D\" body=structure fields=5 ## {COLON INLINE}\n    atom \"x\" ##\n    atom \"[\" ##\n    frame head=\"Point\" body=structure fields=1 ## [DOCUMENT] {COLON}\n      frame head=\"int\" body=structure fields=2 ## {COLON INLINE}\n        atom \"x\" ##\n        atom \"4\" ##\n      Tail cutter trailer spelling=\"end\" fields=1 ## {CUTTER COLON}\n        atom \"Point\" ##\n    frame head=\"int\" body=structure fields=2 ## [DOCUMENT] {COLON INLINE}\n      atom \"y\" ##\n      atom \"2\" ##\n    atom \"]\" ##\n"
-      }
-    ]
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"D\" body=structure fields=5 ## {COLON INLINE}\n    atom \"x\" ##\n    atom \"[\" ##\n    frame head=\"Point\" body=structure fields=1 ## [DOCUMENT] {COLON}\n      frame head=\"int\" body=structure fields=2 ## {COLON INLINE}\n        atom \"x\" ##\n        atom \"4\" ##\n      Tail cutter trailer spelling=\"end\" fields=1 ## {CUTTER COLON}\n        atom \"Point\" ##\n    frame head=\"int\" body=structure fields=2 ## [DOCUMENT] {COLON INLINE}\n      atom \"y\" ##\n      atom \"2\" ##\n    atom \"]\" ##\n"
   },
   {
     "path": "tests/parser/current/conditional_multiline_group.lmx",
@@ -2843,43 +2733,22 @@
     "path": "tests/parser/current/parts_constructs.lmx",
     "parts": "lines",
     "exit": 0,
-    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec); the dump file is the former one with the trailer node made an ordinary sibling; the former file is in history at the commit named there.",
-    "stdout_file": "tests/parser/current/parts_constructs.parts-lines.out",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_file": "tests/parser/current/parts_constructs.parts-lines.out",
-        "note": "former dump of this path, in git at this commit"
-      }
-    ]
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_constructs.parts-lines.out"
   },
   {
     "path": "tests/parser/current/parts_constructs.lmx",
     "parts": "bytes",
     "exit": 0,
-    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec); the dump file is the former one with the trailer node made an ordinary sibling; the former file is in history at the commit named there.",
-    "stdout_file": "tests/parser/current/parts_constructs.parts-bytes.out",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_file": "tests/parser/current/parts_constructs.parts-bytes.out",
-        "note": "former dump of this path, in git at this commit"
-      }
-    ]
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_constructs.parts-bytes.out"
   },
   {
     "path": "tests/parser/current/parts_constructs.lmx",
     "parts": "offsets:1,27,28,54,75,76,103,143,158,195,206",
     "exit": 0,
-    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran | 8 Dec, step-5 audit (Haiku): trailers are gone; end, until and return are ordinary nodes at their written level (memory 6-7 Dec); the dump file is the former one with the trailer node made an ordinary sibling; the former file is in history at the commit named there.",
-    "stdout_file": "tests/parser/current/parts_constructs.parts-offsets.out",
-    "history": [
-      {
-        "commit": "2ec1f193a",
-        "stdout_file": "tests/parser/current/parts_constructs.parts-offsets.out",
-        "note": "former dump of this path, in git at this commit"
-      }
-    ]
+    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
+    "stdout_file": "tests/parser/current/parts_constructs.parts-offsets.out"
   },
   {
     "path": "tests/parser/current/parts_tokens.lmx",

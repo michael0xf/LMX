@@ -36,7 +36,6 @@ layout:
         @@: declarations
         @@: native
         @@: reserves
-        @@: comments
         @@: absents
         @@: execution_roots
         @@: canonical
@@ -233,7 +232,6 @@ layout:
         @@: declarations
         @@: native
         @@: reserves
-        @@: comments
         @@: absents
         @@: owner
         @@: thread

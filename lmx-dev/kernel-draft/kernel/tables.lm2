@@ -45,11 +45,6 @@ Tables:
                 return: 0
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: Tables\head_key\find(roots\native key)
-        comment:
-            if: arena = 0 || arena\root = 0
-                return: 0
-            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            return: head\lookup(roots\comments)
         head:
             @@: head
             return: @lmx
@@ -71,11 +66,6 @@ Tables:
                 return: 1
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: head\install(roots\native)
-        comment:
-            if: arena = 0 || arena\root = 0
-                return: 1
-            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            return: head\install(roots\comments)
         head:
             @@: head
             return: int

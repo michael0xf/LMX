@@ -30,7 +30,7 @@
 | --- | --- |
 | `layout`, `arena`, `records` | Именованные физические views из LMX-фактов, стабильные чанки, один writer/restorer, TypeRef перед value, Header и настоящие slots; страничный индекс чанков, по которому пользователь арены спрашивает принадлежность. |
 | `types` | Конечное начальное связывание 13 первичных описаний; family как адрес первичного описания; pointer/Array/uninit interning общего canonical context без блокировок: затвора в ядре нет. Тип — адрес общего описания; его создаёт только транслятор/интерпретатор (в черновике это `Types\arena_family_bytes_alignment_target_shape_requirements\intern` и тесты, которые играют транслятор). Четыре типа, известные ядру заранее, создаёт начальное связывание вместе с первичными: `@Thread`, `@Message`, `uninit:@` и Array указателей с одной неуказанной осью (`Types\arena_to_ref_lmx\thread_pointer`, `message_pointer`, `absent_pointer`, `pointer_array`). |
-| `names`, `graph`, `tables`, `arrays` | Канонические имена, slot → name и Structure → declaration-slot, native/comment associations, плотные scalar/pointer Arrays, оси, reserve/resize и assignment. |
+| `names`, `graph`, `tables`, `arrays` | Канонические имена, slot → name и Structure → declaration-slot, native associations, плотные scalar/pointer Arrays, оси, reserve/resize и assignment. |
 | `message`, `thread`, `child`, `schedule`, `turn` | Четыре поля Message, полный префикс Thread, единственный children Array, prepared publication, ход, расписание, stop/deadline и общий parent handshake. |
 | `post`, `thread_mail`, `service`, `deliver` | Inbox/outbox/staged, target/donor pair, monitor/snapshot/cursor, selective receive, стабильный реестр и доставка через произвольный Thread. |
 | `manager`, `manager_running`, `running_lane`, `running_work`, `settle`, `orphan` | Stepped и настоящие OS lanes, завершение прямых детей, orphan retention и освобождение. |
@@ -214,7 +214,7 @@ LMX-программы или C-компилятор. Общий catalogue ис�
 | `base` / `DraftChecks\run` | Writer, прямой TypeRef и каноническое имя. |
 | `physical` / `PhysicalCheck\run` | Смешанный поток, alignment, uninit, стабильные адреса и raw backing. |
 | `names` / `NamesCheck\run` | Канонизация, slot names, declaration-slot и parent. |
-| `graph_tables` / `GraphTablesCheck\run` | Перекрывающиеся slots и внешние native/comment associations. |
+| `graph_tables` / `GraphTablesCheck\run` | Перекрывающиеся slots и внешние native associations. |
 | `arrays` / `ArrayCheck\run` | Оси TYPE, fixed/dynamic, zero extent, reserve/resize и assignment. |
 | `places` / `PlacesCheck\run` | Общий DATA, lexical uninit, повторный вход и CODE locals. |
 | `mail` / `MailCheck\run` | Сохранение donor/target при отказе, cursor, staged publication, stable service и промежуточный почтовый Thread. |

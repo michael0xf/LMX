@@ -101,9 +101,6 @@ Types:
                 roots\reserves := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                 if: roots\reserves = 0
                     return: 0
-                roots\comments := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-                if: roots\comments = 0
-                    return: 0
                 roots\absents := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                 if: roots\absents = 0
                     return: 0
@@ -281,9 +278,6 @@ Types:
                 return: 1
             into\reserves := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys\alignof(@) @empty))
             if: into\reserves = 0
-                return: 1
-            into\comments := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys\alignof(@) @empty))
-            if: into\comments = 0
                 return: 1
             into\absents := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys\alignof(@) @empty))
             if: into\absents = 0

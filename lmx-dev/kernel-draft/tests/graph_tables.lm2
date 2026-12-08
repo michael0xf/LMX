@@ -51,15 +51,13 @@ GraphTablesCheck:
         used := last\used
         if: Tables\arena_key_value\native(arena first descriptor_b) != 0 || arena\last != last || last\used != used
             return: 13
-        if: Tables\arena_key\native(arena first) != descriptor_b || Tables\arena_key\comment(arena first) != 0
+        if: Tables\arena_key\native(arena first) != descriptor_b
             return: 14
-        if: Tables\arena_key_value\comment(arena first descriptor_a) != 0 || Tables\arena_key\comment(arena first) != descriptor_a || Tables\arena_key\native(arena first) != descriptor_b
-            return: 15
         if: Tables\arena_key_value\native(arena first 0) = 0
             return: 16
         if: Graph\arena_owner_index_value\put(arena, data, 0U, (cast: (@byte) second)) != 0 || Tables\arena_key\native(arena first) != descriptor_b
             return: 17
-        if: Tables\arena_key\native(canonical first) != 0 || Tables\arena_key\comment(canonical first) != 0
+        if: Tables\arena_key\native(canonical first) != 0
             return: 18
         Arena\arena\release(arena)
         Arena\arena\release(canonical)

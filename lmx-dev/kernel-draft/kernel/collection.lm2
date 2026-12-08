@@ -249,13 +249,12 @@ Collection:
                     if: Collection\arena_thread\state\drain(state) != 0
                         return: 1
                     size_t: before chunks\count
-                    if: state_head_to_int\associations(state roots\slot_names) != 0 || state_head_to_int\declarations(state roots\declarations) != 0 || state_head_to_int\associations(state roots\native) != 0 || state_head_to_int\associations(state roots\comments) != 0 || state_head_to_int\reserves(state roots\reserves) != 0
+                    if: state_head_to_int\associations(state roots\slot_names) != 0 || state_head_to_int\declarations(state roots\declarations) != 0 || state_head_to_int\associations(state roots\native) != 0 || state_head_to_int\reserves(state roots\reserves) != 0
                         return: 1
                     growing := (cast: (int) (chunks\count != before || \context\cursor < queue\count))
                 state_head\associations(state roots\slot_names)
                 state_head\associations(state roots\declarations)
                 state_head\associations(state roots\native)
-                state_head\associations(state roots\comments)
                 state_head\reserves(state roots\reserves)
                 @KernelChunk: chunk arena\first
                 @KernelChunk: previous 0

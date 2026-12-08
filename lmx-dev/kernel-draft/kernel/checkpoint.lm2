@@ -24,7 +24,6 @@ Checkpoint:
             saved\declarations := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\declarations)
             saved\native := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\native)
             saved\reserves := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\reserves)
-            saved\comments := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\comments)
             saved\absents := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\absents)
             saved\owner := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\owner)
             saved\thread := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\thread)
@@ -71,7 +70,6 @@ Checkpoint:
             \roots\declarations := \saved\declarations
             \roots\native := \saved\native
             \roots\reserves := \saved\reserves
-            \roots\comments := \saved\comments
             \roots\absents := \saved\absents
             \roots\owner := \saved\owner
             \roots\thread := \saved\thread

@@ -66,7 +66,6 @@ Ownership:
             destination_source\append_chains(into\slot_names from\slot_names)
             destination_source\append_chains(into\declarations from\declarations)
             destination_source\append_chains(into\native from\native)
-            destination_source\append_chains(into\comments from\comments)
             destination_source\append_reserves(into\reserves from\reserves)
             destination_source\append_absents(into\absents from\absents)
             Arena\arena\release_attached(source)

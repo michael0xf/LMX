@@ -55,7 +55,7 @@ The builder reads a square Structure that names no matrix operation as an index 
 
 1. An atom `:` is one separator. An atom `::` is two separators.
 2. A colon that closes a pending `?` is part of the conditional (§4) and is not a separator.
-3. A Frame headed by a name is a field followed by a separator. `values[lo:hi]` is the Frame `lo` with the body `hi` (grammar §5.5.1): the builder reads the head as the field before the separator and the body as the field after it. A body that is itself a Frame continues the reading, so `values[lo:hi:step]` gives start `lo`, stop `hi` and step `step`. The grammar gives only the two-field example; the chained reading is the builder's rule.
+3. Inside a square region the builder reads every Frame `x: body` as the sequence `x`, `:`, body, recursively. A colon right after a name heads a Frame (grammar §5.5.1), so `values[lo:hi:step]` is the Frame `lo` with the Frame `hi` with `step`, `values[1:hi:2]` is the atoms `1` and `:` followed by the Frame `hi` with `2`, and `values[1:2:3]` is atoms only. All three give the same parts: start, stop and step from the flat sequence.
 4. Calls and groups are fields as written. `values[lo():hi():step()]` has start `lo()`, stop `hi()` and step `step()`. The colon after `)` has no head on its left, so it is an atom (grammar §5.5.1).
 5. Omitted fields are absent, not zero. `values[::2]` has an omitted start and stop, and step `2`. `values[0::2]` has start `0`, an omitted stop and step `2`. An empty group, as in `a[()]`, is a written field, not an omission.
 6. One or two separators divide start, stop and step. A third separator is a slice syntax error.

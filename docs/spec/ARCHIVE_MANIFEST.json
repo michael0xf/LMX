@@ -72,13 +72,13 @@
     },
     {
       "path": "BRACKET_SUBPARSER.en.md",
-      "bytes": 19361,
-      "sha256": "d4a867d17f6524099f1776ca1c9f509d271c1c3a20c046376c206c23214a7632"
+      "bytes": 19353,
+      "sha256": "e6686000df2165f237c9873ff70940c63b71a97774ff4906259d4c45d0a38772"
     },
     {
       "path": "BRACKET_SUBPARSER.ru.md",
-      "bytes": 31422,
-      "sha256": "aeb3d225590d85afa470ddcdbc3eea53e7a4268c1b4dd839018629a0c16b790f"
+      "bytes": 31437,
+      "sha256": "8e4edb0334c35b69d78bc5656b2518e55ae3c647ca507dedd554d49bcd6a46dd"
     },
     {
       "path": "CORE.md",

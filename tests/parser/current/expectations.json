@@ -2748,25 +2748,25 @@
     "path": "tests/parser/current/parts_constructs.lmx",
     "parts": "lines",
     "exit": 0,
-    "authority": "DERIVED by hand, not run (8 Dec). R2: the spaced percent is the atom % followed by its Frame; it is the remainder sign only (commit 2c3a040b9; LMX_blog/2026-12-08-percent-disables-structure.md:25-26 and :37). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block text and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md; grammar section 1). The block text under doc is printed as stored (doc fields=1, as in records 116, 145, 548-550); the newlines inside the block atom are LF, the source bytes. Open for the author: whether the block becomes a root sibling of doc (grammar 301, 378-386).",
+    "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; LMX_blog/2026-12-08-percent-disables-structure.md:25-26). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). The block === ... === starts at the level of doc: (source column 0, lines 8 to 12), so it is a sibling of doc and not its body (Opus, 8 Dec; grammar 301 and 378-386). doc has no body (fields=0, as record 38). The root has 10 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept.",
     "stdout_file": "tests/parser/current/parts_constructs.parts-lines.out",
-    "history": "former: the percent item printed as the withdrawn disabled placeholder with its child line dropped, and end given a trailer (before 8 Dec); MIX lines under strings kept"
+    "history": "former: the block was the body of doc (fields=1) and the root had 9 fields; the block is at the level of doc (source column 0), so it is a sibling (8 Dec)"
   },
   {
     "path": "tests/parser/current/parts_constructs.lmx",
     "parts": "bytes",
     "exit": 0,
-    "authority": "DERIVED by hand, not run (8 Dec). R2: the spaced percent is the atom % followed by its Frame (commit 2c3a040b9; LMX_blog/2026-12-08-percent-disables-structure.md:25-26). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block text and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602). R4: end is an ordinary node at its written level (AGENTS.md; grammar section 1). The block text is printed as stored; its internal newlines are LF. Open for the author: doc fields=1 or a root sibling (grammar 301, 378-386).",
+    "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; LMX_blog/2026-12-08-percent-disables-structure.md:25-26). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). The block === ... === starts at the level of doc: (source column 0, lines 8 to 12), so it is a sibling of doc and not its body (Opus, 8 Dec; grammar 301 and 378-386). doc has no body (fields=0, as record 38). The root has 10 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept.",
     "stdout_file": "tests/parser/current/parts_constructs.parts-bytes.out",
-    "history": "former: the percent item printed as the withdrawn disabled placeholder with its child line dropped, and end given a trailer (before 8 Dec); MIX lines under strings kept"
+    "history": "former: the block was the body of doc (fields=1) and the root had 9 fields; the block is at the level of doc (source column 0), so it is a sibling (8 Dec)"
   },
   {
     "path": "tests/parser/current/parts_constructs.lmx",
     "parts": "offsets:1,27,28,54,75,76,103,143,158,195,206",
     "exit": 0,
-    "authority": "DERIVED by hand, not run (8 Dec). R2: the spaced percent is the atom % followed by its Frame (commit 2c3a040b9; LMX_blog/2026-12-08-percent-disables-structure.md:25-26). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block text and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602). R4: end is an ordinary node at its written level (AGENTS.md; grammar section 1). The block text is printed as stored; its internal newlines are LF. Open for the author: doc fields=1 or a root sibling (grammar 301, 378-386).",
+    "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; LMX_blog/2026-12-08-percent-disables-structure.md:25-26). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). The block === ... === starts at the level of doc: (source column 0, lines 8 to 12), so it is a sibling of doc and not its body (Opus, 8 Dec; grammar 301 and 378-386). doc has no body (fields=0, as record 38). The root has 10 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept.",
     "stdout_file": "tests/parser/current/parts_constructs.parts-offsets.out",
-    "history": "former: the percent item printed as the withdrawn disabled placeholder with its child line dropped, and end given a trailer (before 8 Dec); MIX lines under strings kept"
+    "history": "former: the block was the body of doc (fields=1) and the root had 9 fields; the block is at the level of doc (source column 0), so it is a sibling (8 Dec)"
   },
   {
     "path": "tests/parser/current/parts_tokens.lmx",

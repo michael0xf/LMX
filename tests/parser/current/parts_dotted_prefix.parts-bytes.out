@@ -2,10 +2,11 @@ structure fields=3
   frame head="int" body=structure fields=2
     atom "f"
     atom "0"
-  structure fields=5
+  structure fields=6
     atom "a"
-    frame head="+" body=structure fields=1
+    frame head="." body=structure fields=1
       atom "3"
+    atom "+"
     atom "2"
     atom "."
     frame head="f" body=structure fields=1

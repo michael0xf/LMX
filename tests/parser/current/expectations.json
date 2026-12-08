@@ -1026,10 +1026,11 @@
     "stdout_exact": "structure fields=3\n  atom \"Name\"\n  atom \"::\"\n  atom \"A\"\n"
   },
   {
+    "authority": "DERIVED by hand, not run (the translator is not yet fixed). Rule A (Opus, 8 Dec; html/LMX_grammar.en.md:877; docs/spec/LMX_grammar.en.md:1063): a colon with no head on its left is an atom at every level. The composite operator token :: is read whole (html/LMX_grammar.en.md:647; docs/spec/LMX_grammar.en.md:94; ledger R143). Name is a bare identifier, so it has no head; the last colon follows another colon with no head, so it is an atom. The former refusal 6@1:6 was former P0 behaviour.",
+    "exit": 0,
+    "history": "former: exit 1, diagnostic 6@1:6 (former P0 refusal; superseded by rule A, 8 Dec)",
     "path": "tests/parser/current/double_colon_three_refused.lmx",
-    "exit": 1,
-    "authority": "Ledger R143, the book #prepared-operands: `::` is one atom token of an expression, never a Frame; `Name :: A B` has two right occurrences, `Name :: (A B)` one unnamed Structure (the count of fields).",
-    "diagnostic": "6@1:6"
+    "stdout_exact": "structure fields=4\n  atom \"Name\"\n  atom \"::\"\n  atom \":\"\n  atom \"A\"\n"
   },
   {
     "path": "tests/parser/current/double_colon_assign_kept.lmx",
@@ -2447,8 +2448,9 @@
     "path": "tests/parser/current/depth_kept_explicit_multiline_group.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input",
-    "stdout_file": "tests/parser/current/depth_kept_explicit_multiline_group.tree"
+    "authority": "DERIVED by hand, not run. The explicit .(E) modifier is a Frame headed by the dot whose body is E (grammar 5.6, html/LMX_grammar.en.md:904; LMX_blog/2026-12-08-depth-modifier-named-argument.md:50-51), attached to nothing. The square is a standalone field inside the group (a line break separates j from [0]), so it prints as a Square structure, not as an attached index.",
+    "stdout_file": "tests/parser/current/depth_kept_explicit_multiline_group.tree",
+    "history": "former: the depth modifier was a Frame headed by plus (before the .(E) decision of 8 Dec)"
   },
   {
     "path": "tests/parser/current/depth_kept_head_c_surface_call.lmx",
@@ -2654,10 +2656,11 @@
     "stdout_exact": "structure fields=4 ##\n  atom \"x\" ##\n  atom \"[\" ##\n  structure fields=3 ##\n    structure fields=3 ##\n      atom \"a\" ##\n      atom \":=\" ##\n      atom \"b\" ##\n    SliceSeparator atom \":\" ## [SLICE_SEPARATOR]\n    atom \"c\" ##\n  atom \"]\" ##\n"
   },
   {
+    "authority": "DERIVED by hand, not run. Rule A (html/LMX_grammar.en.md:877; docs/spec/LMX_grammar.en.md:1063): a colon with no head on its left is an atom. The group (a b c) followed by a space is not a head: a head is a sign or a name with the colon glued to it (html/LMX_grammar.en.md:924; EBNF at line 1248). So the colon is an atom, = is an atom operator token, and f() is a compact Frame with an empty body. The former refusal 6@1:9 was former P0 behaviour.",
+    "exit": 0,
+    "history": "former: exit 1, diagnostic 6@1:9 (former P0 refusal; superseded by rule A, 8 Dec)",
     "path": "tests/parser/current/assign_colon_space_equal_refused.lmx",
-    "exit": 1,
-    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 section 4): a single colon followed by `=` is no token of the grammar (p0_scan.lm2:32-34: `:=` is one token); the reading of the base stays: code 6",
-    "diagnostic": "6@1:9"
+    "stdout_exact": "structure fields=4\n  structure fields=3\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n  atom \":\"\n  atom \"=\"\n  frame head=\"f\" body=structure fields=0\n"
   },
   {
     "path": "tests/parser/current/depth_line_exact_with_spaces.lmx",
@@ -2679,8 +2682,9 @@
     "path": "tests/parser/current/depth_line_multiline_kept.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 D1-D2; Sol, Request ID SOL-CODER-V3-RESUME-20261129): the body of `.(E)op` on one line is read in a context of the loop of fields that stops before its closing parenthesis and leaves it to the owner; the tree stays that of the accepted P0 before the slice (coder-assign01), reviewed against the input",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=3 ## {COLON INLINE}\n    atom \"a\" ##\n    frame head=\"+\" body=structure fields=3 ## {INLINE DEPTH}\n      atom \"1\" ## [DOCUMENT]\n      atom \"+\" ## [DOCUMENT]\n      atom \"1\" ## [DOCUMENT]\n    atom \"b\" ##\n"
+    "authority": "DERIVED by hand, not run. Record 418 is tests/parser/current/depth_line_multiline_kept.lmx (0-based index 418). The explicit .(E) modifier is a Frame headed by the dot whose body is E (grammar 5.6, html/LMX_grammar.en.md:904; LMX_blog/2026-12-08-depth-modifier-named-argument.md:50-51), attached to nothing. The continuation line 1)+ b keeps its items as direct fields of x. The flags follow the accepted form of depth_kept_explicit_after_number.",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=4 ## {COLON INLINE}\n    atom \"a\" ##\n    frame head=\".\" body=structure fields=3 ## {INLINE DEPTH}\n      atom \"1\" ## [DOCUMENT]\n      atom \"+\" ## [DOCUMENT]\n      atom \"1\" ## [DOCUMENT]\n    atom \"+\" ##\n    atom \"b\" ##\n",
+    "history": "former: the depth modifier was a Frame headed by plus (before the .(E) decision of 8 Dec)"
   },
   {
     "path": "tests/parser/current/depth_line_next_line_kept.lmx",
@@ -2782,8 +2786,9 @@
     "path": "tests/parser/current/parts_dotted_prefix.lmx",
     "parts": "bytes",
     "exit": 0,
-    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
-    "stdout_file": "tests/parser/current/parts_dotted_prefix.parts-bytes.out"
+    "authority": "DERIVED by hand, not run. The explicit .(E) modifier is a Frame headed by the dot whose body is E (grammar 5.6, html/LMX_grammar.en.md:904); the parser never refuses it (Opus, 8 Dec). The source has no blank line inside the group, no comment and no % or # prefix, so exit 0 holds. The PARTS counts follow the same tree shape and are unverified until a run.",
+    "stdout_file": "tests/parser/current/parts_dotted_prefix.parts-bytes.out",
+    "history": "former: the depth modifier was a Frame headed by plus; PARTS counts as stored (before 8 Dec)"
   },
   {
     "path": "tests/parser/current/parts_crlf.lmx",
@@ -2841,9 +2846,9 @@
     "path": "tests/parser/current/parts_split_dotted_prefix.lmx",
     "parts": "lines",
     "exit": 0,
-    "authority": "Slice P0/MIX A2 (coder, 2026-11-28; DESIGN-P0MIX-A2.md; Sol SOL-CODER-P0MIX-A2-REVIEW-20261128 and SOL-CODER-P0MIX-A2-REV2-ACK-20261128): a layout line is applied only when its end is known; a source that arrives in parts is read by the steps of the whole buffer, and a step answers `need more` where a byte it needs has not arrived. The tree is the print of coder-p0a102 (the base) for the whole source; the PARTS line is the model of the reading (a2_controls.py), written before the candidate ran",
-    "diagnostic": "5@2:1",
-    "stdout_exact": "PARTS parts 5 need-more 2 readings 1 equal 1 moves 3\n"
+    "authority": "DERIVED by hand, not run. The former diagnostic 5@2:1 was the former P0 refusal of the lines split; the parser never refuses .(E) (grammar 5.6; Opus, 8 Dec), and the source has no other error, so exit 0 holds. The stored PARTS line is kept; its counts are unverified until a run. The diagnostic key is removed.",
+    "stdout_exact": "PARTS parts 5 need-more 2 readings 1 equal 1 moves 3\n",
+    "history": "former: diagnostic 5@2:1 (former P0 refusal of the lines split; superseded: the parser never refuses .(E), 8 Dec)"
   },
   {
     "path": "tests/parser/current/parts_newline_in_string.lmx",

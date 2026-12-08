@@ -1309,11 +1309,12 @@ def main():
             shutil.copy2(ROOT / name, dest)
         publish_implementation_files(target, implementation_sources, implementation_licenses)
         published.update(implementation_sources | implementation_licenses)
-        # Match the actual Pages text surface, including allowed sibling sources.
-        # Search must not produce local links that this staged publication omits.
+        # Match the staged Pages text surface only (docs/ + html/).
+        # Project trees indexed for local search (seed/, src/, third_party/, …)
+        # stay out of the public site; html/ is copied wholesale below.
         for value in search_inputs["paths"]:
             name = Path(value)
-            if name.parts[0] == "html" or name in published:
+            if name.parts[0] not in site_roots or name.parts[0] == "html" or name in published:
                 continue
             dest = target / name
             dest.parent.mkdir(parents=True, exist_ok=True)

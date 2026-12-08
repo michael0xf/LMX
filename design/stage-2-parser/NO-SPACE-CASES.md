@@ -374,6 +374,7 @@ Under these words:
 The author's words above: the conditional reads by the same principle as a slice. Each case below is marked «not special: semantics reads it like a slice» (grammar 3.5):
 
 - `spaced: a ? b : c` (record 269): not special: semantics reads it like a slice.
+- `bounded: a?(f:x):(g:y)` (record 269): the group (f:x) directly before the colon is the head of a Frame whose body is (g:y); not special: semantics reads it like a slice (grammar 4.1 and 3.5).
 - `tight: a?b:c` (record 269): the colon directly after the name `b` makes a Frame head, so `b` is a Frame with the body `c`; not special: semantics reads it like a slice.
 - `return: a ? b`, `return: a ? : b`, `return: a ? b :` (records 270 to 272): not special: semantics reads it like a slice.
 - `r: flag ? values[2:6]`, `r: flag ? values[alt ? 1] : values[2]`, `r: values[flag ? 1 : : 6]`, `r: values[flag ? 1 :: 2]` (records 276 to 279): not special: semantics reads it like a slice.

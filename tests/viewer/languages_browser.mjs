@@ -53,10 +53,10 @@ const sourcePaths = [...new Set([...cases.map(item => item.path), ...rawLanguage
 const inputHashes = Object.fromEntries(await Promise.all([...assets, ...sourcePaths].map(async path =>
   [path, sha256(await readFile(join(project, path)))])));
 const palette = {
-  name: "rgb(85, 255, 85)", punctuation: "rgb(170, 170, 170)", operator: "rgb(255, 85, 85)",
-  constant: "rgb(170, 85, 255)",
-  number: "rgb(255, 85, 255)", function: "rgb(85, 170, 255)", keyword: "rgb(255, 255, 85)",
-  type: "rgb(85, 255, 255)", comment: "rgb(255, 170, 0)", preprocessor: "rgb(170, 170, 255)",
+  name: "rgb(255, 170, 0)", punctuation: "rgb(255, 85, 255)", operator: "rgb(255, 255, 85)",
+  constant: "rgb(170, 170, 255)",
+  number: "rgb(255, 85, 85)", function: "rgb(85, 255, 255)", keyword: "rgb(85, 170, 255)",
+  type: "rgb(85, 255, 85)", comment: "rgb(170, 170, 170)", preprocessor: "rgb(170, 85, 255)",
   string: "rgb(255, 255, 255)",
 };
 assert.equal(new Set(Object.values(palette)).size, Object.keys(palette).length, "All recognized Prism roles have unique colours");
@@ -205,12 +205,12 @@ try {
       }
       return found;
     }, spelling);
-    assert.ok(names.some(item => item.token === null && item.color === palette.name), `${spelling} is an ordinary green C identifier`);
+    assert.ok(names.some(item => item.token === null && item.color === palette.name), `${spelling} uses the ordinary C identifier colour`);
     assert.equal(await blocks.nth(cIndex).locator(".c-token-keyword").filter({ hasText: new RegExp("^" + spelling + "$") }).count(), 0);
     assert.equal(await blocks.nth(cppIndex).locator(".c-token-keyword").filter({ hasText: new RegExp("^" + spelling + "$") }).count(), 1);
   }
   assert.ok(await blocks.nth(cppIndex).locator(".c-token-type").filter({ hasText: /^T$/ }).count() > 0);
-  checks.push("C and C++ remain separate: throw/template are C names but C++ keywords; C++ template type uses the shared cyan role");
+  checks.push("C and C++ remain separate: throw/template are C names but C++ keywords; C++ template type uses the shared type colour");
 
   await display(blocks.nth(cases.length + 2), { language: "javascript", text: inertJavascript },
     { clipboard: true, semanticProbes: false });

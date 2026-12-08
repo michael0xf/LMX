@@ -125,17 +125,17 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 .doc-page pre.prism-highlight .line-content,
 .lmx-token-name,
 .c-token-name,
-.prism-token-name { color: #55FF55; }
-.lmx-token-number, .c-token-number, .prism-token-number { color: #FF55FF; }
-.lmx-token-call, .c-token-function, .prism-token-function { color: #55AAFF; }
-.c-token-keyword, .prism-token-keyword { color: #FFFF55; }
-.lmx-token-head, .c-token-type, .prism-token-type { color: #55FFFF; }
-.lmx-token-comment, .c-token-comment, .prism-token-comment { color: #FFAA00; }
-.lmx-token-door, .c-token-preprocessor, .prism-token-preprocessor { color: #AAAAFF; }
+.prism-token-name { color: #FFAA00; }
+.lmx-token-number, .c-token-number, .prism-token-number { color: #FF5555; }
+.lmx-token-call, .c-token-function, .prism-token-function { color: #55FFFF; }
+.c-token-keyword, .prism-token-keyword { color: #55AAFF; }
+.lmx-token-head, .c-token-type, .prism-token-type { color: #55FF55; }
+.lmx-token-comment, .c-token-comment, .prism-token-comment { color: #AAAAAA; }
+.lmx-token-door, .c-token-preprocessor, .prism-token-preprocessor { color: #AA55FF; }
 .lmx-token-string, .c-token-string, .prism-token-string { color: #FFFFFF; }
-.lmx-token-operator, .c-token-operator, .prism-token-operator { color: #FF5555; }
-.lmx-token-punctuation, .c-token-punctuation, .prism-token-punctuation { color: #AAAAAA; }
-.c-token-constant, .prism-token-constant { color: #AA55FF; }
+.lmx-token-operator, .c-token-operator, .prism-token-operator { color: #FFFF55; }
+.lmx-token-punctuation, .c-token-punctuation, .prism-token-punctuation { color: #FF55FF; }
+.c-token-constant, .prism-token-constant { color: #AAAAFF; }
 .doc-page img { max-width: 100%; height: auto; }
 .doc-page ul, .doc-page ol { padding-inline-start: 2ch; }
 .doc-page li > :is(ul,ol) { margin-bottom: 0; }

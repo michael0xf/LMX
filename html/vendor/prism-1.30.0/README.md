@@ -128,16 +128,16 @@ missing semantic information.
 
 | Category | CSS colour |
 | --- | --- |
-| Numbers | `#FF55FF` |
-| Functions, including function-like macro names | `#55AAFF` |
-| Ordinary names | `#55FF55` |
-| Operators | `#FF5555` |
-| Punctuation | `#AAAAAA` |
-| Recognized symbolic constants, literal values and object-like macro names | `#AA55FF` |
-| Keywords | `#FFFF55` |
-| Types | `#55FFFF` |
-| Comments | `#FFAA00` |
-| Preprocessor directive words and `#` | `#AAAAFF` |
+| Numbers | `#FF5555` |
+| Functions, including function-like macro names | `#55FFFF` |
+| Ordinary names | `#FFAA00` |
+| Operators | `#FFFF55` |
+| Punctuation | `#FF55FF` |
+| Recognized symbolic constants, literal values and object-like macro names | `#AAAAFF` |
+| Keywords | `#55AAFF` |
+| Types | `#55FF55` |
+| Comments | `#AAAAAA` |
+| Preprocessor directive words and `#` | `#AA55FF` |
 | Strings, character literals and include paths | `#FFFFFF` |
 
 All eleven recognized Prism roles have distinct colours. Names, punctuation,
@@ -155,15 +155,15 @@ calls, numbers, strings, comments, operators and punctuation:
 
 | LMX role | Meaning recognized by the existing display lexer | Colour |
 | --- | --- | --- |
-| `name` | Ordinary name | `#55FF55` |
-| `call` | Name followed by `(` on the same line, with optional horizontal whitespace | `#55AAFF` |
-| `number` | Numeric literal | `#FF55FF` |
+| `name` | Ordinary name | `#FFAA00` |
+| `call` | Name followed by `(` on the same line, with optional horizontal whitespace | `#55FFFF` |
+| `number` | Numeric literal | `#FF5555` |
 | `string` | String or character literal | `#FFFFFF` |
-| `comment` | Comment text | `#FFAA00` |
-| `operator` | Operator spelling | `#FF5555` |
-| `punctuation` | Structural punctuation | `#AAAAAA` |
-| `head` | Name followed by a single `:` on the same line, with optional horizontal whitespace | `#55FFFF` |
-| `door` | Qualified foreign spelling starting with `c.` or `py.` | `#AAAAFF` |
+| `comment` | Comment text | `#AAAAAA` |
+| `operator` | Operator spelling | `#FFFF55` |
+| `punctuation` | Structural punctuation | `#FF55FF` |
+| `head` | Name followed by a single `:` on the same line, with optional horizontal whitespace | `#55FF55` |
+| `door` | Qualified foreign spelling starting with `c.` or `py.` | `#AA55FF` |
 
 The head colour identifies the written structural head; it does not assert that
 the name is a type or declaration. A door may select foreign fields or calls.

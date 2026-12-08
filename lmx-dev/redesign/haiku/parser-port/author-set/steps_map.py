@@ -341,6 +341,11 @@ LEAD_STEP_MOVES = {
           "3.3 parse_group, parse_nested: the group ( closes on line 3 of its source, but a } inside it is lost, so the "
           "closed-form rule does not count it; the source is a nested document",
           "a lost brace inside a multi-line group: the group closes on a later line (lead's decision, 8 December)"),
+    267: ("4",
+          "3.2 find_colon (the colon of a short form): a colon needs a head, and a depth Frame `.(0)` cannot head another "
+          "Frame (docs/spec/OPERATOR_DEPTH.en.md section 1)",
+          "line 6 `a .(0): f()`: a colon with no head is refused, code 6 at the colon (Opus, 8 December); the former P0 "
+          "printed `:=` from the deleted depth code, so the former definition is deleted"),
     425: ("4b",
           "5.7 compact square operation: `[+ -]` after the depth field `.(0)` (grammar 5.7; BRACKET_SUBPARSER section 2): "
           "the compact operation needs the compact square subparser",

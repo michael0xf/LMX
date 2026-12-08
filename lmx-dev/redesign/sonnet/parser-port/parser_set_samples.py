@@ -3,7 +3,8 @@ r"""The expected results of tests/parser_set.lm2: the records of the author's pa
 usage: python -I -B parser_set_samples.py REPO_ROOT OUT_FILE
 
 The records are those of tests/parser/current/expectations.json that haiku/parser-port/author-set/steps.tsv gives steps
-4 and 5; the records of AWAITING and the rows of the former Mix scan are left out, each with its reason. An expected tree is the record's tree without the spellings
+4 and 5, and the spacing families of the corpus (paths spacing_*, which pair spellings that must give one tree);
+the records of AWAITING and the rows of the former Mix scan are left out, each with its reason. An expected tree is the record's tree without the spellings
 the graph does not keep (PORT, answer 1): the `##` tails and the `Postfix` word; a string written as the value it holds
 (grammar 1.4: a backslash before a line end splices it out; in multiline quotes or a block of N, an interior run of
 M > N loses one); the value of a declaration record written canonically (PORT: its base, suffix or character form is not
@@ -13,8 +14,9 @@ refusal is `REFUSED code line:column`. A record read in parts has its result rea
 reading (WAIT) is split at its offset (the whole source for one chunk), waits at its written place, then reads its final
 tree. The former tool's counts of its parts and its partial trees are its own and are not compared. Nothing is taken
 from a run of the port. OUT_FILE is tests/parser-set-reference.txt: for each case a line
-`== record path-bytes expected-bytes mode split offset line phase` (mode 0 whole, 1 every split, 2 waiting), then the
-source path and the expected text.
+`== record path-bytes expected-bytes mode split offset line phase catalogue` (mode 0 whole, 1 every split, 2 waiting;
+catalogue the number of its entry NS-n in design/stage-2-parser/NO-SPACE-CASES.md, 0 for none), then the source path
+and the expected text.
 """
 import csv
 import json
@@ -24,11 +26,14 @@ import sys
 
 # records left out, each with its reason
 AWAITING: dict[int, str] = dict.fromkeys(
-    (273,),
-    "the general reading of squares and headless colons (8 December) changes its tree; the record is being rewritten")
+    (55, 56, 57, 281),
+    "its record is older than the 6 December rules: a drop of several levels and end as an ordinary node")
 AWAITING.update(dict.fromkeys(
-    (55, 56, 57, 223, 227, 228, 281, 282, 299, 426, 427, 428),
-    "paused by the step 5 audit: the new square rules change its tree"))
+    (273,), "its head a[::2] is written a[:: 2] by the dump, which separates the parts of a square in a head"))
+AWAITING.update(dict.fromkeys(
+    (299,), "its attached values[1;2] has a level the spaced form does not; they are one graph (8 December)"))
+AWAITING.update(dict.fromkeys(
+    (426, 427, 428), "open: its block at the head's column is a sibling there, the body of the head in the draft"))
 INTEGERS = {"int", "uint", "short", "ushort", "long", "ulong", "longlong", "ulonglong", "size_t", "ssize_t", "uchar",
             "schar", "intptr_t", "uintptr_t", "ptrdiff_t", "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t",
             "uint32_t", "int64_t", "uint64_t"}
@@ -182,6 +187,9 @@ def main(argv: list[str]) -> None:
     parts, left = [], {}
     with table.open(encoding="utf-8") as handle:
         rows = [row for row in csv.DictReader(handle, delimiter="\t") if row["step"] in ("4", "5")]
+    listed = {int(row["record"]) for row in rows}
+    rows += [{"record": str(number), "path": record["path"], "kind": "P0"} for number, record in enumerate(expectations)
+             if number not in listed and pathlib.Path(record["path"]).name.startswith("spacing_")]
     for row in rows:
         number = int(row["record"])
         record = expectations[number]
@@ -217,7 +225,8 @@ def main(argv: list[str]) -> None:
             expected = tree(text)
         path = record["path"].encode("utf-8")
         data = expected.encode("utf-8")
-        head = f"== {number} {len(path)} {len(data)} {mode} {split} {wait[0]} {wait[1]} {wait[2]}\n"
+        catalogue = int(record.get("catalogue", "NS-0").removeprefix("NS-"))
+        head = f"== {number} {len(path)} {len(data)} {mode} {split} {wait[0]} {wait[1]} {wait[2]} {catalogue}\n"
         parts.append(head.encode("ascii") + path + data)
     out.write_bytes(b"".join(parts))
     print(len(parts), "cases;", len(left), "left out:")

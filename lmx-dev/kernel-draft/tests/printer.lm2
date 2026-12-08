@@ -84,7 +84,7 @@ PrinterCheck:
                 size_t: path_bytes PrinterCheck\reference_cursor\number(reference @cursor)
                 size_t: expected_bytes PrinterCheck\reference_cursor\number(reference @cursor)
                 size_t: skipped 0U
-                while: skipped < 5U
+                while: skipped < 6U
                     PrinterCheck\reference_cursor\number(reference @cursor)
                     skipped := skipped + 1U
                 @char: path (cast: (@char) Memory\count_size\allocate(path_bytes + 1U, 1U))

@@ -323,3 +323,59 @@ The spacing families are records in `tests/parser/current/expectations.json` wit
 | paths | 4 | `spacing4_paths_1` | — |
 
 Which family variants fail today was not run. The marks show which catalogue question a failure would belong to.
+
+## The author's review so far (8 Dec)
+
+The author's words, verbatim:
+
+> Я пока вижу одно  особое местао: "@type" не разделить потому что "@  type"  значит другое.  "myBool ? 1 : 2" кажется спокойно разбирается по тому же принципу что срез
+
+> Семантический анализ может спокойно склеить @struct / field / field2 и взять адрес у field2
+
+Under these words:
+
+### NS-20 — `@type` against `@  type`
+
+- A: `x: @type` — one atom `@type`: the prefix `@` glued to its name is one token.
+  ```
+  structure fields=1
+    frame head="x" body=structure fields=1
+      atom "@type"
+  ```
+- B: `x: @  type` — two atoms `@` and `type`; the author: «"@  type" значит другое». The ordinary `@` method keeps its bare spelling (grammar 5).
+  ```
+  structure fields=1
+    frame head="x" body=structure fields=2
+      atom "@"
+      atom "type"
+  ```
+- Rule: the author's review of 8 Dec (above).
+- Meaning: **data grammar** for the spelling; what `@` means is semantics.
+- Status: **kept: the author's special place, not split.**
+
+### NS-21 — `@struct\field\field2` as a path with the prefix
+
+- A: `x: @struct\field\field2` — the atoms `@struct`, `\`, `field`, `\`, `field2`; the semantic analysis may glue them as one path and take the address of `field2` (the author, 8 Dec, above).
+  ```
+  structure fields=1
+    frame head="x" body=structure fields=5
+      atom "@struct"
+      atom "\"
+      atom "field"
+      atom "\"
+      atom "field2"
+  ```
+- Rule: grammar 6.1 (the backslash is an ordinary sign and a path is a stream of atoms; a75de42f3).
+- Meaning: **data grammar** (the stream of atoms); **semantics** (the address of `field2`).
+- Status: **derived.**
+
+### Conditional cases: not special
+
+The author's words above: the conditional reads by the same principle as a slice. Each case below is marked «not special: semantics reads it like a slice» (grammar 3.5):
+
+- `spaced: a ? b : c` (record 269): not special: semantics reads it like a slice.
+- `tight: a?b:c` (record 269): the colon directly after the name `b` makes a Frame head, so `b` is a Frame with the body `c`; not special: semantics reads it like a slice.
+- `return: a ? b`, `return: a ? : b`, `return: a ? b :` (records 270 to 272): not special: semantics reads it like a slice.
+- `r: flag ? values[2:6]`, `r: flag ? values[alt ? 1] : values[2]`, `r: values[flag ? 1 : : 6]`, `r: values[flag ? 1 :: 2]` (records 276 to 279): not special: semantics reads it like a slice.
+- `conditional: values[flag ? 1 : 2 : 6]` over several lines (record 280) and `r: (flag ? 1 : 2)` over several lines (record 282): not special: semantics reads it like a slice.
+- `y: a ? (b) : c`, `y: a ? (b c) : d`, `y: a ? ((b)) : c` (records 332 to 334): not special: semantics reads it like a slice.

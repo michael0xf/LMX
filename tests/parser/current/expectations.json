@@ -1680,30 +1680,31 @@
   },
   {
     "path": "tests/parser/current/conditional_fields.lmx",
-    "authority": "v3 29.8.1: pair conditional separators within a structural level, including compact bounded arms",
+    "authority": "Conditional rule (Opus, f57f91719; grammar 3.5): the parser has no ?/: pairing rule; ? and a spaced : are atoms, and a colon directly after a name makes a Frame head. In tight (a?b:c) the colon after b makes the Frame b with the body c; the other lines have spaced colons or colons after a closing bracket, and their trees are unchanged. Derived by hand, not run.",
     "exit": 0,
-    "stdout_exact": "structure fields=8\n  frame head=\"tight\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \":\"\n    atom \"c\"\n  frame head=\"spaced\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \":\"\n    atom \"c\"\n  frame head=\"leftNested\" body=structure fields=9\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \"?\"\n    atom \"c\"\n    atom \":\"\n    atom \"d\"\n    atom \":\"\n    atom \"e\"\n  frame head=\"rightNested\" body=structure fields=9\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \":\"\n    atom \"c\"\n    atom \"?\"\n    atom \"d\"\n    atom \":\"\n    atom \"e\"\n  frame head=\"bounded\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"x\"\n    atom \":\"\n    structure fields=1\n      frame head=\"g\" body=structure fields=1\n        atom \"y\"\n  frame head=\"compact\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    frame head=\"f\" body=structure fields=5\n      atom \"b\"\n      atom \"?\"\n      atom \"c\"\n      atom \":\"\n      atom \"d\"\n    atom \":\"\n    frame head=\"g\" body=structure fields=1\n      atom \"e\"\n  frame head=\"signature\" body=structure fields=7\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \"::\"\n    atom \"T\"\n    atom \":\"\n    atom \"c\"\n  frame head=\"emptyGroups\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    structure fields=0\n    atom \":\"\n    structure fields=0\n"
+    "stdout_exact": "structure fields=8\n  frame head=\"tight\" body=structure fields=3\n    atom \"a\"\n    atom \"?\"\n    frame head=\"b\" body=structure fields=1\n      atom \"c\"\n  frame head=\"spaced\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \":\"\n    atom \"c\"\n  frame head=\"leftNested\" body=structure fields=9\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \"?\"\n    atom \"c\"\n    atom \":\"\n    atom \"d\"\n    atom \":\"\n    atom \"e\"\n  frame head=\"rightNested\" body=structure fields=9\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \":\"\n    atom \"c\"\n    atom \"?\"\n    atom \"d\"\n    atom \":\"\n    atom \"e\"\n  frame head=\"bounded\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"x\"\n    atom \":\"\n    structure fields=1\n      frame head=\"g\" body=structure fields=1\n        atom \"y\"\n  frame head=\"compact\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    frame head=\"f\" body=structure fields=5\n      atom \"b\"\n      atom \"?\"\n      atom \"c\"\n      atom \":\"\n      atom \"d\"\n    atom \":\"\n    frame head=\"g\" body=structure fields=1\n      atom \"e\"\n  frame head=\"signature\" body=structure fields=7\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \"::\"\n    atom \"T\"\n    atom \":\"\n    atom \"c\"\n  frame head=\"emptyGroups\" body=structure fields=5\n    atom \"a\"\n    atom \"?\"\n    structure fields=0\n    atom \":\"\n    structure fields=0\n",
+    "history": "pairing rule withdrawn (f57f91719; Haiku, 8 Dec): tight is a Frame b with the body c"
   },
   {
     "path": "tests/parser/current/conditional_missing_colon.lmx",
-    "authority": "Conditional rule (Opus, 8 Dec): the parser keeps only the pairing rule of ? and : (after an open ? a colon makes no head); a missing colon, an empty arm or a fault at the end of the source is a compile-time refusal, not a parser refusal; the fields are as written. Derived by hand, not run.",
+    "authority": "Conditional rule (Opus, f57f91719; grammar 3.5): the parser has no ?/: pairing rule. ? and a spaced : are ordinary sign atoms, and a colon directly after a name makes a Frame head. The fault of a missing colon, arm or end belongs to the semantic analysis. Derived by hand, not run.",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"return\" body=structure fields=3\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "history": "refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged"
   },
   {
     "path": "tests/parser/current/conditional_missing_then.lmx",
-    "authority": "Conditional rule (Opus, 8 Dec): the parser keeps only the pairing rule of ? and : (after an open ? a colon makes no head); a missing colon, an empty arm or a fault at the end of the source is a compile-time refusal, not a parser refusal; the fields are as written. Derived by hand, not run.",
+    "authority": "Conditional rule (Opus, f57f91719; grammar 3.5): the parser has no ?/: pairing rule. ? and a spaced : are ordinary sign atoms, and a colon directly after a name makes a Frame head. The fault of a missing colon, arm or end belongs to the semantic analysis. Derived by hand, not run.",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"return\" body=structure fields=4\n    atom \"a\"\n    atom \"?\"\n    atom \":\"\n    atom \"b\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "history": "refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged"
   },
   {
     "path": "tests/parser/current/conditional_missing_else.lmx",
-    "authority": "Conditional rule (Opus, 8 Dec): the parser keeps only the pairing rule of ? and : (after an open ? a colon makes no head); a missing colon, an empty arm or a fault at the end of the source is a compile-time refusal, not a parser refusal; the fields are as written. Derived by hand, not run.",
+    "authority": "Conditional rule (Opus, f57f91719; grammar 3.5): the parser has no ?/: pairing rule. ? and a spaced : are ordinary sign atoms, and a colon directly after a name makes a Frame head. The fault of a missing colon, arm or end belongs to the semantic analysis. Derived by hand, not run.",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"return\" body=structure fields=4\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \":\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "history": "refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged"
   },
   {
     "authority": "DERIVED by hand, not run (8 Dec). Each of the 13 source lines is derived from its own text under R1 (a colon with no head on its left is an atom: html/LMX_grammar.en.md:877), R5 (a nonempty group before a colon is a complete head printed as written, as records 212, 328 and 414 print them: html/LMX_grammar.en.md:425), R6 (an attached square suffix with no colon right after its closing bracket prints as flat atoms: records 274 and 295 and html/LMX_grammar.en.md:912-922), R6b (an attached suffix with a colon right after its closing bracket is a composed head printed as its text, as record 295 prints T[5]; line 7 a[::2]:6) and R7 (an empty colon body prints fields=0 with {COLON}, as record 287; an inline body prints {COLON INLINE}). Flags are true, so every node carries ## and the tails of its node kind. Open points for Opus: (1) line 3, values[():()], reads the empty group () before a colon as a head (record 214); (2) line 10, the compact calls f(x), g(y) and step(z) followed by colons inside the suffix give atom colons (R1; record 267 line 6); a literal reading of R5 would make them heads. The stored SliceSeparator authority is superseded by R6 and records 274 and 328.",
@@ -1730,31 +1731,31 @@
   },
   {
     "path": "tests/parser/current/slice_cannot_close_outer_conditional.lmx",
-    "authority": "Conditional rule (Opus, 8 Dec): the parser keeps only the pairing rule of ? and : (after an open ? a colon makes no head); a missing colon, an empty arm or a fault at the end of the source is a compile-time refusal, not a parser refusal; the fields are as written. Derived by hand, not run.",
+    "authority": "Conditional rule (Opus, f57f91719; grammar 3.5): the parser has no ?/: pairing rule. ? and a spaced : are ordinary sign atoms, and a colon directly after a name makes a Frame head. The fault of a missing colon, arm or end belongs to the semantic analysis. Derived by hand, not run.",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=4\n    atom \"flag\"\n    atom \"?\"\n    atom \"values\"\n    Square structure fields=3\n      atom \"2\"\n      atom \":\"\n      atom \"6\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "history": "refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged"
   },
   {
     "path": "tests/parser/current/slice_cannot_close_inner_conditional.lmx",
-    "authority": "Conditional rule (Opus, 8 Dec): the parser keeps only the pairing rule of ? and : (after an open ? a colon makes no head); a missing colon, an empty arm or a fault at the end of the source is a compile-time refusal, not a parser refusal; the fields are as written. Derived by hand, not run.",
+    "authority": "Conditional rule (Opus, f57f91719; grammar 3.5): the parser has no ?/: pairing rule. ? and a spaced : are ordinary sign atoms, and a colon directly after a name makes a Frame head. The fault of a missing colon, arm or end belongs to the semantic analysis. Derived by hand, not run.",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=7\n    atom \"flag\"\n    atom \"?\"\n    atom \"values\"\n    Square structure fields=3\n      atom \"alt\"\n      atom \"?\"\n      atom \"1\"\n    atom \":\"\n    atom \"values\"\n    Square structure fields=1\n      atom \"2\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "history": "refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged"
   },
   {
     "path": "tests/parser/current/slice_cannot_supply_conditional_else.lmx",
-    "authority": "Conditional rule (Opus, 8 Dec): the parser keeps only the pairing rule of ? and : (after an open ? a colon makes no head); a missing colon, an empty arm or a fault at the end of the source is a compile-time refusal, not a parser refusal; the fields are as written. Derived by hand, not run.",
+    "authority": "Conditional rule (Opus, f57f91719; grammar 3.5): the parser has no ?/: pairing rule. ? and a spaced : are ordinary sign atoms, and a colon directly after a name makes a Frame head. The fault of a missing colon, arm or end belongs to the semantic analysis. Derived by hand, not run.",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=2\n    atom \"values\"\n    Square structure fields=6\n      atom \"flag\"\n      atom \"?\"\n      atom \"1\"\n      atom \":\"\n      atom \":\"\n      atom \"6\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "history": "refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged"
   },
   {
     "path": "tests/parser/current/slice_double_separator_cannot_close_conditional.lmx",
-    "authority": "Conditional rule (Opus, 8 Dec): the parser keeps only the pairing rule of ? and : (after an open ? a colon makes no head); a missing colon, an empty arm or a fault at the end of the source is a compile-time refusal, not a parser refusal; the fields are as written. Derived by hand, not run.",
+    "authority": "Conditional rule (Opus, f57f91719; grammar 3.5): the parser has no ?/: pairing rule. ? and a spaced : are ordinary sign atoms, and a colon directly after a name makes a Frame head. The fault of a missing colon, arm or end belongs to the semantic analysis. Derived by hand, not run.",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=2\n    atom \"values\"\n    Square structure fields=5\n      atom \"flag\"\n      atom \"?\"\n      atom \"1\"\n      atom \"::\"\n      atom \"2\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "history": "refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged"
   },
   {
     "path": "tests/parser/current/slice_multiline.lmx",

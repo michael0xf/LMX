@@ -37,6 +37,8 @@ tests/parser/current/missing_colon_argument_bounded.lmxstructure fields=1
 == 9 45 67 0 0 0 0 0 0
 tests/parser/current/compact_no_arguments.lmxstructure fields=1
   frame head="receiver" body=structure fields=0
+== 10 41 19 0 0 0 0 0 0
+tests/parser/current/standalone_fence.lmxstructure fields=0
 == 11 40 60 0 0 0 0 0 0
 tests/parser/current/empty_compact_f.lmxstructure fields=1
   frame head="f" body=structure fields=0
@@ -4030,6 +4032,10 @@ tests/parser/current/parts_newline_in_string.lmxREFUSED 19 2:8
 tests/parser/current/parts_newline_in_string.lmxREFUSED 19 2:8
 == 444 49 15 1 0 0 0 0 0
 tests/parser/current/parts_unterminated_fence.lmxREFUSED 24 2:1
+== 447 36 19 1 0 0 0 0 0
+tests/parser/current/parts_empty.lmxstructure fields=0
+== 448 36 19 1 0 0 0 0 0
+tests/parser/current/parts_empty.lmxstructure fields=0
 == 449 44 2647 1 0 0 0 0 0
 tests/parser/current/parts_disabled_long.lmxstructure fields=3
   atom "%"
@@ -4847,6 +4853,55 @@ tests/parser/current/operand_depth_designators_without_line6.lmxstructure fields
     atom "3"
   atom "+"
   atom "2"
+== 564 46 91 0 0 0 0 0 0
+tests/parser/current/hash_glued_draft_body.lmxstructure fields=1
+  frame head="#Draft" body=structure fields=2
+    atom "a"
+    atom "b"
+== 565 41 86 0 0 0 0 0 0
+tests/parser/current/hash_glued_group.lmxstructure fields=1
+  frame head="#" body=structure fields=2
+    atom "a"
+    atom "b"
+== 566 47 146 0 0 0 0 0 0
+tests/parser/current/hash_glued_after_comma.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    atom "a"
+    frame head="#" body=structure fields=2
+      atom "b"
+      atom "c"
+== 567 47 133 0 0 0 0 0 0
+tests/parser/current/hash_glued_after_paren.lmxstructure fields=1
+  frame head="f" body=structure fields=1
+    frame head="#" body=structure fields=2
+      atom "b"
+      atom "c"
+== 568 50 52 0 0 0 0 0 0
+tests/parser/current/remainder_percent_between.lmxstructure fields=3
+  atom "a"
+  atom "%"
+  atom "b"
+== 569 48 101 0 0 0 0 0 0
+tests/parser/current/remainder_percent_group.lmxstructure fields=3
+  atom "x"
+  atom "%"
+  structure fields=3
+    atom "y"
+    atom "+"
+    atom "1"
+== 570 53 113 0 0 0 0 0 0
+tests/parser/current/mark_comment_spaced_at_brace.lmxstructure fields=1
+  frame head="x" body=structure fields=3
+    atom "a"
+    MIX structure fields=0
+    atom "b"
+== 571 52 162 0 0 0 0 0 0
+tests/parser/current/mark_comment_spaced_in_call.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=3
+      atom "a"
+      MIX structure fields=0
+      atom "b"
 == 572 40 198 0 0 0 0 0 0
 tests/parser/current/spacing_comma_1.lmxstructure fields=1
   frame head="f" body=structure fields=2

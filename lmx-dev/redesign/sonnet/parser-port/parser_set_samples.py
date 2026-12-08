@@ -1,10 +1,10 @@
-r"""The expected results of tests/parser_set.lm2: the records of the author's parser set that steps 4 and 5 carry.
+r"""The expected results of tests/parser_set.lm2: the records of the author's parser set.
 
 usage: python -I -B parser_set_samples.py REPO_ROOT OUT_FILE
 
-The records are those of tests/parser/current/expectations.json that haiku/parser-port/author-set/steps.tsv gives steps
-4 and 5, and the spacing families of the corpus (paths spacing*, which pair spellings that must give one tree);
-the records of AWAITING and the rows of the former Mix scan are left out, each with its reason. An expected tree is the record's tree without the spellings
+The records are every one of tests/parser/current/expectations.json but those of AWAITING and the former tool's rows
+that are no parser tree, its Mix scan and its graph dumps (kinds of haiku/parser-port/author-set/steps.tsv), each left
+out with its reason. An expected tree is the record's tree without the spellings
 the graph does not keep (PORT, answer 1): the `##` tails and the `Postfix` word; a string written as the value it holds
 (grammar 1.4: a backslash before a line end splices it out; in multiline quotes or a block of N, an interior run of
 M > N loses one); the value of a declaration record written canonically (PORT: its base, suffix or character form is not
@@ -29,6 +29,7 @@ AWAITING: dict[int, str] = dict.fromkeys(
     (671, 672, 673, 674), "open, for the author: after a short form its ; closed, a field opens a headless group (grammar 10)")
 AWAITING.update(dict.fromkeys(
     (689, 690, 691), "open, for the author: lines indented inside a mark open a level there (levels from zero)"))
+AWAITING[563] = "#a\\b: 1 is refused since a path is no word: the record expects the former head (sent to Haiku)"
 INTEGERS = {"int", "uint", "short", "ushort", "long", "ulong", "longlong", "ulonglong", "size_t", "ssize_t", "uchar",
             "schar", "intptr_t", "uintptr_t", "ptrdiff_t", "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t",
             "uint32_t", "int64_t", "uint64_t"}
@@ -181,13 +182,9 @@ def main(argv: list[str]) -> None:
     table = root / "lmx-dev/redesign/haiku/parser-port/author-set/steps.tsv"
     parts, left = [], {}
     with table.open(encoding="utf-8") as handle:
-        rows = [row for row in csv.DictReader(handle, delimiter="\t") if row["step"] in ("4", "5")]
-    listed = {int(row["record"]) for row in rows}
-    rows += [{"record": str(number), "path": record["path"], "kind": "P0"} for number, record in enumerate(expectations)
-             if number not in listed and pathlib.Path(record["path"]).name.startswith("spacing")]
-    for row in rows:
-        number = int(row["record"])
-        record = expectations[number]
+        rows = {int(row["record"]): row for row in csv.DictReader(handle, delimiter="\t")}
+    for number, record in enumerate(expectations):
+        row = rows.get(number, {"path": record["path"], "kind": "P0"})
         assert record["path"] == row["path"], number
         if number in AWAITING:
             left[number] = AWAITING[number]
@@ -199,6 +196,9 @@ def main(argv: list[str]) -> None:
             text = (root / record["stdout_file"]).read_bytes().decode("utf-8")
         if row["kind"] == "MIX":
             left[number] = "the former tool's rows of its Mix scan, which is no tree"
+            continue
+        if row["kind"].startswith("GRAPH"):
+            left[number] = "the former tool's graph of its build, which is no parser tree"
             continue
         if "parts" in record and row["kind"] != "WAIT":
             mode = 1

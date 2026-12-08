@@ -1,0 +1,20 @@
+# The operators of the language a program reaches under sys. Their operand is a Structure, and the arena is the one of
+# the current Thread.
+sys:
+    # fromLmx: a source text, a char array
+    @lmx: operand
+    return: @lmx
+    # The clean graph of a source text: the Structure of its fields, the squares resolved. 0 where the thread has no
+    # arena or the source is refused.
+    fromLmx:
+        @KernelArena: arena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: arena = 0 || operand = 0
+            return: 0
+        @P0Document: document Parser\arena_source_count\graph(arena, (cast: (@char) operand\storage), length(operand))
+        if: document = 0
+            return: 0
+        @lmx: graph 0
+        if: document\code = 0
+            graph := document\root
+        Parser\document\close(document)
+        return: graph

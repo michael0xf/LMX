@@ -1,0 +1,183 @@
+include: "<stddef.h>"
+
+# The builder of the clean graph (design stage-2-parser, BUILDER-CASES; BRACKET_SUBPARSER; grammar 5.5.1, 5.7). Each
+# case of builder-reference.txt is a source after ==, continued on its =+ lines, then the dump its graph gives, read as
+# sys\fromLmx reads, or its refusal as REFUSED code line:column. Then sys\fromLmx on a current thread and the records
+# of declarations in what it gives.
+BuilderCheck:
+    return: int
+    run:
+        @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        size_t: count 0U
+        @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/builder-reference.txt" @count)
+        if: reference = 0
+            return: 2
+        int: result reference_count\cases(reference count)
+        Memory\address\free(reference)
+        if: result != 0
+            return: result
+        return: BuilderCheck\operators\from_lmx()
+    ---
+    reference_count:
+        @char: reference
+        size_t: count
+        return: int
+        cases:
+            size_t: at 0U
+            size_t: found 0U
+            @char: source (cast: (@char) Memory\count_size\allocate(count + 1U, 1U))
+            if: source = 0
+                return: 3
+            while: at < count
+                size_t: size 0U
+                while: BuilderCheck\reference_count_at_mark\marked(reference count at "== ") != 0 || (size != 0U && BuilderCheck\reference_count_at_mark\marked(reference count at "=+ ") != 0)
+                    if: size != 0U
+                        source[size] := '\n'
+                        size := size + 1U
+                    size_t: end BuilderCheck\reference_count_at\line_end(reference count at)
+                    Memory\destination_source_count\copy(source + size, reference + at + 3U, end - at - 3U)
+                    size := size + end - at - 3U
+                    at := end + 1U
+                source[size] := 0
+                size_t: expected at
+                while: at < count && BuilderCheck\reference_count_at_mark\marked(reference count at "== ") = 0
+                    at := BuilderCheck\reference_count_at\line_end(reference count at) + 1U
+                int: result BuilderCheck\source_size_expected_bytes\check(source size reference + expected at - expected)
+                if: result != 0
+                    Platform\text\line("failed case:")
+                    Platform\text\line(source)
+                    Memory\address\free(source)
+                    return: result
+                found := found + 1U
+            Memory\address\free(source)
+            if: found < 40U
+                return: 8
+            return: 0
+    ---
+    reference_count_at:
+        @char: reference
+        size_t: count
+        size_t: at
+        return: size_t
+        # the newline that ends the line at at, or count
+        line_end:
+            size_t: i at
+            while: i < count && reference[i] != '\n'
+                i := i + 1U
+            return: i
+    ---
+    reference_count_at_mark:
+        @char: reference
+        size_t: count
+        size_t: at
+        @char: mark
+        return: int
+        # whether the line at at starts with the 3 bytes of mark
+        marked:
+            return: at + 3U <= count && Memory\left_right_count\compare(reference + at mark 3U) = 0
+    ---
+    source_size_expected_bytes:
+        @char: source
+        size_t: size
+        @char: expected
+        size_t: expected_bytes
+        return: int
+        # each case reads in an arena of its own
+        check:
+            @KernelArena: arena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 4
+            @P0Document: document Parser\arena_source_count\graph(arena source size)
+            if: document = 0
+                return: 5
+            @char: printed BuilderCheck\arena_document\rendered(arena document)
+            Parser\document\close(document)
+            Arena\arena\release(arena)
+            if: printed = 0
+                return: 6
+            int: result 0
+            if: Memory\text\measure(printed) != expected_bytes || Memory\left_right_count\compare(printed expected expected_bytes) != 0
+                Platform\text\line(printed)
+                result := 7
+            Memory\address\free(printed)
+            return: result
+    ---
+    arena_document:
+        @KernelArena: arena
+        @P0Document: document
+        return: @char
+        # the graph, or REFUSED code line:column
+        rendered:
+            if: document\code = 0
+                return: GraphDump\arena_structure\print(arena document\root)
+            @char: out (cast: (@char) Memory\count_size\allocate(64U 1U))
+            if: out = 0
+                return: 0
+            size_t: used 0U
+            ParserStreamCheck\out_used_word\put(out @used "REFUSED ")
+            ParserStreamCheck\out_used_number\put(out, @used, (cast: (size_t) document\code))
+            ParserStreamCheck\out_used_word\put(out @used " ")
+            ParserStreamCheck\out_used_number\put(out @used document\line)
+            ParserStreamCheck\out_used_word\put(out @used ":")
+            ParserStreamCheck\out_used_number\put(out @used document\column)
+            ParserStreamCheck\out_used_word\put(out @used "\n")
+            return: out
+    ---
+    arena_text:
+        @KernelArena: arena
+        @char: text
+        return: @lmx
+        made:
+            return: (cast: (@lmx) Literal\arena_bytes_count\text(arena text Memory\text\measure(text)))
+    ---
+    arena_slot:
+        @KernelArena: arena
+        @@: slot
+        return: int
+        # whether the record of a slot is a Structure
+        holds_structure:
+            @lmx: type Records\value\type_of((cast: (@byte) \slot))
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
+            return: fields\family = Types\arena_to_ref_lmx\structure(arena)
+    ---
+    operators:
+        return: int
+        # sys\fromLmx reads in the arena of the current thread; it gives 0 without a thread or for a refused source
+        from_lmx:
+            @KernelArena: canonical Message\chunk_size\open(4096U)
+            if: canonical = 0
+                return: 10
+            @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+            if: arena = 0
+                return: 11
+            @lmx: graph Graph\arena_parent_count\create(arena 0 0U)
+            @lmx: thread Thread\arena_graph_limit\create(arena graph 1000U)
+            @lmx: text BuilderCheck\arena_text\made(arena "A [*] B")
+            if: thread = 0 || text = 0 || sys\fromLmx(text) != 0
+                return: 12
+            Thread\item\make_current(thread)
+            @lmx: read sys\fromLmx(text)
+            if: read = 0
+                return: 13
+            @char: printed GraphDump\arena_structure\print(arena read)
+            if: printed = 0 || Memory\left_right\compare(printed "structure fields=3\n  atom \"A\"\n  atom \"[*]\"\n  atom \"B\"\n") != 0
+                return: 14
+            Memory\address\free(printed)
+            # int: x 5 is the record x, int: y x + 1 keeps its tree
+            @lmx: declared sys\fromLmx(BuilderCheck\arena_text\made(arena "int: x 5\nint: y x + 1\n"))
+            if: declared = 0 || length(declared) != 2U
+                return: 15
+            @@: slots (cast: (@@) declared\storage)
+            if: Names\arena_slot\lookup(arena @slots[0]) != Names\arena_bytes_count\intern(arena "x" 1U) || BuilderCheck\arena_slot\holds_structure(arena @slots[0]) != 0
+                return: 16
+            if: Names\arena_slot\lookup(arena @slots[1]) != Names\arena_bytes_count\intern(arena "int" 3U) || BuilderCheck\arena_slot\holds_structure(arena @slots[1]) = 0
+                return: 17
+            if: sys\fromLmx(BuilderCheck\arena_text\made(arena "[*]int: a")) != 0
+                return: 18
+            Thread\item\make_current(0)
+            if: ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+                return: 19
+            Platform\text\line("kernel builder: PASS")
+            return: 0

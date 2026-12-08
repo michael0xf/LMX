@@ -171,6 +171,7 @@ Fields:
             made\slice := slice
             made\at := at
             made\end := end
+            made\call_mark := document\call_count
             made\body := Parser\document_to_ref_P0Body\body(document)
             if: made\body = 0
                 return: 0
@@ -529,6 +530,22 @@ Fields:
                 return: 1
             @P0Context: made document\stream\contexts[document\stream\context_count - 1U]
             made\joined := joined
+            made\place := Builder\place\standalone
+            if: prefix != 0
+                made\place := Builder\place\extent
+            else:
+                if: i > context\start || (i > 0U && text[i - 1U] = ')')
+                    made\place := Builder\place\suffix
+                    if: context\then != Fields\then\atoms
+                        made\place := Builder\place\head_suffix
+                    if: i > 0U && text[i - 1U] = '\\'
+                        made\place := Builder\place\step
+                    ---
+                else:
+                    if: context\then != Fields\then\atoms
+                        made\place := Builder\place\extent
+                    ---
+                ---
             return: 0
         # a context ends: what it built goes to the one under it
         ended:
@@ -875,6 +892,8 @@ Fields:
             if: child\kind = Fields\kind\call
                 if: Parser\document_body_head_inner\frame(document below\body child\head child\body) != 0
                     return: Parser\document_to_int\out_of_memory(document)
+                if: document\resolve != 0
+                    Builder\document_value\call_made(document, below\body\fields[below\body\count - 1U]\value)
                 if: child\disabled != 0
                     @P0Field: off below\body\fields + (below\body\count - 1U)
                     off\flags := Fields\flag\inactive
@@ -884,9 +903,22 @@ Fields:
             if: child\kind = Fields\kind\depth
                 if: Parser\document_body_head_inner\frame(document below\body document\stream\modifier child\body) != 0
                     return: Parser\document_to_int\out_of_memory(document)
+                if: document\resolve != 0
+                    Builder\document_value\call_made(document, below\body\fields[below\body\count - 1U]\value)
                 below\depth_end := close + 1U
                 below\expect_field := 0
                 return: 0
+            if: child\kind = Fields\kind\square && child\disabled = 0 && document\resolve != 0
+                int: outcome Builder\document_square_below\resolve(document child below)
+                if: outcome = Builder\outcome\failed
+                    return: 1
+                # the squares around see none of the calls this one made
+                document\call_count := child\call_mark
+                if: outcome = Builder\outcome\placed
+                    if: child\then = Fields\then\field
+                        below\expect_field := 0
+                    return: 0
+                ---
             @lmx: name 0
             if: child\kind = Fields\kind\square
                 name := document\stream\square
@@ -917,7 +949,7 @@ Fields:
         atoms:
             @P0Body: parts run\body
             # a run whose first piece is attached continues the field before it, as the [i] of f(x)[i]
-            if: parts\count != 0U && (parts\fields[0]\flags & Fields\flag\attached) != 0 && context\body\count != 0U && context\body\fields[context\body\count - 1U]\name != document\stream\modifier
+            if: parts\count != 0U && (parts\fields[0]\flags & Fields\flag\attached) != 0 && context\body\count != 0U && context\body\fields[context\body\count - 1U]\name != document\stream\modifier && Builder\document_field_to_int\operation(document, context\body\fields + (context\body\count - 1U)) = 0
                 @P0Body: whole Parser\document_to_ref_P0Body\body(document)
                 if: whole = 0
                     return: Parser\document_to_int\out_of_memory(document)
@@ -938,7 +970,7 @@ Fields:
             size_t: first 0U
             while: first < parts\count
                 size_t: stop first + 1U
-                while: stop < parts\count && (parts\fields[stop]\flags & Fields\flag\attached) != 0
+                while: stop < parts\count && (parts\fields[stop]\flags & Fields\flag\attached) != 0 && Builder\document_field_to_int\operation(document, parts\fields + (stop - 1U)) = 0
                     stop := stop + 1U
                 @P0Field: only parts\fields + first
                 if: stop = first + 1U

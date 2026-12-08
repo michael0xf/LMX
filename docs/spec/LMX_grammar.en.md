@@ -1736,7 +1736,9 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // validates the recognized production against the enclosing position.
     // Recognize the full compact operation production first; a leading
     // sign alone is insufficient. Whitespace before the designator keeps
-    // the ordinary group production. The helper owns its final ] and
+    // the ordinary group production. An operation that cannot stand where
+    // it is written leaves an index or slice; only then is the item it is
+    // attached to checked. The helper owns its final ] and
     // delegates each source_region and nested region to the common P0.
     square_body(PREFIX)           ::= [ source_region ]
     square_body(EMPTY_PREFIX)     ::= empty

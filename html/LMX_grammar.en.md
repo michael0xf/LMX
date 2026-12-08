@@ -907,6 +907,8 @@ The grouper gives the item immediately after the modifier, an operation or a cal
 
 The form `[op …]` begins with an operator symbol immediately after its opening bracket. Recognition uses the whole compact form, rather than just one initial symbol. A space in `[ op]` leaves an ordinary square group.
 
+Recognition goes in a fixed order. First it is determined, in general form, whether the square holds an operation and which one: a sign right after `[` starts a compact head, and the rest must be its whole configuration. Then the operation's admissibility is checked: an infix operation needs operands on both sides, a prefix one an operand on its right. Only a square that is definitely an index or a slice is then checked for the item it is attached to, on the left, on the right or on both sides. Attachment never decides first: operations can be extended, and an operation may be attached on both sides. So `values[-1:]` is a slice, because `[- 1:]` has no operand on its right; `arr[i][*]arr2` is the operation `[*]` between `arr[i]` and `arr2`; `struct\[i]field` is a path step. In `f(x[-1:] y)` the square is the infix operation between `x` and `y`; a slice followed by another field is separated by a comma: `f(x[-1:], y)`.
+
 | Source | What follows the operator symbol |
 |---|---|
 | `A [*] B` | Nothing |
@@ -1368,7 +1370,9 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // validates the recognized production against the enclosing position.
     // Recognize the full compact operation production first; a leading
     // sign alone is insufficient. Whitespace before the designator keeps
-    // the ordinary group production. The helper owns its final ] and
+    // the ordinary group production. An operation that cannot stand where
+    // it is written leaves an index or slice; only then is the item it is
+    // attached to checked. The helper owns its final ] and
     // delegates each source_region and nested region to the common P0.
     square_body(PREFIX)           ::= [ source_region ]
     square_body(EMPTY_PREFIX)     ::= empty

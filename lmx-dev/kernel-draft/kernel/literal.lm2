@@ -110,6 +110,7 @@ Literal:
                 float: single 0
                 double: twice 0
                 ldouble: wide 0
+                ldouble: held 0
                 ldouble: magnitude 0
                 @char: spelled "double"
                 @: source @twice
@@ -123,7 +124,8 @@ Literal:
                         wide := Memory\text_end_to_ldouble\parse(copy @end)
                         magnitude := wide
                         spelled := "ldouble"
-                        source := @wide
+                        Memory\ldouble_place\value(wide @held)
+                        source := @held
                     else:
                         twice := Memory\text_end_to_double\parse(copy @end)
                         magnitude := (cast: (ldouble) twice)

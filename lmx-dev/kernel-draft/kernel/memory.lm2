@@ -1,3 +1,4 @@
+include: "<float.h>"
 include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
@@ -63,6 +64,20 @@ Memory:
         return: ldouble
         parse:
             return: c.strtold(text end)
+        ---
+    # the bytes of a ldouble to keep in a record: its value and zeroes for the rest of its size, which a copy of the
+    # variable would fill with anything, so that equal values are equal bytes; the x87 extended format holds the value
+    # in 10 bytes
+    ldouble_place:
+        ldouble: number
+        @: place
+        value:
+            int: digits c.LDBL_MANT_DIG
+            size_t: held sizeof(ldouble)
+            if: digits = 64
+                held := 10U
+            c.memset(place 0 sizeof(ldouble))
+            c.memcpy(place @number held)
         ---
     # a floating value written into buffer with precision significant digits, or in hexadecimal
     buffer_count_precision_value:

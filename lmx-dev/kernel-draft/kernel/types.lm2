@@ -630,7 +630,9 @@ Types:
                         if: (cast: (ldouble) twice) != number
                             return: 0
                         return: Records\arena_description_source\write(arena type @twice)
-                    return: Records\arena_description_source\write(arena type @number)
+                    ldouble: held 0
+                    Memory\ldouble_place\value(number @held)
+                    return: Records\arena_description_source\write(arena type @held)
                 # a whole number that fits an integer TYPE
                 int: negative 0
                 ldouble: positive number

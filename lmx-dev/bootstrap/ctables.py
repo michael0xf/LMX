@@ -46,7 +46,7 @@ for _names, _type in (
 for _name in "acos asin atan atan2 cos sin tan acosh asinh atanh cosh sinh tanh exp exp2 expm1 log log10 log1p log2 logb sqrt cbrt hypot pow erf erfc tgamma lgamma ceil floor nearbyint rint round trunc fmod remainder copysign nan nextafter fdim fmax fmin fma fabs frexp ldexp modf scalbn scalbln".split():
     for _suffix, _type in (("", DOUBLE), ("f", Type("scalar", "float")), ("l", Type("scalar", "ldouble"))):
         C_RETURNS[_name + _suffix] = _type
-C_CONSTANTS = {name: INT for name in "EOF SEEK_SET SEEK_CUR SEEK_END EXIT_SUCCESS EXIT_FAILURE BUFSIZ FILENAME_MAX TMP_MAX L_tmpnam RAND_MAX CHAR_BIT CHAR_MIN CHAR_MAX SCHAR_MIN SCHAR_MAX UCHAR_MAX SHRT_MIN SHRT_MAX USHRT_MAX INT_MIN INT_MAX UINT_MAX".split()}
+C_CONSTANTS = {name: INT for name in "EOF SEEK_SET SEEK_CUR SEEK_END EXIT_SUCCESS EXIT_FAILURE BUFSIZ FILENAME_MAX TMP_MAX L_tmpnam RAND_MAX CHAR_BIT CHAR_MIN CHAR_MAX SCHAR_MIN SCHAR_MAX UCHAR_MAX SHRT_MIN SHRT_MAX USHRT_MAX INT_MIN INT_MAX UINT_MAX LDBL_MANT_DIG".split()}
 C_CONSTANTS.update({"SIZE_MAX": SIZE, "NULL": Type("pointer"),
                     "stdin": Type("pointer", "", Type("c", "FILE")),
                     "stdout": Type("pointer", "", Type("c", "FILE")),

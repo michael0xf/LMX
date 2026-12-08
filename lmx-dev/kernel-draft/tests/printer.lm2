@@ -384,7 +384,8 @@ PrinterCheck:
                 @lmx: x (cast: (@lmx) left)
                 @lmx: y (cast: (@lmx) right)
                 size_t: width Types\item\bytes(Arrays\arena_description\dense(arena type))
-                return: length(x) = length(y) && Memory\left_right_count\compare(x\storage, y\storage, length(x) * width) = 0
+                # an empty string has no storage to compare
+                return: length(x) = length(y) && (length(x) = 0U || Memory\left_right_count\compare(x\storage, y\storage, length(x) * width) = 0)
             if: family = Types\arena_to_ref_lmx\string_literal(arena)
                 @lmx: shape (cast: (@lmx) \fields\axes)
                 @@: extents (cast: (@@) shape\storage)
@@ -394,7 +395,7 @@ PrinterCheck:
                 @lmx: pointer (cast: (@lmx) \fields\target)
                 @KernelTypeFields: pointer_fields (cast: (@KernelTypeFields) pointer\storage)
                 size_t: width Types\item\bytes((cast: (@lmx) \pointer_fields\target))
-                return: Memory\left_right_count\compare(\x, \y, units * width) = 0
+                return: units = 0U || Memory\left_right_count\compare(\x, \y, units * width) = 0
             @lmx: sized type
             if: family = Types\arena_to_ref_lmx\quoted(arena) || family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena)
                 sized := (cast: (@lmx) \fields\target)

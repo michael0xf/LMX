@@ -1253,9 +1253,6 @@ P0 — единственный парсер. Он сохраняет запис
 | Условное | `? :` | справа налево; потребляется только выбранная RAW-ветвь |
 | Присваивание | `:=`, `.:` и поддерживаемые составные присваивания | справа налево |
 
-<a id="formatting-check"></a>
-**Проверка форматирования.** Унарный оператор, префиксный или суффиксный, пишется вплотную к операнду, без пробела, как его пишут по стандартам форматирования Си; это стандарт форматирования, а не правило языка. Транслятор это проверяет и выдаёт ошибку «плохое форматирование»: `(+ 2)`, `y := - x`, `@ x` и `(i --)` отвергаются, а `(+2)`, `y := -x`, `@x` и `(i--)` принимаются. `1 +2` — бинарное сложение, и оно не отвергается. Парсер принимает любую запись и унарных атомов не образует: `1 +2` — это `1`, `+`, `2`.
-
 <a id="power-priority"></a>
 **Приоритет степени, 2026-11-27.** У стандартной `**` установлено `sys\priority("**") = 131`, а производный минимум правой части также равен `131`. Чем больше число, тем сильнее связывание. На существующей шкале уровень умножения равен `110`, а порог аргумента префиксных `+`/`-` — `130`; минимальное целое строго выше обоих — `max(110, 130) + 1 = 131`, по-прежнему ниже существующего порога аргумента `!`, равного `140`. Правый минимум, равный уровню операции, включает следующую степень того же приоритета: `a ** b ** c` → `a ** (b ** c)`. Повышение числа при сохранении строгого правого порога всё равно дало бы левую группировку. Внутренняя пара связывания `(131, 131)` выражает общую политику связывания; она не добавляет публичного поля операнда и не кодирует ассоциативность знаком или битом `PRIORITY`. Тот же уровень и правое связывание имеют `.(depth)**` и `[**]`. Составное `**=` остаётся на уровне присваивания. [Вывод, примеры и проверка исходника](EXPRESSION_ALGORITHM.md#power-priority) отделяют это нормативное уточнение от изученного selfbuild, который ещё не реализует `**`.
 
@@ -1807,9 +1804,6 @@ LMX precedence is a superset of C precedence: every operation corresponding to a
 | Logical OR | `\|\|` | left to right |
 | Conditional | `? :` | right to left; only the selected RAW branch is consumed |
 | Assignment | `:=`, `.:` and supported compound assignments | right to left |
-
-<a id="formatting-check"></a>
-**Formatting check.** A unary operator, prefix or suffix, is written directly next to its operand, with no space, as C formatting standards write it; this is a formatting convention, not a rule of the language. The translator checks it and reports the error «bad formatting»: `(+ 2)`, `y := - x`, `@ x` and `(i --)` are refused, while `(+2)`, `y := -x`, `@x` and `(i--)` are accepted. `1 +2` is a binary addition and is not refused. The parser accepts every spelling and forms no unary atoms: `1 +2` is `1`, `+`, `2`.
 
 <a id="power-priority"></a>
 **Power priority, 2026-11-27.** Standard `**` has `sys\priority("**") = 131`, with a derived right-hand minimum of `131`. Larger numbers bind more strongly. On the existing scale, multiplication has level `110` and prefix `+`/`-` use argument threshold `130`; the least integer strictly above both is `max(110, 130) + 1 = 131`, still below the existing `!` argument threshold `140`. A right-hand minimum equal to the operator's level includes the next equal-priority power, giving `a ** b ** c` → `a ** (b ** c)`. Raising the number while retaining a strict RHS threshold would still group left. The internal binding pair `(131, 131)` expresses the common binding policy; it adds no public operand field and does not encode associativity in a sign or bit of `PRIORITY`. The same level and right grouping apply to `.(depth)**` and `[**]`. Compound `**=` remains at assignment priority. The [derivation, examples and source audit](EXPRESSION_ALGORITHM.md#power-priority) distinguish this normative addition from the inspected selfbuild implementation, which does not yet implement `**`.

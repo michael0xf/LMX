@@ -673,21 +673,13 @@ Parser:
         # the atom of a word: its name is the word's bytes
         word_atom:
             return: name != 0 && Records\value\type_of(value) = Types\arena_to_ref_lmx\name(document\arena) && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(document\arena)
-        # an identifier: bare [A-Za-z_][A-Za-z0-9_]* or an exact `token`
+        # a declared name is any word, bare or exact (grammar, identifiers); the portable form of the names of compiled
+        # methods is a check of compilation
         declared_name:
             if: word_atom() = 0 || length(name) = 0U
                 return: 0
-            @char: bytes (cast: (@char) name\storage)
-            if: bytes[0] = '`'
-                return: 1
-            if: Scan\character\is_bare_identifier_start(bytes[0]) = 0
-                return: 0
-            size_t: i 1U
-            while: i < length(name)
-                if: Scan\character\is_bare_identifier_rest(bytes[i]) = 0
-                    return: 0
-                i := i + 1U
-            return: 1
+            char: first \(cast: (@char) name\storage)
+            return: first = '`' || Scan\character\is_word_start_byte(first) != 0
     ---
     document_inner_type_out_name:
         @P0Document: document

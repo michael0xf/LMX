@@ -309,6 +309,9 @@ ParserSetCheck:
                 return: 60
             if: text_expected\differs("x: values[-1:]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"values\"\n    Square structure fields=3\n      atom \"-\"\n      atom \"1\"\n      atom \":\"\n") != 0
                 return: 61
+            # a word holds every byte outside the grammar's own: $ and the letters of any script (identifiers)
+            if: text_expected\differs("x: ёж$a+1\n" "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"ёж$a\"\n    atom \"+\"\n    atom \"1\"\n") != 0
+                return: 62
             return: 0
         text_expected:
             @char: text

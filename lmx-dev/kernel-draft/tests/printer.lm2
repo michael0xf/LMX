@@ -46,13 +46,13 @@ PrinterCheck:
         @char: root
         return: int
         # sys\fromLmx reads in the arena of the current thread: the squares stay Structures [, a declaration is a record
-        # where the translator would admit it and else its tree, and a refused source gives 0
+        # where the translator would admit it, with any word for its name, and else its tree; a refused source gives 0
         from_lmx:
-            @lmx: read sys\fromLmx(PrinterCheck\arena_text\made(arena "A [*] B\nint: x 5\nint: y x + 1\n"))
-            if: read = 0 || length(read) != 5U
+            @lmx: read sys\fromLmx(PrinterCheck\arena_text\made(arena "A [*] B\nint: x 5\nint: y x + 1\nint: ёж$ 3\n"))
+            if: read = 0 || length(read) != 6U
                 return: 17
             @char: printed GraphDump\arena_structure\print(arena read)
-            if: printed = 0 || Memory\left_right\compare(printed "structure fields=5\n  atom \"A\"\n  Square structure fields=1\n    atom \"*\"\n  atom \"B\"\n  frame head=\"int\" body=structure fields=2\n    atom \"x\"\n    atom \"5\"\n  frame head=\"int\" body=structure fields=4\n    atom \"y\"\n    atom \"x\"\n    atom \"+\"\n    atom \"1\"\n") != 0
+            if: printed = 0 || Memory\left_right\compare(printed "structure fields=6\n  atom \"A\"\n  Square structure fields=1\n    atom \"*\"\n  atom \"B\"\n  frame head=\"int\" body=structure fields=2\n    atom \"x\"\n    atom \"5\"\n  frame head=\"int\" body=structure fields=4\n    atom \"y\"\n    atom \"x\"\n    atom \"+\"\n    atom \"1\"\n  frame head=\"int\" body=structure fields=2\n    atom \"ёж$\"\n    atom \"3\"\n") != 0
                 return: 18
             Memory\address\free(printed)
             @@: slots (cast: (@@) read\storage)
@@ -60,6 +60,8 @@ PrinterCheck:
                 return: 19
             if: Names\arena_slot\lookup(arena @slots[4]) != Names\arena_bytes_count\intern(arena "int" 3U) || PrinterCheck\arena_slot\holds_structure(arena @slots[4]) = 0
                 return: 20
+            if: Names\arena_slot\lookup(arena @slots[5]) != Names\arena_bytes_count\intern(arena, "ёж$", Memory\text\measure("ёж$")) || PrinterCheck\arena_slot\holds_structure(arena @slots[5]) != 0
+                return: 22
             if: sys\fromLmx(PrinterCheck\arena_text\made(arena "r: flag ? values[2:6]")) != 0
                 return: 21
             return: 0

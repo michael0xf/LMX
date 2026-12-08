@@ -317,6 +317,11 @@ b9738e09 4c1d92cf tests/parser/current/group_nested_groups.lmx
 1afcc287 d920ee37 tests/parser/current/group_skipped_position_across_lines.lmx
 18a2397b b31dc782 tests/parser/current/group_tail_fields_then_lines.lmx
 5380485f c1eb8810 tests/parser/current/group_two_level_drop_refused.lmx
+40447784 858bdbdf tests/parser/current/hash_glued_after_comma.lmx
+eb0e78d5 cb06d5b4 tests/parser/current/hash_glued_after_paren.lmx
+f5ddfd52 19c48116 tests/parser/current/hash_glued_composite_name.lmx
+cdd234ae 3340c9ea tests/parser/current/hash_glued_draft_body.lmx
+3ab90ad8 ba82f03c tests/parser/current/hash_glued_group.lmx
 e395f568 a2fc47f1 tests/parser/current/headless_codex_dotted.lmx
 df54a0a1 9fc094c1 tests/parser/current/headless_codex_fenced.lmx
 0772fb44 de4cd109 tests/parser/current/headless_forms.lmx
@@ -402,6 +407,8 @@ a5ced39c d7a58d68 tests/parser/current/lost_paren_in_mark_in_call.lmx
 488121e7 970233d4 tests/parser/current/mark_comment_in_call.lmx
 9e123a8f 203fc798 tests/parser/current/mark_comment_multiline.lmx
 e76cc936 9339830d tests/parser/current/mark_comment_nested.lmx
+bbae06bc 34e37b5f tests/parser/current/mark_comment_spaced_at_brace.lmx
+7d90b7d7 367f5623 tests/parser/current/mark_comment_spaced_in_call.lmx
 18639ac9 83dd4007 tests/parser/current/mark_inline_body_wrapped_once.lmx
 8ecb6c26 af601dcd tests/parser/current/mark_sole_structure_read_once.lmx
 a809289c 3a567ae5 tests/parser/current/missing_colon_argument.lmx
@@ -410,7 +417,7 @@ f0270cd3 841249c3 tests/parser/current/missing_colon_argument_bounded.lmx
 6625e669 caeeb0c9 tests/parser/current/missing_colon_f.lmx
 412fe09f b3443618 tests/parser/current/mix_brace_keeps_structure.lmx
 76a2f5e1 1ac1e9f8 tests/parser/current/mix_mark_plain.lmx
-ed8b94c7 4a643c22 tests/parser/current/mix_marks_chars.lmx
+ed8b94c7 ecb81e39 tests/parser/current/mix_marks_chars.lmx
 ac40d9c2 72cbdc6b tests/parser/current/named_structure_closed_by_bare_return.lmx
 90d29974 b575f48e tests/parser/current/named_structure_then_value_return.lmx
 49546200 3c49b5ef tests/parser/current/nested_record_beside_body.lmx
@@ -421,6 +428,7 @@ fff1af40 c37002bb tests/parser/current/nested_record_in_body.lmx
 1ed01eeb f993aa58 tests/parser/current/nonempty_paren_f.lmx
 26a97c67 93fb72df tests/parser/current/nonempty_vertical_f.lmx
 0caf79b7 b8852453 tests/parser/current/operand_depth_designators.lmx
+2845afaa df94b385 tests/parser/current/operand_depth_designators_without_line6.lmx
 6a7db8e5 91f77c6c tests/parser/current/operand_depth_missing_designator.lmx
 eb56f5a9 466b0b3b tests/parser/current/operand_depth_one_tokens.lmx
 9d41e4bc 860f1c38 tests/parser/current/paren_sole_unwraps.lmx
@@ -445,7 +453,7 @@ dcf153ce 40dc2d74 tests/parser/current/parts_marks_multiline.lmx
 536295ee 954526a4 tests/parser/current/parts_mix_pending.lmx
 04d7b139 43e9667d tests/parser/current/parts_newline_in_string.lmx
 02ac215d 1cf0f9f7 tests/parser/current/parts_split_dotted_prefix.lmx
-59a51547 ab075093 tests/parser/current/parts_tokens.lmx
+59a51547 7247fa4e tests/parser/current/parts_tokens.lmx
 d89d7b23 a3ddefd1 tests/parser/current/parts_unclosed_paren.lmx
 f7134397 4bc05d65 tests/parser/current/parts_unterminated_disabled.lmx
 6722f79c 69c5ede2 tests/parser/current/parts_unterminated_fence.lmx
@@ -501,6 +509,8 @@ cee98373 a4e0e32c tests/parser/current/quotes_unclosed_n80_refused.lmx
 af1bbd47 c5b65e52 tests/parser/current/receiveMessage_vertical.lmx
 f2bd383b ff5eed97 tests/parser/current/receiver_head_bare_return_is_item.lmx
 c88bbdc8 25f2d058 tests/parser/current/receiver_head_merge_bare_return_is_item.lmx
+a1364e21 3bf7a115 tests/parser/current/remainder_percent_between.lmx
+365f34ae 7f1976c4 tests/parser/current/remainder_percent_group.lmx
 c9454dfa ef48e7e7 tests/parser/current/resume_chunk_cr.lmx
 c819b0d0 6b122a2e tests/parser/current/resume_chunk_crlf.lmx
 aa216171 34c2500d tests/parser/current/resume_empty_line.lmx
@@ -529,7 +539,7 @@ c8f1fc1b 56d7758b tests/parser/current/slice_omissions_spans.lmx
 f7d483d5 411cc077 tests/parser/current/string_mark_backslash_brace.lmx
 4d70940e b83f5b93 tests/parser/current/string_mark_block.lmx
 9b46c05d fbd4e945 tests/parser/current/string_mark_c_prefix.lmx
-74fcb527 2286a82e tests/parser/current/string_mark_character_number.lmx
+74fcb527 c0f9e94a tests/parser/current/string_mark_character_number.lmx
 054b66ee dc4287d7 tests/parser/current/string_mark_comment.lmx
 7c66341c b6fb3041 tests/parser/current/string_mark_disabled_item.lmx
 d259a94a 2f4acb97 tests/parser/current/string_mark_empty.lmx
@@ -537,7 +547,7 @@ d259a94a 2f4acb97 tests/parser/current/string_mark_empty.lmx
 b043fcb5 94e6c8e6 tests/parser/current/string_mark_in_group.lmx
 6884c530 afb12426 tests/parser/current/string_mark_in_mark.lmx
 2fd82e30 5ba542ea tests/parser/current/string_mark_nested.lmx
-490bf2e6 3a1de496 tests/parser/current/string_mark_non_bmp_character.lmx
+490bf2e6 0333a0b2 tests/parser/current/string_mark_non_bmp_character.lmx
 492a6913 fa3ab715 tests/parser/current/string_mark_not_in_char_or_exact.lmx
 33b9bf8d 865334e5 tests/parser/current/string_mark_not_in_head.lmx
 bcc9fa71 edfb8734 tests/parser/current/string_mark_quote_inside.lmx

@@ -2,8 +2,9 @@ include: "<stddef.h>"
 
 # The lexer on cases of the grammar, then against the former P0 scanners (p0_text and p0_scan frozen at 493f3d277).
 # lexer-reference.txt names each of the author's parser files with a hash of its bytes and a hash of every former answer
-# about it: at each position, in slices of 0 to 3 bytes and to the end of the file. The one change from the former answers
-# is that == is no token. lmx-dev/redesign/sonnet/parser-port/lexer_reference.py writes the file.
+# about it: at each position, in slices of 0 to 3 bytes and to the end of the file. The changes from the former answers:
+# == is no token, and a word is every byte outside the grammar's own, so the former identifier classes answer by that
+# rule. lmx-dev/redesign/sonnet/parser-port/lexer_reference.py writes the file.
 LexerCheck:
     return: int
     run:
@@ -37,6 +38,10 @@ LexerCheck:
             return: 12
         if: Scan\text_end_index_start_to_int\surface_tail_is_empty("c.x" 3U 0U) != 0
             return: 13
+        # a word is a run of every byte the grammar does not use itself (identifiers): $ and the letters of any script;
+        # a number's suffix runs the same way
+        if: text_stop\piece("a$b x" 3U) = 0 || text_stop\piece("ёж+1" 4U) = 0 || text_stop\piece("$1:" 2U) = 0 || text_stop\piece("1$x " 3U) = 0
+            return: 16
         # line ends and the opening series of a quoted block
         if: Text\source_byte_count_index\line_break_width_at("\r\n" 2U 0U) != 2U || Text\source_byte_count_index\line_break_width_at("\r" 1U 0U) != 1U
             return: 14
@@ -160,8 +165,8 @@ LexerCheck:
                 bits := bits + 8U * (cast: (size_t) Text\value\is_field_separator(here))
                 bits := bits + 16U * (cast: (size_t) Text\value\is_quoted_token_boundary(here))
                 bits := bits + 32U * (cast: (size_t) Text\value\is_decimal_digit(here))
-                bits := bits + 64U * (cast: (size_t) Scan\character\is_bare_identifier_start(here))
-                bits := bits + 128U * (cast: (size_t) Scan\character\is_bare_identifier_rest(here))
+                bits := bits + 64U * (cast: (size_t) Scan\character\is_word_start_byte(here))
+                bits := bits + 128U * (cast: (size_t) Text\value\is_word_byte(here))
                 bits := bits + 256U * (cast: (size_t) Scan\character\is_hex_digit(here))
                 return: bits + 512U * (cast: (size_t) Scan\value\is_c_surface_top_boundary(here))
         ---

@@ -6,7 +6,8 @@ GRAPH_TRANS_C is the C of a former stage built from the frozen p0_text.lm2 and p
 build2/opus-lw/stage-win-s5-19/opus-win-s5-19-graph02/graph_trans.c. The 24 functions are cut out of it, compiled with
 gcc (on PATH) beside a driver and asked about every file of tests/parser/current. A line of OUTPUT is the FNV-1a of the
 file's bytes, the FNV-1a of the answers (in the order of tests/lexer.lm2) and the file's path from the repository.
-The driver is C because the answers must come from the former C itself; the one change is that == is no token.
+The driver is C because the answers must come from the former C itself. The changes from it: == is no token, and the
+former identifier classes answer by the word rule of the data grammar (a word is every byte outside its own).
 """
 import pathlib
 import re
@@ -94,6 +95,12 @@ int main(int argc, char **argv) {
 """
 
 
+# the word rule that replaces the former identifier classes (Text\value\is_word_byte)
+WORD = r"""strchr(" \t\r\n,;()[]{}#`\"'=:.\\@?+-*/%!<>&|^~", {c}) == 0 && {c} != 0"""
+RULES = {"is_bare_identifier_start": "(" + WORD + ") && !({c} >= '0' && {c} <= '9')",
+         "is_bare_identifier_rest": WORD}
+
+
 def former(source):
     protos, bodies = [], []
     for name in NAMES:
@@ -102,7 +109,12 @@ def former(source):
         if match is None:
             raise SystemExit("no definition of lm_p0_" + name)
         protos.append(f"{match.group(1)} lm_p0_{name}({match.group(2)});")
-        bodies.append(match.group(0))
+        if name in RULES:
+            byte = match.group(2).split()[-1]
+            rule = RULES[name].replace("{c}", byte)
+            bodies.append(f"{match.group(1)} lm_p0_{name}({match.group(2)})\n{{\n    return {rule};\n}}")
+        else:
+            bodies.append(match.group(0))
     head = "typedef unsigned char uchar;\n#include <ctype.h>\n#include <stddef.h>\n#include <string.h>\n"
     return "\n".join([head, *protos, "", *bodies])
 

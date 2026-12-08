@@ -3488,8 +3488,8 @@
         "lm_p0_scan_compact_atom_piece"
       ],
       "draft_apis": [
-        "Scan\\character\\is_bare_identifier_start",
-        "Scan\\character\\is_bare_identifier_rest",
+        "Scan\\character\\is_word_start_byte",
+        "Text\\value\\is_word_byte",
         "Scan\\character\\is_hex_digit",
         "Scan\\value\\is_c_surface_top_boundary",
         "Scan\\text_end_index_start_to_size_t\\scan_registry_compact_atom_piece",

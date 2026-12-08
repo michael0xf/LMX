@@ -7,22 +7,15 @@ Scan:
     character:
         char: character
         return: int
-        is_bare_identifier_start:
-            return: (character >= 'a' && character <= 'z') || (character >= 'A' && character <= 'Z') || character = '_'
-        is_bare_identifier_rest:
-            return: is_bare_identifier_start() || Text\value\is_decimal_digit(character)
         is_hex_digit:
             return: Text\value\is_decimal_digit(character) || (character >= 'a' && character <= 'f') || (character >= 'A' && character <= 'F')
-        # a byte of a word head: a letter, a digit, _, the . of the door names, or a byte of a UTF-8 letter
-        is_word_byte:
-            return: (cast: (uchar) character) >= 128 || character = '.' || is_bare_identifier_rest() != 0
-        # a byte that starts a designator name or a path segment: no dot and no digit
+        # a byte that starts a word or a path segment: a word byte that is no digit, which starts a number
         is_word_start_byte:
-            return: character != '.' && is_word_byte() != 0 && Text\value\is_decimal_digit(character) = 0
+            return: Text\value\is_word_byte(character) != 0 && Text\value\is_decimal_digit(character) = 0
         # the end of a completed operand, after which a series of @ is its postfix: a name or a number, an exact name, )
         # or ]
         byte_ends_operand:
-            return: (is_word_byte() != 0 && character != '.') || character = '`' || character = ')' || character = ']'
+            return: Text\value\is_word_byte(character) != 0 || character = '`' || character = ')' || character = ']'
         # a byte of an operator: before ( it is no call head, and a part of a comma list that holds one is a group
         is_depth_operator_byte:
             return: character = '+' || character = '-' || character = '*' || character = '/' || character = '%' || character = '=' || character = '!' || character = '<' || character = '>' || character = '&' || character = '|' || character = '^' || character = '~'
@@ -143,9 +136,9 @@ Scan:
                 return: scan_c_prefixed_quote_token()
             if: Scan\text_end_index_start_to_int\starts_c_surface_atom(text end_index start)
                 return: scan_c_surface_piece()
-            if: Scan\character\is_bare_identifier_start(text[start])
+            if: Scan\character\is_word_start_byte(text[start])
                 size_t: i start + 1U
-                while: i < end_index && Scan\character\is_bare_identifier_rest(text[i])
+                while: i < end_index && Text\value\is_word_byte(text[i])
                     i := i + 1U
                 return: i
             # a leading sign is an operator; only an exponent takes its own sign
@@ -501,7 +494,8 @@ Scan:
                 if: saw_digit && i < end_index && (text[i] = 'e' || text[i] = 'E')
                     i := mark\past_exponent(i)
                 ---
-            while: i < end_index && Scan\character\is_bare_identifier_rest(text[i])
+            # the suffix of a number runs over every word byte after it
+            while: i < end_index && Text\value\is_word_byte(text[i])
                 i := i + 1U
             if: saw_digit
                 \out_end := i

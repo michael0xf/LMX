@@ -20,7 +20,7 @@
   {
     "path": "tests/parser/current/empty_vertical_comment.lmx",
     "exit": 0,
-    "authority": "html/LMX_grammar.en.md line 317 (#empty-colon, section 2.2): an empty `f:` and an explicitly empty vertical body have the same empty Frame as `f()`; line 533 (section 2.7): comments remain in the retained graph for source printing; the tree lists the written body fields, so the comment adds none here (a reading of this line, flagged to the lead); line 452 (section 2.6.1): a fence may be followed by a `#` comment; line 441 (section 2.6): a `---` fence completes the open tail. Tree: receiver with no fields.",
+    "authority": "html/LMX_grammar.en.md line 317 (#empty-colon, section 2.2): an empty `f:` and an explicitly empty vertical body have the same empty Frame as `f()`; line 533 (section 2.7): comments remain in the retained graph for source printing. The `#` field exists in the graph: a comment is a Structure-array of characters named `#`, the field of the body it stands in (design/stage-2-parser/PORT.md lines 92-95; placement, lines 122-124: a trailing comment after an open short form belongs to the enclosing body). All three comments of this record stand on level-0 lines (`receiver:`, the comment-only line, the fence), so their `#` fields are in the root body and the receiver body holds no written field. The comparison dump skips `#` fields (lmx-dev/redesign/sonnet/parser-port/STEP2-PLAN.md line 78), so the tree shows receiver with no fields. Line 452 (section 2.6.1): a fence may be followed by a `#` comment; line 441 (section 2.6): a `---` fence completes the open tail.",
     "stdout_exact": "structure fields=1\n  frame head=\"receiver\" body=structure fields=0\n"
   },
   {

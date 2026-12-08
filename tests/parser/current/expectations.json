@@ -1702,14 +1702,15 @@
   },
   {
     "path": "tests/parser/current/slice_omissions_spans.lmx",
-    "authority": "Grammar §30: preserve the suffix level, the written bounds and the separate slice separators",
+    "authority": "DERIVED by hand, not run. Attached slice suffix values[::2]: the bracket signs are atoms, :: is one operator token read whole (html/LMX_grammar.en.md:647), 2 is an atom; the builder reads the slice later (Opus, 8 Dec; Sonnet's dump for x: a[::2] has the same atoms). Spans are computed from the source offsets.",
     "exit": 0,
     "nodes": true,
-    "stdout_exact": "structure fields=1 ## @0+15 0:0\n  frame head=\"r\" body=structure fields=4 ## @0+14 1:1 {COLON INLINE}\n    atom \"values\" ## @3+6 1:4\n    atom \"[\" ## @9+1 1:10\n    structure fields=3 ## @9+5 1:10\n      SliceSeparator atom \":\" ## @10+1 1:11 [SLICE_SEPARATOR]\n      SliceSeparator atom \":\" ## @11+1 1:12 [SLICE_SEPARATOR]\n      atom \"2\" ## @12+1 1:13\n    atom \"]\" ## @13+1 1:14\n"
+    "stdout_exact": "structure fields=1 ## @0+15 0:0\n  frame head=\"r\" body=structure fields=5 ## @0+14 1:1 {COLON INLINE}\n    atom \"values\" ## @3+6 1:4\n    atom \"[\" ## @9+1 1:10\n    atom \"::\" ## @10+2 1:11\n    atom \"2\" ## @12+1 1:13\n    atom \"]\" ## @13+1 1:14\n",
+    "history": "former: square structure with SliceSeparator atoms (rule B, before 8 Dec)"
   },
   {
     "path": "tests/parser/current/slice_too_many_separators.lmx",
-    "authority": "Grammar §30: refusal at the malformed suffix or conditional boundary",
+    "authority": "DERIVED: a third slice separator is a malformed-form refusal, code 6 at the third colon (Opus, 8 Dec: the code-6 group of malformed forms). The stored refusal 6@1:16 stands; only this authority changes to the attached-slice rule.",
     "exit": 1,
     "diagnostic": "6@1:16"
   },
@@ -2074,8 +2075,9 @@
     "path": "tests/parser/current/group_line_in_index_slice.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Slice 1b (coder, 2026-11-28; CODER-SOL-DESIGN-G1B-20261128-01; the boundary by Sol and Astra): a round group on one line is read by return where its role is known before its body is read -- inside an index, or with a conditional question open at the same level; the head of a colon Frame is excluded there. The tree is that of the accepted P0 before the slice (coder-g1a03), reviewed against the input",
-    "stdout_file": "tests/parser/current/group_line_in_index_slice.tree"
+    "authority": "DERIVED by hand, not run. Attached slice suffix: flat atoms x and [. The group (a) before the glued colon is a complete head (html/LMX_grammar.en.md, section 5.5.1; precedent record 212 frame head (Model)), so it prints as the frame head (a) with body b. The former square structure and SliceSeparator are superseded (Opus, 8 Dec).",
+    "stdout_file": "tests/parser/current/group_line_in_index_slice.tree",
+    "history": "former: square structure with a SliceSeparator atom and a group field (rule B, before 8 Dec)"
   },
   {
     "path": "tests/parser/current/group_line_in_index_empty.lmx",
@@ -2645,15 +2647,17 @@
     "path": "tests/parser/current/assign_kept_slice.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input",
-    "stdout_exact": "structure fields=4 ##\n  atom \"x\" ##\n  atom \"[\" ##\n  structure fields=3 ##\n    atom \"a\" ##\n    SliceSeparator atom \":\" ## [SLICE_SEPARATOR]\n    atom \"b\" ##\n  atom \"]\" ##\n"
+    "authority": "DERIVED by hand, not run. Attached slice suffix (no space before the bracket) prints as flat atoms, the form of t233_d12 and of Sonnet's printer for x: a[1] (Opus, 8 Dec): x and [ are atoms; a:b gives the Frame a with body b, a colon right after a name heads a Frame (html/LMX_grammar.en.md, section 5.5.1). The flags follow the accepted form of the flagged records.",
+    "stdout_exact": "structure fields=4 ##\n  atom \"x\" ##\n  atom \"[\" ##\n  frame head=\"a\" body=structure fields=1 ## {COLON INLINE}\n    atom \"b\" ##\n  atom \"]\" ##\n",
+    "history": "former: square structure with a SliceSeparator atom (rule B, before 8 Dec)"
   },
   {
     "path": "tests/parser/current/assign_kept_index_group_assign.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"a\" {INLINE ASSIGN} for the name (the historical output of this record).",
-    "stdout_exact": "structure fields=4 ##\n  atom \"x\" ##\n  atom \"[\" ##\n  structure fields=3 ##\n    structure fields=3 ##\n      atom \"a\" ##\n      atom \":=\" ##\n      atom \"b\" ##\n    SliceSeparator atom \":\" ## [SLICE_SEPARATOR]\n    atom \"c\" ##\n  atom \"]\" ##\n"
+    "authority": "DERIVED by hand, not run. Attached index suffix: flat atoms x and [. The bounded group (a := b) followed by a glued colon is a complete head (grammar 5.5.1; precedent record 410 frame head (Model)), so it prints as the frame head with the text as written, and its body is c. The former square structure and SliceSeparator are superseded (Opus, 8 Dec).",
+    "stdout_exact": "structure fields=4 ##\n  atom \"x\" ##\n  atom \"[\" ##\n  frame head=\"(a := b)\" body=structure fields=1 ## {COLON INLINE}\n    atom \"c\" ##\n  atom \"]\" ##\n",
+    "history": "former: square structure with a SliceSeparator atom (rule B, before 8 Dec)"
   },
   {
     "authority": "DERIVED by hand, not run. Rule A (html/LMX_grammar.en.md:877; docs/spec/LMX_grammar.en.md:1063): a colon with no head on its left is an atom. The group (a b c) followed by a space is not a head: a head is a sign or a name with the colon glued to it (html/LMX_grammar.en.md:924; EBNF at line 1248). So the colon is an atom, = is an atom operator token, and f() is a compact Frame with an empty body. The former refusal 6@1:9 was former P0 behaviour.",

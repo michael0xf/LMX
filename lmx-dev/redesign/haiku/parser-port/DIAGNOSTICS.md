@@ -146,22 +146,22 @@
 
 Сообщения:
 
-- `surface head without a name after its prefix` (D036, строка 2882) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
-- `a third slice separator in an index` (D037, строка 3090)
+- `surface head without a name after its prefix` (D036, строка 2882) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит; записи 455–468 (прогон прежнего P0, 8 Dec: пустые формы c./py.; дубликаты 474–480 не были отказами)
+- `a third slice separator in an index` (D037, строка 3090) — 8 декабря (Opus): смысл среза (третий разделитель) — семантика времени компиляции; парсер его не выносит (запись 275 переведена в дерево по правилу квадратной скобки)
 - `unexpected dot before a designator; write .(expression)op for depth` (D049, строка 3925) — 8 декабря: отказ при компиляции; парсер его не выносит (записи 341–349 переведены в деревья)
-- `depth decorator without an operation designator` (D050, строка 3979) — 8 декабря: отказ при компиляции; парсер его не выносит
+- `depth decorator without an operation designator` (D050, строка 3979) — 8 декабря: отказ при компиляции; парсер его не выносит; решение Опуса: отказ при компиляции остаётся (парсер `.(E)` не отказывает, грамматика 5.6)
 - `conditional question without its colon before the separator` (D056, строка 4421) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
-- `unexpected character in field list` (D066, строка 5039)
+- `unexpected character in field list` (D066, строка 5039) — 8 декабря (Opus): грамматика данных не может прочитать символ; отказ парсера остаётся
 - `empty conditional else-arm` (D109, строка 7541; D112, строка 7558) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
 - `conditional question without a condition` (D110, строка 7546) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
 - `empty conditional then-arm` (D111, строка 7554) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
 - `empty conditional else-arm before a separator` (D113, строка 7562) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
 - `conditional colon without an else arm` (D114, строка 7574) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
 - `conditional question without its colon` (D115, строка 7578) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
-- `slice separator requires its expression projection` (D121, строка 8511)
+- `slice separator requires its expression projection` (D121, строка 8511) — 8 декабря (Opus): смысл (проекция среза) — семантика времени компиляции; парсер его не выносит
 - `conditional operator requires its expression projection` (D122, строка 8516) — 8 декабря: отказ переходит в семантику времени компиляции; парсер его не выносит
-- `bare := requires its Expression projection` (D123, строка 8526)
-- `operand depth requires its expression projection` (D124, строка 8533)
+- `bare := requires its Expression projection` (D123, строка 8526) — 8 декабря (Opus): смысл (проекция `:=`) — семантика времени компиляции; парсер его не выносит
+- `operand depth requires its expression projection` (D124, строка 8533) — 8 декабря (Opus): смысл (глубина операнда) — семантика времени компиляции; парсер его не выносит, модификатор `.(E)` не отказывается (грамматика 5.6)
 
 Записи, которые ожидают код:
 
@@ -199,24 +199,24 @@
 - `foreign_ab` — `tests/parser/current/foreign_ab.lmx`, exit 0, ожидание: дерево, record 453 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `foreign_empty_eof_c` — `tests/parser/current/foreign_empty_eof_c.lmx`, exit 0, ожидание: дерево, record 455 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `foreign_empty_eof_py` — `tests/parser/current/foreign_empty_eof_py.lmx`, exit 0, ожидание: дерево, record 456 — 8 декабря: отказ при компиляции; запись переписана в дерево
-- `foreign_empty_eof_py` — `tests/parser/current/foreign_empty_eof_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 474 — 8 декабря: отказ при компиляции; запись переписана в дерево
-- `foreign_empty_eof_py` — `tests/parser/current/foreign_empty_eof_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 475 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_eof_py` — `tests/parser/current/foreign_empty_eof_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 474 — 8 декабря: дубликат записи 456; никогда не была отказом, исключена из перенесённых
+- `foreign_empty_eof_py` — `tests/parser/current/foreign_empty_eof_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 475 — 8 декабря: дубликат записи 456; никогда не была отказом, исключена из перенесённых
 - `foreign_empty_group_c` — `tests/parser/current/foreign_empty_group_c.lmx`, exit 0, ожидание: дерево, record 457 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `foreign_empty_group_py` — `tests/parser/current/foreign_empty_group_py.lmx`, exit 0, ожидание: дерево, record 458 — 8 декабря: отказ при компиляции; запись переписана в дерево
-- `foreign_empty_group_py` — `tests/parser/current/foreign_empty_group_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 479 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_group_py` — `tests/parser/current/foreign_empty_group_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 479 — 8 декабря: дубликат записи 458; никогда не была отказом, исключена из перенесённых
 - `foreign_empty_head_c` — `tests/parser/current/foreign_empty_head_c.lmx`, exit 0, ожидание: дерево, record 459 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `foreign_empty_head_py` — `tests/parser/current/foreign_empty_head_py.lmx`, exit 0, ожидание: дерево, record 460 — 8 декабря: отказ при компиляции; запись переписана в дерево
-- `foreign_empty_head_py` — `tests/parser/current/foreign_empty_head_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 477 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_head_py` — `tests/parser/current/foreign_empty_head_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 477 — 8 декабря: дубликат записи 460; никогда не была отказом, исключена из перенесённых
 - `foreign_empty_index_c` — `tests/parser/current/foreign_empty_index_c.lmx`, exit 0, ожидание: дерево, record 461 — 8 декабря: отказ при компиляции; запись переписана в дерево
-- `foreign_empty_index_c` — `tests/parser/current/foreign_empty_index_c.lmx`, exit 0, ожидание: дерево и строка PARTS, record 478 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_index_c` — `tests/parser/current/foreign_empty_index_c.lmx`, exit 0, ожидание: дерево и строка PARTS, record 478 — 8 декабря: дубликат записи 461; никогда не была отказом, исключена из перенесённых
 - `foreign_empty_index_py` — `tests/parser/current/foreign_empty_index_py.lmx`, exit 0, ожидание: дерево, record 462 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `foreign_empty_paren_c` — `tests/parser/current/foreign_empty_paren_c.lmx`, exit 0, ожидание: дерево, record 463 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `foreign_empty_paren_py` — `tests/parser/current/foreign_empty_paren_py.lmx`, exit 0, ожидание: дерево, record 464 — 8 декабря: отказ при компиляции; запись переписана в дерево
-- `foreign_empty_paren_py` — `tests/parser/current/foreign_empty_paren_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 476 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_paren_py` — `tests/parser/current/foreign_empty_paren_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 476 — 8 декабря: дубликат записи 464; никогда не была отказом, исключена из перенесённых
 - `foreign_empty_space_c` — `tests/parser/current/foreign_empty_space_c.lmx`, exit 0, ожидание: дерево, record 465 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `foreign_empty_space_dot_c` — `tests/parser/current/foreign_empty_space_dot_c.lmx`, exit 0, ожидание: дерево, record 466 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `foreign_empty_space_dot_py` — `tests/parser/current/foreign_empty_space_dot_py.lmx`, exit 0, ожидание: дерево, record 467 — 8 декабря: отказ при компиляции; запись переписана в дерево
-- `foreign_empty_space_dot_py` — `tests/parser/current/foreign_empty_space_dot_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 480 — 8 декабря: отказ при компиляции; запись переписана в дерево
+- `foreign_empty_space_dot_py` — `tests/parser/current/foreign_empty_space_dot_py.lmx`, exit 0, ожидание: дерево и строка PARTS, record 480 — 8 декабря: дубликат записи 467; никогда не была отказом, исключена из перенесённых
 - `foreign_empty_space_py` — `tests/parser/current/foreign_empty_space_py.lmx`, exit 0, ожидание: дерево, record 468 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `foreign_not_prefix` — `tests/parser/current/foreign_not_prefix.lmx`, exit 0, ожидание: дерево, record 470 — 8 декабря: отказ при компиляции; запись переписана в дерево
 - `operand_depth_missing_designator` — `tests/parser/current/operand_depth_missing_designator.lmx`, exit 1, ожидание `6@1:7`, record 268

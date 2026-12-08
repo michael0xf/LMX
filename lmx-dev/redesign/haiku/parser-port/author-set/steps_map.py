@@ -3,14 +3,27 @@
 usage: python -I -B steps_map.py REPO_ROOT
 
 Reads tracked inputs only: tests/parser/current/expectations.json and its sources, author-set/index.tsv and
-author-set/reference.txt (comparison, and the former diagnostic of each refused source), parser-port/definitions.tsv
-(the step of each P0-SCOPE definition) and parser-port/diagnostics-calls.tsv (the definition that raises each former
-diagnostic). Writes steps.tsv beside this script and prints the counts.
+author-set/reference.txt (the comparison, and the former message of each refused source), parser-port/definitions.tsv
+and parser-port/diagnostics-calls.tsv (the definition that emits each former diagnostic, with its step). Writes
+steps.tsv beside this script and prints the counts and the records that no rule places.
 
-A record needs the latest step of the constructs in its source (CONSTRUCT_STEP); each construct is grounded in the
-definitions named there. A refused record is at the step of the former call that raises its diagnostic (a call that
-needs a `%` item or a mix mark is only a candidate when the source has one). A record that differs, or is V, is at
-the step that resolves its cause (CAUSE_STEP), grounded in the former definitions named there.
+The rules (lead's decisions of 7 December; steps.tsv column reason):
+
+- A record that expects a tree is at the latest step of the constructs in its source (CONSTRUCT_STEP).
+- A record that differs, or is V, is at the step that resolves its cause (CAUSE_STEP).
+- A refusal record is at the later of two steps (rule R):
+  (a) the step of the definition that emits its expected diagnostic: the former call sites with the code and the
+      former message (diagnostics-calls.tsv). One call site gives its step. Several call sites: when they give the same
+      final step (see b), the choice does not matter; otherwise the construct at the error position chooses the call
+      site: an error inside disabled text (a `%` item and its vertical body, grammar 2.7) chooses the definition that
+      reads disabled text (DISABLED_READERS); an error in enabled text chooses the other one;
+  (b) the latest step of the constructs that stand strictly before the error position. Constructs after the position
+      do not count, because the parse stops there.
+  The record is at max(a, b). A refusal that no rule places is listed as unclear with its reason.
+- A record that is not a P0 tree is placed by its output mode (MIX at step 5, GRAPH at step 6). PARTS and WAIT (reading
+  in parts) stay unclear: STEPS section 3 question 5 is open.
+- A refusal at the opener of an unclosed form is placed by rule R, and its note gives the step with the constructs to
+  the end of the source: the former parse read that form to the end, so the premise of rule R does not hold for it.
 """
 import csv
 import json
@@ -45,39 +58,64 @@ CONSTRUCT_STEP = {
 }
 
 CAUSE_STEP = {
-    "A": (4, "lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)"),
+    "A": (4, "lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom "
+             "(PORT decision 1)"),
     "B": (4, "3.4 type_head, type_base_follows (step 4): a bare @ is read as the head @ with its body"),
     "P": (4, "lm_p0_lower_types* (deleted, step -): the former lowering is not ported; the written head @ and int stay"),
     "R": (3, "lm_p0_trailer_role (step 3, rewritten): trailer roles removed, end and return are ordinary nodes"),
-    "V13A": (3, "D107 lm_p0_parse_stream_step (step 3, rewritten): level decrease needs no tail cutter"),
-    "V13B": (3, "D083 lm_p0_stream_apply_item_event (step 3, rewritten): tail-cutter target rule dropped"),
+    "V13A": (3, "D107 lm_p0_parse_stream_step (step 3, rewritten): a level decrease needs no tail cutter"),
+    "V13B": (3, "D083 lm_p0_stream_apply_item_event (step 3, rewritten): the tail-cutter target rule is dropped"),
     "C": (4, "3.7 separators (step 4): a comma separates expressions; the author decides the grouping"),
 }
 
 LISTED_MODES = {"MIX": 5, "GRAPH-BEFORE-BEGIN": 6, "GRAPH-PARTS": 6}
 
+# The definitions that read the text of a disabled item: lm_p0_disabled_state_accept_event (step 5) calls the
+# validator for item events of a disabled item, and the disabled marker branch (former p0_parser.lm2 line 7057) calls it
+# for the header text. Their names are the call-site names of diagnostics-calls.tsv.
+DISABLED_READERS = {"lm_p0_validate_disabled_item_text", "lm_p0_disabled_state_accept_event",
+                    "lm_p0_disabled_scan_run"}
+
 
 def scan_constructs(text):
-    found = set()
+    """Return the constructs of a source as (kind, line, column) occurrences; lines and columns are 1-based.
+
+    Mix marks belong to double-quoted strings only (grammar 2.8.3); a character literal in single quotes and an exact
+    identifier in backquotes are content (records 105 and 117).
+    """
     lines = text.split("\n")
-    nonblank = [k for k, line in enumerate(lines) if line.strip()]
-    if len(nonblank) >= 2 and any(not lines[k].strip() for k in range(nonblank[0] + 1, nonblank[-1])):
-        found.add("blank")
+    starts = [0]
     for line in lines:
+        starts.append(starts[-1] + len(line) + 1)
+
+    def at(index):
+        line = max(k for k in range(len(starts)) if starts[k] <= index)
+        return line + 1, index - starts[line] + 1
+
+    occ = []
+    nonblank = [k for k, line in enumerate(lines) if line.strip()]
+    if len(nonblank) >= 2:
+        for k in range(nonblank[0] + 1, nonblank[-1]):
+            if not lines[k].strip():
+                occ.append(("blank", k + 1, 1))
+    for k, line in enumerate(lines, 1):
         if not line.strip():
             continue
+        first = len(line) - len(line.lstrip(" \t")) + 1
         if line[0] in " \t":
-            found.add("indent")
+            occ.append(("indent", k, 1))
         if re.match(r"[ \t]*-{3,80}(?=[ \t#]|$)", line):
-            found.add("dash_fence")
+            occ.append(("dash_fence", k, first))
         if re.match(r"[ \t]*\.+[ \t]*(#.*)?$", line):
-            found.add("level_dot")
+            occ.append(("level_dot", k, first))
         if re.match(r"[ \t]*(end|until|return)(?=[ \t:]|$)", line):
-            found.add("closure_word")
+            occ.append(("closure_word", k, first))
         if re.match(r"={3,80}[ \t]*$", line):
-            found.add("block_text")
+            occ.append(("block_text", k, 1))
         if re.match(r"\*{3,80}[ \t]*$", line):
-            found.add("raw_comment")
+            occ.append(("raw_comment", k, 1))
+        if line.lstrip(" \t").startswith("%"):
+            occ.append(("disabled", k, first))
     n = len(text)
     i = 0
     line_start = True
@@ -91,48 +129,41 @@ def scan_constructs(text):
             i += 1
             continue
         if c == "#":
-            found.add("comment")
+            occ.append(("comment", *at(i)))
             j = text.find("\n", i)
             i = n if j < 0 else j
             continue
-        if c == '"':
+        if c in "\"'":
             run = 1
-            while i + run < n and text[i + run] == '"':
+            while i + run < n and text[i + run] == c:
                 run += 1
             if run >= 3:
-                k = i + run
+                occ.append(("raw_quote", *at(i)))
                 end = n
+                k = i + run
                 while True:
-                    k = text.find('"' * run, k)
+                    k = text.find(c * run, k)
                     if k < 0:
                         break
-                    if (k == 0 or text[k - 1] != '"') and (k + run >= n or text[k + run] != '"'):
+                    if (k == 0 or text[k - 1] != c) and (k + run >= n or text[k + run] != c):
                         end = k + run
                         break
                     k += run
-                body = text[i + run:end - run if end < n else n]
-                found.add("raw_quote")
-                if "{" in body or "}" in body:
-                    found.add("mix")
+                for m in (range(i + run, end - run if end < n else n) if c == '"' else ()):
+                    if text[m] in "{}":
+                        occ.append(("mix", *at(m)))
                 i = end
                 line_start = False
                 continue
+            occ.append(("quote", *at(i)))
             j = i + 1
-            while j < n and text[j] != '"' and text[j] != "\n":
+            while j < n and text[j] != c and text[j] != "\n":
                 if text[j] == "\\":
                     j += 1
                 j += 1
-            found.add("quote")
-            if "{" in text[i:j] or "}" in text[i:j]:
-                found.add("mix")
-            i = j + 1
-            line_start = False
-            continue
-        if c == "'":
-            j = i + 1
-            while j < n and text[j] != "'" and text[j] != "\n":
-                j += 1
-            found.add("quote")
+            for m in (range(i, min(j + 1, n)) if c == '"' else ()):
+                if text[m] in "{}":
+                    occ.append(("mix", *at(m)))
             i = j + 1
             line_start = False
             continue
@@ -141,63 +172,126 @@ def scan_constructs(text):
             nl = text.find("\n", i + 1)
             if j < 0 or (0 <= nl < j):
                 j = i
-            found.add("backquote")
+            occ.append(("backquote", *at(i)))
             i = j + 1
             line_start = False
             continue
         if c in "{}":
-            found.add("mix")
+            occ.append(("mix", *at(i)))
         elif c == "%":
-            found.add("disabled" if line_start else "operator")
+            if not line_start:
+                occ.append(("operator", *at(i)))
         elif c == ":":
-            found.add("colon")
-        elif c == "(" or c == ")":
-            found.add("paren")
-        elif c == "[" or c == "]":
-            found.add("bracket")
-        elif c == "," or c == ";":
-            found.add("separator")
+            occ.append(("colon", *at(i)))
+        elif c in "()":
+            occ.append(("paren", *at(i)))
+        elif c in "[]":
+            occ.append(("bracket", *at(i)))
+        elif c in ",;":
+            occ.append(("separator", *at(i)))
         elif c == "@":
-            found.add("at")
+            occ.append(("at", *at(i)))
         elif c == "?":
-            found.add("question")
+            occ.append(("question", *at(i)))
         elif c == "\\":
-            found.add("backslash")
+            occ.append(("backslash", *at(i)))
         elif c == ".":
             prev = text[i - 1] if i > 0 else " "
             nxt = text[i + 1] if i + 1 < n else " "
             if nxt == "(":
-                found.add("depth")
+                occ.append(("depth", *at(i)))
             elif (prev.isalpha() or prev == "_") and (nxt.isalpha() or nxt == "_"):
-                found.add("dot")
+                occ.append(("dot", *at(i)))
         elif c in "+*/<>=!&|^~":
-            found.add("operator")
+            occ.append(("operator", *at(i)))
         elif c == "-":
             prev = text[i - 1] if i > 0 else " "
             nxt = text[i + 1] if i + 1 < n else " "
             if nxt == " " or prev.isalnum() or prev in ")]_":
-                found.add("operator")
+                occ.append(("operator", *at(i)))
         line_start = False
         i += 1
+    return occ
+
+
+def disabled_lines(lines):
+    """The lines of disabled items: a `%` after indentation, its vertical body (more indented lines), and blank lines
+    inside that span (grammar 2.7)."""
+    found = set()
+    open_indent = None
+    for k, line in enumerate(lines, 1):
+        if not line.strip():
+            if open_indent is not None:
+                found.add(k)
+            continue
+        indent = len(line) - len(line.lstrip(" \t"))
+        if open_indent is not None and indent <= open_indent:
+            open_indent = None
+        if open_indent is None and line.lstrip(" \t").startswith("%"):
+            open_indent = indent
+        if open_indent is not None:
+            found.add(k)
     return found
 
 
-def step_of(constructs):
-    steps = [(CONSTRUCT_STEP[c][0], c) for c in constructs if c in CONSTRUCT_STEP]
-    if not steps:
-        return 2, ""
-    best = max(steps)
-    return best[0], best[1]
+def step_of_kind(kind):
+    return CONSTRUCT_STEP[kind][0] if kind in CONSTRUCT_STEP else 2
+
+
+def latest_step(occ):
+    return max(((step_of_kind(k), k) for k, _, _ in occ), default=(2, ""))
+
+
+def latest_before(occ, line, column):
+    """The latest construct strictly before (line, column). Constructs after the position do not count."""
+    return max(((step_of_kind(k), k) for k, l, c in occ if (l, c) < (line, column)), default=(2, ""))
 
 
 def norm_message(text):
     return re.sub(r"%[-+ #0]*\d*(\.\d+)?(hh|h|ll|l|z|j|t|L)?[a-zA-Z]|\d+", "N", text)
 
 
+def place_refusal(calls, code, message, line, column, occ, text_lines, disabled):
+    """Rule R for one refusal: returns (step or None, detail, premise note)."""
+    if message is None:
+        cands = [c for c in calls if c["code"] == code]
+        scope = f"code {code} (the former message is not in the reference set)"
+    else:
+        cands = [c for c in calls if c["code"] == code and norm_message(c["message"]) == norm_message(message)]
+        scope = f"code {code} with this former message"
+    if not cands:
+        return None, f"no former call site for {scope}", ""
+    if any(c["step"] == "-" for c in cands):
+        return None, "the emitting former definition is deleted (step -)", ""
+    lb, lb_kind = latest_before(occ, line, column)
+    names = "; ".join(f"{c['id']} {c['definition']} (step {c['step']})" for c in cands)
+    finals = sorted({max(int(c["step"]), lb) for c in cands})
+    if len(finals) == 1:
+        chosen = cands
+        how = f"every call site of {scope} gives the same final step"
+    else:
+        in_disabled = line in disabled
+        where = "disabled text" if in_disabled else "enabled text"
+        chosen = [c for c in cands if (c["definition"] in DISABLED_READERS) == in_disabled]
+        if len(chosen) != 1:
+            return None, f"{names}: final steps {finals}; the error is in {where} and does not choose one", ""
+        how = f"the error is in {where}, which chooses {chosen[0]['definition']}"
+    call_step = max(int(c["step"]) for c in chosen)
+    final = max(call_step, lb)
+    detail = (f"{how} ({names}); latest construct before the error: step {lb}"
+              + (f" ({lb_kind})" if lb_kind else "") + f"; rule R gives {final}")
+    char = text_lines[line - 1][column - 1] if 1 <= line <= len(text_lines) and 1 <= column <= len(text_lines[line - 1]) else ""
+    note = ""
+    if char and char in "([{" and message and re.search(r"unclosed", message):
+        alt = max(call_step, max((step_of_kind(k) for k, _, _ in occ), default=2))
+        note = (f"premise doubtful: the error is at the opener {char!r} of an unclosed form, which the former parse read "
+                f"to the end of the source; with the constructs to the end the step would be {alt}")
+    return final, detail, note
+
+
 def main(root):
     base = root / "lmx-dev/redesign/haiku/parser-port"
     author = base / "author-set"
-    defs = list(csv.DictReader((base / "definitions.tsv").open(encoding="utf-8"), delimiter="\t"))
     calls = list(csv.DictReader((base / "diagnostics-calls.tsv").open(encoding="utf-8"), delimiter="\t"))
     # The blank-line message is written by c.snprintf, not by lm_p0_set_diagnostic: p0_parser.lm2:6597 inside
     # lm_p0_stream_apply_blank (definitions.tsv: step 3, group 3.2). The other snprintf (line 1086) is the setter.
@@ -207,91 +301,79 @@ def main(root):
     expect_text = (root / "tests/parser/current/expectations.json").read_text(encoding="utf-8")
     records = json.loads(expect_text)
     path_lines = [k + 1 for k, line in enumerate(expect_text.splitlines()) if re.match(r'\s*"path":', line)]
-    index = {int(r[1]): r for r in (l.split("\t") for l in (author / "index.tsv").read_text(encoding="utf-8").splitlines()[1:])}
+    index = {int(r[1]): r for r in
+             (l.split("\t") for l in (author / "index.tsv").read_text(encoding="utf-8").splitlines()[1:])}
     reference = (author / "reference.txt").read_text(encoding="utf-8")
-    former_diag = {}
+    former_message = {}
     for block in re.split(r"^=== ", reference, flags=re.M)[1:]:
         head, _, body = block.partition("\n")
         m = re.search(r"^P0 parse error (\d+) at (\d+):(\d+): (.*)$", body, re.M)
         if m:
-            former_diag[head.split(" | ")[0]] = (m.group(1), m.group(4))
-    by_message = {}
-    for c in calls:
-        by_message.setdefault((c["code"], norm_message(c["message"])), []).append(c)
-    sources = {}
+            former_message[head.split(" | ")[0]] = m.group(4)
+    cache = {}
 
-    def source_constructs(path):
-        if path not in sources:
-            sources[path] = scan_constructs((root / path).read_text(encoding="utf-8", errors="replace"))
-        return sources[path]
+    def source_of(path):
+        if path not in cache:
+            text = (root / path).read_text(encoding="utf-8", errors="replace")
+            lines = text.split("\n")
+            cache[path] = (scan_constructs(text), lines, disabled_lines(lines))
+        return cache[path]
 
-    rows, counts, unclear = [], {}, []
+    rows, counts, unclear, premise = [], {}, [], []
     for number, record in enumerate(records):
         path = record["path"]
-        name = path.split("/")[-1]
         row = index.get(number)
         comparison = row[4] if row else "outside-set"
         labels = row[5] if row else ""
         kind = row[3] if row else ""
-        constructs = source_constructs(path) if (root / path).exists() else set()
-        latest, latest_by = step_of(constructs)
+        occ, text_lines, disabled = source_of(path) if (root / path).exists() else ([], [], set())
+        latest, latest_kind = latest_step(occ)
+        constructs = ",".join(sorted({k for k, _, _ in occ}))
         grounding, reason = "", ""
-        if comparison == "outside-set":
+        if comparison == "outside-set" and record["exit"] != 1:
             step, reason = "unclear", "outside tests/parser/current (imported path); not in the reference set"
-        elif comparison == "not-p0":
-            if kind in LISTED_MODES:
-                step = str(LISTED_MODES[kind])
-                reason = f"output mode {kind}, not a P0 tree"
+        elif comparison == "not-p0" and kind in LISTED_MODES:
+            step = str(LISTED_MODES[kind])
+            reason = f"output mode {kind}, not a P0 tree"
+        elif comparison in ("not-p0", "empty") and kind in ("PARTS", "WAIT"):
+            step, reason = "unclear", f"output mode {kind}: reading in parts; STEPS section 3 question 5 is open"
+        elif comparison == "refused-ok" or (record["exit"] == 1 and "diagnostic" in record):
+            m = re.match(r"^(\d+)@(\d+):(\d+)$", record.get("diagnostic", ""))
+            if not m:
+                step, reason = "unclear", "the expected diagnostic has no position"
             else:
-                step, reason = "unclear", f"output mode {kind}: reading in parts, STEPS section 3 question 5 is open"
-        elif comparison == "refused-ok":
-            code, message = former_diag.get(path, ("", ""))
-            candidates = []
-            for call in by_message.get((code, norm_message(message)), []):
-                needs = {"disabled"} if "disabled" in call["definition"] else set()
-                if "mix" in call["definition"] or "mark" in call["definition"]:
-                    needs = {"mix"}
-                if needs <= constructs:
-                    candidates.append(call)
-            steps_found = sorted({call["step"] for call in candidates})
-            if len(steps_found) == 1:
-                step = steps_found[0]
-                grounding = "; ".join(f"{c['id']} {c['definition']} ({c['label']})" for c in candidates)
-            elif not steps_found:
-                step, reason = "unclear", f"no former call matches code {code} with this message"
-            else:
-                step = "unclear"
-                reason = f"several former call sites with this message at steps {steps_found}"
-            if step != "unclear" and latest > int(step):
-                reason = f"refused at step {step}; the source also uses a step {latest} construct ({latest_by})"
-                step = "unclear"
+                code, line, column = m.group(1), int(m.group(2)), int(m.group(3))
+                placed, detail, note = place_refusal(calls, code, former_message.get(path), line, column, occ,
+                                                     text_lines, disabled)
+                if placed is None:
+                    step, reason = "unclear", detail
+                else:
+                    step, grounding, reason = str(placed), detail, "refusal placed by rule R"
+                    if note:
+                        reason += "; " + note
+                        premise.append((number, path.split("/")[-1], note))
         elif comparison in ("differs", "V"):
             causes = []
             if comparison == "V":
-                code, message = former_diag.get(path, ("", ""))
-                key = "V13A" if "source level decrease" in message else "V13B"
-                causes.append(key)
+                causes.append("V13A" if "source level decrease" in former_message.get(path, "") else "V13B")
             else:
-                for label in labels.split("+"):
-                    if label in ("A", "B", "P", "R"):
-                        causes.append(label)
-                    if label == "C":
-                        causes.append("C")
+                causes = [label for label in labels.split("+") if label in ("A", "B", "P", "R", "C")]
             steps_cause = [CAUSE_STEP[c][0] for c in causes if c in CAUSE_STEP]
             step = str(max(steps_cause)) if steps_cause else "unclear"
             grounding = "; ".join(f"{c}: {CAUSE_STEP[c][1]}" for c in causes if c in CAUSE_STEP)
             reason = "cause " + "+".join(causes)
             if "C" in causes:
                 reason += " (comma record: waiting for the author)"
+        elif comparison == "outside-set":
+            step, reason = "unclear", "outside tests/parser/current (imported path); not in the reference set"
         else:  # equal
             step = str(latest)
-            grounding = latest_by and CONSTRUCT_STEP[latest_by][1]
+            grounding = CONSTRUCT_STEP[latest_kind][1] if latest_kind else ""
         if step == "unclear":
             unclear.append((path, number, reason))
-        key = (comparison, step)
-        counts[key] = counts.get(key, 0) + 1
+        counts[(comparison, step)] = counts.get((comparison, step), 0) + 1
         rows.append([path, str(number), str(path_lines[number]), str(record["exit"]), comparison, kind, step,
-                     str(latest), ",".join(sorted(constructs)), labels, grounding, reason])
+                     str(latest), constructs, labels, grounding, reason])
     out = author / "steps.tsv"
     with open(out, "w", encoding="utf-8", newline="\n") as handle:
         handle.write("path\trecord\texpectation_line\texit\tcomparison\tkind\tstep\tlatest_construct_step\t"
@@ -302,6 +384,11 @@ def main(root):
     for key in sorted(counts):
         print(f"  {key[0]:12} step {key[1]:8} {counts[key]}")
     print("unclear:", len(unclear))
+    for path, number, reason in unclear:
+        print(f"  UNCLEAR rec {number} {path.split('/')[-1]}: {reason}")
+    print("premise doubtful:", len(premise))
+    for number, name, note in premise:
+        print(f"  PREMISE rec {number} {name}: {note}")
 
 
 if __name__ == "__main__":

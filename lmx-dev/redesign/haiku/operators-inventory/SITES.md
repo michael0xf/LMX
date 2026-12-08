@@ -6,6 +6,17 @@ Definitions (the lead's approval): a site is by hand when it does the operator j
 
 mark impl: the site lies inside a candidate implementing method; use: anywhere else.
 
+## Closing (Opus, 8 Dec)
+
+No bootstrap form of `capacity`, `reserve`, `resize` or `indexof` is written. The kernel holds the implementations, the stage-3 translator links the forms, and refusal rows 32 to 35 of `lmx-dev/bootstrap/tests/test_operator_refusal.py` stay.
+
+- capacity: no draft use site. The four by-hand sites (`arrays.lm2` find and put) are inside the implementation; the reads belong to the kernel (`Arrays\arena_item_result\read`).
+- reserve: no draft use site. Of its 14 sites, 4 are arena chunk growth (`arena.lm2:48-57`), 4 are Array creation (`arrays.lm2:107-114`, a new item, not a reserve of an existing one), 6 are the mail ring (`post.lm2:224-241`). The kernel holds `Arrays\arena_item_count\reserve`.
+- resize: no draft use site. Its 5 sites are the mail ring (`post.lm2`, grow), not dynamic Arrays; the norm applies resize to dynamic Arrays (`docs/spec/ARRAY_STORAGE.en.md`). The kernel holds `Arrays\arena_item_count\resize`.
+- indexof: no draft use site. Each Array search keeps its own no-match path (`thread.lm2:70` returns 0; `thread.lm2:247` returns `status\invalid`, both read on 8 Dec); the nine row-chain walks are not Arrays; the norm refuses an absent field (`html/LMX_semantics.en.md#system-indexof`). The kernel keeps its loops.
+
+Recount at HEAD (8 Dec, `index_sites.py` into scratch, class counts): loop 408, length_call 357, allocation 110, membership_move 80, parent_call 69, parent_field 47, capacity_field 28 with capacity_local_write 6, reserve_call 27, resize_call 15, length_field 14, index_call 12. These classes differ from the 7 December totals, so the totals of the table below are not recounted.
+
 ## Decisions of the lead (applied)
 
 - Decision 1 (convention). A site inside a candidate method that accesses the operator's field, or does its arithmetic or its move, is by hand and marked impl. Applied to length, parent, capacity, reserve, and changeParent thread.lm2:251-254 and 323.

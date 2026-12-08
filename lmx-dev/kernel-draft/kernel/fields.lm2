@@ -506,7 +506,7 @@ Fields:
             @P0Context: made document\stream\contexts[document\stream\context_count - 1U]
             made\prefixing := prefixing
             return: 0
-        # the [ of a run: glued after a word it belongs to the word, and one a base follows is its prefix (grammar 2.5)
+        # the [ of a run: glued after a word it belongs to the word, and one a base follows is its prefix (html/LMX_grammar.en.md#bounded, "2.5 Boundaries inside parentheses and square brackets")
         squared:
             @char: text context\slice\text
             size_t: i context\at

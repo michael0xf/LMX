@@ -519,7 +519,7 @@ Parser:
             if: size != 0U
                 Memory\destination_source_count\copy(spelled + 1U, head\storage, size)
             return: Names\arena_bytes_count\intern(document\arena spelled size + 1U)
-        # the name of a square glued after the word head: the word and [ (grammar 2.5, squares behave as @)
+        # the name of a square glued after the word head: the word and [ (html/LMX_grammar.en.md#bounded, "2.5 Boundaries inside parentheses and square brackets"; squares behave as @)
         square:
             size_t: size length(head)
             @char: spelled (cast: (@char) Parser\document_bytes_alignment\zeroed(document size + 1U 1U))

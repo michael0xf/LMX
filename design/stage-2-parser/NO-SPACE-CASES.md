@@ -213,7 +213,7 @@ built parser matches that code is not checked here.
 
 ### NS-14 — a square after a closing bracket, glued against spaced
 
-- A: `f(a)[i]` — decided by the author (8 Dec, commit 842e2652a): «"m[i][j] и f(a)[i]" -- тут пробел невозмможен, все правильно -- это следует из всех правил и поправки arr[i]» (`LMX_blog/2026-12-08-square-meaning-at-compile.md`). A square glued after a closing bracket belongs to the item before it: the tree is the Frame `f` with body `a`, then a Structure with head `)[` and body `i`. Likewise `m[i][j]` is `m[` with `i`, then `][` with `j` (record `t233_e11_two_indexes`).
+- A: `f(a)[i]` — decided by the author (8 Dec, commit 842e2652a): «"m[i][j] и f(a)[i]" -- тут пробел невозмможен, все правильно -- это следует из всех правил и поправки arr[i]» (`LMX_blog/2026-12-08-square-meaning-at-compile.md`). A square glued after a closing bracket belongs to the item before it: the tree is the Frame `f` with body `a`, then a Structure with head `)[` and body `i`. Likewise `m[i][j]` is `m[` with `i`, then `][` with `j` (record `t233_e11_two_indexes`), and `{a b}[1]` is the Mix, then `}[` with `1`.
   ```
   structure fields=2
     frame head="f" body=structure fields=1

@@ -142,12 +142,12 @@ GraphDump:
                 if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
                     return: 0
                 return: length(name) != 0U && (cast: (@char) name\storage)[length(name) - 1U] = '['
-            # ][ or )[, a square glued after a closing bracket, which writes only its [
+            # ][, )[ or }[, a square glued after a closing bracket, which writes only its [
             closing:
                 if: bracket() = 0 || length(name) != 2U
                     return: 0
                 char: first \(cast: (@char) name\storage)
-                return: first = ']' || first = ')'
+                return: first = ']' || first = ')' || first = '}'
         ---
         name_word:
             @lmx: name

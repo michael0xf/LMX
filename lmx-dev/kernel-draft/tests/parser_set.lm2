@@ -304,6 +304,9 @@ ParserSetCheck:
                 return: 27
             if: text_expected\differs("(a b)[i] .(1)[j]\n" "structure fields=4\n  structure fields=2\n    atom \"a\"\n    atom \"b\"\n  frame head=\")[\" body=structure fields=1\n    atom \"i\"\n  frame head=\".\" body=structure fields=1\n    atom \"1\"\n  Square structure fields=1\n    atom \"j\"\n") != 0
                 return: 28
+            # a mark that starts a line makes a group with the item after it; the square still belongs to the mark
+            if: text_expected\differs("{a b}[1]\n" "structure fields=1\n  structure fields=2\n    MIX structure fields=2\n      atom \"a\"\n      atom \"b\"\n    frame head=\"}[\" body=structure fields=1\n      atom \"1\"\n") != 0
+                return: 29
             # a path is its atoms, and the [i] before b is the prefix of b: one field a, one \, one composed word
             @P0Document: document Parser\arena_source_count\parse(arena "a\\[i]b\n" 7U)
             if: document = 0 || document\code != 0 || length(document\root) != 3U

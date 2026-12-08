@@ -392,17 +392,21 @@ Fields:
                 return: 1
             return: closing\named(context\at)
         # a [...] glued after a closing bracket belongs to the item before it, and that bracket and [ name it, as in
-        # m[i][j] and f(a)[i] (html/LMX_grammar.en.md#bounded, "2.5 Boundaries inside parentheses and square brackets");
+        # m[i][j], f(a)[i] and {a}[i] (html/LMX_grammar.en.md#bounded, "2.5 Boundaries inside parentheses and square brackets");
         # one after .(E), which is only formatting, is free. The context of the [...] is on top
         closing:
             size_t: at
             return: int
             named:
-                @char: text context\slice\text
-                if: at = 0U || at = context\depth_end || (text[at - 1U] != ')' && text[at - 1U] != ']')
+                size_t: from 0U
+                if: (at = context\depth_end && at != 0U) || Parser\document_pointer_out_offset\pointer_source_offset(document, context\slice\text, @from) = 0 || from + at = 0U
+                    return: 0
+                # the byte written before the [, which after the marks of a line stands before its slice
+                @char: before document\source + (from + at - 1U)
+                if: \before != ')' && \before != ']' && \before != '}'
                     return: 0
                 @P0Context: made document\stream\contexts[document\stream\context_count - 1U]
-                made\head := Names\arena_bytes_count\intern(document\arena, text + (at - 1U), 2U)
+                made\head := Names\arena_bytes_count\intern(document\arena before 2U)
                 if: made\head = 0
                     return: Parser\document_to_int\out_of_memory(document)
                 return: 0

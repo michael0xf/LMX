@@ -209,8 +209,75 @@ PhysicalCheck:
                 return: result
             return: growth()
     ---
+    order:
+        return: int
+        check:
+            # The base is brought up in one finite sequence (docs/spec/CORE.md#base-bring-up), steps 2 and 5:
+            # "The primary descriptions are placed at stable addresses before any other record: those that describe
+            # a type description itself, the Lmx header and the records of the service tables. Their set is fixed
+            # and is listed in the component."
+            # "Only then the first ordinary record is issued."
+            # The same section: "At no moment is there a numeric registry of types, a second writer of a leaf or
+            # a separate world of C metadata." The evidence row is in lmx-dev/redesign/haiku/stage-1/EVIDENCE.md.
+            @KernelArena: arena Arena\chunk_size\create(65536U)
+            if: arena = 0
+                return: 90
+            if: Types\arena_to_int\start(arena) != 0
+                Arena\arena\release(arena)
+                return: 91
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            []@lmx: primary [roots\meta roots\size roots\pointer roots\structure roots\character roots\integer roots\unsigned_integer roots\long_integer roots\real roots\characters roots\absent_size roots\message roots\thread_type]
+            @lmx: meta Types\arena_to_ref_lmx\meta(arena)
+            @lmx: int_type Types\arena_to_ref_lmx\integer(arena)
+            int: marker 7
+            @byte: ordinary Records\arena_description_source\write(arena int_type @marker)
+            if: ordinary = 0
+                Arena\arena\release(arena)
+                return: 92
+            if: Records\value\type_of(ordinary) != int_type
+                Arena\arena\release(arena)
+                return: 95
+            size_t: index 0U
+            while: index < 13U
+                @lmx: description primary[index]
+                if: description = 0 || Records\arena_item\valid(arena description) = 0
+                    Arena\arena\release(arena)
+                    return: 93
+                if: (cast: (uintptr_t) description\storage) + sizeof(KernelTypeFields) > (cast: (uintptr_t) (ordinary - sizeof(@)))
+                    Arena\arena\release(arena)
+                    return: 94
+                index += 1U
+            @KernelChunk: former arena\last
+            size_t: filled 0U
+            while: filled < 8192U
+                @byte: filler Records\arena_description_source\write(arena int_type @marker)
+                if: filler = 0
+                    Arena\arena\release(arena)
+                    return: 96
+                filled += 1U
+            if: arena\last = former
+                Arena\arena\release(arena)
+                return: 97
+            @KernelRootFields: grown (cast: (@KernelRootFields) arena\root\storage)
+            []@lmx: after [grown\meta grown\size grown\pointer grown\structure grown\character grown\integer grown\unsigned_integer grown\long_integer grown\real grown\characters grown\absent_size grown\message grown\thread_type]
+            size_t: again 0U
+            while: again < 13U
+                if: after[again] != primary[again]
+                    Arena\arena\release(arena)
+                    return: 98
+                if: Records\value\type_of((cast: (@byte) after[again])) != meta
+                    Arena\arena\release(arena)
+                    return: 99
+                again += 1U
+            Arena\arena\release(arena)
+            return: 0
+    ---
     return: int
     run:
+        int: order_result PhysicalCheck\order\check()
+        if: order_result != 0
+            Platform\text_code\line("physical order: FAIL" order_result)
+            return: order_result
         @KernelArena: arena Arena\chunk_size\create(65536U)
         if: arena = 0
             return: 1

@@ -24,6 +24,11 @@ MemoryCheck:
         @lmx: scratch_owner Message\arena_graph\plain(scratch scratch\root)
         if: graph = 0 || owner = 0 || scratch_owner = 0
             return: 3
+        # "One logical arena belongs to a Message." (docs/spec/CORE.md#base-contracts, contract 9). The arena opened by
+        # Message\canonical_chunk_size\open takes as its root owner the Message that the plain graph has just given it.
+        @KernelRootFields: arena_roots (cast: (@KernelRootFields) arena\root\storage)
+        if: \arena_roots\owner != owner || Message\item_to_ref_MessageFields\fields(owner) = 0
+            return: 7
         int: result canonical_arena_scratch_graph\all(canonical arena scratch graph)
         if: result != 0
             return: result

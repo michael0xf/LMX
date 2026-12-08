@@ -1709,10 +1709,11 @@
     "history": "former: square structure with SliceSeparator atoms (rule B, before 8 Dec)"
   },
   {
+    "authority": "DERIVED by hand, not run (Opus, 8 Dec). The parser has no slice notion: the square subparser is gone, so a third colon is no parser refusal. values[1:2:3:4] parses with exit 0 into the attached square form, with flat atoms as in Sonnet's printer dump for x: a[1:2]: values, [, 1, :, 2, :, 3, :, 4, ]. The builder refuses the fourth part later, not the parser. The former refusal 6@1:16 is superseded.",
+    "exit": 0,
+    "history": "former: exit 1, diagnostic 6@1:16 (a refusal of a third colon in the slice; superseded by the parser rule, 8 Dec)",
     "path": "tests/parser/current/slice_too_many_separators.lmx",
-    "authority": "DERIVED: a third slice separator is a malformed-form refusal, code 6 at the third colon (Opus, 8 Dec: the code-6 group of malformed forms). The stored refusal 6@1:16 stands; only this authority changes to the attached-slice rule.",
-    "exit": 1,
-    "diagnostic": "6@1:16"
+    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=10\n    atom \"values\"\n    atom \"[\"\n    atom \"1\"\n    atom \":\"\n    atom \"2\"\n    atom \":\"\n    atom \"3\"\n    atom \":\"\n    atom \"4\"\n    atom \"]\"\n"
   },
   {
     "path": "tests/parser/current/slice_cannot_close_outer_conditional.lmx",

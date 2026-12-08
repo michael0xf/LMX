@@ -417,8 +417,10 @@ class Backend:
 
     def address_value(self, init: Expr) -> int | None:
         """The integer of a value given to a pointer that makes the declaration a record: a numeric literal, not negative,
-        that fits the bytes of a pointer. None for any other value: a name, `@name`, a call, a character or string literal,
-        or a negative number keeps the declaration a tree (PORT.md decision 7)."""
+        that fits the bytes of a pointer. None for any other value (PORT.md decision 7): a name, `@name`, a call, a negative
+        number, a number outside the pointer range, a character or string literal. A character literal would print as its
+        number and a string has no address text: the text of a declaration is recovered from the type, the value and the
+        name (RECORD-OR-TREE)."""
         node = bare(init)
         if node.kind != "number" or node.token is None or node.token.number is None:
             return None

@@ -531,5 +531,34 @@ class RuntimeRequirements(unittest.TestCase):
             self.assertEqual(completed.returncode, 0, completed.stderr)
 
 
+class PointerValueRanges(unittest.TestCase):
+    def test_a_numeric_value_is_a_record_only_inside_the_pointer_range(self):
+        # PORT.md decision 7 (the lead, 8 December): a value given to a pointer is a record only when it is a numeric literal,
+        # not negative and below 2^pointer_bits; a number outside that range is a tree, as `char: c 300` is
+        # (RECORD-OR-TREE: the text of a declaration is recovered from the type, the value and the name).
+        from compiler import Backend
+        from model import analyze
+
+        for model, inside, outside in (('lp64', 18446744073709551615, 18446744073709551616),
+                                       ('ilp32', 4294967295, 4294967296)):
+            abi = NumericABI.for_model(model)
+            for number, record in ((inside, True), (outside, False)):
+                text = f"P:\n    @: big {number}\n    return: int\n    run:\n        return: 0\n"
+                program = analyze([('pointer_range.lm2', text)], abi=abi, entry='P\\run')
+                self.assertIs(Backend(program, abi).terminal(program.roots[0].fields['big']), record,
+                              f'{model} {number}')
+
+    def test_a_character_or_string_literal_given_to_a_pointer_is_a_tree(self):
+        from compiler import Backend
+        from model import analyze
+
+        abi = NumericABI.for_model('lp64')
+        text = "P:\n    @int: ch 'a'\n    @char: str \"abc\"\n    return: int\n    run:\n        return: 0\n"
+        program = analyze([('pointer_text.lm2', text)], abi=abi, entry='P\\run')
+        backend = Backend(program, abi)
+        for name in ('ch', 'str'):
+            self.assertFalse(backend.terminal(program.roots[0].fields[name]), name)
+
+
 if __name__ == '__main__':
     unittest.main()

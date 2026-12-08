@@ -85,7 +85,7 @@ Scan:
                 size_t: number_end start
                 Scan\text_end_index_start_out_end\scan_number_token(text end_index start @number_end)
                 return: number_end
-            if: text[start] = '\'' && Text\text_byte_count_index\starts_python_string(text end_index start) = 0
+            if: text[start] = '\'' && Text\text_byte_count_index\starts_multiline_quote(text end_index start) = 0
                 return: scan_c_char_token()
             return: scan_registry_compact_atom_piece()
         # the end of the physical line that holds start
@@ -150,9 +150,9 @@ Scan:
                 if: past > first
                     return: past
                 ---
-            if: Text\text_byte_count_index\starts_python_string(source end first) != 0
+            if: Text\text_byte_count_index\starts_multiline_quote(source end first) != 0
                 size_t: after 0U
-                if: Scan\text_end_index_start_out_end\find_python_string_end(source end first @after) = 0
+                if: Scan\text_end_index_start_out_end\find_multiline_quote_end(source end first @after) = 0
                     return: end
                 return: after
             size_t: prefixed Scan\text_end_index_start_to_size_t\scan_c_prefixed_quote_token(source end first)
@@ -246,9 +246,9 @@ Scan:
             size_t: end end_index
             size_t: i start
             while: i < end
-                if: Text\text_byte_count_index\starts_python_string(source end i) != 0
+                if: Text\text_byte_count_index\starts_multiline_quote(source end i) != 0
                     size_t: after 0U
-                    if: Scan\text_end_index_start_out_end\find_python_string_end(source end i @after) = 0
+                    if: Scan\text_end_index_start_out_end\find_multiline_quote_end(source end i @after) = 0
                         return: end
                     i := after
                     continue
@@ -455,8 +455,8 @@ Scan:
             \past := i
             return: 1
         # past the closing series of the raw string at start; 0 and end_index where it does not close
-        find_python_string_end:
-            size_t: length (cast: (size_t) Text\text_byte_count_index\starts_python_string(text end_index start))
+        find_multiline_quote_end:
+            size_t: length (cast: (size_t) Text\text_byte_count_index\starts_multiline_quote(text end_index start))
             if: length = 0U
                 \out_end := start
                 return: 0
@@ -524,7 +524,7 @@ Scan:
     token:
         int: none 0
         int: quoted 1
-        int: python 2
+        int: multiline_quote 2
         int: c_quoted 3
         int: comment 4
         int: fence 5
@@ -817,8 +817,8 @@ Scan:
         step:
             if: layout\token = Scan\token\quoted
                 return: in_quoted()
-            if: layout\token = Scan\token\python
-                return: in_python()
+            if: layout\token = Scan\token\multiline_quote
+                return: in_multiline_quote()
             if: layout\token = Scan\token\c_quoted
                 return: in_c_quoted()
             if: layout\token = Scan\token\comment
@@ -860,7 +860,7 @@ Scan:
                     layout\scan_index := i + 1U
                 ---
             return: Scan\answer\none
-        in_python:
+        in_multiline_quote:
             size_t: i layout\scan_index
             if: text[i] != layout\token_quote
                 layout\scan_index := i + 1U
@@ -1025,9 +1025,9 @@ Scan:
         # a raw string, a prefixed quote, a character or a quoted token that opens at scan_index
         opened_quote:
             size_t: i layout\scan_index
-            size_t: length (cast: (size_t) Text\text_byte_count_index\starts_python_string(text byte_count i))
+            size_t: length (cast: (size_t) Text\text_byte_count_index\starts_multiline_quote(text byte_count i))
             if: length != 0U
-                layout\token := Scan\token\python
+                layout\token := Scan\token\multiline_quote
                 layout\token_quote := text[i]
                 layout\token_start := i
                 # the length of the closing series, kept across the portions
@@ -1232,8 +1232,8 @@ Scan:
         quoted:
             @char: text slice\text
             size_t: start \cursor
-            if: Text\text_byte_count_index\starts_python_string(text end_index start) != 0
-                return: python_string()
+            if: Text\text_byte_count_index\starts_multiline_quote(text end_index start) != 0
+                return: multiline_quote()
             char: quote text[start]
             size_t: i start + 1U
             while: i < end_index
@@ -1264,14 +1264,14 @@ Scan:
                     return: 1
                 i := i + 1U
             return: Scan\document_slice_index_code_message_to_int\refused(document, slice, start, 4, "unterminated quoted token")
-        python_string:
+        multiline_quote:
             @char: text slice\text
             size_t: start \cursor
             if: Scan\text_end_index_start_to_size_t\quote_run(text end_index start) > Scan\limit\fence
                 return: Scan\document_slice_index_code_message_to_int\refused(document, slice, start, 23, "raw quote fence length exceeds 80 characters")
             size_t: after 0U
-            if: Scan\text_end_index_start_out_end\find_python_string_end(text end_index start @after) = 0
-                return: Scan\document_slice_index_code_message_to_int\refused(document, slice, start, 4, "unterminated python-like string literal")
+            if: Scan\text_end_index_start_out_end\find_multiline_quote_end(text end_index start @after) = 0
+                return: Scan\document_slice_index_code_message_to_int\refused(document, slice, start, 4, "unterminated multiline quoted text")
             \cursor := after
             return: 1
         c_char:
@@ -1307,8 +1307,8 @@ Scan:
                 while: \cursor < end_index && Text\value\is_line_break(text[\cursor]) = 0
                     \cursor := \cursor + 1U
                 return: 1
-            if: Text\text_byte_count_index\starts_python_string(text, end_index, \cursor) != 0
-                return: python_string()
+            if: Text\text_byte_count_index\starts_multiline_quote(text, end_index, \cursor) != 0
+                return: multiline_quote()
             if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text, end_index, \cursor) != 0
                 return: c_prefixed_quote()
             if: text[\cursor] = '\''
@@ -1448,8 +1448,8 @@ Scan:
         @int: out_quoted
         @int: out_implicit
         return: int
-        # The head span from the cursor, which moves past it: a word with its path, indexes and counted prefixes, a quoted
-        # token or a door atom. out_quoted for a quoted token, out_implicit for a prefix chain whose base is absent
+        # The head span from the cursor, which moves past it: a word with its path, indexes and counted prefixes, or a quoted
+        # token. out_quoted for a quoted token, out_implicit for a prefix chain whose base is absent
         scan_head:
             @char: text slice\text
             size_t: start \cursor
@@ -1461,7 +1461,7 @@ Scan:
             if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text end_index i) != 0
                 \out_quoted := 1
                 return: Scan\document_slice_end_cursor_to_int\c_prefixed_quote(document slice end_index cursor)
-            if: text[i] != '`' && (Text\text_byte_count_index\starts_python_string(text end_index i) != 0 || text[i] = '"')
+            if: text[i] != '`' && (Text\text_byte_count_index\starts_multiline_quote(text end_index i) != 0 || text[i] = '"')
                 \out_quoted := 1
                 return: Scan\document_slice_end_cursor_to_int\quoted(document slice end_index cursor)
             if: text[i] = '\''
@@ -1530,7 +1530,7 @@ Scan:
                             return: 0
                         ---
                     continue
-                if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text end_index i) != 0 || Text\text_byte_count_index\starts_python_string(text end_index i) != 0 || text[i] = '"' || text[i] = '`' || text[i] = '\''
+                if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text end_index i) != 0 || Text\text_byte_count_index\starts_multiline_quote(text end_index i) != 0 || text[i] = '"' || text[i] = '`' || text[i] = '\''
                     return: Scan\document_slice_index_code_message_to_int\refused(document, slice, i, 18, "missing separator before quoted token")
                 if: text[i] = '@'
                     pointer_end := i + 1U

@@ -1463,9 +1463,9 @@
   {
     "path": "tests/parser/current/t233_e11_two_indexes.lmx",
     "exit": 0,
-    "authority": "Grammar 2.5 (html/LMX_grammar.en.md#bounded; the author, 8 Dec, 842e2652a): a square glued after a closing bracket belongs to the item before it, named by that bracket and [: a[i][j] is a[ with i, then ][ with j.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    frame head=\"a[\" body=structure fields=1\n      atom \"i\"\n    frame head=\"][\" body=structure fields=1\n      atom \"j\"\n",
-    "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run); the second square named ][ by the author's rule of 8 Dec (Sonnet), where it was a free Square"
+    "authority": "Grammar 2.5 (html/LMX_grammar.en.md#bounded; the author, 8 Dec, 4e8e837ed): after ) or ] a square is a free [, with or without a space; the translator decides the index. a[i][j] is a[ with i, then [ with j.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    frame head=\"a[\" body=structure fields=1\n      atom \"i\"\n    Square structure fields=1\n      atom \"j\"\n",
+    "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run); the second square was named ][ in b46a6380d and is free again (the author's clarification, 8 Dec)"
   },
   {
     "path": "tests/parser/current/t233_e12_index_two_fields.lmx",

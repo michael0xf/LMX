@@ -64,7 +64,7 @@ Text:
         size_t: byte_count
         size_t: index
         return: int
-        starts_python_string:
+        starts_multiline_quote:
             if: index + 2U >= byte_count
                 return: 0
             char: quote text[index]

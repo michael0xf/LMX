@@ -1964,12 +1964,12 @@ tests/parser/current/t233_e09_separate_arrays_path.lmxstructure fields=1
     atom "\"
     Square structure fields=1
       atom "k"
-== 234 45 178 0 0 0 0 0 0
+== 234 45 164 0 0 0 0 0 0
 tests/parser/current/t233_e11_two_indexes.lmxstructure fields=1
   frame head="x" body=structure fields=2
     frame head="a[" body=structure fields=1
       atom "i"
-    frame head="][" body=structure fields=1
+    Square structure fields=1
       atom "j"
 == 235 50 134 0 0 0 0 0 0
 tests/parser/current/t233_e12_index_two_fields.lmxstructure fields=1

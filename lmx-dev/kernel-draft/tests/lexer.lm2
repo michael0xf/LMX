@@ -44,7 +44,7 @@ LexerCheck:
         # line ends and the opening series of a quoted block
         if: Text\source_byte_count_index\line_break_width_at("\r\n" 2U 0U) != 2U || Text\source_byte_count_index\line_break_width_at("\r" 1U 0U) != 1U
             return: 14
-        if: Text\text_byte_count_index\starts_python_string("''''x" 5U 0U) != 4 || Text\text_byte_count_index\starts_python_string("\"\"x" 3U 0U) != 0
+        if: Text\text_byte_count_index\starts_multiline_quote("''''x" 5U 0U) != 4 || Text\text_byte_count_index\starts_multiline_quote("\"\"x" 3U 0U) != 0
             return: 15
         @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
         if: root = 0
@@ -173,7 +173,7 @@ LexerCheck:
             size_t: stop
             answers:
                 answer\fold(Text\source_byte_count_index\line_break_width_at(text stop position))
-                answer\fold((cast: (size_t) Text\text_byte_count_index\starts_python_string(text stop position)))
+                answer\fold((cast: (size_t) Text\text_byte_count_index\starts_multiline_quote(text stop position)))
                 answer\fold(Scan\text_end_index_quote_index\scan_c_quoted_token(text stop position))
                 answer\fold(Scan\text_end_index_start_to_size_t\scan_c_char_token(text stop position))
                 answer\fold(Scan\text_end_index_start_to_size_t\scan_c_prefixed_quote_token(text stop position))

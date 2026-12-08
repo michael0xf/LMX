@@ -142,12 +142,6 @@ GraphDump:
                 if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
                     return: 0
                 return: length(name) != 0U && (cast: (@char) name\storage)[length(name) - 1U] = '['
-            # ][ or )[, a square glued after a closing bracket, which writes only its [
-            closing:
-                if: bracket() = 0 || length(name) != 2U
-                    return: 0
-                char: first \(cast: (@char) name\storage)
-                return: first = ']' || first = ')'
         ---
         name_word:
             @lmx: name
@@ -637,10 +631,7 @@ GraphDump:
                 size_t: i 0U
                 while: i < length(head)
                     @lmx: name Names\arena_slot\lookup(arena @parts[i])
-                    if: name_text\closing(name)
-                        word\add("[")
-                    else:
-                        words\add(name)
+                    words\add(name)
                     if: Records\value\type_of((cast: (@byte) parts[i])) = Types\arena_to_ref_lmx\structure(arena)
                         int: square name_text\bracket(name)
                         if: square = 0
@@ -673,11 +664,11 @@ GraphDump:
                             character\add(ends[depth])
                         continue
                     reached[depth - 1U] := i + 1U
+                    if: i != 0U
+                        word\add(" ")
                     @@: slots (cast: (@@) here\storage)
                     @byte: value (cast: (@byte) slots[i])
                     @lmx: name Names\arena_slot\lookup(arena @slots[i])
-                    if: i != 0U && name_text\closing(name) = 0
-                        word\add(" ")
                     if: Records\value\type_of(value) = Types\arena_to_ref_lmx\name(arena)
                         words\add(name)
                         continue
@@ -688,11 +679,7 @@ GraphDump:
                         continue
                     char: closer ']'
                     if: name_text\bracket(name)
-                        if: name_text\closing(name)
-                            word\add("[")
-                        else:
-                            words\add(name)
-                        ---
+                        words\add(name)
                     else:
                         if: name != 0
                             words\add(name)

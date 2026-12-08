@@ -213,15 +213,8 @@ built parser matches that code is not checked here.
 
 ### NS-14 — a square after a closing bracket, glued against spaced
 
-- A: `f(a)[i]` — decided by the author (8 Dec, commit 842e2652a): «"m[i][j] и f(a)[i]" -- тут пробел невозмможен, все правильно -- это следует из всех правил и поправки arr[i]» (`LMX_blog/2026-12-08-square-meaning-at-compile.md`). A square glued after a closing bracket belongs to the item before it: the tree is the Frame `f` with body `a`, then a Structure with head `)[` and body `i`. Likewise `m[i][j]` is `m[` with `i`, then `][` with `j` (record `t233_e11_two_indexes`).
-  ```
-  structure fields=2
-    frame head="f" body=structure fields=1
-      atom "a"
-    frame head=")[" body=structure fields=1
-      atom "i"
-  ```
-- B: `f(a) [i]` — tree: the Frame `f`, then a free Square with body `i`. The same blog entry gives Opus's summary of the spaced chain: `m[i] [j]` ends with a free `[`.
+- A: `f(a)[i]`, B: `f(a) [i]` — one tree: the Frame `f`, then a free `[` with `i`. So are `m[i][j]` and `m[i] [j]`
+  (`m[` with `i`, then a free `[` with `j`; record `t233_e11_two_indexes`), and `{a}[1]` and `{a} [1]`.
   ```
   structure fields=2
     frame head="f" body=structure fields=1
@@ -229,13 +222,11 @@ built parser matches that code is not checked here.
     Square structure fields=1
       atom "i"
   ```
-- Rule: html/LMX_grammar.en.md#bounded, "2.5 Boundaries inside parentheses and square brackets" (842e2652a). A square
-  after `.(E)`, which is formatting, stays free (record 425), and so does one after `}`, a Mix being no part of the
-  graph (the author, 8 Dec); the squares of a prefix chain (`[2][2]int`, `[][]:`) are
-  its prefixes, named `[`.
-- Meaning: **language** (the index reading is semantic).
-- Status: **decided by the author (8 Dec).** Checked by `ParserSetCheck` and the printer round trip.
-- Superseded: the earlier note that the parser-set check of e84f7aaf4 gave one graph for both spacings, and that 7220d6611 left the case open. By the author's decision the two spacings differ (Opus, 8 Dec).
+- The author, 8 Dec (`LMX_blog/2026-12-08-square-meaning-at-compile.md`): the words «тут пробел невозмможен» spoke of
+  the translator and a context that wants an index, not of the graph: no `][` or `)[` stands in the graph (4e8e837ed).
+- Rule: html/LMX_grammar.en.md#bounded, "2.5 Boundaries inside parentheses and square brackets".
+- Meaning: **language** (the translator reads such a square as an index where it wants one).
+- Status: **no difference; decided by the author (8 Dec).** Checked by `ParserSetCheck`.
 
 ### NS-15 — a level dot at column 0 against a dot after indentation
 
@@ -398,7 +389,7 @@ Under these words:
 - Status: **derived.**
 
 - NS-07 (an index after a name): the author's special place, kept (7220d6611): `a[i]` is the Structure `a[` with the body `i`, and `a [i]` is the atom `a` and a free `[`.
-- Answered by the author (8 Dec, commit 842e2652a), for NS-14 (`f(a)[i]` against `f(a) [i]`) and the chained squares (`m[i][j]`, glued after `]`): «"m[i][j] и f(a)[i]" -- тут пробел невозмможен, все правильно -- это следует из всех правил и поправки arr[i]». A square glued after a closing bracket belongs to the item before it: `m[i][j]` gives `m[` with `i`, then `][` with `j`; `f(a)[i]` gives the Frame `f`, then `)[` with `i`; `m[i] [j]` ends with a free `[`. Decided by the author; Opus, 8 Dec.
+- NS-14 and the chained squares: no difference (the author, 8 Dec, 4e8e837ed): after `)` or `]` a square is a free `[`, with or without a space; the translator decides the index.
 
 ### Conditional cases: not special
 
@@ -417,7 +408,7 @@ The author's words above: the conditional reads by the same principle as a slice
 The rules applied here: `@` is a word character (the author, 8 Dec); a square glued after a word is the head `word[` (7220d6611);
 a path is a stream of atoms and its last step before a colon heads the Frame (6.1, a75de42f3); a conditional has no pairing, a
 spaced colon is an atom, and a colon directly after a name heads a Frame (html/LMX_grammar.en.md#conditional-slice-grammar, "3.5 The ? and : form", f57f91719); a sign is its own atom
-(html/LMX_grammar.en.md#identifiers, "1.2 Names"). Squares after `]` or `)` are in NS-14.
+(html/LMX_grammar.en.md#identifiers, "1.2 Names"). Squares after `]` or `)` make no difference (NS-14).
 
 ### NS-22 — `@x` against `@ x`
 

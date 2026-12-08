@@ -294,19 +294,14 @@ ParserSetCheck:
                 return: 21
             if: text_expected\differs("a([i])\n" "structure fields=1\n  frame head=\"a\" body=structure fields=1\n    Square structure fields=1\n      atom \"i\"\n") != 0
                 return: 22
-            # glued after a closing bracket it belongs to the item before it, named by that bracket and [ (no-space
-            # catalogue NS-14); spaced, or after .(E), it is free
-            if: text_expected\differs("f(a)[i]\n" "structure fields=2\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  frame head=\")[\" body=structure fields=1\n    atom \"i\"\n") != 0
+            # after ) ] or } a square is a free [, with or without a space: the translator reads it as an index where it
+            # wants one (html/LMX_grammar.en.md#bounded; no-space catalogue NS-14)
+            @char: after text_to_ref_char\printed("f(a)[i] m[j][k] {a}[1]\n")
+            @char: spaced text_to_ref_char\printed("f(a) [i] m[j] [k] {a} [1]\n")
+            if: after = 0 || spaced = 0 || Memory\left_right\compare(after spaced) != 0
                 return: 23
-            if: text_expected\differs("f(a) [i]\n" "structure fields=2\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  Square structure fields=1\n    atom \"i\"\n") != 0
-                return: 26
-            if: text_expected\differs("m[i][j] [k]\n" "structure fields=3\n  frame head=\"m[\" body=structure fields=1\n    atom \"i\"\n  frame head=\"][\" body=structure fields=1\n    atom \"j\"\n  Square structure fields=1\n    atom \"k\"\n") != 0
-                return: 27
-            if: text_expected\differs("(a b)[i] .(1)[j]\n" "structure fields=4\n  structure fields=2\n    atom \"a\"\n    atom \"b\"\n  frame head=\")[\" body=structure fields=1\n    atom \"i\"\n  frame head=\".\" body=structure fields=1\n    atom \"1\"\n  Square structure fields=1\n    atom \"j\"\n") != 0
-                return: 28
-            # a Mix is no part of the graph and names nothing: a square after its } is free
-            if: text_expected\differs("x: {a b}[1]\n" "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    MIX structure fields=2\n      atom \"a\"\n      atom \"b\"\n    Square structure fields=1\n      atom \"1\"\n") != 0
-                return: 29
+            Memory\address\free(after)
+            Memory\address\free(spaced)
             # a path is its atoms, and the [i] before b is the prefix of b: one field a, one \, one composed word
             @P0Document: document Parser\arena_source_count\parse(arena "a\\[i]b\n" 7U)
             if: document = 0 || document\code != 0 || length(document\root) != 3U

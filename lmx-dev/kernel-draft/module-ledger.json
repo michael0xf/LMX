@@ -3307,7 +3307,7 @@
         "lm_p0_trim_trailing_line_comment",
         "lm_p0_level_dot_at",
         "lm_p0_line_rest_is_horizontal_space",
-        "lm_p0_find_python_string_end",
+        "lm_p0_find_multiline_quote_end",
         "lm_p0_indent_tab_column",
         "lm_p0_index_is_line_start",
         "lm_p0_match_block_string_fence_line",
@@ -3388,7 +3388,7 @@
         "Scan\\text_end_index_start_to_size_t\\comment_start",
         "Scan\\text_end_index_start_to_int\\level_dot_at",
         "Scan\\text_end_index_start_to_int\\line_rest_is_horizontal_space",
-        "Scan\\text_end_index_start_out_end\\find_python_string_end",
+        "Scan\\text_end_index_start_out_end\\find_multiline_quote_end",
         "Scan\\column\\tab_stop",
         "Scan\\text_index_to_int\\index_is_line_start",
         "Scan\\text_start_end_index_count_to_int\\match_block_string_fence_line",
@@ -3548,7 +3548,7 @@
         "lm_p0_is_field_space",
         "lm_p0_is_field_separator",
         "lm_p0_is_quoted_token_boundary",
-        "lm_p0_starts_python_string",
+        "lm_p0_starts_multiline_quote",
         "lm_p0_is_decimal_digit"
       ],
       "draft_apis": [
@@ -3559,7 +3559,7 @@
         "Text\\value\\is_quoted_token_boundary",
         "Text\\value\\is_decimal_digit",
         "Text\\source_byte_count_index\\line_break_width_at",
-        "Text\\text_byte_count_index\\starts_python_string"
+        "Text\\text_byte_count_index\\starts_multiline_quote"
       ],
       "note": "Шаг 1 порта P0 перенесён в kernel/text.lm2: восемь перенесённых определений прежнего text (P0-SCOPE, раздел 3, шаг 1); семь удаляемых определений в черновик не переходят. Проверка: случай `lexer` (LexerCheck\run) и эталон `tests/lexer-reference.txt`; WSL-прогон ещё не записан.",
       "module": "p0_text.lm2",

@@ -388,24 +388,7 @@ Fields:
             size_t: close 0U
             if: Scan\document_slice_end_open_out_close_to_int\bracket(document, context\slice, context\end, context\at, @close) = 0
                 return: 1
-            if: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\square, context\at, close, Fields\then\field) != 0
-                return: 1
-            return: closing\named(context\at)
-        # a [...] glued after a closing bracket belongs to the item before it, and that bracket and [ name it, as in
-        # m[i][j] and f(a)[i] (html/LMX_grammar.en.md#bounded, "2.5 Boundaries inside parentheses and square brackets");
-        # one after .(E), which is only formatting, is free. The context of the [...] is on top
-        closing:
-            size_t: at
-            return: int
-            named:
-                @char: text context\slice\text
-                if: at = 0U || at = context\depth_end || (text[at - 1U] != ')' && text[at - 1U] != ']')
-                    return: 0
-                @P0Context: made document\stream\contexts[document\stream\context_count - 1U]
-                made\head := Names\arena_bytes_count\intern(document\arena, text + (at - 1U), 2U)
-                if: made\head = 0
-                    return: Parser\document_to_int\out_of_memory(document)
-                return: 0
+            return: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\square, context\at, close, Fields\then\field)
         # a head span and what follows it: a colon Frame, a call, a mark of the reader, or atoms
         head:
             @char: text context\slice\text
@@ -534,7 +517,6 @@ Fields:
             size_t: after close + 1U
             int: suffix i > context\start && Text\value\is_field_space(text[i - 1U]) = 0 && Fields\document_field_to_int\word(document, context\body\fields + (context\body\count - 1U)) != 0
             int: prefixing suffix = 0 && Fields\document_context_at_to_int\based(document context after) != 0
-            int: prefixed i != context\start && (context\body\fields[context\body\count - 1U]\flags & Fields\flag\prefix) != 0
             if: context\prefix_chain != 0 && i = context\prefix_end && (context\implicit != 0 || prefixing != 0)
                 context\prefix_end := after
             else:
@@ -545,9 +527,6 @@ Fields:
             @P0Context: made document\stream\contexts[document\stream\context_count - 1U]
             made\suffix := suffix
             made\prefixing := prefixing
-            # a square after a prefix goes on with that prefix chain
-            if: suffix = 0 && prefixing = 0 && prefixed = 0
-                return: closing\named(i)
             return: 0
         # a context ends: what it built goes to the one under it
         ended:
@@ -882,10 +861,7 @@ Fields:
             @lmx: name 0
             int: off child\disabled
             if: child\kind = Fields\kind\square
-                # the closing bracket and [ for a square glued after one, else [
-                name := child\head
-                if: name = 0
-                    name := document\stream\square
+                name := document\stream\square
                 # a square glued after a word: the word and [ name its Structure
                 if: child\suffix != 0
                     below\body\count := below\body\count - 1U

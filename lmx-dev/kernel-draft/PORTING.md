@@ -173,6 +173,11 @@ Thread начинается ровно с этого Message-префикса. �
 | `lmx_reparent_preflight/prepare`, `lmx_thread_adopt` | `reparent.lm2`, `retention.lm2`, `graph_transfer.lm2`, `thread.lm2` | Preflight внешних ссылок до изменения supervision; отдельная подготовка independent. |
 | `lmx_gc.lm2`, `lmx_gc_graph.lm2` | `collection.lm2`, `execution_roots.lm2` | Стабильные адреса; общий marker, явные корни исполнения, mailbox snapshot, слабые таблицы до sweep. |
 | `lmx_graph_copy_owned.lm2`, `lmx_merge_owned.lm2` | `graph_transfer.lm2`, `retention.lm2`, `ownership.lm2` | Единый map поддержанного физического переноса, циклы/sharing и retention; семантический merge ещё требует своего consumer. |
+| `lmx_value_owned.lm2` | `kernel/message.lm2` (provisional, этап 5) | «provisional»: значения ячеек живут в арене Message; порт подтверждает при переносе Message. Физическая запись опирается на них (`design/physical-write/DESIGN-PHYSICAL-WRITE.md`, строки 98 и 179). |
+| `lmx_array_owned.lm2`, `lmx_array_ref_owned.lm2`, `lmx_chars_owned.lm2` | `kernel/arrays.lm2` (provisional; части копирования и слияния — этап 5) | «provisional»: по правилу плотного хранения примитивный массив держит свои значения, а не ссылки на записи примитивов (`docs/spec/kernel-implementation.en.md`, Array of T). Порт подтверждает при переносе. |
+| `lmx_list_owned.lm2` | отбросить (provisional) | «provisional»: отдельный растущий контейнер (VoidDynamicArray, «не Array», S8.2) — тип вне замкнутого набора типов; структуры остаются lmx. Перед отбрасыванием порт проверяет вид LIST в копировании (Q11, `PORTING-RECONCILIATION.md`, строка 219). |
+| `lmx_merge_owned.lm2` | этап 5, слияние (provisional; модуль назначит порт) | «provisional»: построчная сверка слияния — при его переносе, не сейчас. |
+| `p0_own.lm2` | отбросить (provisional) | «provisional»: владение деревом P0 (M2); дерева P0 в новом ядре нет. |
 | `lmx_platform.lm2`, `lmx_clock.lm2` | `platform.lm2`, `clock.lm2` | Нативные потоки, TLS, атомики, монотонное время; policy остаётся в LMX. |
 | `lmx_process_deadline.lm2` | `process_deadline.lm2` | Процессный deadline, насыщение времени и повторные запросы без нового отсчёта. |
 

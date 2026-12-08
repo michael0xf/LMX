@@ -1,9 +1,11 @@
-"""Generate constructors for the one retained source graph.
+"""Generate the construction of the one retained source graph.
 
 The emitter does not evaluate initializers.  A Frame's physical projection is an
 ordinary two-field Lmx: its written head expression and its written body.  Round
-groups, square groups and paths have ordinary Lmx projections as well.  This is
-source structure, not an instruction stream; no executor consumes these helpers.
+groups, square groups and paths have ordinary Lmx projections as well.  The C
+holds the construction as data, a stream of operations and the constants and
+TYPEs they take, which lm_graph_run reads once at the start; method bodies are
+native code and nothing executes the graph.
 """
 
 from __future__ import annotations
@@ -147,15 +149,163 @@ def statement_item(stmt: Statement, fields: list[_Item]) -> _Item:
     return fields[0] if len(fields) == 1 else _Item('Expression', children=fields)
 
 
+# The words of the graph program that lm_graph_run reads: an operation and its operands.
+_OPERATIONS = ('segment', 'slot', 'scope', 'structure', 'word', 'value', 'absent', 'name', 'array', 'string_pointer',
+               'comment', 'document_comment')
+_NOT_FILLING = ('segment', 'slot', 'name', 'comment', 'document_comment')
+
+_GRAPH_RUN = r'''
+/* The source graph is data: lm_graph_run fills the open Structure slot after slot from a stream of words, each an
+   operation and its operands.  A Structure an operation makes takes the following ones until its slots are full. */
+typedef struct LmGraphValue { const void *data; size_t size; size_t alignment; } LmGraphValue;
+typedef struct LmGraphArray { const void *data; size_t count; size_t element; size_t alignment; int flexible; } LmGraphArray;
+typedef struct LmGraphComment {
+    size_t placement; const char *source; size_t offset; size_t line; size_t column; const char *text; size_t length;
+    size_t ordinal;
+} LmGraphComment;
+typedef struct LmGraphData {
+    const TypeRef *types;           /* the first is the Structure TYPE */
+    char *const *names;
+    const LmGraphValue *values;
+    const LmGraphArray *arrays;
+    const LmGraphComment *comments;
+    Lmx **scopes;                   /* the source Structures, in the order the scope operations make them */
+    Lmx **frames;                   /* the open Structures, a place for each level of the deepest tree */
+    size_t *at;
+} LmGraphData;
+
+static void lm_graph_run(LmContext *e, const LmGraphData *g, const uint32_t *word, size_t count) {
+    const uint32_t *end = word + count;
+    size_t depth = 0, scope = 0;
+    void **slot = NULL;
+    g->frames[0] = e->root;
+    g->at[0] = 0;
+    while (word != end) {
+        uint32_t operation = *word++;
+        Lmx *frame = g->frames[depth], *opened = NULL;
+        void *made = NULL;
+        switch (operation) {
+        case LM_G_segment:
+            depth = 0;
+            g->frames[0] = *word ? g->scopes[*word - 1] : e->root;
+            g->at[0] = 0;
+            ++word;
+            continue;
+        case LM_G_slot:
+            g->at[depth] = *word++;
+            continue;
+        case LM_G_name:
+            lm_name_at(e, slot, g->names[*word++]);
+            continue;
+        case LM_G_comment:
+        case LM_G_document_comment: {
+            const LmGraphComment *c = &g->comments[*word++];
+            lm_comment(e, operation == LM_G_comment ? frame : e->root, operation == LM_G_comment ? g->at[depth] : SIZE_MAX,
+                       c->placement, c->source, c->offset, c->line, c->column, c->text, c->length, c->ordinal);
+            continue;
+        }
+        case LM_G_scope:
+            made = g->scopes[scope++] = lm_structure(e, e->structure_type, frame, *word++);
+            break;
+        case LM_G_structure:
+            made = lm_structure(e, g->types[word[0]], frame, word[1]);
+            if (word[1]) opened = (Lmx *)made;
+            word += 2;
+            break;
+        case LM_G_word:
+            made = lm_record(e, e->name_type, 0, 1, NULL);
+            break;
+        case LM_G_value: {
+            const LmGraphValue *value = &g->values[word[1]];
+            made = lm_record(e, g->types[word[0]], value->size, value->alignment, value->data);
+            word += 2;
+            break;
+        }
+        case LM_G_absent:
+            made = lm_record(e, g->types[*word++], 0, 1, NULL);
+            break;
+        case LM_G_array: {
+            const LmGraphArray *array = &g->arrays[word[1]];
+            made = lm_array(e, g->types[word[0]], frame, array->count, array->element, array->alignment, array->data,
+                            array->flexible);
+            word += 2;
+            break;
+        }
+        case LM_G_string_pointer: {
+            const LmGraphArray *array = &g->arrays[word[2]];
+            void *bytes = lm_record(e, g->types[word[0]], array->count * array->element, array->alignment, array->data);
+            made = lm_record(e, g->types[word[1]], sizeof bytes, LM_ALIGN(void *), &bytes);
+            word += 3;
+            break;
+        }
+        default:
+            lm_fail("unknown graph operation");
+        }
+        slot = &frame->storage[g->at[depth]++];
+        *slot = made;
+        if (operation == LM_G_word) lm_name_at(e, slot, g->names[*word++]);
+        if (opened) {
+            ++depth;
+            g->frames[depth] = opened;
+            g->at[depth] = 0;
+        } else {
+            while (depth && g->at[depth] == g->frames[depth]->length) --depth;
+        }
+    }
+}
+'''
+
+
+def _deepest(operations: list[tuple]) -> int:
+    """The number of Structures open at once as lm_graph_run reads them; every one is filled by its end."""
+    open_slots: list[int] = []
+    deepest = 0
+    for operation in operations:
+        if operation[0] in _NOT_FILLING:
+            assert not open_slots or operation[0] in ('name', 'comment'), 'a Structure of the graph is left unfilled'
+            continue
+        if open_slots:
+            open_slots[-1] -= 1
+        if operation[0] == 'structure' and operation[2]:
+            open_slots.append(operation[2])
+            deepest = max(deepest, len(open_slots))
+        else:
+            while open_slots and not open_slots[-1]:
+                open_slots.pop()
+    assert not open_slots, 'a Structure of the graph is left unfilled'
+    return deepest
+
+
+def _rows(declaration: str, rows: list[str], empty: str) -> str:
+    """A static table; C has no empty one, so one without rows holds the row `empty`."""
+    return f'{declaration} = {{\n' + ''.join(f'    {row},\n' for row in rows or [empty]) + '};'
+
+
+def _words(name: str, operations: list[tuple]) -> str:
+    words = [str(number) for operation in operations
+             for number in (_OPERATIONS.index(operation[0]), *operation[1:])]
+    lines = [', '.join(words[start:start + 24]) for start in range(0, len(words), 24)]
+    return (f'static const uint32_t {name}[] = {{\n' + ''.join(f'    {line},\n' for line in lines or ['0']) + '};\n'
+            f'static const size_t {name}_count = {len(words)};')
+
+
 class GraphEmitter:
+    """The source graph as the data of one loop: a list of operations, the TYPE and name tables they index and the
+    pools of the constants they hold."""
+
     def __init__(self, program: Program, backend):
         self.program = program
         self.backend = backend
         # the declarations the analysis knows, by the first token of their head: wherever one is written, it projects
         # as its value record
         self.declared = {id(item.node.tokens[0]): item for item in program.fields_by_node.values()}
-        self.lines: list[str] = []
-        self.sequence = 0
+        self.operations: list[tuple] = []
+        self.types: dict[str, int] = {'e->structure_type': 0}
+        self.names: dict[str, int] = {}
+        self.values: dict[tuple[str, str], int] = {}      # (C type, initializer) of a record
+        self.data: dict[tuple[str, str], str] = {}        # (C type, initializer) of the elements of Arrays
+        self.arrays: dict[tuple, int] = {}                # (data, C type, count, flexible)
+        self.comment_rows: list[str] = []
         self.comments: dict[int, list[tuple[SourceComment, int, int]]] = {}
         self.document_comments: list[tuple[SourceComment, int, int]] = []
         self._anchor_comments()
@@ -208,45 +358,56 @@ class GraphEmitter:
                     self.comments.setdefault(id(node), []).append(annotation)
                 ordinal += 1
 
-    def comment(self, annotation: tuple[SourceComment, int, int], parent: str, index: str) -> None:
+    def comment(self, annotation: tuple[SourceComment, int, int], operation: str = 'comment') -> None:
         comment, placement, ordinal = annotation
         text = _quote(comment.text)
-        self.line(f'lm_comment(e, {parent}, {index}, {placement}, {_quote(comment.source)}, '
-                  f'{comment.offset}, {comment.line}, {comment.column}, {text}, '
-                  f'sizeof({text}) - 1, {ordinal});')
+        self.operations.append((operation, len(self.comment_rows)))
+        self.comment_rows.append(f'{{{placement}, {_quote(comment.source)}, {comment.offset}, {comment.line}, '
+                                 f'{comment.column}, {text}, sizeof({text}) - 1, {ordinal}}}')
 
-    def statement_comments(self, statement: Statement, target: str, parent: str) -> None:
-        index = re.search(r'\[([0-9]+)\]$', target)
-        assert index is not None, 'a source occurrence must occupy an ordinary field'
+    def statement_comments(self, statement: Statement) -> None:
         for annotation in self.comments.get(id(statement), ()):
-            self.comment(annotation, parent, index[1])
+            self.comment(annotation)
 
-    def line(self, text: str) -> None:
-        self.lines.append('    ' + text)
+    def type_index(self, expression: str) -> int:
+        return self.types.setdefault(expression, len(self.types))
 
-    def temp(self, stem: str = 'g') -> str:
-        self.sequence += 1
-        return f'lm_{stem}_{self.sequence}'
+    def name_index(self, text: str) -> int:
+        return self.names.setdefault(self.backend.static_name(text), len(self.names))
 
-    def structure(self, target: str, parent: str, count: int, kind: str = 'Structure') -> str:
-        var = self.temp()
-        type_ref = 'e->structure_type' if kind == 'Structure' else (
+    def array(self, descriptor: str, native: str, initializer: str | None, count: int | None, flexible: int) -> None:
+        self.operations.append(('array', self.type_index(descriptor), self.array_index(native, initializer, count, flexible)))
+
+    def array_index(self, native: str, initializer: str | None, count: int | None, flexible: int = 0) -> int:
+        """The row of the Array table for elements of C type `native`; count None: the length of a string literal."""
+        data = '0'
+        if initializer is not None:
+            data = self.data.setdefault((native, initializer), f'lm_ga_{len(self.data)}')
+        counted = f'sizeof({data}) / sizeof({native}) - 1' if count is None else str(count)
+        return self.arrays.setdefault((data, native, counted, flexible), len(self.arrays))
+
+    def value(self, descriptor: str, native: str, initializer: str) -> None:
+        """A record of C type `native` holding the constant `initializer`."""
+        index = self.values.setdefault((native, initializer), len(self.values))
+        self.operations.append(('value', self.type_index(descriptor), index))
+
+    def structure(self, count: int, kind: str = 'Structure') -> None:
+        """A Structure of `count` slots, filled by the operations that follow."""
+        descriptor = 'e->structure_type' if kind == 'Structure' else (
             self.backend.static_type(f'lm_type(e, {_quote(kind)}, sizeof(Lmx), LM_ALIGN(Lmx))'))
-        self.line(f'Lmx *{var} = lm_structure(e, {type_ref}, {parent}, {count});')
-        self.line(f'{target} = {var};')
-        return var
+        self.operations.append(('structure', self.type_index(descriptor), count))
 
-    def word(self, token: Token, target: str) -> None:
-        self.line(f'{target} = lm_record(e, e->name_type, 0, 1, NULL);')
-        self.name(target, token.text)
+    def word(self, token: Token) -> None:
+        self.operations.append(('word', self.name_index(token.text)))
 
-    def name(self, target: str, text: str) -> None:
-        self.line(f'lm_name_at(e, &{target}, {self.backend.static_name(text)});')
+    def name(self, text: str) -> None:
+        """Names the slot filled last."""
+        self.operations.append(('name', self.name_index(text)))
 
-    def number(self, token: Token, target: str) -> None:
+    def number(self, token: Token) -> None:
         text = token.text
         if token.kind == 'char':
-            self.numeric_record(text, 'wchar_t' if text.startswith('L') else 'int', 'typeCharacter', target)
+            self.numeric_record(text, 'wchar_t' if text.startswith('L') else 'int', 'typeCharacter')
             return
         number = token.number
         # The literal was read once by the lexer; its type is chosen once, while translating, from the data model of the
@@ -257,62 +418,59 @@ class GraphEmitter:
             raise BootstrapError(error.message, token) from None
         native = _NATIVE_NAME[chosen.name]
         if number.floating:
-            self.numeric_record(text, native, 'typeHexFloat' if number.hexadecimal else 'typeDecimalFloat', target)
+            self.numeric_record(text, native, 'typeHexFloat' if number.hexadecimal else 'typeDecimalFloat')
             return
         family = 'typeHex' if number.hexadecimal else 'typeOctal' if number.octal else 'typeDecimal'
-        self.numeric_record(text, native, family, target)
+        self.numeric_record(text, native, family)
 
-    def numeric_record(self, spelling: str, native: str, family: str, target: str) -> None:
-        var = self.temp('value')
-        self.line(f'{native} {var} = ({native})({spelling});')
+    def numeric_record(self, spelling: str, native: str, family: str) -> None:
         primitive = {'unsigned int': 'uint', 'unsigned long': 'ulong',
                      'long long': 'longlong', 'unsigned long long': 'ulonglong',
                      'long double': 'ldouble'}.get(native, native)
         base = self.backend.type_ref(Type('scalar', primitive))
         descriptor = self.backend.static_type(f'lm_type_target(e, {_quote(family)}, sizeof({native}), LM_ALIGN({native}), {base})')
-        self.line(f'{target} = lm_record(e, {descriptor}, sizeof({var}), LM_ALIGN({native}), &{var});')
+        self.value(descriptor, native, f'({native})({spelling})')
 
-    def item(self, item: _Item, target: str, parent: str) -> None:
+    def item(self, item: _Item) -> None:
+        """One slot: the projection of a written item."""
         if item.kind == 'Frame':
             declared = self.declared.get(id(item.first))
-            if declared is not None and self.terminal(declared, target, parent):
+            if declared is not None and self.terminal(declared):
                 return
         if item.kind != 'atom':
-            node = self.structure(target, parent, len(item.children), item.kind)
-            for index, child in enumerate(item.children):
-                self.item(child, f'{node}->storage[{index}]', node)
+            self.structure(len(item.children), item.kind)
+            for child in item.children:
+                self.item(child)
             return
         token = item.value
         assert isinstance(token, Token)
         if token.kind in ('name', 'op'):
-            self.word(token, target)
+            self.word(token)
         elif token.kind in ('number', 'char'):
-            self.number(token, target)
+            self.number(token)
         elif token.kind == 'string':
             native = 'wchar_t' if token.text.startswith('L') else 'char'
-            var = self.temp('text')
-            self.line(f'{native} {var}[] = {token.text};')
-            length = f'(sizeof({var}) / sizeof({native}) - 1)'
             element = self.backend.static_type(f'lm_type(e, {_quote(native)}, sizeof({native}), LM_ALIGN({native}))')
             # the extent of the literal as a constant, for the TYPE made at the start
             extent = f'(sizeof({token.text}) / sizeof({native}) - 1)'
             descriptor = self.backend.static_type(f'lm_array_type(e, {element}, 1, (const size_t[]){{{extent}}})')
-            self.line(f'{target} = lm_array(e, {descriptor}, {parent}, {length}, sizeof({native}), LM_ALIGN({native}), {var}, 0);')
+            self.array(descriptor, native, token.text, None, 0)
         else:
             raise BootstrapError('unsupported graph atom', token)
 
-    def terminal(self, field: Field, target: str, parent: str) -> bool:
+    def terminal(self, field: Field) -> bool:
+        """Fills the slot of a field that is a record, named by it; False, with nothing written, where it is a tree."""
         typ = field.type
         if typ.kind == 'array':
-            return self.array_terminal(field, target, parent)
+            return self.array_terminal(field)
         if not self.backend.terminal(field):
             return False
         descriptor = self.backend.type_ref(typ)
         if field.init is None:
             absent = self.backend.static_type(f'lm_absent_type(e, {descriptor})')
-            self.line(f'{target} = lm_record(e, {absent}, 0, 1, NULL);')
+            self.operations.append(('absent', self.type_index(absent)))
         elif typ.kind == 'pointer' and bare(field.init).kind == 'string':
-            self.string_pointer(field, target)
+            self.string_pointer(field)
         else:
             native = self.backend.ctype(typ)
             if typ.kind == 'pointer' and self.backend.address_value(bare(field.init)) is None:
@@ -321,15 +479,13 @@ class GraphEmitter:
             value = self.backend.literal_expr(field.init)
             if value is None:
                 raise BootstrapError('terminal graph field needs a literal', field.node.tokens[0])
-            var = self.temp('field')
             # an address record holds the numeric value through uintptr_t, so no integer-to-pointer cast is warned
             cast = f'({native})(uintptr_t)' if typ.kind == 'pointer' else f'({native})'
-            self.line(f'{native} {var} = {cast}({value});')
-            self.line(f'{target} = lm_record(e, {descriptor}, sizeof({var}), LM_ALIGN({native}), &{var});')
-        self.name(target, field.name)
+            self.value(descriptor, native, f'{cast}({value})')
+        self.name(field.name)
         return True
 
-    def string_pointer(self, field: Field, target: str) -> None:
+    def string_pointer(self, field: Field) -> None:
         """A string given to a pointer (the record rule of 8 December): a [n]char array in the arena, whose TYPE stands right
         before its bytes, and the pointer record whose value is the address of those bytes. The bytes come from the C literal
         without its NUL, so the count is the string's length. The array's length is fixed; its contents are writable."""
@@ -337,23 +493,18 @@ class GraphEmitter:
         literal = bare(field.init).value
         native = self.backend.ctype(typ.target)
         count = string_length(literal, abi=self.backend.abi)
-        text = self.temp('text')
-        self.line(f'{native} {text}[] = {literal};')
-        array_type = Type('array', '', typ.target, (count,))
-        value = self.temp('text_value')
-        self.line(f'{native} *{value} = lm_record(e, {self.backend.type_ref(array_type)}, {count} * sizeof({native}), LM_ALIGN({native}), {text});')
-        pointer = self.backend.ctype(typ)
-        var = self.temp('field')
-        self.line(f'{pointer} {var} = {value};')
-        self.line(f'{target} = lm_record(e, {self.backend.type_ref(typ)}, sizeof({var}), LM_ALIGN({pointer}), &{var});')
+        array_type = self.backend.type_ref(Type('array', '', typ.target, (count,)))
+        self.operations.append(('string_pointer', self.type_index(array_type), self.type_index(self.backend.type_ref(typ)),
+                                self.array_index(native, literal, count)))
 
-    def array_terminal(self, field: Field, target: str, parent: str) -> bool:
+    def array_terminal(self, field: Field) -> bool:
         typ = field.type
         values = []
-        data = 'NULL'
+        initializer = None
         native = self.backend.ctype(typ.target)
         abi = getattr(self.backend, 'abi', None)
         maximum = (1 << abi.pointer_bits) - 1 if abi is not None else None
+        flexible = int(any(axis is None for axis in typ.extent))
         if field.init is not None:
             if field.init.kind == 'string':
                 if typ.target.kind != 'scalar' or typ.target.name not in ('char', 'wchar_t'):
@@ -363,10 +514,8 @@ class GraphEmitter:
                     validate_count(typ, count, max_count=maximum)
                 except BootstrapError:
                     return False     # a count the written extents do not admit is a tree: the translator refuses it
-                data = self.temp('text')
-                self.line(f'{native} {data}[] = {field.init.value};')
-                self.line(f'{target} = lm_array(e, {self.backend.type_ref(typ)}, {parent}, {count}, sizeof({native}), LM_ALIGN({native}), {data}, {int(any(axis is None for axis in typ.extent))});')
-                self.name(target, field.name)
+                self.array(self.backend.type_ref(typ), native, field.init.value, count, flexible)
+                self.name(field.name)
                 return True
             if field.init.kind not in ('array', 'group'):
                 return False
@@ -382,71 +531,112 @@ class GraphEmitter:
         count = len(values) if field.init is not None else extent_count(typ, max_count=maximum)
         validate_count(typ, count, max_count=maximum)
         if values:
-            data = self.temp('elements')
-            self.line(f'{native} {data}[] = {{{", ".join(values)}}};')
-        self.line(f'{target} = lm_array(e, {self.backend.type_ref(typ)}, {parent}, {count}, sizeof({native}), LM_ALIGN({native}), {data}, {int(any(axis is None for axis in typ.extent))});')
-        self.name(target, field.name)
+            initializer = f'{{{", ".join(values)}}}'
+        self.array(self.backend.type_ref(typ), native, initializer, count, flexible)
+        self.name(field.name)
         return True
 
-    def statement(self, stmt: Statement, target: str, parent: str) -> None:
-        self.statement_comments(stmt, target, parent)
+    def statement(self, stmt: Statement) -> None:
+        """One slot: a written statement, with its comments."""
+        self.statement_comments(stmt)
         field = self.program.fields_by_node.get(id(stmt))
-        if field is not None and self.terminal(field, target, parent):
+        if field is not None and self.terminal(field):
             return
         fields = _items(stmt.tokens)
         children = written_body(stmt)
-        if children:
-            if len(fields) != 1 or fields[0].kind != 'Frame':
-                raise BootstrapError('vertical source fields need a Frame in this bootstrap slice', stmt.tokens[0])
-            frame = fields[0]
-            body = frame.children[1]
-            wrapper = self.structure(target, parent, 2, 'Frame')
-            self.item(frame.children[0], f'{wrapper}->storage[0]', wrapper)
-            if body.children:
-                contents = self.structure(f'{wrapper}->storage[1]', wrapper, len(body.children) + 1, 'Body')
-                for index, item in enumerate(body.children):
-                    self.item(item, f'{contents}->storage[{index}]', contents)
-                block = self.structure(f'{contents}->storage[{len(body.children)}]', contents, len(children))
-            else:
-                block = self.structure(f'{wrapper}->storage[1]', wrapper, len(children), 'Body')
-            for index, child in enumerate(children):
-                self.statement(child, f'{block}->storage[{index}]', block)
+        if not children:
+            self.item(statement_item(stmt, fields))
+            return
+        if len(fields) != 1 or fields[0].kind != 'Frame':
+            raise BootstrapError('vertical source fields need a Frame in this bootstrap slice', stmt.tokens[0])
+        frame = fields[0]
+        body = frame.children[1]
+        self.structure(2, 'Frame')
+        self.item(frame.children[0])
+        if body.children:
+            self.structure(len(body.children) + 1, 'Body')
+            for item in body.children:
+                self.item(item)
+            self.structure(len(children))
         else:
-            self.item(statement_item(stmt, fields), target, parent)
+            self.structure(len(children), 'Body')
+        for child in children:
+            self.statement(child)
 
     def emit(self) -> str:
-        output: list[str] = []
-        functions = []
-        for index, scope in enumerate(self.program.scopes):
-            self.lines = []
-            name = f'lm_fill_scope_{index}'
-            functions.append(name)
-            self.line(f'Lmx *scope = {self.backend.scope_ref(scope)};')
+        scopes = self.program.scopes
+        position = {id(scope): index for index, scope in enumerate(scopes)}
+        places = [(position[id(scope.parent)] + 1 if scope.parent else 0,
+                   scope.index if scope.parent else self.backend.root_indices[id(scope)]) for scope in scopes]
+        # the contents of the source Structures first: their TYPEs and names are registered first
+        fills: list[tuple] = []
+        for number, scope in enumerate(scopes):
+            self.operations = []
             for ordinal, statement in enumerate(written_body(scope.node)):
                 if id(statement) not in self.program.by_node:
-                    self.statement(statement, f'scope->storage[{ordinal}]', 'scope')
-            output.append(f'static void {name}(LmContext *e) {{\n' + '\n'.join(self.lines) + '\n}')
-        self.lines = []
-        self.line('lm_names_init(e);')
-        self.line(f'e->root = lm_structure(e, e->structure_type, NULL, {len(self.backend.top_statements)});')
-        for scope in self.program.scopes:
-            parent = self.backend.scope_walk(scope.parent) if scope.parent else 'e->root'
-            index = scope.index if scope.parent else self.backend.root_indices[id(scope)]
-            target = f'{parent}->storage[{index}]'
-            self.line(f'{target} = lm_structure(e, e->structure_type, {parent}, {len(written_body(scope.node))});')
-            self.name(target, scope.name)
-        self.line('lm_owners_init(e);')
-        self.line('lm_prepare_requirements(e);')
-        for scope in self.program.scopes:
-            parent = self.backend.scope_ref(scope.parent) if scope.parent else 'e->root'
-            index = scope.index if scope.parent else self.backend.root_indices[id(scope)]
-            self.statement_comments(scope.node, f'{parent}->storage[{index}]', parent)
+                    self.operations.append(('slot', ordinal))
+                    self.statement(statement)
+            if self.operations:
+                fills += [('segment', number + 1), *self.operations]
+        # the source Structures themselves, made before the owners and the requirements
+        self.operations = []
+        for scope, (parent, index) in zip(scopes, places):
+            self.operations += [('segment', parent), ('slot', index), ('scope', len(written_body(scope.node)))]
+            self.name(scope.name)
+        making = self.operations
+        # then the comments of the Structures, the other root statements, the contents and the document's comments
+        self.operations = []
+        for scope, (parent, index) in zip(scopes, places):
+            if id(scope.node) in self.comments:
+                self.operations += [('segment', parent), ('slot', index)]
+                self.statement_comments(scope.node)
+        self.operations.append(('segment', 0))
         for index, statement in enumerate(self.backend.top_statements):
             if id(statement) not in self.program.by_node:
-                self.statement(statement, f'e->root->storage[{index}]', 'e->root')
-        for name in functions:
-            self.line(f'{name}(e);')
+                self.operations.append(('slot', index))
+                self.statement(statement)
+        contents = self.operations + fills
+        self.operations = []
         for annotation in self.document_comments:
-            self.comment(annotation, 'e->root', 'SIZE_MAX')
-        output.append('static void lm_build_graph(LmContext *e) {\n' + '\n'.join(self.lines) + '\n}')
+            self.comment(annotation, 'document_comment')
+        return self.render(making, contents + self.operations)
+
+    def render(self, making: list[tuple], contents: list[tuple]) -> str:
+        depth = max(_deepest(making), _deepest(contents)) + 1
+        enum = 'enum { ' + ', '.join('LM_G_' + name for name in _OPERATIONS) + ' };'
+        output = [enum, _GRAPH_RUN]
+        output += [f'static {native} lm_gv_{index} = {initializer};'
+                   for (native, initializer), index in self.values.items()]
+        output += [f'static {native} {data}[] = {initializer};'
+                   for (native, initializer), data in self.data.items()]
+        output.append(_rows('static const LmGraphValue lm_graph_values[]',
+                            [f'{{&lm_gv_{index}, sizeof lm_gv_{index}, LM_ALIGN({native})}}'
+                             for (native, _), index in self.values.items()], '{0, 0, 0}'))
+        output.append(_rows('static const LmGraphArray lm_graph_arrays[]',
+                            [f'{{{data}, {count}, sizeof({native}), LM_ALIGN({native}), {flexible}}}'
+                             for data, native, count, flexible in self.arrays], '{0, 0, 0, 0, 0}'))
+        output.append(_rows('static const LmGraphComment lm_graph_comments[]', self.comment_rows,
+                            '{0, 0, 0, 0, 0, 0, 0, 0}'))
+        output.append(_words('lm_graph_scope_code', making))
+        output.append(_words('lm_graph_code', contents))
+        output.append(f'static Lmx *lm_graph_frames[{depth}];\nstatic size_t lm_graph_at[{depth}];')
+        shared = 'lm_graph_scopes, lm_graph_frames, lm_graph_at'
+        names = ', '.join(self.names) or '0'
+        types = ', '.join(self.types)
+        output.append(f'''static void lm_build_graph(LmContext *e) {{
+    lm_names_init(e);
+    char *const names[] = {{{names}}};
+    e->root = lm_structure(e, e->structure_type, NULL, {len(self.backend.top_statements)});
+    {{
+        const LmGraphData data = {{0, names, 0, 0, 0, {shared}}};
+        lm_graph_run(e, &data, lm_graph_scope_code, lm_graph_scope_code_count);
+    }}
+    lm_owners_init(e);
+    lm_prepare_requirements(e);
+    {{
+        const TypeRef types[] = {{{types}}};
+        const LmGraphData data = {{types, names, lm_graph_values, lm_graph_arrays, lm_graph_comments, {shared}}};
+        lm_graph_run(e, &data, lm_graph_code, lm_graph_code_count);
+    }}
+}}''')
         return '\n\n'.join(output)

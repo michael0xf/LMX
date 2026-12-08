@@ -374,24 +374,14 @@ class Backend:
         return entry[1]
 
     def owners(self) -> str:
-        """The statics of the owner Structures and their one filling."""
+        """The statics of the owner Structures and their one filling, from the source Structures the graph build makes."""
+        position = {id(scope): index for index, scope in enumerate(self.program.scopes)}
         lines = [f"static Lmx *{name};" for _, name in self.owner_names.values()]
+        lines.append(f"static Lmx *lm_graph_scopes[{max(1, len(self.program.scopes))}];")
         lines += ["static void lm_owners_init(LmContext *e) {", "    (void)e;"]
-        lines += [f"    {name} = {self.scope_walk(scope)};" for scope, name in self.owner_names.values()]
+        lines += [f"    {name} = lm_graph_scopes[{position[id(scope)]}];" for scope, name in self.owner_names.values()]
         lines.append("}")
         return "\n".join(lines)
-
-    def scope_walk(self, scope: Scope) -> str:
-        """The path from the root to the owner Structure of `scope`: for the construction of the graph."""
-        chain = []
-        current = scope
-        while current.parent is not None:
-            chain.append(current.index)
-            current = current.parent
-        expression = f"((Lmx *)e->root->storage[{self.root_indices[id(current)]}])"
-        for index in reversed(chain):
-            expression = f"((Lmx *){expression}->storage[{index}])"
-        return expression
 
     def graph_place(self, field: Field) -> str:
         if field.type.kind == "array":

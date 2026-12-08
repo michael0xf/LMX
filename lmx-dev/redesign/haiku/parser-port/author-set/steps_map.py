@@ -21,7 +21,7 @@ The rules (lead's decisions of 7 December; steps.tsv column reason):
       do not count, because the parse stops there.
   The record is at max(a, b). A refusal that no rule places is listed as unclear with its reason.
 - A record that is not a P0 tree is placed by its output mode (MIX at step 5, GRAPH at step 6). PARTS and WAIT (reading
-  in parts) stay unclear: STEPS section 3 question 5 is open.
+  in parts) are step 3, or the latest step of the constructs of their source when that is later (Opus, 7 December).
 - A refusal at the opener of an unclosed form is placed by rule R, and its note gives the step with the constructs to
   the end of the source: the former parse read that form to the end, so the premise of rule R does not hold for it.
 """
@@ -336,7 +336,11 @@ def main(root):
             step = str(LISTED_MODES[kind])
             reason = f"output mode {kind}, not a P0 tree"
         elif comparison in ("not-p0", "empty") and kind in ("PARTS", "WAIT"):
-            step, reason = "unclear", f"output mode {kind}: reading in parts; STEPS section 3 question 5 is open"
+            # reading in parts is step 3 (STEP2-PLAN section 6, P0-SCOPE); a construct of the source may need a later step
+            step = str(max(3, latest))
+            grounding = (f"reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step "
+                         f"{latest}" + (f" ({latest_kind})" if latest_kind else ""))
+            reason = f"output mode {kind}: reading in parts; the latest-step rule"
         elif comparison == "refused-ok" or (record["exit"] == 1 and "diagnostic" in record):
             m = re.match(r"^(\d+)@(\d+):(\d+)$", record.get("diagnostic", ""))
             if not m:

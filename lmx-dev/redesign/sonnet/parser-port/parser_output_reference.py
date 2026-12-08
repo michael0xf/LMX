@@ -157,16 +157,20 @@ def block_category(expected, comparison, full):
 
 
 def read_expected(root, record):
+    """The expected text of a record; None when its stdout_file does not exist (the comparison says so)."""
     if "stdout_exact" in record:
         return record["stdout_exact"]
     if "stdout_file" in record:
-        return (root / record["stdout_file"]).read_text(encoding="utf-8")
+        path = root / record["stdout_file"]
+        return path.read_text(encoding="utf-8") if path.is_file() else None
     return ""
 
 
 def judge(record, root, dump, code):
     """Return (comparison, labels, first differing pair) for one author record of a source with a dump."""
     expected = read_expected(root, record)
+    if expected is None:
+        return "expected-missing", set(), ""
     kind = kind_of(expected)
     labels, first_pair = set(), ""
     if kind not in ("P0", "empty"):
@@ -205,6 +209,12 @@ def main(exe, root, out_dir):
     names = subprocess.run(["git", "ls-files", "-z", "--"] + SOURCE_PATTERNS, cwd=root, check=True,
                            capture_output=True).stdout.decode("utf-8").split("\0")
     names = sorted(name for name in names if name)
+    records = json.loads((root / EXPECTATIONS).read_text(encoding="utf-8"))
+    imported = sorted({record["path"] for record in records} - set(names))
+    if imported:
+        tracked = subprocess.run(["git", "ls-files", "-z", "--"] + imported, cwd=root, check=True,
+                                 capture_output=True).stdout.decode("utf-8").split("\0")
+        names = sorted(set(names) | {name for name in tracked if name})
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         dumps = {d["path"]: d for d in pool.map(lambda name: run_tool(exe, root, name), names)}
     source = {}
@@ -213,15 +223,14 @@ def main(exe, root, out_dir):
         source[name] = (hashlib.sha256(raw).hexdigest(),
                         "\n".join(unquoted(line) for line in raw.decode("utf-8", errors="replace").splitlines()))
 
-    records = json.loads((root / EXPECTATIONS).read_text(encoding="utf-8"))
     rows, counts = [], {}
     lists = {"comma": [], "former": [], "unexplained": [], "tails": [], "not-p0": []}
     for number, record in enumerate(records):
         path = record["path"]
         expected = read_expected(root, record)
-        kind = kind_of(expected)
-        summary = "yes" if any(line.startswith(SUMMARY) for line in expected.splitlines()) else ""
-        flags = "yes" if carries_flags(expected) else ""
+        kind = kind_of(expected) if expected is not None else "missing"
+        summary = "yes" if any(line.startswith(SUMMARY) for line in (expected or "").splitlines()) else ""
+        flags = "yes" if carries_flags(expected or "") else ""
         if path not in dumps:
             rows.append([path, number, record["exit"], kind, "outside-set", "", "", "", "", summary, flags])
             counts["outside-set"] = counts.get("outside-set", 0) + 1

@@ -577,21 +577,20 @@ Collection:
             if: family = Types\arena_to_ref_lmx\pointer(arena)
                 @@: pointer (cast: (@@) value)
                 # A pointer to a scalar addresses dense storage, whose elements carry no TYPE. The target TYPE is the one the
-                # pointer's own TYPE names; it is read only from a field that lies in the canonical arena, and only when that
-                # TYPE is registered. The chunk the target lies in is kept by that TYPE, and the target is never read as a record.
+                # pointer's own TYPE names, held in the slot its TYPE field addresses. A pointer TYPE without a target holds 0
+                # there; 0 is not known, so such a pointer takes the push below. The chunk the target lies in is kept by its
+                # TYPE, and the target is never read as a record.
                 @KernelArena: home Types\arena_to_ref_KernelArena\canonical(arena)
-                if: shape\target != 0 && Arena\arena_address\held_address(home (cast: (@byte) shape\target)) != 0
-                    @@: target_slot (cast: (@@) shape\target)
-                    @lmx: target \target_slot
-                    if: state_type\known(state target) != 0 && Types\arena_type_to_int\scalar(home target) != 0
-                        @byte: scalar (cast: (@byte) \pointer)
-                        size_t: width Types\item\bytes(target)
-                        if: scalar = 0
-                            return: 0
-                        if: state_address\swept(state scalar) != 0 && state_chunk\find(state scalar width) = 0
-                            return: 1
-                        return: state_address_count\keep(state scalar width)
-                    ---
+                @@: target_slot (cast: (@@) shape\target)
+                @lmx: target \target_slot
+                if: state_type\known(state target) != 0 && Types\arena_type_to_int\scalar(home target) != 0
+                    @byte: scalar (cast: (@byte) \pointer)
+                    size_t: width Types\item\bytes(target)
+                    if: scalar = 0
+                        return: 0
+                    if: state_address\swept(state scalar) != 0 && state_chunk\find(state scalar width) = 0
+                        return: 1
+                    return: state_address_count\keep(state scalar width)
                 ---
                 return: state_value_ref_to_int\push(state, \pointer)
             # the characters a string record points at stay; they carry no TYPE of their own

@@ -3,8 +3,9 @@ r"""The expected results of tests/parser_set.lm2: the records of the author's pa
 usage: python -I -B parser_set_samples.py REPO_ROOT OUT_FILE
 
 The records are every one of tests/parser/current/expectations.json but those of AWAITING and the former tool's rows
-that are no parser tree, its Mix scan and its graph dumps (kinds of haiku/parser-port/author-set/steps.tsv), each left
-out with its reason. An expected tree is the record's tree without the spellings
+that are no parser tree, its Mix scan and its graph dumps (kinds of haiku/parser-port/author-set/steps.tsv). Each one
+left out goes to parser-set-skips.tsv next to OUT_FILE, its record, source and reason: the owner of its defect, or the
+question waiting for the author. An expected tree is the record's tree without the spellings
 the graph does not keep (PORT, answer 1): the `##` tails and the `Postfix` word; a string written as the value it holds
 (grammar 1.4: a backslash before a line end splices it out; in multiline quotes or a block of N, an interior run of
 M > N loses one); the value of a declaration record written canonically (PORT: its base, suffix or character form is not
@@ -24,12 +25,14 @@ import pathlib
 import re
 import sys
 
-# records left out, each with its reason
+# records left out, each with its reason; the former parser reads their sources as the port does
 AWAITING: dict[int, str] = dict.fromkeys(
-    (671, 672, 673, 674), "open, for the author: after a short form its ; closed, a field opens a headless group (grammar 10)")
+    (671, 672, 673, 674), "defect, Haiku: the ; that closes x: ends the segment too, so b is a segment of its own, "
+                          "a Structure (grammar, separators; the former parser)")
 AWAITING.update(dict.fromkeys(
-    (689, 690, 691), "open, for the author: lines indented inside a mark open a level there (levels from zero)"))
-AWAITING[563] = "#a\\b: 1 is refused since a path is no word: the record expects the former head (sent to Haiku)"
+    (689, 690, 691), "defect, Haiku: a Mix region is read from level zero, so its indented lines are one Structure "
+                     "(grammar, mix_structure; the former parser)"))
+AWAITING[479] = "defect, Haiku: its tree predates the removal of the doors; record 458 reads the same source whole"
 INTEGERS = {"int", "uint", "short", "ushort", "long", "ulong", "longlong", "ulonglong", "size_t", "ssize_t", "uchar",
             "schar", "intptr_t", "uintptr_t", "ptrdiff_t", "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t",
             "uint32_t", "int64_t", "uint64_t"}
@@ -195,17 +198,14 @@ def main(argv: list[str]) -> None:
             # bytes as written: the former tool's text mode made each line end of a token CR CR LF
             text = (root / record["stdout_file"]).read_bytes().decode("utf-8")
         if row["kind"] == "MIX":
-            left[number] = "the former tool's rows of its Mix scan, which is no tree"
+            left[number] = "defect, Haiku: the former tool's rows of its Mix scan; no record of this source's tree"
             continue
         if row["kind"].startswith("GRAPH"):
-            left[number] = "the former tool's graph of its build, which is no parser tree"
+            left[number] = "defect, Haiku: the former tool's graph of its build; no record of this source's tree"
             continue
         if "parts" in record and row["kind"] != "WAIT":
             mode = 1
-        if row["kind"] == "PARTS" and record["exit"] == 0 and "diagnostic" not in record:
-            left[number] = "its record holds only the former tool's counts of the parts, no tree"
-            continue
-        if row["kind"] == "PARTS" or record["exit"] != 0:
+        if record["exit"] != 0 or "diagnostic" in record:
             code, place = record["diagnostic"].split("@")
             expected = f"REFUSED {code} {place}\n"
         else:
@@ -224,6 +224,8 @@ def main(argv: list[str]) -> None:
         head = f"== {number} {len(path)} {len(data)} {mode} {split} {wait[0]} {wait[1]} {wait[2]} {catalogue}\n"
         parts.append(head.encode("ascii") + path + data)
     out.write_bytes(b"".join(parts))
+    skips = "".join(f"{number}\t{expectations[number]['path']}\t{left[number]}\n" for number in sorted(left))
+    out.with_name("parser-set-skips.tsv").write_text("record\tsource\treason\n" + skips, encoding="utf-8", newline="\n")
     print(len(parts), "cases;", len(left), "left out:")
     for reason in sorted(set(left.values())):
         print(" ", sum(1 for value in left.values() if value == reason), reason,

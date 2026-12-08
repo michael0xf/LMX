@@ -4032,6 +4032,34 @@ tests/parser/current/parts_newline_in_string.lmxREFUSED 19 2:8
 tests/parser/current/parts_newline_in_string.lmxREFUSED 19 2:8
 == 444 49 15 1 0 0 0 0 0
 tests/parser/current/parts_unterminated_fence.lmxREFUSED 24 2:1
+== 445 52 332 1 0 0 0 0 0
+tests/parser/current/parts_unterminated_disabled.lmxstructure fields=3
+  frame head="a" body=structure fields=1
+    atom "1"
+  atom "%"
+  frame head="x" body=structure fields=2
+    frame head="f" body=structure fields=2
+      atom "a"
+      Square structure fields=1
+        atom "b"
+    structure fields=2
+      atom "%"
+      frame head="y" body=structure fields=1
+        atom "1"
+== 446 52 332 1 0 0 0 0 0
+tests/parser/current/parts_unterminated_disabled.lmxstructure fields=3
+  frame head="a" body=structure fields=1
+    atom "1"
+  atom "%"
+  frame head="x" body=structure fields=2
+    frame head="f" body=structure fields=2
+      atom "a"
+      Square structure fields=1
+        atom "b"
+    structure fields=2
+      atom "%"
+      frame head="y" body=structure fields=1
+        atom "1"
 == 447 36 19 1 0 0 0 0 0
 tests/parser/current/parts_empty.lmxstructure fields=0
 == 448 36 19 1 0 0 0 0 0
@@ -4289,6 +4317,43 @@ tests/parser/current/foreign_alone.lmxstructure fields=2
   frame head="z" body=structure fields=1
     frame head="py" body=structure fields=1
       atom "1"
+== 474 45 75 1 0 0 0 0 0
+tests/parser/current/foreign_empty_eof_py.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom "py."
+== 475 45 75 1 0 0 0 0 0
+tests/parser/current/foreign_empty_eof_py.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom "py."
+== 476 47 132 1 0 0 0 0 0
+tests/parser/current/foreign_empty_paren_py.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    atom "py"
+    frame head="." body=structure fields=1
+      atom "1"
+== 477 46 119 1 0 0 0 0 0
+tests/parser/current/foreign_empty_head_py.lmxstructure fields=5
+  atom "py"
+  atom ".:"
+  atom "x"
+  atom "1"
+  frame head="z" body=structure fields=1
+    atom "2"
+== 478 46 120 1 0 0 0 0 0
+tests/parser/current/foreign_empty_index_c.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    frame head="c.[" body=structure fields=1
+      atom "1"
+== 480 51 217 1 0 0 0 0 0
+tests/parser/current/foreign_empty_space_dot_py.lmxstructure fields=2
+  frame head="x" body=structure fields=3
+    atom "py."
+    atom "."
+    frame head="abs" body=structure fields=2
+      atom "-"
+      atom "7"
+  frame head="y" body=structure fields=1
+    atom "2"
 == 481 40 127 2 10 5 2 1 0
 tests/parser/current/resume_chunk_cr.lmxstructure fields=2
   frame head="x" body=structure fields=1
@@ -4853,6 +4918,8 @@ tests/parser/current/operand_depth_designators_without_line6.lmxstructure fields
     atom "3"
   atom "+"
   atom "2"
+== 563 50 14 0 0 0 0 0 0
+tests/parser/current/hash_glued_composite_name.lmxREFUSED 6 1:1
 == 564 46 91 0 0 0 0 0 0
 tests/parser/current/hash_glued_draft_body.lmxstructure fields=1
   frame head="#Draft" body=structure fields=2

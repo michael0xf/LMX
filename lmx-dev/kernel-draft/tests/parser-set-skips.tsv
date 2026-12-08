@@ -1,0 +1,27 @@
+record	source	reason
+479	tests/parser/current/foreign_empty_group_py.lmx	defect, Haiku: its tree predates the removal of the doors; record 458 reads the same source whole
+514	tests/parser/current/graph_mix_nested.lmx	defect, Haiku: the former tool's graph of its build; no record of this source's tree
+515	tests/parser/current/graph_mix_nested.lmx	defect, Haiku: the former tool's graph of its build; no record of this source's tree
+516	tests/parser/current/graph_nested_l2.lm2	defect, Haiku: the former tool's graph of its build; no record of this source's tree
+517	tests/parser/current/graph_nested_l2.lm2	defect, Haiku: the former tool's graph of its build; no record of this source's tree
+518	tests/parser/current/graph_nested_square_call.lmx	defect, Haiku: the former tool's graph of its build; no record of this source's tree
+519	tests/parser/current/graph_nested_square_call.lmx	defect, Haiku: the former tool's graph of its build; no record of this source's tree
+520	tests/parser/current/graph_nested_square_call.lmx	defect, Haiku: the former tool's graph of its build; no record of this source's tree
+521	tests/parser/current/graph_nested_square_call.lmx	defect, Haiku: the former tool's graph of its build; no record of this source's tree
+522	tests/parser/current/graph_refused_unclosed.lmx	defect, Haiku: the former tool's graph of its build; no record of this source's tree
+523	tests/parser/current/graph_refused_unclosed.lmx	defect, Haiku: the former tool's graph of its build; no record of this source's tree
+524	tests/parser/current/graph_square_lines.lmx	defect, Haiku: the former tool's graph of its build; no record of this source's tree
+525	tests/parser/current/graph_square_lines.lmx	defect, Haiku: the former tool's graph of its build; no record of this source's tree
+526	tests/parser/current/graph_square_lines.lmx	defect, Haiku: the former tool's graph of its build; no record of this source's tree
+527	tests/parser/current/mix_mark_plain.lmx	defect, Haiku: the former tool's rows of its Mix scan; no record of this source's tree
+528	tests/parser/current/mix_mark_plain.lmx	defect, Haiku: the former tool's rows of its Mix scan; no record of this source's tree
+529	tests/parser/current/mix_marks_chars.lmx	defect, Haiku: the former tool's rows of its Mix scan; no record of this source's tree
+530	tests/parser/current/mix_marks_chars.lmx	defect, Haiku: the former tool's rows of its Mix scan; no record of this source's tree
+531	tests/parser/current/mix_marks_chars.lmx	defect, Haiku: the former tool's rows of its Mix scan; no record of this source's tree
+671	tests/parser/current/spacing2_semicolon_1.lmx	defect, Haiku: the ; that closes x: ends the segment too, so b is a segment of its own, a Structure (grammar, separators; the former parser)
+672	tests/parser/current/spacing2_semicolon_2.lmx	defect, Haiku: the ; that closes x: ends the segment too, so b is a segment of its own, a Structure (grammar, separators; the former parser)
+673	tests/parser/current/spacing2_semicolon_3.lmx	defect, Haiku: the ; that closes x: ends the segment too, so b is a segment of its own, a Structure (grammar, separators; the former parser)
+674	tests/parser/current/spacing2_semicolon_4.lmx	defect, Haiku: the ; that closes x: ends the segment too, so b is a segment of its own, a Structure (grammar, separators; the former parser)
+689	tests/parser/current/spacing2_mixvertical_1.lmx	defect, Haiku: a Mix region is read from level zero, so its indented lines are one Structure (grammar, mix_structure; the former parser)
+690	tests/parser/current/spacing2_mixvertical_2.lmx	defect, Haiku: a Mix region is read from level zero, so its indented lines are one Structure (grammar, mix_structure; the former parser)
+691	tests/parser/current/spacing2_mixvertical_3.lmx	defect, Haiku: a Mix region is read from level zero, so its indented lines are one Structure (grammar, mix_structure; the former parser)

@@ -167,6 +167,30 @@ Records:
             arena\run := held
             return: interned
         ---
+    arena_value_source:
+        @KernelArena: arena
+        @byte: value
+        @: source
+        return: int
+        # A graph write into a record of a scalar or pointer TYPE: the bytes of the TYPE from source. A string record
+        # becomes a record of the declared pointer TYPE it stands over, as its «string of n» described the written
+        # initial value alone
+        assign:
+            if: arena = 0 || value = 0 || source = 0 || Arena\arena_address\held_value(arena value) = 0
+                return: 1
+            @lmx: description Records\value\type_of(value)
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
+            if: fields\family = Types\arena_to_ref_lmx\string_literal(arena)
+                description := (cast: (@lmx) \fields\target)
+                @@: prefix (cast: (@@) (value - sizeof(@)))
+                \prefix := description
+            else:
+                if: fields\family != Types\arena_to_ref_lmx\pointer(arena) && Types\arena_type_to_int\scalar(arena description) = 0
+                    return: 1
+                ---
+            Memory\destination_source_count\move(value source Types\item\bytes(description))
+            return: 0
+    ---
     value_destination_capacity:
         @byte: value
         @: destination

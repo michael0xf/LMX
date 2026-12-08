@@ -408,7 +408,7 @@ Parser:
         return: int
         # a [...] part of a head
         square:
-            return: Parser\document_value_name_to_int\square(document, (cast: (@byte) \slot), Names\arena_slot\lookup(document\arena slot))
+            return: Admission\arena_value_name\square(document\arena, (cast: (@byte) \slot), Names\arena_slot\lookup(document\arena slot))
     ---
     document_element_slots_count_to_ref_lmx:
         @P0Document: document
@@ -474,11 +474,6 @@ Parser:
                     return: 0
                 i := i + 1U
             return: 1
-        # a [...] part or value: a Structure named [
-        square:
-            if: name = 0 || Records\value\type_of(value) != Types\arena_to_ref_lmx\structure(document\arena) || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(document\arena)
-                return: 0
-            return: length(name) = 1U && \(cast: (@char) name\storage) = '['
     ---
     document_inner_type_out_name:
         @P0Document: document
@@ -498,7 +493,7 @@ Parser:
             if: inner\count = 1U
                 return: Admission\arena_type\uninitialized(document\arena type)
             @P0Field: written inner\fields + 1U
-            if: inner\count = 2U && Parser\document_value_name_to_int\square(document written\value written\name) != 0
+            if: inner\count = 2U && Admission\arena_value_name\square(document\arena written\value written\name) != 0
                 return: Admission\arena_type_square\elements(document\arena, type, (cast: (@lmx) written\value))
             int: negate 0
             if: inner\count = 3U

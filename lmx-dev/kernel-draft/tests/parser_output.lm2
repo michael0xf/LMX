@@ -212,9 +212,9 @@ ParserOutputCheck:
             # an extent that is no integer literal, an element no Array holds, a string of another length or element
             []@char: extents ["< [ n ] int >{ k }" "< [ - 1 ] int >{ k }" "< [ 2.0 ] int >{ k }" "< [ ] void >{ z }"]
             []@char: strings ["< [ 3 ] char >{ t \"ab\" }" "< [ ] int >{ a \"ab\" }" "< [ ] char >{ s 'a' }" "< [ ] char >{ s \"\" }" "< [ 2 ] char >{ z \"\\0\\0\" }"]
-            # elements that are no admitted literals, too few or many, a [...] of characters, and the Array a declaration
-            # without a value already makes
-            []@char: squares ["< [ ] int >{ a [ 1 b ] }" "< [ ] int >{ a [ 1 - ] }" "< [ ] uchar >{ a [ 300 ] }" "< [ 3 ] int >{ a [ 1 2 ] }" "< [ ] int >{ a ( 1 2 ) }" "< [ ] char >{ s [ 'a' ] }" "< [ ] @ char >{ s [ \"a\" ] }" "< [ 2 ] int >{ a [ 0 0 ] }" "< [ ] int >{ a [ ] }" "int{ a [ 1 ] }"]
+            # elements that are no admitted literals, too few or many, nesting the axes do not give, groups, and the Array a
+            # declaration without a value already makes
+            []@char: squares ["< [ ] int >{ a [ 1 b ] }" "< [ ] int >{ a [ 1 - ] }" "< [ ] uchar >{ a [ 300 ] }" "< [ 3 ] int >{ a [ 1 2 ] }" "< [ ] int >{ a ( 1 2 ) }" "< [ ] @ char >{ s [ \"a\" ] }" "< [ 2 ] int >{ a [ 0 0 ] }" "< [ ] int >{ a [ ] }" "int{ a [ 1 ] }" "< [ ] int >{ a [ [ 1 ] ] }" "< [ 2 ] [ 3 ] int >{ m [ [ 1 2 ] [ 3 4 ] [ 5 6 ] ] }" "< [ ] [ ] int >{ m [ [ 1 2 ] [ 3 4 ] ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] 3 4 ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] [ 3 ] ] }" "< [ 2 ] [ 2 ] int >{ m [ ( 1 2 ) ( 3 4 ) ] }"]
             if: listed\trees(expressions) = 0 || listed\trees(shapes) = 0 || listed\trees(values) = 0 || listed\trees(extents) = 0 || listed\trees(strings) = 0 || listed\trees(addresses) = 0 || listed\trees(squares) = 0
                 return: 51
             if: string_text\is("< @ char >{ s \"ab\" }" "ab" 2U) = 0 || string_text\is("< @ char >{ s \"\" }" "" 0U) = 0
@@ -223,6 +223,28 @@ ParserOutputCheck:
             []int: nothing [0]
             if: values_text\are("< [ ] int >{ a [ 1 - 2 3 4 ] }", signed, 4U) = 0 || values_text\are("< [ 2 ] [ 2 ] int >{ m [ 1 - 2 3 4 ] }", signed, 4U) = 0 || values_text\are("< [ ] int >{ z [ 0 ] }", nothing, 1U) = 0
                 return: 56
+            if: values_text\are("< [ 2 ] [ 2 ] int >{ m [ [ 1 - 2 ] [ 3 4 ] ] }", signed, 4U) = 0 || values_text\are("< [ ] [ 2 ] int >{ m [ [ 1 - 2 ] [ 3 4 ] ] }", signed, 4U) = 0 || values_text\are("< [ 2 ] [ ] int >{ m [ [ 1 - 2 ] [ 3 4 ] ] }", signed, 4U) = 0 || values_text\are("< [ 2 ] [ 1 ] [ 2 ] int >{ c [ [ [ 1 - 2 ] ] [ [ 3 4 ] ] ] }", signed, 4U) = 0
+                return: 57
+            # [...] of character constants is the string it spells
+            @byte: spelled slot_text\first("< [ ] char >{ s [ 'a' 98 ] }")
+            if: array_text\is("< [ ] char >{ s [ 'a' 98 ] }" 2U) = 0 || Memory\left_right_count\compare((cast: (@lmx) spelled)\storage, "ab", 2U) != 0
+                return: 58
+            # a graph write into a string record stores the address and leaves a record of its declared @char
+            @lmx: retyped text_to_ref_lmx\structure("< @ char >{ s \"ab\" }")
+            @byte: held (cast: (@byte) slot_value\at(retyped 0U))
+            @byte: pointed slot_text\first("char{ x 'x' }")
+            if: held = 0 || pointed = 0 || Records\arena_value_source\assign(arena held @pointed) != 0
+                return: 59
+            if: Records\value\type_of(held) != Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena)) || \(cast: (@@) held) != pointed
+                return: 60
+            @: numbered (cast: (@) (cast: (uintptr_t) 4096U))
+            if: Records\arena_value_source\assign(arena held @numbered) != 0 || Records\arena_value_source\assign(arena, (cast: (@byte) retyped), @numbered) = 0
+                return: 61
+            @char: wanted "structure fields=1\n  frame head=\"@char\" body=structure fields=2\n    atom \"s\"\n    atom \"4096\"\n"
+            @char: shown GraphDump\arena_structure\print(arena retyped)
+            if: shown = 0 || Memory\text\measure(shown) != Memory\text\measure(wanted) || Memory\left_right_count\compare(shown, wanted, Memory\text\measure(wanted)) != 0
+                return: 62
+            Memory\address\free(shown)
             # a non-negative integer literal is the address of a pointer
             if: address_text\is("@{ q 16384 }" 16384ULL) = 0 || address_text\is("< @ int >{ p 0 }" 0ULL) = 0 || address_text\is("< @@ int >{ pp 'a' }" 97ULL) = 0
                 return: 54

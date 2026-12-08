@@ -264,7 +264,7 @@ length. A fixed Array has no capacity to query; no synthetic `capacity = length`
 answer or new sentinel is introduced. Dynamic resize respects all specified axis
 constraints. A fixed Array's length cannot be changed through resize or a raw
 header write. Element assignment is available for both kinds under normal rights
-and admission checks and never changes their length or storage pointer.
+and admission checks and never changes their length or storage pointer. The implicit arena of `sys\capacity`, `sys\reserve` and `sys\resize` is the running Thread's own arena, the only arena that a Thread writes or whose tables it reads: an Array of another arena, a fixed Array, or a failed allocation is an error, and `sys\reserve` and `sys\resize` return nothing.
 
 Element size and stride follow the full element/storage contract. Owned dense
 Array dimensions follow TYPE and, where sufficient, length; an explicit valid

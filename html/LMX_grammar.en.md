@@ -763,7 +763,7 @@ An attached round group can follow an `@` or `[]` prefix. It is retained with th
 [](2)@(3): data
 ```
 
-In `@(N)Lib\T`, the group `(N)` belongs to the `@` prefix and is followed by the path `Lib\T`. `[](2)@(3)` retains two prefixes with their own groups and no separate base after them. The contents follow the same rules as an ordinary group and can include expressions and nested forms.
+In `@(N)Lib\T`, the group `(N)` belongs to the `@` prefix. The path `Lib\T` after it is the stream `Lib`, `\`, `T`; before a colon, its last step heads the Frame, and the translator joins the prefix and the earlier steps to it (6.1). `[](2)@(3)` retains two prefixes with their own groups and no separate base after them. The contents follow the same rules as an ordinary group and can include expressions and nested forms.
 
 The body after a colon also retains each field separately:
 
@@ -936,7 +936,7 @@ Exact `` `[*: 1:0]` `` is one identifier, including its backticks; its square ch
 
 ### 6.1 Path steps
 
-A backslash separates each successive step in a path. It can be followed by a name, a square region, or a square region together with a name:
+A path is written with backslashes between its steps. The parser does not assemble paths: the backslash is an ordinary sign, so `struct\struct2\field` and `struct \ struct2 \ field` give the same graph, the stream of atoms `struct`, `\`, `struct2`, `\`, `field`. The translator reads the backslashes and assembles the path in the general way. A step can be a name, a square region, or a square region followed by a name:
 
 ```lmx
 result\harvest
@@ -946,7 +946,7 @@ s\[2]field
 s\[myIndex()]field
 ```
 
-In the last two lines, the square region and the name `field` belong to one path step. The bracket contents are a complete source form: `myIndex()` is retained as a Frame. How the index selects a field occurrence is described in the [semantics of paths](LMX_semantics.en.md#graph-field-occurrences).
+In the last two lines, the square region and the name `field` form one step for the translator; in the graph they are a `[` Structure followed by the atom `field`. The bracket contents are a complete source form: `myIndex()` is retained as a Frame. How the index selects a field occurrence is described in the [semantics of paths](LMX_semantics.en.md#graph-field-occurrences).
 
 An occurrence index distinguishes repeated names in data:
 
@@ -961,7 +961,7 @@ Record\[0]x
 Record\[1]x
 ```
 
-`Record` retains both `x` fields and the `y` field between them. `[0]x` and `[1]x` specify the first and second occurrences of the name `x`: the index counts fields with that name. In each path, the square region and `x` form one step.
+`Record` retains both `x` fields and the `y` field between them. `[0]x` and `[1]x` specify the first and second occurrences of the name `x`: the index counts fields with that name. In each path, the square region and `x` form one step for the translator.
 
 Adjacent square suffixes and backslash-separated steps have different boundaries: `s[i][j]` and `s[i]\[j]` are retained differently in the graph. The prefix forms `@x` and `\x` also differ from the path `x\field` in their position relative to the name.
 
@@ -1288,7 +1288,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
     common_composed_head
                         ::= ? a complete retained head with its written
-                            prefixes, base, path steps and index suffixes ?
+                            prefixes and base; path steps and index
+                            suffixes stay separate fields (5.7, 6.1) ?
 
     bare_atom_body      ::= name
                             one ordinary atom with no attached body
@@ -1373,8 +1374,9 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     path_step           ::= "\" name
                           | "\" square_form
                           | "\" square_form name
-    // A backslash separates path steps. The name following an occurrence
-    // region belongs to that same step, rather than to the next field.
+    // These productions describe the written form of a path. The parser
+    // keeps the backslash as an ordinary sign atom, and spaces around it
+    // change nothing; the translator assembles the steps (6.1).
 
     square_form         ::= "[" [ field_list | vertical_field_list ] "]"
     // The general parser reads a square region like any bounded region;

@@ -3756,5 +3756,218 @@
     "history": "rule 2c3a040b9",
     "path": "tests/parser/current/mark_comment_spaced_in_call.lmx",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=3\n      atom \"a\"\n      MIX structure fields=0\n      atom \"b\"\n"
+  },
+  {
+    "path": "tests/parser/current/spacing_comma_1.lmx",
+    "exit": 0,
+    "authority": "grammar 10: horizontal whitespace and commas separate the fields of the current tail; grammar 11: ordinary actuals use whitespace or commas. Canonical: assign_call_comma_fields.",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=2 ## {COMPACT}\n    structure fields=3 ##\n      atom \"a\" ##\n      atom \":=\" ##\n      atom \"1\" ##\n    structure fields=3 ##\n      atom \"b\" ##\n      atom \":=\" ##\n      atom \"2\" ##\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_comma_2.lmx",
+    "exit": 0,
+    "authority": "grammar 10: horizontal whitespace and commas separate the fields of the current tail; grammar 11: ordinary actuals use whitespace or commas. Canonical: assign_call_comma_fields.",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=2 ## {COMPACT}\n    structure fields=3 ##\n      atom \"a\" ##\n      atom \":=\" ##\n      atom \"1\" ##\n    structure fields=3 ##\n      atom \"b\" ##\n      atom \":=\" ##\n      atom \"2\" ##\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_comma_3.lmx",
+    "exit": 0,
+    "authority": "grammar 10: horizontal whitespace and commas separate the fields of the current tail; grammar 11: ordinary actuals use whitespace or commas. Canonical: assign_call_comma_fields.",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=2 ## {COMPACT}\n    structure fields=3 ##\n      atom \"a\" ##\n      atom \":=\" ##\n      atom \"1\" ##\n    structure fields=3 ##\n      atom \"b\" ##\n      atom \":=\" ##\n      atom \"2\" ##\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_semicolon_1.lmx",
+    "exit": 0,
+    "authority": "grammar 11: a semicolon completes the current form and separators are not significant around it. Canonical: assign_call_semicolon_segments.",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=2 ## {COMPACT}\n    structure fields=3 ## [SEMICOLON]\n      atom \"a\" ##\n      atom \":=\" ##\n      atom \"1\" ## [SEP]\n    structure fields=3 ##\n      atom \"b\" ##\n      atom \":=\" ##\n      atom \"2\" ##\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_semicolon_2.lmx",
+    "exit": 0,
+    "authority": "grammar 11: a semicolon completes the current form and separators are not significant around it. Canonical: assign_call_semicolon_segments.",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"f\" body=structure fields=2 ## {COMPACT}\n    structure fields=3 ## [SEMICOLON]\n      atom \"a\" ##\n      atom \":=\" ##\n      atom \"1\" ## [SEP]\n    structure fields=3 ##\n      atom \"b\" ##\n      atom \":=\" ##\n      atom \"2\" ##\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_double_colon_1.lmx",
+    "exit": 0,
+    "authority": "grammar 2: :: is one operator token and whitespace is not required around it (Name::A, Name ::A, Name:: A, Name :: A have the same boundaries). Canonical: double_colon_data.",
+    "stdout_exact": "structure fields=3\n  atom \"Name\"\n  atom \"::\"\n  structure fields=3\n    frame head=\"int\" body=structure fields=1\n      atom \"a\"\n    frame head=\"int\" body=structure fields=1\n      atom \"b\"\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_double_colon_2.lmx",
+    "exit": 0,
+    "authority": "grammar 2: :: is one operator token and whitespace is not required around it (Name::A, Name ::A, Name:: A, Name :: A have the same boundaries). Canonical: double_colon_data.",
+    "stdout_exact": "structure fields=3\n  atom \"Name\"\n  atom \"::\"\n  structure fields=3\n    frame head=\"int\" body=structure fields=1\n      atom \"a\"\n    frame head=\"int\" body=structure fields=1\n      atom \"b\"\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_double_colon_3.lmx",
+    "exit": 0,
+    "authority": "grammar 2: :: is one operator token and whitespace is not required around it (Name::A, Name ::A, Name:: A, Name :: A have the same boundaries). Canonical: double_colon_data.",
+    "stdout_exact": "structure fields=3\n  atom \"Name\"\n  atom \"::\"\n  structure fields=3\n    frame head=\"int\" body=structure fields=1\n      atom \"a\"\n    frame head=\"int\" body=structure fields=1\n      atom \"b\"\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_index_1.lmx",
+    "exit": 0,
+    "authority": "grammar 28: a square region that names no matrix operation is an index or a slice of the item before it, with or without a space between them. Canonical: t233_e06_index_name.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"[\"\n    atom \"i\"\n    atom \"]\"\n",
+    "history": "added by Opus, 8 Dec, spacing families",
+    "catalogue": "NS-07"
+  },
+  {
+    "path": "tests/parser/current/spacing_index_2.lmx",
+    "exit": 0,
+    "authority": "grammar 28: a square region that names no matrix operation is an index or a slice of the item before it, with or without a space between them. Canonical: t233_e06_index_name.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"[\"\n    atom \"i\"\n    atom \"]\"\n",
+    "history": "added by Opus, 8 Dec, spacing families",
+    "catalogue": "NS-07"
+  },
+  {
+    "path": "tests/parser/current/spacing_depth_1.lmx",
+    "exit": 0,
+    "authority": "grammar 28: 1 .(3)+ 2 .(2)+ 3 has the same boundaries without spaces; the immediate .( starts a modifier before a number can take the dot. Canonical: depth_kept_explicit_after_number.",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=7 ## {COLON INLINE}\n    atom \"1\" ##\n    frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"3\" ##\n    atom \"+\" ##\n    atom \"2\" ##\n    frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"2\" ##\n    atom \"+\" ##\n    atom \"3\" ##\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_depth_2.lmx",
+    "exit": 0,
+    "authority": "grammar 28: 1 .(3)+ 2 .(2)+ 3 has the same boundaries without spaces; the immediate .( starts a modifier before a number can take the dot. Canonical: depth_kept_explicit_after_number.",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=7 ## {COLON INLINE}\n    atom \"1\" ##\n    frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"3\" ##\n    atom \"+\" ##\n    atom \"2\" ##\n    frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"2\" ##\n    atom \"+\" ##\n    atom \"3\" ##\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_indent_2sp.lmx",
+    "exit": 0,
+    "authority": "grammar 15: spaces and tabs do not affect depth in the canonical leading zone; the first deeper column creates one level whatever the number of spaces. Canonical: blank_03_blank_is_spaces_and_tabs.",
+    "stdout_exact": "structure fields=2\n  frame head=\"A\" body=structure fields=1\n    frame head=\"b\" body=structure fields=1\n      frame head=\"c\" body=structure fields=1\n        frame head=\"d\" body=structure fields=1\n          atom \"1\"\n  frame head=\"E\" body=structure fields=1\n    atom \"2\"\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_indent_tab.lmx",
+    "exit": 0,
+    "authority": "grammar 15: spaces and tabs do not affect depth in the canonical leading zone; the first deeper column creates one level whatever the number of spaces. Canonical: blank_03_blank_is_spaces_and_tabs.",
+    "stdout_exact": "structure fields=2\n  frame head=\"A\" body=structure fields=1\n    frame head=\"b\" body=structure fields=1\n      frame head=\"c\" body=structure fields=1\n        frame head=\"d\" body=structure fields=1\n          atom \"1\"\n  frame head=\"E\" body=structure fields=1\n    atom \"2\"\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_blank_spaces.lmx",
+    "exit": 0,
+    "authority": "grammar 15: a blank physical line contains zero characters or only spaces and tabs. Canonical: blank_06a_indent_after_blank_one_level.",
+    "stdout_exact": "structure fields=2\n  frame head=\"A\" body=structure fields=1\n    frame head=\"b\" body=structure fields=1\n      atom \"1\"\n  structure fields=1\n    frame head=\"c\" body=structure fields=1\n      atom \"2\"\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_blank_tab.lmx",
+    "exit": 0,
+    "authority": "grammar 15: a blank physical line contains zero characters or only spaces and tabs. Canonical: blank_06a_indent_after_blank_one_level.",
+    "stdout_exact": "structure fields=2\n  frame head=\"A\" body=structure fields=1\n    frame head=\"b\" body=structure fields=1\n      atom \"1\"\n  structure fields=1\n    frame head=\"c\" body=structure fields=1\n      atom \"2\"\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_comment_tab.lmx",
+    "exit": 0,
+    "authority": "grammar 9: # followed by a space, a tab or the line end starts a comment; comment text does not execute and leaves no field. Canonical: group_comment_lines.",
+    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_comment_empty.lmx",
+    "exit": 0,
+    "authority": "grammar 9: # followed by a space, a tab or the line end starts a comment; comment text does not execute and leaves no field. Canonical: group_comment_lines.",
+    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_string_1.lmx",
+    "exit": 0,
+    "authority": "grammar 6: adjacent ordinary string literals are separated by a space and remain distinct fields; grammar 10: horizontal whitespace separates fields. Canonical: quotes_adjacent_separate.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"\"a\"\"\n    atom \"\"b\"\"\n",
+    "history": "added by Opus, 8 Dec, spacing families",
+    "catalogue": "NS-06"
+  },
+  {
+    "path": "tests/parser/current/spacing_string_2.lmx",
+    "exit": 0,
+    "authority": "grammar 6: adjacent ordinary string literals are separated by a space and remain distinct fields; grammar 10: horizontal whitespace separates fields. Canonical: quotes_adjacent_separate.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"\"a\"\"\n    atom \"\"b\"\"\n",
+    "history": "added by Opus, 8 Dec, spacing families",
+    "catalogue": "NS-06"
+  },
+  {
+    "path": "tests/parser/current/spacing_assign_1.lmx",
+    "exit": 0,
+    "authority": "grammar 2 and 21: := is one operator token; a:=b has the same tree as a := b (assign_kept_frame_glued). Canonical: assign_kept_frame_spaced.",
+    "stdout_exact": "structure fields=3 ##\n  atom \"a\" ##\n  atom \":=\" ##\n  atom \"b\" ##\n",
+    "history": "added by Opus, 8 Dec, spacing families",
+    "catalogue": "NS-03"
+  },
+  {
+    "path": "tests/parser/current/spacing_assign_2.lmx",
+    "exit": 0,
+    "authority": "grammar 2 and 21: := is one operator token; a:=b has the same tree as a := b (assign_kept_frame_glued). Canonical: assign_kept_frame_spaced.",
+    "stdout_exact": "structure fields=3 ##\n  atom \"a\" ##\n  atom \":=\" ##\n  atom \"b\" ##\n",
+    "history": "added by Opus, 8 Dec, spacing families",
+    "catalogue": "NS-03"
+  },
+  {
+    "path": "tests/parser/current/spacing_assign_3.lmx",
+    "exit": 0,
+    "authority": "grammar 2 and 21: := is one operator token; a:=b has the same tree as a := b (assign_kept_frame_glued). Canonical: assign_kept_frame_spaced.",
+    "stdout_exact": "structure fields=3 ##\n  atom \"a\" ##\n  atom \":=\" ##\n  atom \"b\" ##\n",
+    "history": "added by Opus, 8 Dec, spacing families",
+    "catalogue": "NS-03"
+  },
+  {
+    "path": "tests/parser/current/spacing_group_assign_1.lmx",
+    "exit": 0,
+    "authority": "grammar 2: the left side of := may be an unnamed Structure of places; grammar 14: spaces inside a bounded form are not fields. Canonical: assign_group_call_spaced.",
+    "stdout_exact": "structure fields=3 ##\n  structure fields=3 ##\n    atom \"a\" ##\n    atom \"b\" ##\n    atom \"c\" ##\n  atom \":=\" ##\n  frame head=\"f\" body=structure fields=0 ## {COMPACT}\n",
+    "history": "added by Opus, 8 Dec, spacing families",
+    "catalogue": "NS-03"
+  },
+  {
+    "path": "tests/parser/current/spacing_group_assign_2.lmx",
+    "exit": 0,
+    "authority": "grammar 2: the left side of := may be an unnamed Structure of places; grammar 14: spaces inside a bounded form are not fields. Canonical: assign_group_call_spaced.",
+    "stdout_exact": "structure fields=3 ##\n  structure fields=3 ##\n    atom \"a\" ##\n    atom \"b\" ##\n    atom \"c\" ##\n  atom \":=\" ##\n  frame head=\"f\" body=structure fields=0 ## {COMPACT}\n",
+    "history": "added by Opus, 8 Dec, spacing families",
+    "catalogue": "NS-03"
+  },
+  {
+    "path": "tests/parser/current/spacing_mix_1.lmx",
+    "exit": 0,
+    "authority": "grammar 19: {...} is read by the same P0 rules with its own local root; whitespace separates the fields inside it. Canonical: mix_brace_keeps_structure.",
+    "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    MIX structure fields=1\n      atom \"x\"\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_mix_2.lmx",
+    "exit": 0,
+    "authority": "grammar 19: {...} is read by the same P0 rules with its own local root; whitespace separates the fields inside it. Canonical: mix_brace_keeps_structure.",
+    "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    MIX structure fields=1\n      atom \"x\"\n",
+    "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing_colon_1.lmx",
+    "exit": 0,
+    "authority": "grammar 10: a colon admits a bare head; horizontal whitespace separates the fields of the tail. Canonical: t233_f14_spaced_both_sides.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"@\"\n    atom \"b\"\n",
+    "history": "added by Opus, 8 Dec, spacing families",
+    "catalogue": "NS-02"
+  },
+  {
+    "path": "tests/parser/current/spacing_empty_square_1.lmx",
+    "exit": 0,
+    "authority": "grammar 14: spaces inside an empty bracket are not fields; the empty square has no fields. Canonical: t233_d17_empty_square_space.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=0\n",
+    "history": "added by Opus, 8 Dec, spacing families"
   }
 ]

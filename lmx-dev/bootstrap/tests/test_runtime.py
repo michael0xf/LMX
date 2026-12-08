@@ -560,5 +560,26 @@ class PointerValueRanges(unittest.TestCase):
             self.assertFalse(backend.terminal(program.roots[0].fields[name]), name)
 
 
+class ArrayLiteralRecords(unittest.TestCase):
+    def test_an_array_literal_is_a_record_only_when_the_translator_admits_it(self):
+        # PORT.md, the record rule of 8 December: an Array of admissible literals is an Array instance with those elements.
+        # A count mismatch, a name element and a mixed region stay trees.
+        from compiler import Backend
+        from model import analyze
+
+        abi = NumericABI.for_model('lp64')
+        cases = (('[]int: numbers [1 2]', True),
+                 ('[]int: mixed [1 x]', False),
+                 ('[3]char: text "abc"', True),
+                 ('[3]char: short "ab"', False),
+                 ('[]char: open "abc"', True),
+                 ('[]char: wide_element L"abc"', False))
+        for declaration, record in cases:
+            text = f"P:\n    int: x 7\n    {declaration}\n    return: int\n    run:\n        return: 0\n"
+            program = analyze([('array_literal.lm2', text)], abi=abi, entry='P\\run')
+            name = declaration.split(':')[1].split()[0]
+            self.assertIs(Backend(program, abi).terminal(program.roots[0].fields[name]), record, declaration)
+
+
 if __name__ == '__main__':
     unittest.main()

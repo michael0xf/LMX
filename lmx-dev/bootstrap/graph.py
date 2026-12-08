@@ -303,28 +303,32 @@ class GraphEmitter:
 
     def terminal(self, field: Field, target: str, parent: str) -> bool:
         typ = field.type
-        if self.backend.terminal(field):
-            descriptor = self.backend.type_ref(typ)
-            if field.init is None:
-                absent = self.backend.static_type(f'lm_absent_type(e, {descriptor})')
-                self.line(f'{target} = lm_record(e, {absent}, 0, 1, NULL);')
-            else:
-                native = self.backend.ctype(typ)
-                if typ.kind == 'pointer' and self.backend.address_value(bare(field.init)) is None:
-                    # Backend.terminal admits a pointer value only as a non-negative numeric address that fits (PORT.md decision 7)
-                    raise BootstrapError('a value given to a pointer is a record only as a numeric address', field.node.tokens[0])
-                value = self.backend.literal_expr(field.init)
-                if value is None:
-                    raise BootstrapError('terminal graph field needs a literal', field.node.tokens[0])
-                var = self.temp('field')
-                # an address record holds the numeric value through uintptr_t, so no integer-to-pointer cast is warned
-                cast = f'({native})(uintptr_t)' if typ.kind == 'pointer' else f'({native})'
-                self.line(f'{native} {var} = {cast}({value});')
-                self.line(f'{target} = lm_record(e, {descriptor}, sizeof({var}), LM_ALIGN({native}), &{var});')
-            self.name(target, field.name)
-            return True
-        if typ.kind != 'array':
+        if typ.kind == 'array':
+            return self.array_terminal(field, target, parent)
+        if not self.backend.terminal(field):
             return False
+        descriptor = self.backend.type_ref(typ)
+        if field.init is None:
+            absent = self.backend.static_type(f'lm_absent_type(e, {descriptor})')
+            self.line(f'{target} = lm_record(e, {absent}, 0, 1, NULL);')
+        else:
+            native = self.backend.ctype(typ)
+            if typ.kind == 'pointer' and self.backend.address_value(bare(field.init)) is None:
+                # Backend.terminal admits a pointer value only as a non-negative numeric address that fits (PORT.md decision 7)
+                raise BootstrapError('a value given to a pointer is a record only as a numeric address', field.node.tokens[0])
+            value = self.backend.literal_expr(field.init)
+            if value is None:
+                raise BootstrapError('terminal graph field needs a literal', field.node.tokens[0])
+            var = self.temp('field')
+            # an address record holds the numeric value through uintptr_t, so no integer-to-pointer cast is warned
+            cast = f'({native})(uintptr_t)' if typ.kind == 'pointer' else f'({native})'
+            self.line(f'{native} {var} = {cast}({value});')
+            self.line(f'{target} = lm_record(e, {descriptor}, sizeof({var}), LM_ALIGN({native}), &{var});')
+        self.name(target, field.name)
+        return True
+
+    def array_terminal(self, field: Field, target: str, parent: str) -> bool:
+        typ = field.type
         values = []
         data = 'NULL'
         native = self.backend.ctype(typ.target)
@@ -335,7 +339,10 @@ class GraphEmitter:
                 if typ.target.kind != 'scalar' or typ.target.name not in ('char', 'wchar_t'):
                     return False
                 count = string_length(field.init.value, wide=typ.target.name == 'wchar_t', abi=abi)
-                validate_count(typ, count, max_count=maximum)
+                try:
+                    validate_count(typ, count, max_count=maximum)
+                except BootstrapError:
+                    return False     # a count the written extents do not admit is a tree: the translator refuses it
                 data = self.temp('text')
                 self.line(f'{native} {data}[] = {field.init.value};')
                 self.line(f'{target} = lm_array(e, {self.backend.type_ref(typ)}, {parent}, {count}, sizeof({native}), LM_ALIGN({native}), {data}, {int(any(axis is None for axis in typ.extent))});')
@@ -343,7 +350,11 @@ class GraphEmitter:
                 return True
             if field.init.kind not in ('array', 'group'):
                 return False
-            for item in initializer_elements(typ, field.init, max_count=maximum):
+            try:
+                elements = initializer_elements(typ, field.init, max_count=maximum)
+            except BootstrapError:
+                return False     # a region the TYPE does not admit is a tree: the translator refuses it
+            for item in elements:
                 value = self.backend.literal_expr(item)
                 if value is None:
                     return False

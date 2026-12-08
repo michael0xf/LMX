@@ -82,6 +82,7 @@ FIXTURE_EXPECTATIONS = {
     "recursive_mutual": {"total": 6},
     "recursive_walk_tree": {"total": 31},
     "string_array_length": {"count": 3},
+    "array_literal_record": {"total": 2},
     "named_current_then_positional": {"value": 12},
     "helper_tree_active_owner": {"value": 7},
 }
@@ -700,7 +701,8 @@ for _name in ("uninitialized_graph_write", "uninitialized_read", "wrong_actual_t
               "branch_uninitialized", "loop_uninitialized", "recursive_pointer_uninitialized", "leaf_recheck_uninitialized",
               "helper_tree_uninitialized", "helper_tree_known_alias", "helper_tree_free_lexical",
               "fixed_string_extent_mismatch", "unknown_array_coordinates", "named_noncurrent_then_positional",
-              "data_forward_atom", "compact_pointer_declaration", "recursive_flags_uninitialized"):
+              "data_forward_atom", "compact_pointer_declaration", "recursive_flags_uninitialized",
+              "array_mixed_tree"):
     setattr(BootstrapTests, f"test_reject_{_name}", rejected_fixture_test(_name))
 for _name, _source in UNSUPPORTED_SOURCES.items():
     setattr(BootstrapTests, f"test_reject_unsupported_{_name}", unsupported_test(_name, _source))

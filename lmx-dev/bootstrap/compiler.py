@@ -393,6 +393,9 @@ class Backend:
         return expression
 
     def graph_place(self, field: Field) -> str:
+        if field.type.kind == "array":
+            # an Array field's graph slot holds the Array node itself (GraphEmitter.array_terminal), not a record of it
+            return f"((Lmx **)&{self.scope_ref(field.scope)}->storage[{field.index}])"
         return f"(({self.ctype(field.type)} *){self.scope_ref(field.scope)}->storage[{field.index}])"
 
     def literal_expr(self, expr: Expr | None) -> str | None:
@@ -403,9 +406,13 @@ class Backend:
         return f"(-{bare(node.args[0]).value})" if node.kind == "unary" else node.value
 
     def terminal(self, field: Field) -> bool:
-        """The field is a {type value} record of the graph: no value; a literal value of a scalar or a C field; or, for a
-        pointer, a numeric value that is not negative and fits the bytes of a pointer (PORT.md decision 7, the rule of 29
-        November). Any other value keeps its tree: a name, `@name`, a call, a negative number."""
+        """The field is a {type value} record of the graph (the record rule of 8 December, PORT.md): a value the translator
+        admits as a value of the field's TYPE. A scalar takes a literal number or character, and a C field a literal; a
+        pointer takes a numeric address (decision 7); an Array takes a literal region or a string that it admits
+        (array_record). Any other value keeps its tree: a name, `@name`, a call, a negative number, and a value the
+        translator refuses."""
+        if field.type.kind == "array":
+            return field.init is not None and self.array_record(field)
         if field.type.kind not in ("scalar", "pointer", "c"):
             return False
         init = None if field.init is None else bare(field.init)
@@ -414,6 +421,32 @@ class Backend:
         if field.type.kind == "pointer":
             return self.address_value(init) is not None
         return bool(literal_value(init)) and init.kind != "string"
+
+    def array_record(self, field: Field) -> bool:
+        """An Array with a literal initializer is a record when the translator admits the literal as its TYPE, with the
+        checks of make_array: a string for a char Array of its own element TYPE and a count the written extents admit, or a
+        region whose every element is a literal that the element TYPE admits. A name or call element, a mixed region and a
+        count mismatch stay trees. An Array of pointers stays a tree for now: its string elements are not arena records yet
+        (the open point of the report of 8 December)."""
+        typ, init = field.type, bare(field.init)
+        element = typ.target
+        maximum = (1 << self.abi.pointer_bits) - 1
+        try:
+            if init.kind == "string":
+                if element not in (CHAR, Type("scalar", "wchar_t")) or (element.name == "wchar_t") != init.value.startswith("L"):
+                    return False
+                validate_count(typ, string_length(init.value, abi=self.abi), max_count=maximum)
+                return True
+            if init.kind not in ("array", "group") or not isinstance(element, Type) or element.kind == "pointer":
+                return False
+            for item in initializer_elements(typ, init, max_count=maximum):
+                analysis = self.program.result(item)
+                if self.literal_expr(item) is None or analysis.refusal is not None or analysis.type is None:
+                    return False
+                self.compatible(element, Value("", analysis.type), None)
+        except BootstrapError:
+            return False
+        return True
 
     def address_value(self, init: Expr) -> int | None:
         """The integer of a value given to a pointer that makes the declaration a record: a numeric literal, not negative,

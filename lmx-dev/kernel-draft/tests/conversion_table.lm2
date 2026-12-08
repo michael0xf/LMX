@@ -1,0 +1,37 @@
+# The conversion table through descriptor addresses: the system TYPEs are found once by their spellings, and every check
+# compares descriptors by address. Each failing check returns its own code.
+ConversionCheck:
+    return: int
+    run:
+        @KernelArena: arena Arena\chunk_size\create(128U)
+        if: arena = 0
+            return: 1
+        if: Types\arena_to_int\start(arena) != 0
+            return: 2
+        @lmx: int_type Types\arena_spelled_description\get(arena "int")
+        @lmx: long_type Types\arena_spelled_description\get(arena "long")
+        @lmx: void_type Types\arena_spelled_description\get(arena "void")
+        @lmx: missing Types\arena_spelled_description\get(arena "u32")
+        if: int_type = 0 || long_type = 0 || void_type = 0
+            return: 3
+        if: missing != 0
+            return: 4
+        if: ConversionTable\admits\allowed(arena int_type int_type) != 1
+            return: 5
+        if: ConversionTable\row\find(arena int_type long_type) = 0
+            return: 6
+        if: ConversionTable\admits\allowed(arena int_type long_type) != 0
+            return: 7
+        if: ConversionTable\row\find(arena void_type int_type) = 0
+            return: 8
+        if: ConversionTable\admits\allowed(arena int_type missing) != 0
+            return: 9
+        if: ConversionTable\row\find(arena missing int_type) != 0
+            return: 10
+        if: ConversionTable\admits\allowed(arena void_type int_type) != 0
+            return: 11
+        if: Types\item_to_ref_lmx\numeric(void_type) != Types\arena_to_ref_lmx\no_conversion_class(arena)
+            return: 12
+        if: Types\item_to_ref_lmx\numeric(int_type) != Types\arena_to_ref_lmx\signed_class(arena)
+            return: 13
+        return: 0

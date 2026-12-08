@@ -1,0 +1,199 @@
+# The conversion table of the canonical TYPEs, authored from the former table: one line per former row, 120 rows, each
+# kept whole. A row names its from and to spellings; its receiver method is not authored yet, so every receiver is 0
+# and a pair that is not the same TYPE is no conversion. add resolves both spellings once, while the system TYPEs of
+# the arena exist, and stores nothing when either is not imported. A stored row is a record of its from and to
+# descriptors, its receiver and the previous row of the same from; the rows of a from are found through the general
+# index by the address of the from, never by a name.
+ConversionTable:
+    add:
+        @KernelArena: arena
+        @char: from
+        @char: to
+        return: int
+        row:
+            @lmx: source Types\arena_spelled_description\get(arena from)
+            @lmx: target Types\arena_spelled_description\get(arena to)
+            if: source = 0 || target = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: older Names\head_index_key\find(roots\conversion_head roots\conversion_index (cast: (@) source))
+            @: previous 0
+            if: older != 0
+                @KernelNameRowFields: older_fields (cast: (@KernelNameRowFields) older\storage)
+                previous := older_fields\value
+            @lmx: record Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root sizeof(KernelConversionFields) / sizeof(@))
+            if: record = 0
+                return: 1
+            @KernelConversionFields: fields (cast: (@KernelConversionFields) record\storage)
+            fields\from := source
+            fields\to := target
+            fields\receiver := 0
+            fields\next := (cast: (@@) previous)
+            if: Names\arena_head_index_key_value\add(arena roots\conversion_head roots\conversion_index (cast: (@@) source) (cast: (@) record)) != 0
+                return: 1
+            return: 0
+    row:
+        @KernelArena: arena
+        @lmx: from
+        @lmx: to
+        return: @lmx
+        find:
+            if: arena = 0 || from = 0 || to = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: index_row Names\head_index_key\find(roots\conversion_head roots\conversion_index (cast: (@) from))
+            if: index_row = 0
+                return: 0
+            @KernelNameRowFields: index_fields (cast: (@KernelNameRowFields) index_row\storage)
+            @lmx: candidate (cast: (@lmx) index_fields\value)
+            while: candidate != 0
+                @KernelConversionFields: record (cast: (@KernelConversionFields) candidate\storage)
+                if: record\to = to
+                    return: candidate
+                candidate := (cast: (@lmx) record\next)
+            ---
+            return: 0
+    admits:
+        @KernelArena: arena
+        @lmx: from
+        @lmx: to
+        return: int
+        allowed:
+            if: arena = 0 || from = 0 || to = 0
+                return: 0
+            if: from = to
+                return: 1
+            @lmx: candidate ConversionTable\row\find(arena from to)
+            if: candidate = 0
+                return: 0
+            @KernelConversionFields: record (cast: (@KernelConversionFields) candidate\storage)
+            if: record\receiver = 0
+                return: 0
+            return: 1
+    build:
+        @KernelArena: arena
+        return: int
+        authored:
+            int: refused 0
+            refused := refused + ConversionTable\add\row(arena "int" "int")  # identity
+            refused := refused + ConversionTable\add\row(arena "long" "long")  # identity
+            refused := refused + ConversionTable\add\row(arena "u32" "u32")  # identity
+            refused := refused + ConversionTable\add\row(arena "double" "double")  # identity
+            refused := refused + ConversionTable\add\row(arena "Boolean" "Boolean")  # identity
+            refused := refused + ConversionTable\add\row(arena "Text" "Text")  # identity
+            refused := refused + ConversionTable\add\row(arena "i8" "i16")  # widen, lm_stg_convert_i8_i16
+            refused := refused + ConversionTable\add\row(arena "i8" "i32")  # widen, lm_stg_convert_i8_i32
+            refused := refused + ConversionTable\add\row(arena "i8" "i64")  # widen, lm_stg_convert_i8_i64
+            refused := refused + ConversionTable\add\row(arena "i8" "int")  # widen, lm_stg_convert_i8_int
+            refused := refused + ConversionTable\add\row(arena "i8" "long")  # widen, lm_stg_convert_i8_long
+            refused := refused + ConversionTable\add\row(arena "i16" "i32")  # widen, lm_stg_convert_i16_i32
+            refused := refused + ConversionTable\add\row(arena "i16" "i64")  # widen, lm_stg_convert_i16_i64
+            refused := refused + ConversionTable\add\row(arena "i16" "int")  # widen, lm_stg_convert_i16_int
+            refused := refused + ConversionTable\add\row(arena "i16" "long")  # widen, lm_stg_convert_i16_long
+            refused := refused + ConversionTable\add\row(arena "i32" "i64")  # widen, lm_stg_convert_i32_i64
+            refused := refused + ConversionTable\add\row(arena "i32" "long")  # widen, lm_stg_convert_i32_long
+            refused := refused + ConversionTable\add\row(arena "int" "long")  # widen, lm_stg_convert_int_long
+            refused := refused + ConversionTable\add\row(arena "int" "i64")  # widen, lm_stg_convert_int_i64
+            refused := refused + ConversionTable\add\row(arena "short" "int")  # widen, lm_stg_convert_short_int
+            refused := refused + ConversionTable\add\row(arena "short" "long")  # widen, lm_stg_convert_short_long
+            refused := refused + ConversionTable\add\row(arena "char" "int")  # widen, lm_stg_convert_char_int
+            refused := refused + ConversionTable\add\row(arena "u8" "u16")  # widen, lm_stg_convert_u8_u16
+            refused := refused + ConversionTable\add\row(arena "u8" "u32")  # widen, lm_stg_convert_u8_u32
+            refused := refused + ConversionTable\add\row(arena "u8" "u64")  # widen, lm_stg_convert_u8_u64
+            refused := refused + ConversionTable\add\row(arena "u8" "size_t")  # widen, lm_stg_convert_u8_size_t
+            refused := refused + ConversionTable\add\row(arena "u16" "u32")  # widen, lm_stg_convert_u16_u32
+            refused := refused + ConversionTable\add\row(arena "u16" "u64")  # widen, lm_stg_convert_u16_u64
+            refused := refused + ConversionTable\add\row(arena "u16" "size_t")  # widen, lm_stg_convert_u16_size_t
+            refused := refused + ConversionTable\add\row(arena "u32" "u64")  # widen, lm_stg_convert_u32_u64
+            refused := refused + ConversionTable\add\row(arena "u32" "size_t")  # widen, lm_stg_convert_u32_size_t
+            refused := refused + ConversionTable\add\row(arena "uint8" "u16")  # widen, lm_stg_convert_u8_u16
+            refused := refused + ConversionTable\add\row(arena "unsigned" "ulong")  # widen, lm_stg_convert_unsigned_ulong
+            refused := refused + ConversionTable\add\row(arena "size_t" "u64")  # widen, lm_stg_convert_size_t_u64
+            refused := refused + ConversionTable\add\row(arena "usize" "u64")  # widen, lm_stg_convert_size_t_u64
+            refused := refused + ConversionTable\add\row(arena "i16" "i8")  # narrow, lm_stg_convert_i16_i8
+            refused := refused + ConversionTable\add\row(arena "i32" "i8")  # narrow, lm_stg_convert_i32_i8
+            refused := refused + ConversionTable\add\row(arena "i32" "i16")  # narrow, lm_stg_convert_i32_i16
+            refused := refused + ConversionTable\add\row(arena "i64" "i32")  # narrow, lm_stg_convert_i64_i32
+            refused := refused + ConversionTable\add\row(arena "i64" "int")  # narrow, lm_stg_convert_i64_int
+            refused := refused + ConversionTable\add\row(arena "long" "int")  # narrow, lm_stg_convert_long_int
+            refused := refused + ConversionTable\add\row(arena "int" "i8")  # narrow, lm_stg_convert_int_i8
+            refused := refused + ConversionTable\add\row(arena "int" "i16")  # narrow, lm_stg_convert_int_i16
+            refused := refused + ConversionTable\add\row(arena "int" "short")  # narrow, lm_stg_convert_int_short
+            refused := refused + ConversionTable\add\row(arena "int" "char")  # narrow, lm_stg_convert_int_char
+            refused := refused + ConversionTable\add\row(arena "u16" "u8")  # narrow, lm_stg_convert_u16_u8
+            refused := refused + ConversionTable\add\row(arena "u32" "u8")  # narrow, lm_stg_convert_u32_u8
+            refused := refused + ConversionTable\add\row(arena "u32" "u16")  # narrow, lm_stg_convert_u32_u16
+            refused := refused + ConversionTable\add\row(arena "u64" "u32")  # narrow, lm_stg_convert_u64_u32
+            refused := refused + ConversionTable\add\row(arena "u64" "size_t")  # narrow, lm_stg_convert_u64_size_t
+            refused := refused + ConversionTable\add\row(arena "size_t" "u32")  # narrow, lm_stg_convert_size_t_u32
+            refused := refused + ConversionTable\add\row(arena "ulong" "unsigned")  # narrow, lm_stg_convert_ulong_unsigned
+            refused := refused + ConversionTable\add\row(arena "int" "unsigned")  # sign, lm_stg_convert_int_unsigned
+            refused := refused + ConversionTable\add\row(arena "unsigned" "int")  # sign, lm_stg_convert_unsigned_int
+            refused := refused + ConversionTable\add\row(arena "i32" "u32")  # sign, lm_stg_convert_i32_u32
+            refused := refused + ConversionTable\add\row(arena "u32" "i32")  # sign, lm_stg_convert_u32_i32
+            refused := refused + ConversionTable\add\row(arena "i64" "u64")  # sign, lm_stg_convert_i64_u64
+            refused := refused + ConversionTable\add\row(arena "u64" "i64")  # sign, lm_stg_convert_u64_i64
+            refused := refused + ConversionTable\add\row(arena "long" "ulong")  # sign, lm_stg_convert_long_ulong
+            refused := refused + ConversionTable\add\row(arena "ulong" "long")  # sign, lm_stg_convert_ulong_long
+            refused := refused + ConversionTable\add\row(arena "int" "size_t")  # sign, lm_stg_convert_int_size_t
+            refused := refused + ConversionTable\add\row(arena "size_t" "int")  # sign, lm_stg_convert_size_t_int
+            refused := refused + ConversionTable\add\row(arena "isize" "usize")  # sign, lm_stg_convert_isize_usize
+            refused := refused + ConversionTable\add\row(arena "usize" "isize")  # sign, lm_stg_convert_usize_isize
+            refused := refused + ConversionTable\add\row(arena "int" "float")  # float, lm_stg_convert_int_float
+            refused := refused + ConversionTable\add\row(arena "int" "double")  # float, lm_stg_convert_int_double
+            refused := refused + ConversionTable\add\row(arena "long" "double")  # float, lm_stg_convert_long_double
+            refused := refused + ConversionTable\add\row(arena "u32" "double")  # float, lm_stg_convert_u32_double
+            refused := refused + ConversionTable\add\row(arena "u64" "double")  # float, lm_stg_convert_u64_double
+            refused := refused + ConversionTable\add\row(arena "float" "double")  # widen, lm_stg_convert_float_double
+            refused := refused + ConversionTable\add\row(arena "f32" "f64")  # widen, lm_stg_convert_float_double
+            refused := refused + ConversionTable\add\row(arena "double" "float")  # narrow, lm_stg_convert_double_float
+            refused := refused + ConversionTable\add\row(arena "f64" "f32")  # narrow, lm_stg_convert_double_float
+            refused := refused + ConversionTable\add\row(arena "double" "int")  # trunc, lm_stg_convert_double_int
+            refused := refused + ConversionTable\add\row(arena "float" "int")  # trunc, lm_stg_convert_float_int
+            refused := refused + ConversionTable\add\row(arena "double" "long")  # trunc, lm_stg_convert_double_long
+            refused := refused + ConversionTable\add\row(arena "double" "u32")  # trunc, lm_stg_convert_double_u32
+            refused := refused + ConversionTable\add\row(arena "Boolean" "int")  # flag, lm_stg_convert_Boolean_int
+            refused := refused + ConversionTable\add\row(arena "Boolean" "i8")  # flag, lm_stg_convert_Boolean_i8
+            refused := refused + ConversionTable\add\row(arena "bool" "int")  # flag, lm_stg_convert_bool_int
+            refused := refused + ConversionTable\add\row(arena "categoryFlag" "int")  # flag, lm_stg_convert_flag_int
+            refused := refused + ConversionTable\add\row(arena "int" "Boolean")  # flag, lm_stg_convert_int_Boolean
+            refused := refused + ConversionTable\add\row(arena "int" "bool")  # flag, lm_stg_convert_int_bool
+            refused := refused + ConversionTable\add\row(arena "i8" "Boolean")  # flag, lm_stg_convert_i8_Boolean
+            refused := refused + ConversionTable\add\row(arena "DecimalText" "int")  # text, lm_stg_convert_text_int
+            refused := refused + ConversionTable\add\row(arena "DecimalText" "long")  # text, lm_stg_convert_text_long
+            refused := refused + ConversionTable\add\row(arena "DecimalText" "u32")  # text, lm_stg_convert_text_u32
+            refused := refused + ConversionTable\add\row(arena "DecimalText" "u64")  # text, lm_stg_convert_text_u64
+            refused := refused + ConversionTable\add\row(arena "DecimalText" "double")  # text, lm_stg_convert_text_double
+            refused := refused + ConversionTable\add\row(arena "DecimalText" "Boolean")  # text, lm_stg_convert_text_Boolean
+            refused := refused + ConversionTable\add\row(arena "Text" "int")  # text, lm_stg_convert_text_int
+            refused := refused + ConversionTable\add\row(arena "Text" "long")  # text, lm_stg_convert_text_long
+            refused := refused + ConversionTable\add\row(arena "Text" "double")  # text, lm_stg_convert_text_double
+            refused := refused + ConversionTable\add\row(arena "int" "Text")  # text, lm_stg_convert_int_text
+            refused := refused + ConversionTable\add\row(arena "long" "Text")  # text, lm_stg_convert_long_text
+            refused := refused + ConversionTable\add\row(arena "u32" "Text")  # text, lm_stg_convert_u32_text
+            refused := refused + ConversionTable\add\row(arena "double" "Text")  # text, lm_stg_convert_double_text
+            refused := refused + ConversionTable\add\row(arena "Boolean" "Text")  # text, lm_stg_convert_Boolean_text
+            refused := refused + ConversionTable\add\row(arena "Address" "size_t")  # addr, lm_stg_convert_address_size_t
+            refused := refused + ConversionTable\add\row(arena "size_t" "Address")  # addr, lm_stg_convert_size_t_address
+            refused := refused + ConversionTable\add\row(arena "Address" "usize")  # addr, lm_stg_convert_address_size_t
+            refused := refused + ConversionTable\add\row(arena "Address" "int")  # addr, lm_stg_convert_address_int
+            refused := refused + ConversionTable\add\row(arena "u32" "FILE")  # opaque, lm_stg_convert_u32_FILE
+            refused := refused + ConversionTable\add\row(arena "int" "bigint")  # library, lm_stg_convert_int_bigint
+            refused := refused + ConversionTable\add\row(arena "long" "bigint")  # library, lm_stg_convert_long_bigint
+            refused := refused + ConversionTable\add\row(arena "DecimalText" "bigint")  # library, lm_stg_convert_text_bigint
+            refused := refused + ConversionTable\add\row(arena "bigint" "int")  # library, lm_stg_convert_bigint_int
+            refused := refused + ConversionTable\add\row(arena "double" "real")  # library, lm_stg_convert_double_real
+            refused := refused + ConversionTable\add\row(arena "DecimalText" "decimal")  # library, lm_stg_convert_text_decimal
+            refused := refused + ConversionTable\add\row(arena "decimal" "double")  # library, lm_stg_convert_decimal_double
+            refused := refused + ConversionTable\add\row(arena "void" "int")  # none, forbidden
+            refused := refused + ConversionTable\add\row(arena "void" "long")  # none, forbidden
+            refused := refused + ConversionTable\add\row(arena "void" "u32")  # none, forbidden
+            refused := refused + ConversionTable\add\row(arena "void" "Text")  # none, forbidden
+            refused := refused + ConversionTable\add\row(arena "void" "FILE")  # none, forbidden
+            refused := refused + ConversionTable\add\row(arena "void" "Boolean")  # none, forbidden
+            refused := refused + ConversionTable\add\row(arena "int" "void")  # none, forbidden
+            refused := refused + ConversionTable\add\row(arena "Text" "void")  # none, forbidden
+            refused := refused + ConversionTable\add\row(arena "FILE" "void")  # none, forbidden
+            refused := refused + ConversionTable\add\row(arena "None" "int")  # none, forbidden
+            return: refused
+

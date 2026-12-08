@@ -42,6 +42,8 @@ layout:
         @lmx: unsigned_class
         @lmx: logical_class
         @lmx: floating_class
+        @lmx: opaque_class
+        @lmx: no_conversion_class
         @lmx: types
         @@: type_rows
         # the rows of spellings (canonical), slot names and declarations, newest first, and the buckets of those rows
@@ -59,6 +61,9 @@ layout:
         @@: owner
         @@: thread
         @int: opened
+        # the head and the index of the conversion table's rows, keyed by the descriptor of their from
+        @@: conversion_head
+        @@: conversion_index
     KernelLinkFields:
         @lmx: value
         @@: next
@@ -73,6 +78,13 @@ layout:
         @: value
         @@: next
         @@: chain
+    # a row of the conversion table: the descriptors of its from and to, its receiver (0: no conversion), and the
+    # previous row of the same from
+    KernelConversionFields:
+        @lmx: from
+        @lmx: to
+        @@: receiver
+        @@: next
     KernelReserveFields:
         @@: key
         @size_t: capacity

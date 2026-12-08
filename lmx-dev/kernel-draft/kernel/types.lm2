@@ -109,6 +109,13 @@ Types:
                 roots\native := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                 if: roots\native = 0
                     return: 0
+                # the head slot and the index slot of the conversion rows, allocated like the declarations' slots
+                roots\conversion_head := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\conversion_head = 0
+                    return: 0
+                roots\conversion_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\conversion_index = 0
+                    return: 0
                 roots\reserves := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                 if: roots\reserves = 0
                     return: 0
@@ -325,7 +332,10 @@ Types:
             roots\unsigned_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
             roots\logical_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
             roots\floating_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
-            if: roots\signed_class = 0 || roots\unsigned_class = 0 || roots\logical_class = 0 || roots\floating_class = 0
+            # the classes a conversion row needs and a TYPE does not carry as numbers: opaque handles, and types with no conversion
+            roots\opaque_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
+            roots\no_conversion_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
+            if: roots\signed_class = 0 || roots\unsigned_class = 0 || roots\logical_class = 0 || roots\floating_class = 0 || roots\opaque_class = 0 || roots\no_conversion_class = 0
                 return: 1
             []@char: signed_spellings ["schar" "short" "int" "long" "longlong" "ptrdiff_t" "intptr_t" "int8_t" "int16_t" "int32_t" "int64_t"]
             []@char: unsigned_spellings ["uchar" "ushort" "uint" "ulong" "ulonglong" "size_t" "uintptr_t" "uint8_t" "uint16_t" "uint32_t" "uint64_t"]
@@ -342,6 +352,10 @@ Types:
             if: (cast: (longlong) (cast: (wchar_t) -1)) < 0
                 wide_class := roots\signed_class
             spelled_numeric\mark("wchar_t" wide_class)
+            spelled_numeric\mark("void" roots\no_conversion_class)
+            # the conversion table is read once the spellings and classes above exist
+            if: ConversionTable\build\authored(arena) != 0
+                return: 1
             return: 0
         words_numeric:
             []@char: words
@@ -447,6 +461,17 @@ Types:
             @lmx: spelling Names\arena_bytes_count\intern(arena spelled Memory\text\measure(spelled))
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: Names\arena_structure_name_index\field(arena roots\types spelling 0U)
+        ---
+    # the system TYPE the canonical string spelling names, or 0 where it names none
+    arena_spelled_description:
+        @KernelArena: arena
+        @char: spelled
+        return: @lmx
+        get:
+            @@: slot Types\arena_spelled\slot(arena spelled)
+            if: slot = 0
+                return: 0
+            return: (cast: (@lmx) \slot)
         ---
     # the system TYPE the canonical string spelling names; 0 where it names none
     arena_spelling:
@@ -784,6 +809,12 @@ Types:
         floating_class:
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: roots\floating_class
+        opaque_class:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: roots\opaque_class
+        no_conversion_class:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: roots\no_conversion_class
         ---
     # the numeric class of a description: signed, unsigned, logical or floating, or 0
     item_to_ref_lmx:

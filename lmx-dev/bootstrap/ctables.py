@@ -73,8 +73,8 @@ C_RETURNS.update({"pthread_self": Type("c", "pthread_t"), "Sleep": VOID,
     "WakeConditionVariable": VOID, "WakeAllConditionVariable": VOID,
     "lmx_callback_release": VOID, "lmx_callback_status": INT, "lmx_callback_call": INT,
     "lmx_callback_result": Type("pointer"),
-    "lmx_allocations": SIZE, "lmx_growth": SIZE, "lmx_searches": SIZE,
-    "lmx_count_allocation": VOID, "lmx_count_growth": VOID, "lmx_count_search": VOID})
+    "lmx_allocations": SIZE, "lmx_growth": SIZE, "lmx_searches": SIZE, "lmx_name_rows": SIZE,
+    "lmx_count_allocation": VOID, "lmx_count_growth": VOID, "lmx_count_search": VOID, "lmx_count_name_row": VOID})
 C_RETURNS.update({"opendir": Type("pointer"), "readdir": Type("pointer", "", Type("c", "dirent")),
                   "closedir": INT})
 C_CONSTANTS.update({name: INT for name in ("CLOCK_REALTIME", "CLOCK_MONOTONIC", "ETIMEDOUT", "EBUSY", "EINTR", "errno", "PTHREAD_MUTEX_RECURSIVE")})

@@ -104,9 +104,9 @@ Memory:
         free:
             c.free(address)
         ---
-    # what the checks of a Thread's turn count on this OS thread: the heap taken (by the kernel and for activation
-    # contexts), the part of it a collection scratch outgrew its earlier size by, and the searches (walks of a table or of
-    # a chunk chain)
+    # what the checks count on this OS thread: the heap taken (by the kernel and for activation contexts), the part of it
+    # a collection scratch outgrew its earlier size by, the searches (walks of a table or of a chunk chain), and the rows
+    # of name tables looked at
     statistics:
         return: size_t
         allocations:
@@ -115,6 +115,8 @@ Memory:
             return: c.lmx_growth()
         searches:
             return: c.lmx_searches()
+        name_rows:
+            return: c.lmx_name_rows()
         ---
     observed:
         allocation:
@@ -123,6 +125,8 @@ Memory:
             c.lmx_count_growth()
         search:
             c.lmx_count_search()
+        name_row:
+            c.lmx_count_name_row()
         ---
     flag:
         @int: flag

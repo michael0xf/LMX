@@ -138,8 +138,52 @@ NamesCheck:
         int: result many\names(arena)
         if: result != 0
             return: result
+        result := large\source()
+        if: result != 0
+            return: result
         Arena\arena\release(arena)
         return: 0
+    # a large source is not read quadratically: 4000 lines of new names, then 16000 more into the same arena, look at as
+    # few rows of the name tables for each line
+    large:
+        return: int
+        source:
+            @KernelArena: read Arena\chunk_size\create(65536U)
+            if: read = 0 || Types\arena_to_int\start(read) != 0
+                return: 80
+            size_t: first NamesCheck\arena_letter_count\looked(read 'a' 4000U)
+            size_t: later NamesCheck\arena_letter_count\looked(read 'b' 16000U)
+            Arena\arena\release(read)
+            if: first = 0U || first > 200U
+                return: 81
+            if: later = 0U || later > 200U
+                return: 82
+            return: 0
+    ---
+    arena_letter_count:
+        @KernelArena: arena
+        char: letter
+        size_t: count
+        return: size_t
+        # the rows of the name tables looked at for each line of a source of count lines, each a Structure of a name of its
+        # own, read and built into arena; 0 when it is not read
+        looked:
+            @char: source (cast: (@char) Memory\count_size\allocate(count 16U))
+            if: source = 0
+                return: 0U
+            size_t: used 0U
+            size_t: i 0U
+            while: i < count
+                used := used + (cast: (size_t) c.snprintf(source + used 16U "%c%u: v\n" letter (cast: (uint) i)))
+                i := i + 1U
+            size_t: before Memory\statistics\name_rows()
+            @P0Document: document Parser\arena_source_count\parse(arena source used)
+            Memory\address\free(source)
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
+                return: 0U
+            Parser\document\close(document)
+            return: (Memory\statistics\name_rows() - before) / count
+    ---
     many:
         @KernelArena: canonical
         return: int

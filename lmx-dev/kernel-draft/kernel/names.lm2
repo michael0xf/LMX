@@ -34,6 +34,7 @@ Names:
                     @@: slots (cast: (@@) buckets\storage)
                     row := (cast: (@lmx) slots[Names\text_count\hash(bytes count) & (length(buckets) - 1U)])
                 while: row != 0
+                    Memory\observed\name_row()
                     @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
                     @lmx: existing (cast: (@lmx) fields\value)
                     if: length(existing) = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
@@ -239,6 +240,7 @@ Names:
                 @@: slots (cast: (@@) buckets\storage)
                 row := (cast: (@lmx) slots[Names\address_count\bucket(key, length(buckets))])
             while: row != 0
+                Memory\observed\name_row()
                 @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
                 if: \fields\key = key
                     return: row
@@ -297,6 +299,7 @@ Names:
             size_t: held 0U
             @lmx: other row
             while: other != 0 && held <= 8U
+                Memory\observed\name_row()
                 held := held + 1U
                 @KernelNameRowFields: walked (cast: (@KernelNameRowFields) other\storage)
                 other := (cast: (@lmx) \walked\chain)

@@ -225,7 +225,7 @@ closure. Переводы идут один за другим, никогда п
 | --- | --- |
 | `base` / `DraftChecks\run` | Writer, прямой TypeRef и каноническое имя. |
 | `physical` / `PhysicalCheck\run` | Смешанный поток, alignment, uninit, стабильные адреса и raw backing. |
-| `names` / `NamesCheck\run` | Канонизация, slot names, declaration-slot и parent. |
+| `names` / `NamesCheck\run` | Канонизация, slot names, declaration-slot и parent. Большой источник читается не квадратично: строки таблиц имён, просмотренные на строку источника, считает `Memory\statistics\name_rows`; при 4000 новых именах и ещё 16000 в той же арене их не больше 200. |
 | `conversions` / `ConversionCheck\run` | Таблица преобразований по адресам дескрипторов: identity, пара без строки с приёмником даёт отказ, неимпортированный конец не сохраняется, void без числового класса (0), класс opaque. |
 | `graph_tables` / `GraphTablesCheck\run` | Перекрывающиеся slots и внешние native associations. |
 | `arrays` / `ArrayCheck\run` | Оси TYPE, fixed/dynamic, zero extent, reserve/resize и assignment. |

@@ -113,6 +113,11 @@ layout:
         size_t: late_line
         size_t: late_column
         @char: late_message
+        # whether the squares are resolved as the clean graph keeps them (Builder), and the Frames calls made
+        int: resolve
+        @@: calls
+        size_t: call_count
+        size_t: call_room
     # a field of an open body: the value of the slot to be and its name (a canonical string, the Structure of the parts
     # of a composite name, or 0); how it was written and where, which only the parse reads
     P0Field:
@@ -165,6 +170,9 @@ layout:
         int: commas
         # the Structure a % precedes, which takes the % into its name
         int: disabled
+        # where a [...] stands (Builder\place), and the calls made before it opened
+        int: place
+        size_t: call_mark
     # an open level of a stream: its body, the head of a Frame (0 for an anonymous Structure), and the slot of the owner
     # body that takes its Structure when it closes (no owner: the root, or no level at all); hard once an item of the next
     # line has joined it; a Frame that had a tail on its line (tail) takes its later lines as one Structure (wrap)

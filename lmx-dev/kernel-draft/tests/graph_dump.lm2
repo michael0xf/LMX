@@ -65,7 +65,9 @@ GraphDump:
                 size_t: parts 0U
                 if: joined[depth - 1U] != 0U && at != 0U && value_name\index(value name) != 0
                     indent\add(deeper)
-                    word\add("atom \"[\"\n")
+                    word\add("atom \"")
+                    words\add(name)
+                    word\add("\"\n")
                     inside := (cast: (@lmx) value)
                     closes := deeper + 1U
                 else:
@@ -176,8 +178,9 @@ GraphDump:
             return: int
             composite:
                 return: Records\value\type_of(value) = Types\arena_to_ref_lmx\name(arena) && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
+            # a square, or a slice, which the builder makes of one
             index:
-                return: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena) && name_word\equals(name "[")
+                return: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena) && (name_word\equals(name "[") || name_word\equals(name "[:"))
             # the tree of a mark of a string: a Structure named { and the number of the atom's characters before it
             string_mark:
                 return: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena) && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(arena) && length(name) > 1U && \(cast: (@char) name\storage) = '{'
@@ -678,7 +681,7 @@ GraphDump:
                     @lmx: name Names\arena_slot\lookup(arena @parts[i])
                     words\add(name)
                     if: Records\value\type_of((cast: (@byte) parts[i])) = Types\arena_to_ref_lmx\structure(arena)
-                        int: square name_word\equals(name "[")
+                        int: square name_word\equals(name "[") || name_word\equals(name "[:")
                         if: square = 0
                             word\add("(")
                         inline_text\add((cast: (@lmx) parts[i]))
@@ -689,17 +692,57 @@ GraphDump:
                         ---
                     i := i + 1U
         ---
-        # the fields of a square or a group part of a head, on one line
+        # the fields of a square or a group part of a head, on one line, a Frame or a group among them with its
+        # parentheses; the Structures open are on a stack with the places reached and the bracket that ends each
         inline_text:
             @lmx: fields
             add:
-                @@: slots (cast: (@@) fields\storage)
-                size_t: i 0U
-                while: i < length(fields)
+                size_t: room 8U
+                @@lmx: open (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+                @size_t: reached (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                @char: ends (cast: (@char) Memory\count_size\allocate(room sizeof(char)))
+                open[0] := fields
+                size_t: depth 1U
+                while: depth != 0U
+                    @lmx: here open[depth - 1U]
+                    size_t: i reached[depth - 1U]
+                    if: i = length(here)
+                        depth := depth - 1U
+                        if: depth != 0U
+                            character\add(ends[depth])
+                        continue
+                    reached[depth - 1U] := i + 1U
                     if: i != 0U
                         word\add(" ")
-                    if: Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\name(arena)
-                        words\add(Names\arena_slot\lookup(arena @slots[i]))
+                    @@: slots (cast: (@@) here\storage)
+                    @byte: value (cast: (@byte) slots[i])
+                    @lmx: name Names\arena_slot\lookup(arena @slots[i])
+                    if: Records\value\type_of(value) = Types\arena_to_ref_lmx\name(arena)
+                        words\add(name)
+                        continue
+                    @lmx: type Records\value\type_of(value)
+                    @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+                    if: type_fields\family != Types\arena_to_ref_lmx\structure(arena)
+                        literal\add(value)
+                        continue
+                    char: closer ']'
+                    if: name_word\equals(name "[") || name_word\equals(name "[:")
+                        words\add(name)
                     else:
-                        literal\add((cast: (@byte) slots[i]))
-                    i := i + 1U
+                        if: name != 0
+                            words\add(name)
+                        word\add("(")
+                        closer := ')'
+                    if: depth = room
+                        open := (cast: (@@lmx) address_bytes\doubled(open, room * sizeof(@)))
+                        reached := (cast: (@size_t) address_bytes\doubled(reached, room * sizeof(size_t)))
+                        ends := (cast: (@char) address_bytes\doubled(ends, room * sizeof(char)))
+                        room := room * 2U
+                    ---
+                    open[depth] := (cast: (@lmx) value)
+                    reached[depth] := 0U
+                    ends[depth] := closer
+                    depth := depth + 1U
+                Memory\address\free(open)
+                Memory\address\free(reached)
+                Memory\address\free(ends)

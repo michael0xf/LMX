@@ -70,9 +70,12 @@ FLOAT = re.compile(r'( *atom ")((?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|
 
 
 def shortest(found: re.Match) -> str:
-    """A double as the shortest %g that reads back to it: the graph keeps its value, not its spelling."""
+    """A double as the graph dump writes it: the shortest %g that reads back, with a point where it shows none, since
+    the graph keeps the value, not its spelling."""
     value = float(found[2])
     spelled = next(text for text in (f"{value:.{digits}g}" for digits in range(1, 18)) if float(text) == value)
+    if "." not in spelled and "e" not in spelled and "n" not in spelled:
+        spelled += "."
     return found[1] + spelled + found[3]
 
 

@@ -2100,7 +2100,7 @@ tests/parser/current/t237_a14_flags_mark.lmxstructure fields=3
   MIX structure fields=1
     atom "x"
   atom "b"
-== 266 49 449 0 0 0 0 0
+== 266 49 450 0 0 0 0 0
 tests/parser/current/operand_depth_one_tokens.lmxstructure fields=15
   structure fields=3
     atom "a"
@@ -2124,7 +2124,7 @@ tests/parser/current/operand_depth_one_tokens.lmxstructure fields=15
   structure fields=2
     atom "b"
     atom "a"
-  atom "2"
+  atom "2."
   atom "="
   atom "3"
 == 267 50 933 0 0 0 0 0
@@ -2992,20 +2992,20 @@ tests/parser/current/depth_kept_two_dots.lmxstructure fields=1
     atom "."
     atom "."
     atom "b"
-== 375 51 99 0 0 0 0 0
+== 375 51 100 0 0 0 0 0
 tests/parser/current/depth_kept_number_dot_plus.lmxstructure fields=1
   frame head="x" body=structure fields=3
-    atom "1"
+    atom "1."
     atom "+"
     atom "2"
 == 376 52 75 0 0 0 0 0
 tests/parser/current/depth_kept_number_dot_digit.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom "1.2"
-== 377 53 99 0 0 0 0 0
+== 377 53 100 0 0 0 0 0
 tests/parser/current/depth_kept_number_dot_assign.lmxstructure fields=1
   frame head="x" body=structure fields=3
-    atom "2"
+    atom "2."
     atom "="
     atom "3"
 == 378 56 77 0 0 0 0 0

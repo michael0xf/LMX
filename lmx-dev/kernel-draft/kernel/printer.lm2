@@ -341,15 +341,29 @@ Printer:
             Printer\state_text\push(state closing)
             Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner 0)
     ---
-    # a head or a composite word: its string, or its parts side by side
+    # a head or a composite word: its string, or its parts side by side; the # of a disabled one, which one part holds,
+    # stands before them all
     state_name_column:
         @PrinterState: state
         @lmx: name
         size_t: column
         written:
             if: Printer\arena_name\composite(state\arena name) = 0
-                Printer\state_bytes_count\write(state (cast: (@char) name\storage) length(name))
+                size_t: from 0U
+                if: name = state\hashed
+                    from := 1U
+                    state\hashed := 0
+                Printer\state_bytes_count\write(state, (cast: (@char) name\storage) + from, length(name) - from)
                 return
+            @@: parts (cast: (@@) name\storage)
+            size_t: i 0U
+            while: i < length(name)
+                @lmx: part Names\arena_slot\lookup(state\arena, parts + i)
+                if: part != 0 && Printer\arena_name\composite(state\arena part) = 0 && length(part) != 0U && \(cast: (@char) part\storage) = '#'
+                    Printer\state_word\write(state "#")
+                    state\hashed := part
+                    break
+                i := i + 1U
             Printer\state_kind_list_column_flags\push(state Printer\job\parts name column 0)
     ---
     # a comment, which ends its line: # and its text where # may take it, else the *** block that gives that text

@@ -569,6 +569,8 @@ layout:
         # what stands on the line of a list of lines takes the rest of it
         int: closed
         int: failed
+        # the part that holds the # of the disabled head being written, which stands before the head already
+        @lmx: hashed
         # the string about to be written has marks of its own
         int: marked
         # scratch bytes for a number

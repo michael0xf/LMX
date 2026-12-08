@@ -339,7 +339,7 @@
     "path": "tests/parser/current/group_two_level_drop_refused.lmx",
     "exit": 0,
     "authority": "Author 2026-11-11 (journal #same-parser-inside-brackets): inside round brackets a level drop of more than one step without a tail cutter is a parse error -- REJECT 13 at the line that drops. | 8 Dec, step-5 audit (Haiku): the 11 Nov drop rule (REJECT 13 for a level drop without a tail cutter) is replaced by the 6 Dec rule: a dedent to any established level completes every intervening level (memory closure-rule-python-like-20261206). Former refusal in history. V case, as 182 and 184.",
-    "history": "Before 8 Dec (commit 2ec1f193a): exit 1; diagnostic 13@5:5 (P0 parse error 13: source level decrease must be one step unless a tail cutter is used). Former refusal, accepted by the 6 Dec rule.",
+    "history": "Before 8 Dec (commit 2ec1f193a): exit 1; diagnostic 13@5:5 (P0 parse error 13: source level decrease must be one step unless a tail cutter is used). Former refusal, accepted by the 6 Dec rule. Name note (Opus, 8 Dec): the name predates the 6 Dec rule and says refused, but the record accepts a two-level drop; the name is kept because a rename breaks this record's history.",
     "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"Outer\" body=structure fields=1\n        frame head=\"Inner\" body=structure fields=1\n          frame head=\"int\" body=structure fields=2\n            atom \"x\"\n            atom \"1\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n"
   },
   {
@@ -3791,11 +3791,11 @@
     "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
-    "authority": "DERIVED by hand, not run (the translator is not yet fixed). Rule 2c3a040b9 (html/LMX_grammar.en.md:540, section 2.7): a # written immediately before a structure disables it and its name becomes #name. The composite name a\\b is one head text, printed with one backslash (blank_01_factory.tree).",
-    "exit": 0,
-    "history": "rule 2c3a040b9",
     "path": "tests/parser/current/hash_glued_composite_name.lmx",
-    "stdout_exact": "structure fields=1\n  frame head=\"#a\\b\" body=structure fields=1\n    atom \"1\"\n"
+    "exit": 1,
+    "authority": "DERIVED by hand, not run. Expected refusal 6@1:1 (Opus, 8 Dec, after Sonnet's regeneration). Rules: a path is a stream of atoms, and its last step before `:` heads the Frame (html/LMX_grammar.en.md#field-paths-and-updates, section 6.1); `#` written immediately before a structure disables it, right before the head of a Frame or an opening bracket (html/LMX_grammar.en.md#comments, section 2.7). Here `#` stands before `a`; the head of the Frame is `b`. The earlier expectation, the tree with head `#a\b`, treated the composite name as one head text, which section 6.1 replaces.",
+    "diagnostic": "6@1:1",
+    "history": "rule 2c3a040b9 (former expectation: the tree, the composite name one head text); 8 Dec: refusal 6@1:1 by the path rule of 6.1, decided by Opus after Sonnet's regeneration; skipped in Sonnet's regenerated set (his list of skips, 8 Dec)."
   },
   {
     "authority": "DERIVED by hand, not run. Rule 2c3a040b9 (html/LMX_grammar.en.md:540): a # glued before a Frame head disables the Frame structure; its name #Draft is printed as the head text (printer form, Sonnet).",

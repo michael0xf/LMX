@@ -148,6 +148,76 @@ Scan:
                     at_end := at_end + 1U
                 return: at_end
             return: scan_registry_compact_atom_piece()
+        # the end of the physical line that holds start
+        find_physical_line_end:
+            size_t: i start
+            while: i < end_index && Text\value\is_line_break(text[i]) = 0
+                i := i + 1U
+            return: i
+        # the length of the series of the byte at start
+        quote_run:
+            size_t: run 0U
+            while: start + run < end_index && text[start + run] = text[start]
+                run := run + 1U
+            return: run
+        count_line_breaks:
+            size_t: count 0U
+            size_t: i start
+            while: i < end_index
+                size_t: width Text\source_byte_count_index\line_break_width_at(text end_index i)
+                if: width != 0U
+                    count := count + 1U
+                    i := i + width
+                    continue
+                i := i + 1U
+            return: count
+        # the end of [start, end_index) without its trailing spaces and CRs
+        trimmed_end:
+            size_t: stop end_index
+            while: stop > start && (Text\value\is_horizontal_space(text[stop - 1U]) || text[stop - 1U] = '\r')
+                stop := stop - 1U
+            return: stop
+        # where the trailing comment of the last line starts: a # outside quoted tokens whose physical line runs to
+        # end_index; end_index where none does. A brace of Mix (step 5) ends the search.
+        comment_start:
+            size_t: i start
+            while: i < end_index
+                if: Text\text_byte_count_index\starts_python_string(text end_index i) != 0
+                    size_t: after 0U
+                    if: Scan\text_end_index_start_out_end\find_python_string_end(text end_index i @after) = 0
+                        return: end_index
+                    i := after
+                    continue
+                size_t: prefixed Scan\text_end_index_start_to_size_t\scan_c_prefixed_quote_token(text end_index i)
+                if: prefixed > i
+                    i := prefixed
+                    continue
+                char: here text[i]
+                if: here = '\''
+                    i := Scan\text_end_index_start_to_size_t\scan_c_char_token(text end_index i)
+                    continue
+                if: here = '"' || here = '`'
+                    i := i + 1U
+                    while: i < end_index
+                        if: here = '"' && text[i] = '\\'
+                            i := i + 2U
+                            continue
+                        if: here = '`' && text[i] = '`' && i + 1U < end_index && text[i + 1U] = '`'
+                            i := i + 2U
+                            continue
+                        i := i + 1U
+                        if: text[i - 1U] = here
+                            break
+                        ---
+                    continue
+                if: here = '{'
+                    return: end_index
+                if: here = '#'
+                    if: Scan\text_end_index_start_to_size_t\find_physical_line_end(text end_index i) = end_index
+                        return: i
+                    return: end_index
+                i := i + 1U
+            return: end_index
         ---
     text_end_index_start_to_int:
         const: @char: text
@@ -167,6 +237,18 @@ Scan:
                 return: 1
             size_t: atom_end Scan\text_end_index_start_to_size_t\scan_c_surface_atom(text end_index start)
             return: atom_end <= start + prefix
+        # a dot of the leading zone is a level, except the immediate .( of a depth operation
+        level_dot_at:
+            if: start >= end_index || text[start] != '.'
+                return: 0
+            return: start + 1U >= end_index || text[start + 1U] != '('
+        line_rest_is_horizontal_space:
+            size_t: i start
+            while: i < end_index
+                if: Text\value\is_horizontal_space(text[i]) = 0
+                    return: 0
+                i := i + 1U
+            return: 1
         ---
     # numbers as C writes them, with their suffix letters: decimal with fraction and exponent, hexadecimal with a binary
     # exponent
@@ -220,6 +302,28 @@ Scan:
                 return: 1
             \out_end := start
             return: 0
+        # past the closing series of the raw string at start; 0 and end_index where it does not close
+        find_python_string_end:
+            size_t: length (cast: (size_t) Text\text_byte_count_index\starts_python_string(text end_index start))
+            if: length = 0U
+                \out_end := start
+                return: 0
+            size_t: i start + length
+            while: i < end_index
+                if: text[i] = text[start]
+                    size_t: run Scan\text_end_index_start_to_size_t\quote_run(text end_index i)
+                    if: run = length
+                        \out_end := i + length
+                        return: 1
+                    # a series longer than the opening gives one character less and never closes
+                    if: run > length
+                        i := i + (run - 1U)
+                        continue
+                    i := i + run
+                    continue
+                i := i + 1U
+            \out_end := end_index
+            return: 0
         mark:
             size_t: mark
             return: size_t
@@ -259,3 +363,679 @@ Scan:
                     return: quote_index + 1U
                 i := i + 1U
             return: quote_index + 1U
+    ---
+    # The lines of a source (P0-SCOPE step 3): the layout line, the *** and === blocks, the dash fence. A scan whose
+    # source still arrives answers more where the next byte is needed and goes on from its record.
+    region:
+        int: line 0
+        int: mark 1
+    token:
+        int: none 0
+        int: quoted 1
+        int: python 2
+        int: c_quoted 3
+        int: comment 4
+        int: fence 5
+    stage:
+        int: opener 0
+        int: search 1
+    kind:
+        int: raw_comment 1
+        int: block_string 2
+    answer:
+        int: none 0
+        int: done 1
+        int: refused 2
+        int: more 3
+    dash:
+        int: none 0
+        int: fence 1
+        int: too_long 2
+        int: trailing_text 3
+        # a Mix mark after the dashes, step 5
+        int: mark 4
+    limit:
+        size_t: fence 80U
+    column:
+        size_t: column
+        return: size_t
+        tab_stop:
+            return: ((column / 8U) + 1U) * 8U
+    ---
+    text_index_to_int:
+        const: @char: text
+        size_t: index
+        return: int
+        index_is_line_start:
+            return: index = 0U || text[index - 1U] = '\n' || text[index - 1U] = '\r'
+    ---
+    text_start_end_index_count_to_int:
+        const: @char: text
+        size_t: start
+        size_t: end_index
+        size_t: count
+        return: int
+        # a line that is a block text fence of count signs, or a raw comment one: only spaces and tabs after them
+        match_block_string_fence_line:
+            return: sign\fence_line('=')
+        match_raw_comment_fence_line:
+            return: sign\fence_line('*')
+        sign:
+            char: sign
+            return: int
+            fence_line:
+                if: count < 3U || count > Scan\limit\fence || start + count > end_index
+                    return: 0
+                size_t: i 0U
+                while: i < count
+                    if: text[start + i] != sign
+                        return: 0
+                    i := i + 1U
+                if: start + count < end_index && text[start + count] = sign
+                    return: 0
+                return: Scan\text_end_index_start_to_int\line_rest_is_horizontal_space(text, end_index, start + count)
+    ---
+    text_byte_count_out_dash_count_to_int:
+        const: @char: text
+        size_t: byte_count
+        @size_t: out_dash_count
+        return: int
+        # a fence of 3..80 dashes before spaces or a comment (Scan\dash)
+        dash_fence_status:
+            size_t: dashes 0U
+            while: dashes < byte_count && text[dashes] = '-'
+                dashes := dashes + 1U
+            if: out_dash_count != 0
+                \out_dash_count := dashes
+            if: dashes < 3U
+                return: Scan\dash\none
+            if: dashes > Scan\limit\fence
+                return: Scan\dash\too_long
+            size_t: i dashes
+            while: i < byte_count
+                if: Text\value\is_horizontal_space(text[i])
+                    i := i + 1U
+                    continue
+                if: text[i] = '#'
+                    return: Scan\dash\fence
+                if: text[i] = '{'
+                    return: Scan\dash\mark
+                return: Scan\dash\trailing_text
+            return: Scan\dash\fence
+        dash_fence_status_after_comment_trim:
+            size_t: stop Scan\text_end_index_start_to_size_t\comment_start(text byte_count 0U)
+            stop := Scan\text_end_index_start_to_size_t\trimmed_end(text stop 0U)
+            return: Scan\text_byte_count_out_dash_count_to_int\dash_fence_status(text stop out_dash_count)
+    ---
+    text_byte_count_line_start_line_end_offset_line:
+        const: @char: text
+        size_t: byte_count
+        size_t: line_start
+        size_t: line_end
+        @size_t: offset
+        @size_t: line
+        # to the line after the layout line, counting its line breaks
+        advance_layout_line:
+            size_t: breaks Scan\text_end_index_start_to_size_t\count_line_breaks(text line_end line_start)
+            size_t: next line_end
+            size_t: width Text\source_byte_count_index\line_break_width_at(text byte_count next)
+            if: width != 0U
+                breaks := breaks + 1U
+                next := next + width
+            \offset := next
+            \line := \line + breaks
+    ---
+    text_byte_count_index_incomplete:
+        const: @char: text
+        size_t: byte_count
+        size_t: index
+        int: incomplete
+        return: int
+        # a CR that is the last arrived byte: its line break is not known yet
+        break_provisional:
+            if: incomplete = 0 || index + 1U < byte_count
+                return: 0
+            return: text[index] = '\r'
+    ---
+    indent_dots_base_indent_base_dots:
+        size_t: indent
+        size_t: dots
+        size_t: base_indent
+        size_t: base_dots
+        return: int
+        layout_prefix_is_deeper:
+            if: dots > 0U || base_dots > 0U
+                return: dots > base_dots
+            return: indent > base_indent
+    ---
+    text_byte_count_incomplete_layout:
+        const: @char: text
+        size_t: byte_count
+        int: incomplete
+        @P0Layout: layout
+        return: int
+        # the prefix of a line, a step from where the record stands: the indent before the first level dot (a tab to its
+        # stop), then the level dots; each arrived byte is read once
+        prefix_scan_step:
+            while: layout\prefix_stage != 0
+                if: layout\prefix_offset >= byte_count
+                    if: incomplete != 0
+                        return: Scan\answer\more
+                    layout\prefix_stage := 0
+                    return: Scan\answer\done
+                char: here text[layout\prefix_offset]
+                if: layout\prefix_stage = 1
+                    if: Text\value\is_horizontal_space(here) = 0
+                        layout\prefix_stage := 2
+                    else:
+                        if: here = '\t'
+                            layout\prefix_indent := Scan\column\tab_stop(layout\prefix_indent)
+                        else:
+                            layout\prefix_indent := layout\prefix_indent + 1U
+                        ---
+                        layout\prefix_offset := layout\prefix_offset + 1U
+                    ---
+                    continue
+                if: layout\prefix_stage = 3
+                    # the space after a level dot counts for no indent
+                    if: Text\value\is_horizontal_space(here) = 0
+                        layout\prefix_stage := 2
+                    else:
+                        layout\prefix_offset := layout\prefix_offset + 1U
+                    ---
+                    continue
+                if: here != '.'
+                    layout\prefix_stage := 0
+                    return: Scan\answer\done
+                if: layout\prefix_offset + 1U < byte_count && text[layout\prefix_offset + 1U] = '('
+                    layout\prefix_stage := 0
+                    return: Scan\answer\done
+                if: layout\prefix_offset + 1U >= byte_count && incomplete != 0
+                    return: Scan\answer\more
+                # a dot alone at the end of a whole source is a level dot
+                layout\prefix_dots := layout\prefix_dots + 1U
+                layout\prefix_offset := layout\prefix_offset + 1U
+                layout\prefix_stage := 3
+            return: Scan\answer\done
+    ---
+    text_byte_count_incomplete_layout_from:
+        const: @char: text
+        size_t: byte_count
+        int: incomplete
+        @P0Layout: layout
+        size_t: from
+        return: int
+        # the prefix of the line that starts at from, read on where the record stopped
+        layout_scan_prefix:
+            if: layout\prefix_from != from
+                layout\prefix_from := from
+                layout\prefix_offset := from
+                layout\prefix_indent := 0U
+                layout\prefix_dots := 0U
+                layout\prefix_stage := 1
+            return: Scan\text_byte_count_incomplete_layout\prefix_scan_step(text byte_count incomplete layout)
+    ---
+    layout_start_has_prefix_prefix_indent_prefix_dots:
+        @P0Layout: layout
+        size_t: start
+        int: has_prefix
+        size_t: prefix_indent
+        size_t: prefix_dots
+        layout_scan_start:
+            layout\scan_index := start
+            layout\depth := 0U
+            layout\region := Scan\region\line
+            layout\token := Scan\token\none
+            layout\token_prefixed := 0
+            layout\token_stage := Scan\stage\opener
+            layout\token_quote := 0
+            layout\fence_char := 0
+            layout\mark_depth := 0U
+            layout\mark_open := 0U
+            layout\token_start := 0U
+            layout\token_line := 0U
+            layout\fence_count := 0U
+            layout\prefix_done := 0
+            layout\prefix_from := (cast: (size_t) -1)
+            layout\prefix_offset := start
+            layout\prefix_indent := 0U
+            layout\prefix_dots := 0U
+            layout\prefix_stage := 0
+            layout\refusal := 0
+            if: has_prefix != 0
+                layout\line_indent := prefix_indent
+                layout\line_dots := prefix_dots
+                layout\prefix_done := 1
+    ---
+    layout:
+        @P0Layout: layout
+        # a character or prefixed quote that closes on no line: the quote alone; of a prefixed " a quoted token from it
+        layout_c_quoted_ends:
+            if: layout\token_prefixed != 0 && layout\token_quote = '"'
+                layout\token := Scan\token\quoted
+            else:
+                layout\token := Scan\token\none
+            ---
+            layout\token_prefixed := 0
+            layout\scan_index := layout\token_start + 1U
+    ---
+    arena_text_byte_count_incomplete_layout:
+        @KernelArena: arena
+        const: @char: text
+        size_t: byte_count
+        int: incomplete
+        @P0Layout: layout
+        return: int
+        # The end of the layout line from the record's place. done: scan_index is its line break or the end of the
+        # source; refused: layout\refusal is the code; more: bytes are needed. A string, a character, a comment and a
+        # Mix mark are passed whole; a bracket opened on the line keeps it open over the deeper lines.
+        layout_scan_run:
+            if: layout\prefix_done = 0
+                if: Scan\text_byte_count_incomplete_layout_from\layout_scan_prefix(text byte_count incomplete layout layout\scan_index) = Scan\answer\more
+                    return: Scan\answer\more
+                layout\line_indent := layout\prefix_indent
+                layout\line_dots := layout\prefix_dots
+                layout\prefix_done := 1
+            ---
+            while: 1
+                while: layout\scan_index < byte_count
+                    int: stepped step()
+                    if: stepped != Scan\answer\none
+                        return: stepped
+                    ---
+                if: incomplete != 0
+                    return: Scan\answer\more
+                if: layout\token = Scan\token\c_quoted
+                    Scan\layout\layout_c_quoted_ends(layout)
+                if: layout\scan_index >= byte_count && layout\region = Scan\region\mark
+                    # a mark that never closes: read on from the byte after its brace as on a line
+                    layout\region := Scan\region\line
+                    layout\token := Scan\token\none
+                    layout\token_prefixed := 0
+                    layout\mark_depth := 0U
+                    layout\scan_index := layout\mark_open + 1U
+                if: layout\scan_index >= byte_count
+                    return: Scan\answer\done
+                ---
+            return: Scan\answer\done
+        # one decision at scan_index; none to go on
+        step:
+            if: layout\token = Scan\token\quoted
+                return: in_quoted()
+            if: layout\token = Scan\token\python
+                return: in_python()
+            if: layout\token = Scan\token\c_quoted
+                return: in_c_quoted()
+            if: layout\token = Scan\token\comment
+                return: in_comment()
+            if: layout\token = Scan\token\fence
+                return: in_fence()
+            return: between()
+        in_quoted:
+            size_t: i layout\scan_index
+            if: layout\token_quote = '"' && text[i] = '\\'
+                return: escape()
+            if: layout\token_quote = '`' && text[i] = '`'
+                if: incomplete != 0 && i + 1U >= byte_count
+                    return: Scan\answer\more
+                if: i + 1U < byte_count && text[i + 1U] = '`'
+                    layout\scan_index := i + 2U
+                    return: Scan\answer\none
+                ---
+            if: text[i] = layout\token_quote
+                layout\token := Scan\token\none
+            layout\scan_index := i + 1U
+            return: Scan\answer\none
+        # a backslash and the byte or line break it takes
+        escape:
+            size_t: i layout\scan_index
+            if: incomplete != 0 && i + 1U >= byte_count
+                return: Scan\answer\more
+            if: Scan\text_byte_count_index_incomplete\break_provisional(text, byte_count, i + 1U, incomplete) != 0
+                return: Scan\answer\more
+            size_t: width 0U
+            if: i + 1U < byte_count
+                width := Text\source_byte_count_index\line_break_width_at(text, byte_count, i + 1U)
+            if: width > 0U
+                layout\scan_index := i + 1U + width
+            else:
+                if: i + 1U < byte_count
+                    layout\scan_index := i + 2U
+                else:
+                    layout\scan_index := i + 1U
+                ---
+            return: Scan\answer\none
+        in_python:
+            size_t: i layout\scan_index
+            if: text[i] != layout\token_quote
+                layout\scan_index := i + 1U
+                return: Scan\answer\none
+            size_t: run Scan\text_end_index_start_to_size_t\quote_run(text byte_count i)
+            # a series that can still lengthen and has not passed the opening length decides nothing yet
+            if: incomplete != 0 && run <= layout\fence_count && i + run >= byte_count
+                return: Scan\answer\more
+            if: run = layout\fence_count
+                layout\token := Scan\token\none
+                layout\scan_index := i + run
+                return: Scan\answer\none
+            # a longer series gives one character less and never closes
+            if: run > layout\fence_count
+                layout\scan_index := i + (run - 1U)
+            else:
+                layout\scan_index := i + run
+            ---
+            return: Scan\answer\none
+        in_c_quoted:
+            size_t: i layout\scan_index
+            if: text[i] = '\\' && (i + 1U < byte_count || incomplete != 0)
+                return: escape()
+            if: text[i] = layout\token_quote
+                layout\token := Scan\token\none
+                layout\scan_index := i + 1U
+                return: Scan\answer\none
+            if: Text\value\is_line_break(text[i])
+                Scan\layout\layout_c_quoted_ends(layout)
+                return: Scan\answer\none
+            layout\scan_index := i + 1U
+            return: Scan\answer\none
+        # a comment to its line break, or in a mark to its brace
+        in_comment:
+            size_t: i layout\scan_index
+            if: Text\value\is_line_break(text[i]) || (layout\region = Scan\region\mark && text[i] = '}')
+                layout\token := Scan\token\none
+                return: Scan\answer\none
+            layout\scan_index := i + 1U
+            return: Scan\answer\none
+        # a *** or === block inside a mark: its fence line, then its closing one, a physical line at a time
+        in_fence:
+            size_t: i layout\scan_index
+            if: layout\token_stage = Scan\stage\opener
+                return: fence_opener()
+            size_t: current_end Scan\text_end_index_start_to_size_t\find_physical_line_end(text byte_count i)
+            if: current_end >= byte_count
+                layout\scan_index := byte_count
+                if: incomplete != 0
+                    return: Scan\answer\more
+                layout\token := Scan\token\none
+                return: Scan\answer\none
+            if: Scan\text_byte_count_index_incomplete\break_provisional(text byte_count current_end incomplete) != 0
+                layout\scan_index := current_end
+                return: Scan\answer\more
+            int: closed 0
+            if: layout\fence_char = '='
+                closed := Scan\text_start_end_index_count_to_int\match_block_string_fence_line(text layout\token_line current_end layout\fence_count)
+            else:
+                closed := Scan\text_start_end_index_count_to_int\match_raw_comment_fence_line(text layout\token_line current_end layout\fence_count)
+            layout\token := Scan\token\none
+            layout\scan_index := current_end + Text\source_byte_count_index\line_break_width_at(text byte_count current_end)
+            if: closed = 0
+                layout\token := Scan\token\fence
+                layout\token_line := layout\scan_index
+            return: Scan\answer\none
+        # the opening series of a block in a mark; a line that is no fence line is read as text
+        fence_opener:
+            size_t: i layout\scan_index
+            if: text[i] = layout\fence_char
+                layout\fence_count := layout\fence_count + 1U
+                if: layout\fence_count <= Scan\limit\fence
+                    layout\scan_index := i + 1U
+                    return: Scan\answer\none
+                return: no_fence()
+            if: layout\fence_count < 3U
+                return: no_fence()
+            if: Text\value\is_line_break(text[i])
+                if: Scan\text_byte_count_index_incomplete\break_provisional(text byte_count i incomplete) != 0
+                    return: Scan\answer\more
+                layout\token_stage := Scan\stage\search
+                layout\token_line := i + Text\source_byte_count_index\line_break_width_at(text byte_count i)
+                layout\scan_index := layout\token_line
+                return: Scan\answer\none
+            if: Text\value\is_horizontal_space(text[i]) = 0
+                return: no_fence()
+            layout\scan_index := i + 1U
+            return: Scan\answer\none
+        no_fence:
+            layout\token := Scan\token\none
+            layout\scan_index := layout\token_start + 1U
+            return: Scan\answer\none
+        # between tokens: a decision that reads a byte not yet arrived is not taken
+        between:
+            size_t: i layout\scan_index
+            char: here text[i]
+            if: incomplete != 0 && (here = '"' || here = '\'')
+                size_t: run Scan\text_end_index_start_to_size_t\quote_run(text byte_count i)
+                if: run < 3U && i + run >= byte_count
+                    return: Scan\answer\more
+                # an opening series past the bound is refused at its 81st byte
+                if: run > Scan\limit\fence
+                    layout\refusal := 23
+                    layout\token_start := i
+                    return: Scan\answer\refused
+                ---
+            if: incomplete != 0 && here = 'L' && i + 1U >= byte_count
+                return: Scan\answer\more
+            if: layout\region = Scan\region\mark
+                return: in_mark()
+            if: opened_quote() != 0
+                return: Scan\answer\none
+            if: here = '#'
+                layout\token := Scan\token\comment
+                return: Scan\answer\none
+            if: here = '{'
+                layout\region := Scan\region\mark
+                layout\mark_depth := 1U
+                layout\mark_open := i
+                layout\scan_index := i + 1U
+                return: Scan\answer\none
+            if: Text\value\is_line_break(here)
+                return: line_break()
+            if: here = '(' || here = '['
+                return: open_delimiter()
+            if: (here = ')' || here = ']') && layout\depth > 0U
+                layout\depth := layout\depth - 1U
+            layout\scan_index := i + 1U
+            return: Scan\answer\none
+        in_mark:
+            size_t: i layout\scan_index
+            char: here text[i]
+            if: Scan\text_index_to_int\index_is_line_start(text i) != 0 && (here = '=' || here = '*')
+                layout\token := Scan\token\fence
+                layout\token_stage := Scan\stage\opener
+                layout\fence_char := here
+                layout\token_start := i
+                layout\fence_count := 0U
+                return: Scan\answer\none
+            if: opened_quote() != 0
+                return: Scan\answer\none
+            if: here = '#'
+                layout\token := Scan\token\comment
+                return: Scan\answer\none
+            if: here = '{'
+                layout\mark_depth := layout\mark_depth + 1U
+            if: here = '}' && layout\mark_depth > 0U
+                layout\mark_depth := layout\mark_depth - 1U
+                if: layout\mark_depth = 0U
+                    layout\region := Scan\region\line
+                ---
+            layout\scan_index := i + 1U
+            return: Scan\answer\none
+        # a raw string, a prefixed quote, a character or a quoted token that opens at scan_index
+        opened_quote:
+            size_t: i layout\scan_index
+            size_t: length (cast: (size_t) Text\text_byte_count_index\starts_python_string(text byte_count i))
+            if: length != 0U
+                layout\token := Scan\token\python
+                layout\token_quote := text[i]
+                layout\token_start := i
+                # the length of the closing series, kept across the portions
+                layout\fence_count := length
+                layout\scan_index := i + length
+                return: 1
+            if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text byte_count i) != 0
+                layout\token := Scan\token\c_quoted
+                layout\token_prefixed := 1
+                layout\token_quote := text[i + 1U]
+                layout\token_start := i + 1U
+                layout\scan_index := i + 2U
+                return: 1
+            if: text[i] = '\''
+                layout\token := Scan\token\c_quoted
+                layout\token_prefixed := 0
+                layout\token_quote := text[i]
+                layout\token_start := i
+                layout\scan_index := i + 1U
+                return: 1
+            if: text[i] = '"' || text[i] = '`'
+                layout\token := Scan\token\quoted
+                layout\token_quote := text[i]
+                layout\scan_index := i + 1U
+                return: 1
+            return: 0
+        # the line ends at a break where no bracket is open, or where the next line is not deeper than the line of the
+        # innermost one and does not start with its closer
+        line_break:
+            size_t: i layout\scan_index
+            if: Scan\text_byte_count_index_incomplete\break_provisional(text byte_count i incomplete) != 0
+                return: Scan\answer\more
+            if: layout\depth = 0U
+                return: Scan\answer\done
+            size_t: next i + Text\source_byte_count_index\line_break_width_at(text byte_count i)
+            if: Scan\text_byte_count_incomplete_layout_from\layout_scan_prefix(text byte_count incomplete layout next) = Scan\answer\more
+                return: Scan\answer\more
+            size_t: content layout\prefix_offset
+            @P0Delimiter: top layout\delimiters + layout\depth - 1U
+            int: closer content < byte_count && ((top\sign = '(' && text[content] = ')') || (top\sign = '[' && text[content] = ']'))
+            if: closer = 0 && Scan\indent_dots_base_indent_base_dots\layout_prefix_is_deeper(layout\prefix_indent layout\prefix_dots top\indent top\dots) = 0
+                return: Scan\answer\done
+            layout\line_indent := layout\prefix_indent
+            layout\line_dots := layout\prefix_dots
+            layout\scan_index := next
+            return: Scan\answer\none
+        open_delimiter:
+            if: layout\depth = layout\delimiter_room
+                size_t: room 2U * layout\delimiter_room + 8U
+                @P0Delimiter: grown (cast: (@P0Delimiter) Arena\arena_count_alignment\allocate(arena, room * sizeof(P0Delimiter), sys\alignof(P0Delimiter)))
+                if: grown = 0
+                    layout\refusal := 1
+                    return: Scan\answer\refused
+                if: layout\depth != 0U
+                    Memory\destination_source_count\copy(grown, layout\delimiters, layout\depth * sizeof(P0Delimiter))
+                layout\delimiters := grown
+                layout\delimiter_room := room
+            ---
+            @P0Delimiter: opened layout\delimiters + layout\depth
+            opened\indent := layout\line_indent
+            opened\dots := layout\line_dots
+            opened\sign := text[layout\scan_index]
+            layout\depth := layout\depth + 1U
+            layout\scan_index := layout\scan_index + 1U
+            return: Scan\answer\none
+    ---
+    fence_of_kind_line_start_line:
+        @P0Fence: fence
+        int: of_kind
+        size_t: line_start
+        size_t: line
+        fence_scan_start:
+            fence\kind := of_kind
+            fence\stage := Scan\stage\opener
+            fence\line_start := line_start
+            fence\line := line
+            fence\fence_count := 0U
+            fence\scan_start := line_start
+            fence\scan_index := line_start
+            fence\scan_line := 0U
+            fence\refusal := 0
+    ---
+    text_byte_count_incomplete_fence_next_offset_next_line:
+        const: @char: text
+        size_t: byte_count
+        int: incomplete
+        @P0Fence: fence
+        @size_t: next_offset
+        @size_t: next_line
+        return: int
+        # The *** or === block whose fence line starts at line_start. none: that line is no fence; done: read, next_offset
+        # and next_line the place after it; refused: fence\refusal is the code; more: bytes are needed
+        fence_scan_run:
+            if: fence\stage = Scan\stage\opener
+                int: opened opener()
+                if: opened != Scan\answer\done
+                    return: opened
+                ---
+            return: closer()
+        opener:
+            char: sign '*'
+            if: fence\kind = Scan\kind\block_string
+                sign := '='
+            while: fence\scan_index < byte_count
+                char: here text[fence\scan_index]
+                if: here = sign
+                    fence\fence_count := fence\fence_count + 1U
+                    if: fence\fence_count > Scan\limit\fence
+                        fence\refusal := 23
+                        return: Scan\answer\refused
+                    fence\scan_index := fence\scan_index + 1U
+                    continue
+                if: fence\fence_count < 3U
+                    return: Scan\answer\none
+                if: Text\value\is_line_break(here)
+                    if: Scan\text_byte_count_index_incomplete\break_provisional(text byte_count fence\scan_index incomplete) != 0
+                        return: Scan\answer\more
+                    break
+                if: Text\value\is_horizontal_space(here) = 0
+                    # only the fence and spaces stand on a fence line
+                    fence\refusal := 27
+                    if: fence\kind = Scan\kind\block_string
+                        fence\refusal := 29
+                    return: Scan\answer\refused
+                fence\scan_index := fence\scan_index + 1U
+            if: fence\scan_index >= byte_count
+                if: incomplete != 0
+                    return: Scan\answer\more
+                if: fence\fence_count < 3U
+                    return: Scan\answer\none
+                ---
+            fence\scan_start := fence\scan_index
+            if: fence\scan_start < byte_count
+                fence\scan_start := fence\scan_start + Text\source_byte_count_index\line_break_width_at(text byte_count fence\scan_start)
+            fence\scan_index := fence\scan_start
+            fence\scan_line := fence\line + 1U
+            fence\stage := Scan\stage\search
+            return: Scan\answer\done
+        # the closing fence line, a physical line at a time from where the record stands
+        closer:
+            while: fence\scan_start <= byte_count
+                size_t: current_end Scan\text_end_index_start_to_size_t\find_physical_line_end(text byte_count fence\scan_index)
+                size_t: width 0U
+                if: current_end >= byte_count
+                    if: incomplete != 0
+                        fence\scan_index := byte_count
+                        return: Scan\answer\more
+                    ---
+                else:
+                    if: Scan\text_byte_count_index_incomplete\break_provisional(text byte_count current_end incomplete) != 0
+                        fence\scan_index := current_end
+                        return: Scan\answer\more
+                    width := Text\source_byte_count_index\line_break_width_at(text byte_count current_end)
+                int: matched 0
+                if: fence\kind = Scan\kind\block_string
+                    matched := Scan\text_start_end_index_count_to_int\match_block_string_fence_line(text fence\scan_start current_end fence\fence_count)
+                else:
+                    matched := Scan\text_start_end_index_count_to_int\match_raw_comment_fence_line(text fence\scan_start current_end fence\fence_count)
+                if: matched != 0
+                    \next_offset := current_end + width
+                    \next_line := fence\scan_line
+                    if: width > 0U
+                        \next_line := fence\scan_line + 1U
+                    return: Scan\answer\done
+                if: current_end >= byte_count
+                    break
+                fence\scan_start := current_end + width
+                fence\scan_index := fence\scan_start
+                fence\scan_line := fence\scan_line + 1U
+            # the block does not close
+            fence\refusal := 24
+            if: fence\kind = Scan\kind\block_string
+                fence\refusal := 20
+            return: Scan\answer\refused

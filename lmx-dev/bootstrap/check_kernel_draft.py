@@ -39,6 +39,7 @@ CASES = {
     "names": "NamesCheck\\run",
     "lexer": "LexerCheck\\run",
     "parser_output": "ParserOutputCheck\\run",
+    "parser_stream": "ParserStreamCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",
     "arrays": "ArrayCheck\\run",
     "places": "PlacesCheck\\run",

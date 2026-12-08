@@ -68,16 +68,21 @@ layout:
         @lmx: description
         @byte: value
         @@: next
-    # a parse of P0 into arena: its source, its first diagnostic, and the scratch arena of its open bodies
+    # a parse of P0 into arena: its source, its first diagnostic, the scratch arena of its open bodies, the root when the
+    # source is read, and the state of a stream whose source still arrives
     P0Document:
         @KernelArena: arena
         @KernelArena: scratch
         @char: source
         size_t: source_length
+        size_t: source_room
+        int: incomplete
         int: code
         size_t: line
         size_t: column
         @char: message
+        @lmx: root
+        @P0Stream: stream
     # a field of an open body: the value of the slot to be and its name (a canonical string, the Structure of the parts
     # of a composite name, or 0)
     P0Field:
@@ -87,6 +92,90 @@ layout:
         @P0Field: fields
         size_t: count
         size_t: capacity
+    # an open level of a stream: its body, the head of a Frame (0 for an anonymous Structure), and the slot of the owner
+    # body that takes its Structure when it closes (no owner: the root, or no level at all); hard once an item of the next
+    # line has joined it; a Frame that had a tail on its line (tail) takes its later lines as one Structure (wrap)
+    P0Level:
+        @P0Body: body
+        @lmx: head
+        @P0Body: owner
+        size_t: slot
+        int: hard
+        int: tail
+        @P0Body: wrap
+        size_t: wrap_slot
+    # a comment waiting for the next item, with the level of its own indentation
+    P0Comment:
+        @byte: record
+        size_t: level
+    # an open ( or [ of a layout line with the indent of the line it stands on
+    P0Delimiter:
+        size_t: indent
+        size_t: dots
+        char: sign
+    # where the scan of a layout line stands, kept while its bytes arrive
+    P0Layout:
+        size_t: scan_index
+        size_t: depth
+        int: region
+        int: token
+        int: token_prefixed
+        int: token_stage
+        char: token_quote
+        char: fence_char
+        size_t: mark_depth
+        size_t: mark_open
+        size_t: token_start
+        size_t: token_line
+        size_t: fence_count
+        int: prefix_done
+        size_t: prefix_from
+        size_t: prefix_offset
+        size_t: prefix_indent
+        size_t: prefix_dots
+        int: prefix_stage
+        size_t: line_indent
+        size_t: line_dots
+        @P0Delimiter: delimiters
+        size_t: delimiter_room
+        # the diagnostic code of a refused line: 1 no memory, 23 a quote series past 80
+        int: refusal
+    # where the scan of a *** or === block stands
+    P0Fence:
+        int: kind
+        int: stage
+        size_t: line_start
+        size_t: line
+        size_t: fence_count
+        size_t: scan_start
+        size_t: scan_index
+        size_t: scan_line
+        int: refusal
+    # the stream of a document between its steps
+    P0Stream:
+        size_t: offset
+        size_t: line
+        int: phase
+        size_t: need_offset
+        int: has_last_level
+        size_t: last_level
+        # a --- or a dotted line waiting for the level of the next line, and the comments written before it
+        int: pending
+        size_t: pending_level
+        size_t: pending_line
+        size_t: pending_column
+        size_t: pending_comments
+        @size_t: columns
+        size_t: column_count
+        size_t: column_room
+        @P0Level: levels
+        size_t: level_count
+        size_t: level_room
+        @P0Comment: comments
+        size_t: comment_count
+        size_t: comment_room
+        @P0Layout: layout
+        @P0Fence: fence
     KernelChunk:
         @KernelChunk: next
         size_t: capacity

@@ -3,7 +3,8 @@ include: "<stdio.h>"
 
 # The clean graph printed as the former P0 dumped its tree (structure fields=N, frame head="H" body=structure fields=N,
 # atom "T"), to compare the two: a declaration record is written out as its Frame, a composite name as its flat atoms,
-# a comment is left out (design stage-2-parser, STEP2-PLAN 5). The answer is a new string, freed by the caller.
+# a comment is left out (design stage-2-parser, STEP2-PLAN 5), or shown as comment "T" where print_comments asks. The
+# answer is a new string, freed by the caller.
 GraphDump:
     arena_structure:
         @KernelArena: arena
@@ -12,7 +13,14 @@ GraphDump:
         @char: out 0
         size_t: used 0U
         size_t: room 0U
+        int: comments 0
         print:
+            comments := 0
+            return: whole()
+        print_comments:
+            comments := 1
+            return: whole()
+        whole:
             used := 0U
             room := 256U
             out := (cast: (@char) Memory\count_size\allocate(room 1U))
@@ -151,7 +159,7 @@ GraphDump:
                 size_t: i 0U
                 while: i < length(counted)
                     @lmx: name Names\arena_slot\lookup(arena @slots[i])
-                    if: name_word\equals(name "#") = 0
+                    if: name_word\equals(name "#") = 0 || comments != 0
                         if: value_name\composite((cast: (@byte) slots[i]) name)
                             total := total + length(name)
                         else:
@@ -168,6 +176,11 @@ GraphDump:
             return: @lmx
             lines:
                 if: name_word\equals(name "#")
+                    if: comments != 0
+                        indent\add(\indent_at)
+                        word\add("comment ")
+                        literal\add(value)
+                        word\add("\n")
                     return: 0
                 if: value_name\composite(value name)
                     return: name
@@ -372,6 +385,7 @@ GraphDump:
                     word\add("LL")
                 if: name_word\equals(spelling "ulonglong")
                     word\add("ULL")
+                ---
             # the value of a declaration record: a character of char quoted, a negative number without its minus
             declared:
                 @lmx: type Records\value\type_of(literal)

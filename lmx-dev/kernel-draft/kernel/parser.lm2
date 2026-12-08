@@ -23,10 +23,24 @@ Parser:
             document\scratch := scratch
             document\source := (cast: (@char) source)
             document\source_length := source_count
+            document\source_room := 0U
+            document\incomplete := 0
             document\code := 0
             document\line := 0U
             document\column := 0U
             document\message := message
+            document\root := 0
+            document\stream := 0
+            return: document
+        # a whole source read at once: the stream of a source that arrived in one part
+        parse:
+            @P0Document: document Parser\arena_to_ref_P0Document\parse_begin(arena)
+            if: document = 0
+                return: 0
+            if: Parser\document_bytes_count_complete\parse_append(document source source_count 1) != 0
+                Parser\document\close(document)
+                return: 0
+            Parser\document_to_int\parse_continue(document)
             return: document
     ---
     document:
@@ -163,6 +177,9 @@ Parser:
         field:
             if: value = 0
                 return: 1
+            return: append()
+        # a slot, empty while the body of an open level waits to give it its Structure
+        append:
             if: body\count = body\capacity
                 size_t: capacity 2U * body\capacity + 4U
                 @P0Field: grown (cast: (@P0Field) Arena\arena_count_alignment\allocate(document\scratch, capacity * sizeof(P0Field), sys\alignof(P0Field)))
@@ -283,22 +300,31 @@ Parser:
         @lmx: head
         @P0Body: inner
         return: int
-        # a Frame: the record of a declaration of a system TYPE, or the Structure of its body named by its head, a word or
-        # the Structure of the parts of a composite head; a square group is the Frame headed [ or [op
+        # a Frame in body; a square group is the Frame headed [ or [op
         frame:
             if: head = 0
                 return: 1
+            @lmx: name 0
+            @byte: value Parser\document_head_inner_out_name\framed(document head inner @name)
+            return: Parser\document_body_value_name\field(document body value name)
+    ---
+    document_head_inner_out_name:
+        @P0Document: document
+        @lmx: head
+        @P0Body: inner
+        @@lmx: out_name
+        return: @byte
+        # the field of a Frame and its name: the record of a declaration of a system TYPE, or the Structure of its body
+        # named by its head, a word or the Structure of the parts of a composite head
+        framed:
             @lmx: type Parser\document_head_to_ref_lmx\type(document head)
             if: type != 0
-                @lmx: name 0
-                @byte: record Parser\document_inner_type_out_name\record(document inner type @name)
+                @byte: record Parser\document_inner_type_out_name\record(document inner type out_name)
                 if: record != 0
-                    return: Parser\document_body_value_name\field(document body record name)
+                    return: record
                 ---
-            @lmx: made Parser\document_body_to_ref_lmx\close(document inner)
-            if: made = 0
-                return: 1
-            return: Parser\document_body_value_name\field(document body (cast: (@byte) made) head)
+            \out_name := head
+            return: (cast: (@byte) Parser\document_body_to_ref_lmx\close(document inner))
     ---
     document_head_to_ref_lmx:
         @P0Document: document
@@ -607,3 +633,945 @@ Parser:
             if: bytes = sizeof(uint)
                 source := @narrow
             return: Records\arena_description_source\write(arena type source)
+    ---
+    # The stream of P0 (P0-SCOPE step 3): a source read line by line, whole or in parts. Each line has its level; an open
+    # level holds its body until it closes, and a closed body becomes the Structure or the record of its slot. A comment
+    # waits for the item after it; a --- line or a line of dots alone waits for the level of the next line. A step
+    # answers step\*; a source that still arrives answers more where bytes are needed.
+    step:
+        int: stopped 0
+        int: advanced 1
+        int: ended 2
+        int: more 3
+        int: not_fence 4
+    phase:
+        int: top 0
+        int: layout 1
+        int: fence 2
+    event:
+        int: item 0
+        int: delimiter 1
+        int: block_string 2
+    # until step 4 the stand-in reader reads words and name: Frames only; any other form is refused with this code,
+    # which is no code of the grammar
+    refusal:
+        int: not_carried 100
+    ---
+    document_bytes_alignment:
+        @P0Document: document
+        size_t: bytes
+        size_t: alignment
+        return: @
+        # zeroed bytes of the scratch arena
+        zeroed:
+            @byte: made Arena\arena_count_alignment\allocate(document\scratch bytes alignment)
+            if: made != 0
+                Memory\destination_value_count\fill(made 0 bytes)
+            return: made
+    ---
+    document_block_used_bytes_alignment:
+        @P0Document: document
+        @: block
+        size_t: used
+        size_t: bytes
+        size_t: alignment
+        return: @
+        # a wider zeroed block that starts with the used bytes of block, which stays in the scratch arena
+        grown:
+            @: made Parser\document_bytes_alignment\zeroed(document bytes alignment)
+            if: made != 0 && used != 0U
+                Memory\destination_source_count\copy(made block used)
+            return: made
+    ---
+    document_to_ref_P0Stream:
+        @P0Document: document
+        return: @P0Stream
+        # a stream at the start of its source, its root level open
+        state_new:
+            @P0Stream: stream (cast: (@P0Stream) Parser\document_bytes_alignment\zeroed(document sizeof(P0Stream) sys\alignof(P0Stream)))
+            @P0Body: root Parser\document_to_ref_P0Body\body(document)
+            if: stream = 0 || root = 0
+                return: 0
+            stream\columns := (cast: (@size_t) Parser\document_bytes_alignment\zeroed(document, 8U * sizeof(size_t), sys\alignof(size_t)))
+            stream\levels := (cast: (@P0Level) Parser\document_bytes_alignment\zeroed(document, 8U * sizeof(P0Level), sys\alignof(P0Level)))
+            stream\layout := (cast: (@P0Layout) Parser\document_bytes_alignment\zeroed(document sizeof(P0Layout) sys\alignof(P0Layout)))
+            stream\fence := (cast: (@P0Fence) Parser\document_bytes_alignment\zeroed(document sizeof(P0Fence) sys\alignof(P0Fence)))
+            if: stream\columns = 0 || stream\levels = 0 || stream\layout = 0 || stream\fence = 0
+                return: 0
+            stream\column_count := 1U
+            stream\column_room := 8U
+            @P0Level: first stream\levels
+            first\body := root
+            first\hard := 1
+            stream\level_count := 1U
+            stream\level_room := 8U
+            stream\line := 1U
+            return: stream
+    ---
+    arena_to_ref_P0Document:
+        @KernelArena: arena
+        return: @P0Document
+        # a document whose source arrives in parts, empty and not complete
+        parse_begin:
+            @P0Document: document Parser\arena_source_count\open(arena "" 0U)
+            if: document = 0
+                return: 0
+            @char: source (cast: (@char) Parser\document_bytes_alignment\zeroed(document 1U 1U))
+            @P0Stream: stream Parser\document_to_ref_P0Stream\state_new(document)
+            if: source = 0 || stream = 0
+                Parser\document\close(document)
+                return: 0
+            document\source := source
+            document\source_room := 1U
+            document\incomplete := 1
+            document\stream := stream
+            return: document
+    ---
+    arena_path_to_ref_P0Document:
+        @KernelArena: arena
+        @char: path
+        return: @P0Document
+        # a file read in parts; 0 where it cannot be opened or memory is missing
+        parse_file:
+            @: file Platform\path_mode\open(path "rb")
+            if: file = 0
+                return: 0
+            @P0Document: document Parser\arena_to_ref_P0Document\parse_begin(arena)
+            @char: part 0
+            if: document != 0
+                part := (cast: (@char) Parser\document_bytes_alignment\zeroed(document 4096U 1U))
+            int: status Parser\step\more
+            while: part != 0 && status = Parser\step\more
+                size_t: got Platform\stream_bytes_count\read(file part 4096U)
+                if: Parser\document_bytes_count_complete\parse_append(document, part, got, got = 0U) != 0
+                    break
+                status := Parser\document_to_int\parse_continue(document)
+            Platform\stream\close(file)
+            if: status = Parser\step\more
+                Parser\document\close(document)
+                return: 0
+            return: document
+    ---
+    document_offset_line_phase_to_int:
+        @P0Document: document
+        @size_t: offset
+        @size_t: line
+        @int: phase
+        return: int
+        # where a reading that waits stands: the start of its line or block, and its phase; 0 when nothing waits
+        stream_wait_place:
+            if: document = 0 || document\stream = 0
+                return: 0
+            \offset := document\stream\offset
+            \line := document\stream\line
+            \phase := document\stream\phase
+            return: 1
+    ---
+    document_bytes_count_complete:
+        @P0Document: document
+        const: @char: bytes
+        size_t: count
+        int: complete
+        return: int
+        # bytes at the right end of a source that is not complete, which ends with them where complete; 0, or 1 where the
+        # document takes no more or memory is missing
+        parse_append:
+            if: document = 0 || document\incomplete = 0
+                return: 1
+            size_t: arrived document\source_length
+            size_t: needed arrived + count
+            if: needed + 1U > document\source_room
+                size_t: room 2U * document\source_room
+                if: room < needed + 1U
+                    room := needed + 1U
+                @char: grown (cast: (@char) Parser\document_block_used_bytes_alignment\grown(document, document\source, arrived, room, 1U))
+                if: grown = 0
+                    return: 1
+                document\source := grown
+                document\source_room := room
+            ---
+            @char: target document\source + arrived
+            if: bytes != 0 && count != 0U
+                Memory\destination_source_count\copy(target bytes count)
+            target[count] := 0
+            document\source_length := needed
+            if: complete != 0
+                document\incomplete := 0
+            return: 0
+    ---
+    document_to_int:
+        @P0Document: document
+        return: int
+        # reads on: 0 once the source is read and accepted, step\more where bytes are needed, else the first diagnostic
+        parse_continue:
+            if: document = 0
+                return: 1
+            if: document\stream = 0
+                return: document\code
+            int: status Parser\step\advanced
+            while: status = Parser\step\advanced
+                status := read_line()
+            if: status = Parser\step\more
+                return: status
+            if: status != Parser\step\stopped && document\code = 0
+                finish()
+            document\stream := 0
+            return: document\code
+        # one step: a layout line, a *** or === block, or the end
+        read_line:
+            @P0Stream: stream document\stream
+            @char: source document\source
+            size_t: count document\source_length
+            if: stream\offset > count
+                return: Parser\step\ended
+            # nothing arrived since the last more
+            if: document\incomplete != 0 && stream\need_offset = count
+                return: Parser\step\more
+            size_t: line_start stream\offset
+            int: fenced Parser\step\not_fence
+            if: stream\phase = Parser\phase\fence
+                fenced := fence_finish()
+            else:
+                if: stream\phase = Parser\phase\top && line_start < count && (source[line_start] = '*' || source[line_start] = '=')
+                    int: of_kind Scan\kind\raw_comment
+                    if: source[line_start] = '='
+                        of_kind := Scan\kind\block_string
+                    Scan\fence_of_kind_line_start_line\fence_scan_start(stream\fence, of_kind, line_start, stream\line)
+                    fenced := fence_finish()
+                ---
+            # a line that turns out to be no fence line is read as a layout line, even after a wait inside it
+            if: fenced != Parser\step\not_fence
+                return: fenced
+            @P0Layout: layout stream\layout
+            if: stream\phase = Parser\phase\top
+                Scan\layout_start_has_prefix_prefix_indent_prefix_dots\layout_scan_start(layout line_start 0 0U 0U)
+            int: scanned Scan\arena_text_byte_count_incomplete_layout\layout_scan_run(document\scratch, source, count, document\incomplete, layout)
+            if: scanned = Scan\answer\refused
+                return: refused_line()
+            if: scanned = Scan\answer\more
+                # a scan that examined nothing leaves the step at its top, where a block may open
+                stream\phase := Parser\phase\layout
+                if: layout\scan_index = line_start && layout\token = Scan\token\none && layout\region = Scan\region\line && layout\depth = 0U
+                    stream\phase := Parser\phase\top
+                stream\need_offset := count
+                return: Parser\step\more
+            stream\phase := Parser\phase\top
+            return: Parser\document_line_start_line_end_to_int\layout_line(document, line_start, layout\scan_index)
+        refused_line:
+            @P0Layout: layout document\stream\layout
+            if: layout\refusal = 1
+                out_of_memory()
+                return: Parser\step\stopped
+            size_t: line 0U
+            size_t: column 0U
+            Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(document\source, document\source_length, layout\token_start, 1U, 1U, @line, @column)
+            Parser\document_code_line_column_message\set_diagnostic(document, layout\refusal, line, column, "raw quote fence length exceeds 80 characters")
+            return: Parser\step\stopped
+        # the block of a *** or === fence line: a comment of the root level, or a string at the deepest level
+        fence_finish:
+            @P0Stream: stream document\stream
+            @P0Fence: fence stream\fence
+            size_t: next_offset 0U
+            size_t: next_line 0U
+            int: answer Scan\text_byte_count_incomplete_fence_next_offset_next_line\fence_scan_run(document\source, document\source_length, document\incomplete, fence, @next_offset, @next_line)
+            if: answer = Scan\answer\more
+                stream\phase := Parser\phase\fence
+                stream\need_offset := document\source_length
+                return: Parser\step\more
+            stream\phase := Parser\phase\top
+            if: answer = Scan\answer\refused
+                return: refused_block()
+            if: answer = Scan\answer\none
+                return: Parser\step\not_fence
+            int: failed 0
+            if: fence\kind = Scan\kind\raw_comment
+                failed := raw_comment()
+            else:
+                size_t: length fence\scan_start + fence\fence_count - fence\line_start
+                size_t: level Parser\document_to_size_t\block_string_level(document)
+                failed := Parser\document_level_kind_text_count_line_column_to_int\apply_event(document, level, Parser\event\block_string, document\source + fence\line_start, length, fence\line, 1U)
+            if: failed != 0
+                return: Parser\step\stopped
+            stream\offset := next_offset
+            stream\line := next_line
+            return: Parser\step\advanced
+        # the text between the fence lines of a *** block
+        raw_comment:
+            @P0Fence: fence document\stream\fence
+            @char: source document\source
+            size_t: count document\source_length
+            size_t: start Scan\text_end_index_start_to_size_t\find_physical_line_end(source, count, fence\line_start)
+            start := start + Text\source_byte_count_index\line_break_width_at(source count start)
+            size_t: stop fence\scan_start
+            if: stop > start && source[stop - 1U] = '\n'
+                stop := stop - 1U
+            if: stop > start && source[stop - 1U] = '\r'
+                stop := stop - 1U
+            if: stop < start
+                stop := start
+            return: Parser\document_text_count_level_to_int\queue_comment(document, source + start, stop - start, 0U)
+        refused_block:
+            @P0Fence: fence document\stream\fence
+            @char: message "block string fence length exceeds 80 characters"
+            if: fence\kind = Scan\kind\raw_comment
+                message := "raw comment fence length exceeds 80 characters"
+            if: fence\refusal = 27
+                message := "raw comment fence line must contain only the star fence and whitespace"
+            if: fence\refusal = 29
+                message := "block string fence line must contain only the equals fence and whitespace"
+            if: fence\refusal = 24
+                message := "unterminated raw comment block"
+            if: fence\refusal = 20
+                message := "unterminated block string literal"
+            Parser\document_code_line_column_message\set_diagnostic(document, fence\refusal, fence\line, 1U, message)
+            return: Parser\step\stopped
+        # a blank line closes every level to the root; the columns start again
+        apply_blank:
+            if: boundary() != 0
+                return: 1
+            document\stream\column_count := 1U
+            return: 0
+        # the end of the source: the root is the Structure of its body
+        finish:
+            if: boundary() != 0
+                return: 1
+            @P0Level: first document\stream\levels
+            document\root := Parser\document_body_to_ref_lmx\close(document first\body)
+            if: document\root = 0
+                return: out_of_memory()
+            return: 0
+        # no line follows the waiting delimiter at a level, the waiting comments go by their own lines, and every level
+        # closes to the root
+        boundary:
+            if: Parser\document_next_level_to_int\resolve_pending_delimiter(document, (cast: (size_t) -1)) != 0
+                return: 1
+            @P0Stream: stream document\stream
+            size_t: i 0U
+            while: i < stream\comment_count
+                @P0Comment: comment stream\comments + i
+                size_t: depth Parser\document_level_to_size_t\open_level_at_most(document comment\level)
+                @P0Body: body Parser\document_level_to_ref_P0Body\comment_body(document depth)
+                if: Parser\document_body_first_limit_to_int\place_comments(document, body, i, i + 1U) != 0
+                    return: 1
+                i := i + 1U
+            stream\comment_count := 0U
+            return: Parser\document_level_to_int\truncate_deeper(document 0U)
+        # the deepest level closes: its wrapper into its body, its body into the slot kept for it
+        close_top:
+            @P0Stream: stream document\stream
+            stream\level_count := stream\level_count - 1U
+            @P0Level: entry stream\levels + stream\level_count
+            if: entry\body = 0 || entry\owner = 0
+                return: 0
+            if: entry\wrap != 0
+                @lmx: wrapped Parser\document_body_to_ref_lmx\close(document entry\wrap)
+                if: wrapped = 0
+                    return: out_of_memory()
+                @P0Field: place entry\body\fields + entry\wrap_slot
+                place\value := (cast: (@byte) wrapped)
+            ---
+            @lmx: name 0
+            @byte: value 0
+            if: entry\head = 0
+                value := (cast: (@byte) Parser\document_body_to_ref_lmx\close(document entry\body))
+            else:
+                value := Parser\document_head_inner_out_name\framed(document, entry\head, entry\body, @name)
+            if: value = 0
+                return: out_of_memory()
+            @P0Field: kept entry\owner\fields + entry\slot
+            kept\value := value
+            kept\name := name
+            return: 0
+        out_of_memory:
+            Parser\document_code_line_column_message\set_diagnostic(document 1 0U 0U "out of memory while building the graph")
+            return: 1
+    ---
+    document_to_size_t:
+        @P0Document: document
+        return: size_t
+        top_level:
+            return: Parser\document_level_to_size_t\open_level_at_most(document, document\stream\level_count)
+        # a block text joins the deepest open level, or the level a waiting delimiter opens
+        block_string_level:
+            if: document\stream\pending != 0
+                return: document\stream\pending_level + 1U
+            return: top_level()
+    ---
+    document_level_to_size_t:
+        @P0Document: document
+        size_t: level
+        return: size_t
+        # the deepest level at level or above it that holds a body
+        open_level_at_most:
+            @P0Stream: stream document\stream
+            size_t: i level
+            if: i >= stream\level_count
+                i := stream\level_count - 1U
+            while: i > 0U
+                @P0Level: entry stream\levels + i
+                if: entry\body != 0
+                    break
+                i := i - 1U
+            return: i
+    ---
+    document_column_to_size_t:
+        @P0Document: document
+        size_t: column
+        return: size_t
+        # the level of a line holding only a comment, by its indent; no column is added or removed
+        comment_level:
+            @P0Stream: stream document\stream
+            size_t: i stream\column_count
+            if: column > stream\columns[i - 1U]
+                return: i
+            while: i > 0U
+                i := i - 1U
+                if: stream\columns[i] <= column
+                    return: i
+                ---
+            return: 0U
+    ---
+    document_column_source_column_out_level:
+        @P0Document: document
+        size_t: column
+        size_t: source_column
+        @size_t: out_level
+        return: int
+        # the level of an indent column: the column stack grows by a deeper column and gives back an outer one
+        indent_level_from_column:
+            @P0Stream: stream document\stream
+            if: column > stream\columns[stream\column_count - 1U]
+                if: stream\column_count = stream\column_room
+                    size_t: room 2U * stream\column_room
+                    @size_t: grown (cast: (@size_t) Parser\document_block_used_bytes_alignment\grown(document, stream\columns, stream\column_count * sizeof(size_t), room * sizeof(size_t), sys\alignof(size_t)))
+                    if: grown = 0
+                        return: Parser\document_to_int\out_of_memory(document)
+                    stream\columns := grown
+                    stream\column_room := room
+                ---
+                stream\columns[stream\column_count] := column
+                stream\column_count := stream\column_count + 1U
+            while: stream\column_count > 0U && stream\columns[stream\column_count - 1U] > column
+                stream\column_count := stream\column_count - 1U
+            if: stream\column_count = 0U || stream\columns[stream\column_count - 1U] != column
+                Parser\document_code_line_column_message\set_diagnostic(document, 17, stream\line, source_column, "unindent does not match any outer indentation level")
+                return: 1
+            \out_level := stream\column_count - 1U
+            return: 0
+    ---
+    document_line_start_line_end_to_int:
+        @P0Document: document
+        size_t: line_start
+        size_t: line_end
+        return: int
+        # one layout line: a blank line, a comment line, or an item or delimiter at its level
+        layout_line:
+            @P0Stream: stream document\stream
+            @char: source document\source
+            size_t: stop line_end
+            if: stop > line_start && source[stop - 1U] = '\r'
+                stop := stop - 1U
+            if: stop = line_start
+                if: line_end = document\source_length
+                    return: Parser\step\ended
+                return: blank()
+            size_t: p line_start
+            if: stream\line = 1U && stop - p >= 3U && (cast: (uchar) source[p]) = 239U && (cast: (uchar) source[p + 1U]) = 187U && (cast: (uchar) source[p + 2U]) = 191U
+                p := p + 3U
+            if: p < stop && source[p] = '{'
+                return: content\not_carried(p, stop, 0U)
+            size_t: level 0U
+            size_t: indent 0U
+            int: dotted Scan\text_end_index_start_to_int\level_dot_at(source stop p)
+            if: dotted != 0
+                while: Scan\text_end_index_start_to_int\level_dot_at(source stop p)
+                    level := level + 1U
+                    p := p + 1U
+                    while: p < stop && Text\value\is_horizontal_space(source[p])
+                        p := p + 1U
+                    ---
+                ---
+            else:
+                while: p < stop && Text\value\is_horizontal_space(source[p])
+                    if: source[p] = '\t'
+                        indent := Scan\column\tab_stop(indent)
+                    else:
+                        indent := indent + 1U
+                    p := p + 1U
+                ---
+            size_t: text_end Scan\text_end_index_start_to_size_t\trimmed_end(source stop p)
+            if: dotted = 0
+                if: p = text_end
+                    if: line_end = document\source_length
+                        return: Parser\step\ended
+                    return: blank()
+                if: source[p] = '#'
+                    return: content\comment_line(p, text_end, Parser\document_column_to_size_t\comment_level(document, indent))
+                if: Parser\document_column_source_column_out_level\indent_level_from_column(document, indent, p - line_start + 1U, @level) != 0
+                    return: Parser\step\stopped
+                ---
+            return: content\item_line(p, text_end, level)
+        # it adds no field
+        blank:
+            if: Parser\document_to_int\apply_blank(document) != 0
+                return: Parser\step\stopped
+            document\stream\has_last_level := 0
+            return: next()
+        # to the line after this one
+        next:
+            if: line_end = document\source_length
+                return: Parser\step\ended
+            Scan\text_byte_count_line_start_line_end_offset_line\advance_layout_line(document\source, document\source_length, line_start, line_end, @document\stream\offset, @document\stream\line)
+            return: Parser\step\advanced
+        content:
+            size_t: first
+            size_t: content_end
+            size_t: level
+            return: int
+            comment_line:
+                if: Parser\document_text_count_level_to_int\queue_comment(document, document\source + first + 1U, content_end - first - 1U, level) != 0
+                    return: Parser\step\stopped
+                return: next()
+            # a line of dots alone is a delimiter, with its comment where one follows them
+            item_line:
+                @P0Stream: stream document\stream
+                @char: source document\source
+                size_t: stop content_end
+                if: first < stop && source[first] = '#'
+                    if: Parser\document_text_count_level_to_int\queue_comment(document, source + first + 1U, stop - first - 1U, level) != 0
+                        return: Parser\step\stopped
+                    stop := first
+                if: first < stop && source[first] = '%'
+                    return: not_carried()
+                int: kind Parser\event\item
+                if: first = stop
+                    if: level = 0U
+                        return: next()
+                    kind := Parser\event\delimiter
+                size_t: column first - line_start + 1U
+                if: stream\has_last_level != 0 && level > stream\last_level + 1U
+                    Parser\document_code_line_column_message\set_diagnostic(document, 13, stream\line, column, "source level increase must be one step")
+                    return: Parser\step\stopped
+                if: Parser\document_level_kind_text_count_line_column_to_int\apply_event(document, level, kind, source + first, stop - first, stream\line, column) != 0
+                    Parser\document_line_start_line_end\blank_after_open_pair(document line_start line_end)
+                    return: Parser\step\stopped
+                stream\has_last_level := 1
+                stream\last_level := level
+                return: next()
+            # Mix and % elements come with step 5
+            not_carried:
+                Parser\document_code_line_column_message\set_diagnostic(document, Parser\refusal\not_carried, document\stream\line, first - line_start + 1U, "not carried yet: Mix and % elements are step 5")
+                return: Parser\step\stopped
+    ---
+    document_line_start_line_end:
+        @P0Document: document
+        size_t: line_start
+        size_t: line_end
+        # an unclosed ( or [ before a blank line: code 5 moves to the blank line, naming the opening delimiter
+        blank_after_open_pair:
+            @char: source document\source
+            size_t: count document\source_length
+            if: document\code != 5 || line_end >= count
+                return
+            size_t: blank line_end + Text\source_byte_count_index\line_break_width_at(source count line_end)
+            if: blank >= count
+                return
+            size_t: blank_end Scan\text_end_index_start_to_size_t\find_physical_line_end(source count blank)
+            if: Scan\text_end_index_start_to_int\line_rest_is_horizontal_space(source blank_end blank) = 0
+                return
+            size_t: blank_line document\stream\line + Scan\text_end_index_start_to_size_t\count_line_breaks(source blank line_start)
+            size_t: opener_line document\line
+            size_t: opener_column document\column
+            document\line := blank_line
+            document\column := 1U
+            document\message[0] := 0
+            Parser\document_written\append(document "blank line inside an unclosed form (the opening delimiter is at ")
+            Parser\document_number\append(document opener_line)
+            Parser\document_written\append(document ":")
+            Parser\document_number\append(document opener_column)
+            Parser\document_written\append(document ")")
+    ---
+    document_written:
+        @P0Document: document
+        const: @char: written
+        # more text at the end of the diagnostic message
+        append:
+            size_t: used Memory\text\measure(document\message)
+            size_t: size Memory\text\measure(written)
+            if: size > 255U - used
+                size := 255U - used
+            Memory\destination_source_count\copy(document\message + used, written, size)
+            document\message[used + size] := 0
+    ---
+    document_number:
+        @P0Document: document
+        size_t: number
+        # a number in decimal at the end of the diagnostic message
+        append:
+            size_t: scale 1U
+            while: number / scale >= 10U
+                scale := scale * 10U
+            size_t: used Memory\text\measure(document\message)
+            while: scale != 0U && used < 255U
+                document\message[used] := (cast: (char) (48 + (cast: (int) (number / scale % 10U))))
+                used := used + 1U
+                scale := scale / 10U
+            document\message[used] := 0
+    ---
+    # a comment waits for the item after it, with the level of its own line
+    document_text_count_level_to_int:
+        @P0Document: document
+        const: @char: text
+        size_t: count
+        size_t: level
+        return: int
+        queue_comment:
+            @P0Stream: stream document\stream
+            if: stream\comment_count = stream\comment_room
+                size_t: room 2U * stream\comment_room + 8U
+                @P0Comment: grown (cast: (@P0Comment) Parser\document_block_used_bytes_alignment\grown(document, stream\comments, stream\comment_count * sizeof(P0Comment), room * sizeof(P0Comment), sys\alignof(P0Comment)))
+                if: grown = 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                stream\comments := grown
+                stream\comment_room := room
+            ---
+            @byte: record Literal\arena_bytes_count\text(document\arena text count)
+            if: record = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            @P0Comment: added stream\comments + stream\comment_count
+            added\record := record
+            added\level := level
+            stream\comment_count := stream\comment_count + 1U
+            return: 0
+    ---
+    document_body_first_limit_to_int:
+        @P0Document: document
+        @P0Body: body
+        size_t: first
+        size_t: limit
+        return: int
+        # the waiting comments [first, limit) become fields of body, named #
+        place_comments:
+            @lmx: mark Names\arena_bytes_count\intern(document\arena "#" 1U)
+            size_t: i first
+            while: i < limit
+                @P0Comment: comment document\stream\comments + i
+                if: body = 0 || mark = 0 || Parser\document_body_value_name\field(document, body, comment\record, mark) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                i := i + 1U
+            return: 0
+    ---
+    document_count:
+        @P0Document: document
+        size_t: count
+        # the first count waiting comments are placed
+        drop_comments:
+            @P0Stream: stream document\stream
+            size_t: i count
+            while: i < stream\comment_count
+                @P0Comment: from stream\comments + i
+                @P0Comment: to stream\comments + (i - count)
+                to\record := from\record
+                to\level := from\level
+                i := i + 1U
+            stream\comment_count := stream\comment_count - count
+    ---
+    document_level_limit_to_size_t:
+        @P0Document: document
+        size_t: level
+        size_t: limit
+        return: size_t
+        # Of the comments written before an event at level, those indented deeper than it go into the deeper bodies still
+        # open, in order, until one that does not; the others go where the event goes. Answers how many went. So a comment
+        # line neither opens nor closes a level, and the written order of the fields stays.
+        place_deeper:
+            size_t: placed 0U
+            while: placed < limit
+                @P0Comment: comment document\stream\comments + placed
+                size_t: depth Parser\document_level_to_size_t\open_level_at_most(document comment\level)
+                if: depth <= level
+                    break
+                @P0Body: body Parser\document_level_to_ref_P0Body\comment_body(document depth)
+                if: Parser\document_body_first_limit_to_int\place_comments(document, body, placed, placed + 1U) != 0
+                    break
+                placed := placed + 1U
+            return: placed
+    ---
+    document_level_to_ref_P0Body:
+        @P0Document: document
+        size_t: level
+        return: @P0Body
+        # the body the fields of a later line at level join: a Frame with a tail on its line takes them as one Structure
+        # (the down and up transition keeps a field boundary, grammar 10)
+        items_body:
+            @P0Level: entry document\stream\levels + level
+            if: entry\tail = 0
+                return: entry\body
+            if: entry\wrap = 0
+                @P0Body: wrap Parser\document_to_ref_P0Body\body(document)
+                if: wrap = 0 || Parser\document_body_value_name\append(document, entry\body, 0, 0) != 0
+                    Parser\document_to_int\out_of_memory(document)
+                    return: 0
+                entry\wrap := wrap
+                entry\wrap_slot := entry\body\count - 1U
+            ---
+            return: entry\wrap
+        # the body a comment at level joins; comments alone make no Structure
+        comment_body:
+            @P0Level: entry document\stream\levels + level
+            if: entry\wrap != 0
+                return: entry\wrap
+            return: entry\body
+    ---
+    document_level_head_owner_to_ref_P0Body:
+        @P0Document: document
+        size_t: level
+        @lmx: head
+        @P0Body: owner
+        return: @P0Body
+        # a new level: a Frame headed by head, or an anonymous Structure, in a slot of owner kept for it
+        open_level:
+            if: Parser\document_level_to_int\truncate_deeper(document, level - 1U) != 0
+                return: 0
+            if: Parser\document_level_to_int\ensure_level(document level) != 0
+                return: 0
+            @P0Stream: stream document\stream
+            # the levels between hold no body
+            while: stream\level_count <= level
+                @P0Level: empty stream\levels + stream\level_count
+                Memory\destination_value_count\fill(empty, 0, sizeof(P0Level))
+                stream\level_count := stream\level_count + 1U
+            @P0Body: body Parser\document_to_ref_P0Body\body(document)
+            if: body = 0 || owner = 0 || Parser\document_body_value_name\append(document, owner, 0, 0) != 0
+                Parser\document_to_int\out_of_memory(document)
+                return: 0
+            @P0Level: entry stream\levels + level
+            entry\body := body
+            entry\head := head
+            entry\owner := owner
+            entry\slot := owner\count - 1U
+            return: body
+    ---
+    document_level_to_int:
+        @P0Document: document
+        size_t: level
+        return: int
+        # room for the levels up to level
+        ensure_level:
+            @P0Stream: stream document\stream
+            if: level < stream\level_room
+                return: 0
+            size_t: room 2U * stream\level_room
+            while: room <= level
+                room := 2U * room
+            @P0Level: grown (cast: (@P0Level) Parser\document_block_used_bytes_alignment\grown(document, stream\levels, stream\level_count * sizeof(P0Level), room * sizeof(P0Level), sys\alignof(P0Level)))
+            if: grown = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            stream\levels := grown
+            stream\level_room := room
+            return: 0
+        # the levels deeper than level close, the deepest first
+        truncate_deeper:
+            @P0Stream: stream document\stream
+            while: stream\level_count > level + 1U
+                if: Parser\document_to_int\close_top(document) != 0
+                    return: 1
+                ---
+            return: 0
+        # An event that joins level: the soft levels deeper than it close, it becomes hard where it is the deepest, and
+        # the levels deeper than it close. A soft level is one no line has joined yet, a hard one was joined.
+        join:
+            size_t: top Parser\document_to_size_t\top_level(document)
+            while: top > 0U && level < top
+                @P0Level: soft document\stream\levels + top
+                if: soft\hard != 0
+                    break
+                if: Parser\document_level_to_int\truncate_deeper(document, top - 1U) != 0
+                    return: 1
+                top := Parser\document_to_size_t\top_level(document)
+            if: level = top
+                @P0Level: joined document\stream\levels + top
+                joined\hard := 1
+            return: truncate_deeper()
+    ---
+    document_next_level_to_int:
+        @P0Document: document
+        size_t: next_level
+        return: int
+        # The waiting delimiter acts now that the level of the next line is known (the size_t -1 where none follows): it
+        # opens an anonymous Structure where that line is one level deeper, and otherwise closes the deeper levels. It
+        # adds no field of its own.
+        resolve_pending_delimiter:
+            @P0Stream: stream document\stream
+            if: stream\pending = 0
+                return: 0
+            stream\pending := 0
+            size_t: at stream\pending_level
+            size_t: before stream\pending_comments
+            size_t: placed Parser\document_level_limit_to_size_t\place_deeper(document at before)
+            if: document\code != 0 || Parser\document_level_to_int\join(document at) != 0
+                return: 1
+            size_t: parent at
+            if: Parser\document_level_to_size_t\open_level_at_most(document at) != at
+                # a delimiter at level 1 with no level 1 open stands in the root
+                if: at != 1U
+                    Parser\document_code_line_column_message\set_diagnostic(document, 8, stream\pending_line, stream\pending_column, "source level has no open parent structure")
+                    return: 1
+                parent := 0U
+            int: opens next_level = at + 1U
+            @P0Body: body 0
+            if: opens != 0
+                body := Parser\document_level_to_ref_P0Body\items_body(document parent)
+            else:
+                body := Parser\document_level_to_ref_P0Body\comment_body(document parent)
+            if: Parser\document_body_first_limit_to_int\place_comments(document, body, placed, before) != 0
+                return: 1
+            Parser\document_count\drop_comments(document before)
+            if: opens = 0
+                return: Parser\document_level_to_int\truncate_deeper(document at)
+            if: Parser\document_level_head_owner_to_ref_P0Body\open_level(document, at + 1U, 0, body) = 0
+                return: 1
+            @P0Level: anonymous stream\levels + at + 1U
+            anonymous\hard := 1
+            return: 0
+    ---
+    document_level_kind_text_count_line_column_to_int:
+        @P0Document: document
+        size_t: level
+        int: kind
+        const: @char: text
+        size_t: count
+        size_t: line
+        size_t: column
+        return: int
+        # an event of a line at level: first the waiting delimiter acts, then a --- line waits in turn, and an item or a
+        # block text joins its level
+        apply_event:
+            if: Parser\document_next_level_to_int\resolve_pending_delimiter(document level) != 0
+                return: 1
+            if: kind = Parser\event\delimiter
+                return: pend()
+            if: kind = Parser\event\item
+                int: dashes Scan\text_byte_count_out_dash_count_to_int\dash_fence_status_after_comment_trim(text count 0)
+                if: dashes = Scan\dash\fence
+                    return: delimiter_line()
+                if: dashes = Scan\dash\too_long
+                    return: code_message\refused(25, "dash delimiter fence length exceeds 80 characters")
+                if: dashes = Scan\dash\trailing_text
+                    return: code_message\refused(26, "dash delimiter line must contain only the dash fence, whitespace, or a line comment")
+                if: dashes = Scan\dash\mark
+                    return: code_message\refused(Parser\refusal\not_carried, "not carried yet: Mix after a --- line is step 5")
+                ---
+            return: apply_item()
+        # a --- line: its comment stands in the body of its level
+        delimiter_line:
+            size_t: mark Scan\text_end_index_start_to_size_t\comment_start(text count 0U)
+            if: mark < count && Parser\document_text_count_level_to_int\queue_comment(document, text + mark + 1U, count - mark - 1U, level) != 0
+                return: 1
+            return: pend()
+        # it waits with the comments written before it for the level of the next line
+        pend:
+            @P0Stream: stream document\stream
+            stream\pending := 1
+            stream\pending_level := level
+            stream\pending_line := line
+            stream\pending_column := column
+            stream\pending_comments := stream\comment_count
+            return: 0
+        # an item or a block text joins level: an implicit anonymous Structure where the level above holds no body at it
+        apply_item:
+            @P0Stream: stream document\stream
+            size_t: limit stream\comment_count
+            size_t: placed Parser\document_level_limit_to_size_t\place_deeper(document level limit)
+            if: document\code != 0 || Parser\document_level_to_int\join(document level) != 0
+                return: 1
+            if: Parser\document_level_to_size_t\open_level_at_most(document level) != level
+                size_t: top Parser\document_to_size_t\top_level(document)
+                if: level != top + 1U
+                    return: code_message\refused(13, "source level jumps too deep")
+                @P0Body: parent Parser\document_level_to_ref_P0Body\items_body(document top)
+                if: Parser\document_level_head_owner_to_ref_P0Body\open_level(document, level, 0, parent) = 0
+                    return: 1
+                @P0Level: anonymous stream\levels + level
+                anonymous\hard := 1
+            @P0Body: body Parser\document_level_to_ref_P0Body\items_body(document level)
+            if: Parser\document_body_first_limit_to_int\place_comments(document, body, placed, limit) != 0
+                return: 1
+            Parser\document_count\drop_comments(document limit)
+            if: Parser\document_level_to_int\truncate_deeper(document level) != 0
+                return: 1
+            if: kind = Parser\event\block_string
+                return: Parser\document_body_text_count\word(document body text count)
+            return: Parser\stand_in\read(document, body, level, text, count, line, column)
+        code_message:
+            int: code
+            const: @char: message
+            return: int
+            refused:
+                Parser\document_code_line_column_message\set_diagnostic(document code line column message)
+                return: 1
+    ---
+    # The stand-in item reader of step 3: words, name: Frames and a trailing comment, enough for the checks of levels,
+    # fences, blank lines, comments and blocks. Step 4 replaces it with the field reader of P0; one parser stays.
+    stand_in:
+        @P0Document: document
+        @P0Body: parent
+        size_t: level
+        const: @char: text
+        size_t: count
+        size_t: line
+        size_t: column
+        return: int
+        # the fields of an item into parent; each name: opens a level for the rest of the line and the lines after it
+        read:
+            @P0Body: current parent
+            size_t: depth 0U
+            size_t: i 0U
+            while: i < count && text[i] != '#'
+                if: Text\value\is_horizontal_space(text[i])
+                    i := i + 1U
+                    continue
+                size_t: stop i
+                while: stop < count && Scan\character\is_bare_identifier_rest(text[stop])
+                    stop := stop + 1U
+                int: colon stop < count && text[stop] = ':'
+                size_t: after stop
+                if: colon != 0
+                    after := stop + 1U
+                if: stop = i || (after < count && Text\value\is_horizontal_space(text[after]) = 0 && text[after] != '#')
+                    return: place\refused(after)
+                if: colon != 0
+                    @lmx: head Names\arena_bytes_count\intern(document\arena, text + i, stop - i)
+                    depth := depth + 1U
+                    current := Parser\document_level_head_owner_to_ref_P0Body\open_level(document, level + depth, head, current)
+                    if: head = 0 || current = 0
+                        return: 1
+                    ---
+                else:
+                    if: Parser\document_body_text_count\word(document, current, text + i, stop - i) != 0
+                        return: 1
+                    ---
+                i := after
+            # the comment of the line is a field of the body the line's item stands in
+            if: i < count && Parser\document_body_text_count\comment(document, parent, text + i + 1U, count - i - 1U) != 0
+                return: 1
+            return: opened\settle(depth)
+        place:
+            size_t: at
+            return: int
+            refused:
+                Parser\document_code_line_column_message\set_diagnostic(document, Parser\refusal\not_carried, line, column + at, "not carried yet: step 3 reads words and name: Frames")
+                return: 1
+            ---
+        opened:
+            size_t: frames
+            return: int
+            # a Frame with fields on its line is soft, and keeps its later lines as one Structure; an empty one is hard
+            settle:
+                size_t: i 1U
+                while: i <= frames
+                    @P0Level: entry document\stream\levels + level + i
+                    entry\tail := entry\body\count != 0U
+                    entry\hard := entry\body\count = 0U
+                    i := i + 1U
+                return: 0

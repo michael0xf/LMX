@@ -1,0 +1,269 @@
+include: "<stddef.h>"
+
+# The stream of P0 (design stage-2-parser, PORT step 3). Each case of parser-stream-reference.txt
+# (lmx-dev/redesign/sonnet/parser-port/parser_stream_samples.py) is read whole, byte by byte, by sevens and in two parts
+# split at every place; each reading prints as the former P0 printed the tree, or as its refusal. Then the places where
+# a reading waits, and files.
+ParserStreamCheck:
+    return: int
+    run:
+        @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        @KernelArena: arena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 2
+        size_t: count 0U
+        @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/parser-stream-reference.txt" @count)
+        if: reference = 0
+            return: 3
+        int: result arena_reference_count\cases(arena reference count)
+        Memory\address\free(reference)
+        if: result != 0
+            return: result
+        result := arena_to_int\waits(arena)
+        if: result != 0
+            return: result
+        return: arena_root_to_int\files(arena root)
+    arena_reference_count:
+        @KernelArena: arena
+        @char: reference
+        size_t: count
+        return: int
+        # each case: `== name source-bytes tree-bytes comments`, then the source and the expected text
+        cases:
+            size_t: at 0U
+            size_t: found 0U
+            while: at < count
+                size_t: space at + 3U
+                while: reference[space] != ' '
+                    space := space + 1U
+                size_t: next space + 1U
+                size_t: source_bytes place\number(@next)
+                size_t: tree_bytes place\number(@next)
+                size_t: comments place\number(@next)
+                @char: source (cast: (@char) Memory\count_size\allocate(source_bytes + 1U, 1U))
+                if: source = 0
+                    return: 4
+                size_t: size from_bytes_to\unescaped(reference + next, source_bytes, source)
+                int: result ParserStreamCheck\arena_source_size_comments_expected_bytes\check(arena, source, size, (cast: (int) comments), reference + next + source_bytes, tree_bytes)
+                Memory\address\free(source)
+                if: result != 0
+                    reference[space] := 0
+                    Platform\text\line("failed case:")
+                    Platform\text\line(reference + at + 3U)
+                    return: result
+                at := next + source_bytes + tree_bytes
+                found := found + 1U
+            if: found < 80U
+                return: 9
+            return: 0
+        place:
+            @size_t: cursor
+            return: size_t
+            # the digits at a cursor of the file, then the byte after them
+            number:
+                size_t: value 0U
+                while: reference[\cursor] >= '0' && reference[\cursor] <= '9'
+                    value := value * 10U + (cast: (size_t) (reference[\cursor] - '0'))
+                    \cursor := \cursor + 1U
+                \cursor := \cursor + 1U
+                return: value
+            ---
+        from_bytes_to:
+            @char: from
+            size_t: bytes
+            @char: to
+            return: size_t
+            # a source of the file with its \\ and \r undone
+            unescaped:
+                size_t: made 0U
+                size_t: i 0U
+                while: i < bytes
+                    char: here from[i]
+                    if: here = '\\'
+                        i := i + 1U
+                        here := from[i]
+                        if: here = 'r'
+                            here := '\r'
+                        ---
+                    to[made] := here
+                    made := made + 1U
+                    i := i + 1U
+                return: made
+    ---
+    arena_source_size_comments_expected_bytes:
+        @KernelArena: arena
+        @char: source
+        size_t: size
+        int: comments
+        @char: expected
+        size_t: expected_bytes
+        return: int
+        check:
+            int: result parts\matches(size 0U)
+            if: result != 0
+                return: result
+            result := parts\matches(1U 1U)
+            if: result != 0
+                return: result
+            result := parts\matches(7U 7U)
+            size_t: at 0U
+            while: result = 0 && at <= size
+                result := parts\matches(at 0U)
+                at := at + 1U
+            return: result
+        parts:
+            size_t: first
+            size_t: each
+            return: int
+            # a reading whose parts hold first bytes, then each bytes (0: the rest at once)
+            matches:
+                @P0Document: document Parser\arena_to_ref_P0Document\parse_begin(arena)
+                if: document = 0
+                    return: 5
+                size_t: at 0U
+                size_t: take first
+                int: status Parser\step\more
+                while: status = Parser\step\more
+                    if: take > size - at
+                        take := size - at
+                    if: Parser\document_bytes_count_complete\parse_append(document, source + at, take, at + take = size) != 0
+                        break
+                    at := at + take
+                    status := Parser\document_to_int\parse_continue(document)
+                    take := each
+                    if: take = 0U
+                        take := size
+                    ---
+                @char: printed ParserStreamCheck\arena_document_comments\rendered(arena document comments)
+                Parser\document\close(document)
+                if: printed = 0
+                    return: 6
+                int: result 0
+                if: Memory\text\measure(printed) != expected_bytes || Memory\left_right_count\compare(printed expected expected_bytes) != 0
+                    Platform\text\line(printed)
+                    result := 7
+                Memory\address\free(printed)
+                return: result
+    ---
+    arena_document_comments:
+        @KernelArena: arena
+        @P0Document: document
+        int: comments
+        return: @char
+        # the tree, comments shown where asked, or `REFUSED code line:column message`
+        rendered:
+            if: document\code = 0
+                if: comments != 0
+                    return: GraphDump\arena_structure\print_comments(arena document\root)
+                return: GraphDump\arena_structure\print(arena document\root)
+            @char: out (cast: (@char) Memory\count_size\allocate(384U 1U))
+            if: out = 0
+                return: 0
+            size_t: used 0U
+            ParserStreamCheck\out_used_word\put(out @used "REFUSED ")
+            ParserStreamCheck\out_used_number\put(out, @used, (cast: (size_t) document\code))
+            ParserStreamCheck\out_used_word\put(out @used " ")
+            ParserStreamCheck\out_used_number\put(out @used document\line)
+            ParserStreamCheck\out_used_word\put(out @used ":")
+            ParserStreamCheck\out_used_number\put(out @used document\column)
+            ParserStreamCheck\out_used_word\put(out @used " ")
+            ParserStreamCheck\out_used_word\put(out @used document\message)
+            ParserStreamCheck\out_used_word\put(out @used "\n")
+            return: out
+    ---
+    out_used_word:
+        @char: out
+        @size_t: used
+        @char: word
+        put:
+            size_t: size Memory\text\measure(word)
+            Memory\destination_source_count\copy(out + \used, word, size)
+            \used := \used + size
+            out[\used] := 0
+    ---
+    out_used_number:
+        @char: out
+        @size_t: used
+        size_t: number
+        put:
+            size_t: scale 1U
+            while: number / scale >= 10U
+                scale := scale * 10U
+            while: scale != 0U
+                out[\used] := (cast: (char) (48 + (cast: (int) (number / scale % 10U))))
+                \used := \used + 1U
+                scale := scale / 10U
+            out[\used] := 0
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        # a reading that waits says where it stands: a line, a block, and nothing once it ends
+        waits:
+            @P0Document: document Parser\arena_to_ref_P0Document\parse_begin(arena)
+            if: document = 0
+                return: 70
+            size_t: offset 0U
+            size_t: line 0U
+            int: phase 0
+            if: Parser\document_bytes_count_complete\parse_append(document "a:\n    b" 8U 0) != 0 || Parser\document_to_int\parse_continue(document) != Parser\step\more
+                return: 71
+            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @offset @line @phase) != 1 || offset != 3U || line != 2U || phase != Parser\phase\layout
+                return: 72
+            if: Parser\document_bytes_count_complete\parse_append(document "\n===\nx" 6U 0) != 0 || Parser\document_to_int\parse_continue(document) != Parser\step\more
+                return: 73
+            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @offset @line @phase) != 1 || offset != 9U || line != 3U || phase != Parser\phase\fence
+                return: 74
+            if: Parser\document_bytes_count_complete\parse_append(document "\n===\n" 5U 1) != 0 || Parser\document_to_int\parse_continue(document) != 0
+                return: 75
+            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @offset @line @phase) != 0 || Parser\document_bytes_count_complete\parse_append(document "y" 1U 0) = 0
+                return: 76
+            if: Parser\document_to_int\parse_continue(document) != 0 || document\root = 0 || length(document\root) != 1U
+                return: 77
+            Parser\document\close(document)
+            return: 0
+    ---
+    arena_root_to_int:
+        @KernelArena: arena
+        @char: root
+        return: int
+        # a file of the repository, a file that is absent, and a file longer than one part
+        files:
+            size_t: left Memory\text\measure(root)
+            @char: relative "/tests/parser/current/standalone_fence.lmx"
+            size_t: right Memory\text\measure(relative)
+            @char: path (cast: (@char) Memory\count_size\allocate(left + right + 1U, 1U))
+            if: path = 0
+                return: 80
+            Memory\destination_source_count\copy(path root left)
+            Memory\destination_source_count\copy(path + left, relative, right + 1U)
+            @P0Document: fence Parser\arena_path_to_ref_P0Document\parse_file(arena path)
+            Memory\address\free(path)
+            if: fence = 0 || fence\code != 0 || length(fence\root) != 0U
+                return: 81
+            Parser\document\close(fence)
+            if: Parser\arena_path_to_ref_P0Document\parse_file(arena "parser-stream-absent.lm2") != 0
+                return: 82
+            return: long_file()
+        # 600 Frames in 5400 bytes, read in parts of 4096
+        long_file:
+            size_t: size 5400U
+            @char: bytes (cast: (@char) Memory\count_size\allocate(size 1U))
+            if: bytes = 0
+                return: 83
+            size_t: i 0U
+            while: i < size
+                Memory\destination_source_count\copy(bytes + i, "a:\n    b\n", 9U)
+                i := i + 9U
+            @: stream Platform\path_mode\open("parser-stream-parts.lm2" "wb")
+            if: stream = 0 || Platform\stream_bytes_count\write(stream bytes size) != size
+                return: 84
+            Platform\stream\close(stream)
+            Memory\address\free(bytes)
+            @P0Document: parted Parser\arena_path_to_ref_P0Document\parse_file(arena "parser-stream-parts.lm2")
+            if: parted = 0 || parted\code != 0 || length(parted\root) != 600U || parted\source_length != size
+                return: 85
+            Parser\document\close(parted)
+            return: 0

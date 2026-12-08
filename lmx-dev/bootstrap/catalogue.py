@@ -19,6 +19,10 @@ The via column of a reference:
   atom        any other resolved name (data or group)
   formed      a method whose reference is formed in analysed code or DATA (H16's set);
               the row sits on the method's declaration node and decl is that method
+
+A declaration row keeps its declared TYPE in type, the one every consumer reads, and the TYPE of
+the record it holds in record. The two are equal, except for a string pointer record: its record
+is the description "string[n]" over the pointer (PORT.md, 8 December).
 """
 from __future__ import annotations
 
@@ -27,6 +31,7 @@ import re
 from collections import Counter
 from dataclasses import asdict
 from typing import Any
+from arrays import string_record_type
 from graph import _items, statement_item
 from model import Field, Scope, Signature, Type
 from syntax import BootstrapError, Expr, Statement, Token, parse_source
@@ -37,6 +42,8 @@ def type_text(value: Type | None) -> str | None:
         return None
     if value.kind == "pointer":
         return "@" + (type_text(value.target) if isinstance(value.target, Type) else "")
+    if value.kind == "string":
+        return "string" + "".join("[" + str(axis) + "]" for axis in value.extent) + str(type_text(value.target))
     if value.kind == "array":
         return "".join("[" + ("" if axis is None else str(axis)) + "]" for axis in value.extent) + str(type_text(value.target))
     if isinstance(value.target, Scope):
@@ -197,6 +204,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
         if key not in state["decls"]:
             row = {"id": len(state["rows"]) + 1, "node": node_by_start[start], "name": name,
                    "type": type_text(obj.type) if isinstance(obj, Field) else "signature" if isinstance(obj, Signature) else "Structure",
+                   "record": type_text(string_record_type(obj, obj.scope.program.abi)) if isinstance(obj, Field) else None,
                    "scope": node_by_start.get(start_of(owner.node)) if owner is not None and owner.node is not None else None,
                    "role": ("method" if obj.is_method else "group") if isinstance(obj, Scope) else ("CODE" if owner.is_method else "DATA")}
             state["decls"][key] = row["id"]

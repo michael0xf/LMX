@@ -9,9 +9,9 @@ from __future__ import annotations
 
 from math import prod
 
-from model import Type
+from model import Field, Type, string_pointer_record
 from numeric import NumericABI
-from syntax import BootstrapError, Expr, Token
+from syntax import BootstrapError, Expr, Token, bare
 
 
 def _extents(type_: Type) -> tuple[int | None, ...]:
@@ -128,6 +128,18 @@ def initializer_elements(type_: Type, expr: Expr, *, max_count: int | None = Non
 
 
 _SIMPLE_ESCAPES = {"'", '"', "?", "\\", "a", "b", "f", "n", "r", "t", "v"}
+
+
+def string_record_type(field: Field, abi: NumericABI | None) -> Type:
+    """The TYPE of the record a declaration holds (design/stage-2-parser/PORT.md, the layout of 8 December).
+
+    A string pointer record holds the description "string of n characters" over the declared pointer TYPE, one per n.
+    A numeric address such as @char: p 4096 holds the declared TYPE itself, so the two records differ. Consumers keep
+    the declared TYPE, @char; the projection and the printer read the description and take n characters at the address.
+    """
+    if field.init is None or not string_pointer_record(field.type, field.init):
+        return field.type
+    return Type("string", "", field.type, (string_length(bare(field.init).value, abi=abi),))
 
 
 def string_length(spelling: str, wide: bool = False, abi: NumericABI | None = None,

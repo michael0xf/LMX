@@ -40,6 +40,16 @@ CONSTANTS = {
 }
 
 
+STRING_RECORDS = """probe:
+    D:
+        @char: p 4096
+        @char: s "abc"
+    return: int
+    run:
+        return: 0
+"""
+
+
 def program(lines) -> str:
     written = "".join(f"        {line}\n" for line in lines)
     return PROGRAM.format(data=written, code=written)
@@ -78,6 +88,18 @@ class ProjectionTests(unittest.TestCase):
     def test_const_has_one_projection_in_its_three_forms(self):
         self.one_projection(CONSTANTS)
         self.assertIn("const", [node.get("head") for node in projected(program(CONSTANTS["line"]))])
+
+    def test_a_string_record_and_a_numeric_address_project_differently(self):
+        # PORT.md, 8 December: the string is a record of the description "string of 3 characters" over @char; the numeric
+        # address is a record of @char itself. Both declarations keep the declared TYPE @char for every consumer.
+        analysed = analyze([("t.lm2", STRING_RECORDS)], abi=ABI, entry="probe\\run", target_os="linux")
+        rows = export_graph([("t.lm2", STRING_RECORDS)], programs=[analysed])["files"][0]["decls"]
+        declared = {row["name"]: row for row in rows}
+        address, string = declared["probe\\D\\p"], declared["probe\\D\\s"]
+        self.assertEqual(address["type"], string["type"])
+        self.assertEqual(address["record"], address["type"])
+        self.assertEqual(string["record"], "string[3]" + string["type"])
+        self.assertNotEqual(address["record"], string["record"])
 
 
 if __name__ == "__main__":

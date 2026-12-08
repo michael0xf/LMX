@@ -144,6 +144,7 @@ Arena:
                 Arena\chunk\release(arena\scratch\eternal_first)
                 Memory\address\free(arena\scratch)
                 arena\scratch := 0
+        ---
         unindex:
             Arena\pages\release(arena\pages)
             arena\pages := 0
@@ -184,6 +185,7 @@ Arena:
                 Memory\address\free(pages\chunks)
                 Memory\address\free(pages)
             ---
+    ---
     chunk_to_size_t:
         @KernelChunk: chunk
         return: size_t
@@ -218,6 +220,7 @@ Arena:
                 pages\count := pages\count + 1U
                 page += 1U
             ---
+    ---
     arena_chunk:
         @KernelArena: arena
         @KernelChunk: chunk
@@ -229,6 +232,7 @@ Arena:
             else:
                 Arena\pages_chunk\enter(pages chunk)
             ---
+    ---
     arena_to_ref_KernelPages:
         @KernelArena: arena
         return: @KernelPages

@@ -80,6 +80,7 @@ ThreadCheck:
                 if: \fields\mail != 0 && ThreadMail\arena_item\close(arena item) != 0
                     return: 1
                 return: Ownership\arena\release(arena)
+        ---
         all:
             int: result flags()
             if: result = 0

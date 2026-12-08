@@ -1068,7 +1068,7 @@
     {
       "id": "INDEX003",
       "scenario": "unary sums, products and diagonal",
-      "expected": "[+ axis:] and [+ i:j] sum; [* axis:] and [* i:j] multiply; geometry forms do not reduce",
+      "expected": "[+: axis:] and [+: i:j] sum; [*: axis:] and [*: i:j] multiply; geometry forms do not reduce",
       "modes": {
         "interpreter_interpreter": "NOT_RUN",
         "interpreter_native": "NOT_RUN",
@@ -1079,7 +1079,7 @@
     {
       "id": "INDEX004",
       "scenario": "whole and indexed division",
-      "expected": "[/] solves X B=A; explicit [/ rules] applies the declared pairwise division plan, not solve",
+      "expected": "[/] solves X B=A; explicit [/: rules] applies the declared pairwise division plan, not solve",
       "modes": {
         "interpreter_interpreter": "NOT_RUN",
         "interpreter_native": "NOT_RUN",
@@ -1345,9 +1345,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "tokens"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -1767,9 +1765,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items transform"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -1820,9 +1816,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items accepts"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -1874,9 +1868,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items seed step"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -1926,9 +1918,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "first second"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -1979,9 +1969,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "first second combine"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -2033,9 +2021,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items seed step"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -2089,9 +2075,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "input next"
-          ],
+          "required": [],
           "result_declaration": "@FxMaybe",
           "declared_throws": [
             "FxCallFailure",
@@ -2143,9 +2127,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "input next"
-          ],
+          "required": [],
           "result_declaration": "@FxResult",
           "declared_throws": [
             "FxCallFailure",
@@ -2197,9 +2179,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "input next"
-          ],
+          "required": [],
           "result_declaration": "[]@",
           "declared_throws": [
             "FxCallFailure",
@@ -2250,9 +2230,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items next"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -2303,9 +2281,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "operation"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -2409,9 +2385,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source indices"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -2461,9 +2435,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source indices"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -2564,9 +2536,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source permutation"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -2617,9 +2587,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source indices"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -2898,9 +2866,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "rows"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -2952,9 +2918,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -3840,20 +3804,17 @@
         ],
         "contract": {
           "source": "src/generic_functions.lmx",
-          "declared_inputs": [],
+          "declared_inputs": [
+            "@: left",
+            "int: depth"
+          ],
           "computed_type_inputs": [],
-          "declaration_copies": [
-            "copy: FxPreparedOperands"
-          ],
-          "required": [
-            "left right"
-          ],
+          "declaration_copies": [],
+          "required": [],
           "result_declaration": "@",
-          "declared_throws": [
-            "FxRecordArity"
-          ],
+          "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxRecordOperands:\n    copy: FxPreparedOperands\n    const: int: PRIORITY sys\\priority(\"+\")\n    return: @"
+          "source_declaration": "FxRecordOperands:\n    @: left\n    int: depth\n    const: int: PRIORITY sys\\priority(\"+\")\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -3893,9 +3854,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "value"
-          ],
+          "required": [],
           "result_declaration": "@FxMaybe",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -3981,9 +3940,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "value"
-          ],
+          "required": [],
           "result_declaration": "@FxResult",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -4027,9 +3984,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "reason"
-          ],
+          "required": [],
           "result_declaration": "@FxResult",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -4073,9 +4028,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "values"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -4124,9 +4077,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "value"
-          ],
+          "required": [],
           "result_declaration": "@FxBounce",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -4268,9 +4219,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "start stop"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -4322,9 +4271,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "start stop step profile"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -4379,9 +4326,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source begin end"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -4430,9 +4375,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -4481,9 +4424,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "parts"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -4533,9 +4474,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source mask"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -4587,9 +4526,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items accepts"
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxCallFailure",
@@ -4640,9 +4577,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items accepts"
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxCallFailure",
@@ -4693,9 +4628,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items accepts"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -4747,9 +4680,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items accepts"
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxCallFailure",
@@ -4802,9 +4733,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "target begin end values"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -4857,9 +4786,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "target begin end values"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -4910,9 +4837,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "target values"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -4964,9 +4889,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "target position values"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -5018,9 +4941,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "target begin end"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -5070,9 +4991,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "value"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -5116,9 +5035,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "values"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -5162,9 +5079,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "values"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -5216,9 +5131,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "first last"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -5262,9 +5175,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "predicate"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -5323,9 +5234,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "predicate"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -5384,9 +5293,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "name"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -5430,9 +5337,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "patterns"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -5491,9 +5396,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "patterns"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -5555,9 +5458,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "pattern"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -5616,9 +5517,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "pattern"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -5678,9 +5577,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "name pattern"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -5739,9 +5636,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "pattern"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -5800,9 +5695,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "pattern"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -5861,9 +5754,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "pattern"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -5922,9 +5813,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "pattern"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -5983,9 +5872,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -6029,9 +5916,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -6077,9 +5962,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source pattern position"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -6139,9 +6022,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source pattern"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -6201,9 +6082,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source pattern"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -6263,9 +6142,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source pattern"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -6325,9 +6202,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source pattern"
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxArity",
@@ -6387,9 +6262,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source pattern"
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxArity",
@@ -6449,9 +6322,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source pattern"
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxArity",
@@ -6511,9 +6382,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source pattern"
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxArity",
@@ -6572,9 +6441,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "result"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -6618,9 +6485,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "result"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -6665,9 +6530,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "result name"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -6712,9 +6575,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "result name"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -6759,9 +6620,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "result name"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -6806,9 +6665,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "result name"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -6860,9 +6717,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source pattern replacement"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -6929,9 +6784,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source pattern replacement"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -6991,9 +6844,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source pattern"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -7050,13 +6901,11 @@
           "declared_inputs": [
             "@: left",
             "int: depth",
-            "[]@: right"
+            "@: right"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "right"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -7075,7 +6924,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    []@: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    @: right\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7113,13 +6962,11 @@
           "declared_inputs": [
             "@: left",
             "int: depth",
-            "[]@: right"
+            "@: right"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "right"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -7138,7 +6985,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    []@: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    @: right\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7176,13 +7023,11 @@
           "declared_inputs": [
             "@: left",
             "int: depth",
-            "[]@: right"
+            "@: right"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "right"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -7201,7 +7046,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    []@: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    @: right\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7217,14 +7062,14 @@
       "scenario": "optional / default ordinary versus operand",
       "expected": {
         "call": {
-          "target": "RxRepeatOperands\\optional",
+          "target": "RxOptionalOperand\\optional",
           "route": "existing-receiver",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
           ]
         },
         "operand": {
-          "target": "RxRepeatOperands\\optional",
+          "target": "RxOptionalOperand\\optional",
           "route": "role-aware-translator",
           "argument_roles": [
             "DECLARED_INPUT_ROLES"
@@ -7238,14 +7083,11 @@
           "source": "src/regex/operands.lmx",
           "declared_inputs": [
             "@: left",
-            "int: depth",
-            "[]@: right"
+            "int: depth"
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "right"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -7264,7 +7106,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "RxRepeatOperands:\n    @: left\n    int: depth\n    []@: right\n    const: int: PASS_ARGS_AS_IS 0\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
+          "source_declaration": "RxOptionalOperand:\n    @: left\n    int: depth\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -7305,9 +7147,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items accepts"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -7358,9 +7198,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "predicates"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -7413,9 +7251,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "first second"
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxCallFailure",
@@ -7472,9 +7308,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "request retryOn attempts delay firstDelay maxDelay timeoutMs complete"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxIndex"
@@ -7619,9 +7453,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items compare"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -7673,9 +7505,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -7728,9 +7558,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items count"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -7780,9 +7608,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items count"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -7832,9 +7658,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items count"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -7884,9 +7708,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items accepts"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -7938,9 +7760,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items accepts"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -7992,9 +7812,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items accepts"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -8046,9 +7864,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items accepts"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -8107,9 +7923,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -8170,9 +7984,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -8225,9 +8037,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items size"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -8280,9 +8090,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items separator"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -8333,9 +8141,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "parts separator"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -8386,9 +8192,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "parts"
-          ],
+          "required": [],
           "result_declaration": "[]char",
           "declared_throws": [
             "FxKernelFailure",
@@ -8438,9 +8242,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "pairs"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -8491,9 +8293,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items seed step"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -8553,9 +8353,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items seed step"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -8614,9 +8412,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items transform"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -8668,9 +8464,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items transform"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -8722,9 +8516,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items transform"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -8777,9 +8569,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items seed step"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -8831,9 +8621,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items seed step"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -8885,9 +8673,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -8946,9 +8732,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "value count"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -8998,9 +8782,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items count"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -9051,9 +8833,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items count"
-          ],
+          "required": [],
           "result_declaration": "[]char",
           "declared_throws": [
             "FxKernelFailure",
@@ -9103,9 +8883,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "rows operation"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -9157,9 +8935,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "first second fill"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -9209,9 +8985,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "next"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -9264,9 +9038,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items value"
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxCallFailure",
@@ -9319,9 +9091,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items value "
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -9381,9 +9151,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "first second "
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -9443,9 +9211,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "first second "
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -9505,9 +9271,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "first second "
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -9567,9 +9331,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "first second "
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -9629,9 +9391,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "first second "
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxArity",
@@ -9690,9 +9450,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "input transform"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -9741,9 +9499,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "input accepts"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -9794,9 +9550,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "input fallback"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -9841,9 +9595,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "input fallback"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -9892,9 +9644,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "input fallback"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -9944,9 +9694,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "input whenEmpty whenPresent"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -9994,9 +9742,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "input"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -10041,9 +9787,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "input transform"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -10092,9 +9836,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "input transform"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -10143,9 +9885,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "input fallback"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -10195,9 +9935,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "input onError onSuccess"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -10246,9 +9984,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "operation"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -10297,9 +10033,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "value action"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -10345,7 +10079,7 @@
           "declared_inputs": [],
           "computed_type_inputs": [],
           "declaration_copies": [
-            "copy(FxFieldArguments)"
+            "copy(@FxFieldArguments)"
           ],
           "required": [],
           "result_declaration": "@",
@@ -10357,7 +10091,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxFindField:\n    copy(FxFieldArguments)\n    return: @"
+          "source_declaration": "FxFindField:\n    copy(@FxFieldArguments)\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10395,7 +10129,7 @@
           "declared_inputs": [],
           "computed_type_inputs": [],
           "declaration_copies": [
-            "copy(FxFieldArguments)"
+            "copy(@FxFieldArguments)"
           ],
           "required": [],
           "result_declaration": "int",
@@ -10407,7 +10141,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxHasField:\n    copy(FxFieldArguments)\n    return: int"
+          "source_declaration": "FxHasField:\n    copy(@FxFieldArguments)\n    return: int"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10445,7 +10179,7 @@
           "declared_inputs": [],
           "computed_type_inputs": [],
           "declaration_copies": [
-            "copy(FxFieldArguments)"
+            "copy(@FxFieldArguments)"
           ],
           "required": [],
           "result_declaration": "@",
@@ -10457,7 +10191,7 @@
             "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxGetField:\n    copy(FxFieldArguments)\n    return: @"
+          "source_declaration": "FxGetField:\n    copy(@FxFieldArguments)\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },
@@ -10500,9 +10234,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "rows key "
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -10555,9 +10287,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "keys values"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -10609,9 +10339,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "properties key "
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -10665,9 +10393,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "properties key value "
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -10722,9 +10448,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "properties key "
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxCallFailure",
@@ -10779,9 +10503,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "properties indicators "
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -10833,9 +10555,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "operation priority"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxIndex",
@@ -10887,9 +10607,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "first second "
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -10943,9 +10661,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items pattern"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -10999,9 +10715,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items oldValue newValue "
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -11056,9 +10770,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "text part"
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxCallFailure",
@@ -11111,9 +10823,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "text part"
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxCallFailure",
@@ -11165,9 +10875,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "first second"
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxCallFailure",
@@ -11272,9 +10980,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "text"
-          ],
+          "required": [],
           "result_declaration": "[]char",
           "declared_throws": [
             "FxCallFailure",
@@ -11381,9 +11087,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "text"
-          ],
+          "required": [],
           "result_declaration": "[]char",
           "declared_throws": [
             "FxCallFailure",
@@ -11490,9 +11194,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "text"
-          ],
+          "required": [],
           "result_declaration": "[]char",
           "declared_throws": [
             "FxCallFailure",
@@ -11595,9 +11297,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "text width"
-          ],
+          "required": [],
           "result_declaration": "[]char",
           "declared_throws": [
             "FxKernelFailure",
@@ -11697,9 +11397,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "text width"
-          ],
+          "required": [],
           "result_declaration": "[]char",
           "declared_throws": [
             "FxKernelFailure",
@@ -11751,9 +11449,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "text from to"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -11859,9 +11555,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "value profile"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -11967,9 +11661,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "source profile"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxCallFailure",
@@ -12125,7 +11817,11 @@
           "required": [],
           "result_declaration": "@",
           "declared_throws": [
-            "FxRecordArity"
+            "FxKernelFailure",
+            "FxRecordArity",
+            "FxTypeToken",
+            "ReceiverIndex",
+            "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
           "source_declaration": "FxSum:\n    @: items\n    @: initial (0 record)\n    return: @"
@@ -12172,7 +11868,11 @@
           "required": [],
           "result_declaration": "@",
           "declared_throws": [
-            "FxRecordArity"
+            "FxKernelFailure",
+            "FxRecordArity",
+            "FxTypeToken",
+            "ReceiverIndex",
+            "SequenceSize"
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
           "source_declaration": "FxProduct:\n    @: items\n    @: initial (1 record)\n    return: @"
@@ -12829,9 +12529,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "value"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -12875,9 +12573,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -12936,9 +12632,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "value"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
@@ -12985,9 +12679,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "first second"
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxCallFailure",
@@ -13042,9 +12734,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "value stages"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -13099,9 +12789,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "operation retryOn limit"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxArity",
@@ -13154,9 +12842,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "target value"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",
@@ -13207,9 +12893,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items needle less"
-          ],
+          "required": [],
           "result_declaration": "int",
           "declared_throws": [
             "FxCallFailure",
@@ -13260,9 +12944,7 @@
           ],
           "computed_type_inputs": [],
           "declaration_copies": [],
-          "required": [
-            "items count"
-          ],
+          "required": [],
           "result_declaration": "@",
           "declared_throws": [
             "FxKernelFailure",

@@ -6207,8 +6207,8 @@
     },
     {
       "path": "patterns/LMX_Fn_Receivers/tests/generic_operations_acceptance.json",
-      "bytes": 434965,
-      "sha256": "8e15abcb34b149f66a480d04187a7cace5b4324b693f094b1c1d74668a429c98"
+      "bytes": 428820,
+      "sha256": "b4ea6ed60e2abbb3a743052ec39826424daff7e35960593e29fd1628bc537b6b"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/tests/metadata_preservation.py",
@@ -6667,8 +6667,8 @@
     },
     {
       "path": "patterns/LMX_Fn_Receivers/tools/rebuild_generic_acceptance.py",
-      "bytes": 14521,
-      "sha256": "41aa37cebca27f38cdd5926f4a76e220d7fb2f38c34324ea20165f9c05d28cd8"
+      "bytes": 14558,
+      "sha256": "05a373a3ec588016bb0e89d656c0c7505b69fb5bbf7dfaee8feebee5d264ae42"
     },
     {
       "path": "patterns/LMX_Fn_Receivers/tools/sync_effects.py",

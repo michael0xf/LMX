@@ -1,7 +1,7 @@
 {
   "edition": "2026-11-28",
   "scope": "Documentation profiles, not runtime registration.",
-  "source_sha256": "5465e1d39f9c9a569a934c1f508f4cb21e28ed05f855828638e9ddeb59b829d6",
+  "source_sha256": "dc1f6f1f96d1d8f4022729679925abaed25485c0ee7cc6dfd9faa8c51569f3e4",
   "canonical_spec": "spec/TENSOR_EXPRESSIONS.md",
   "forms": [
     {
@@ -1039,7 +1039,7 @@
       "roles": [
         "VALUE"
       ],
-      "expression_form": "[op axisRules; options -> outputOrder]",
+      "expression_form": "[op: axisRules; options -> outputOrder]",
       "depth_input": "depth",
       "operand_input_order": [
         "left",
@@ -1062,7 +1062,7 @@
       "roles": [
         "VALUE"
       ],
-      "expression_form": "[+ 1:]",
+      "expression_form": "[+: 1:]",
       "depth_input": "depth",
       "operand_input_order": [
         "left",
@@ -1085,7 +1085,7 @@
       "roles": [
         "VALUE"
       ],
-      "expression_form": "[* 1:]",
+      "expression_form": "[*: 1:]",
       "depth_input": "depth",
       "operand_input_order": [
         "left",
@@ -1108,7 +1108,7 @@
       "roles": [
         "VALUE"
       ],
-      "expression_form": "[+ 0:1]",
+      "expression_form": "[+: 0:1]",
       "depth_input": "depth",
       "operand_input_order": [
         "left",
@@ -1131,7 +1131,7 @@
       "roles": [
         "VALUE"
       ],
-      "expression_form": "[* 0=1]",
+      "expression_form": "[*: 0=1]",
       "depth_input": "depth",
       "operand_input_order": [
         "left",
@@ -1154,7 +1154,7 @@
       "roles": [
         "VALUE"
       ],
-      "expression_form": "[* -> 1,0]",
+      "expression_form": "[*: -> 1,0]",
       "depth_input": "depth",
       "operand_input_order": [
         "left",

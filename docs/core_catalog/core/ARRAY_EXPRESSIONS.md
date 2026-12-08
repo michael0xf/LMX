@@ -22,7 +22,7 @@
 выбранное тело своего договора.
 
 Обычные арифметика, сравнения и обновления работают поэлементно. `*` и `[*]`
-различаются выбором Map и whole матричного профиля. Явные `[op rules]` выбирают
+различаются выбором Map и whole матричного профиля. Явные `[op: rules]` выбирают
 индексный kernel с независимо объявленным reducer. Бинарный `*` может иметь
 default суммирования; для `+`, `&`, `^` reducer не угадывается. `[+: 1:]` — сумма,
 `[*: 1:]` — произведение, `[+: 0:1]` — след. Пустые axisRules дают внешнее
@@ -96,7 +96,7 @@ Production parser/translator/runtime: **NOT_RUN**.
 | `**` | `[**]` | whole-linear-algebra | VALUE | `FxMatrixPower\power (integer exponent)` |
 | `=` | `[=]` | whole-linear-algebra | VALUE | `selected declared whole profile` |
 | `!=` | `[!=]` | whole-linear-algebra | VALUE | `selected declared whole profile` |
-| `op` | `[op axisRules; options -> outputOrder]` | explicit-indexed-profile | VALUE | `FxArrayIndexed\apply + FxArrayIndexedCell\at` |
+| `op` | `[op: axisRules; options -> outputOrder]` | explicit-indexed-profile | VALUE | `FxArrayIndexed\apply + FxArrayIndexedCell\at` |
 | `+` | `[+: 1:]` | unary-sum | VALUE | `ordinary selected index/geometry profile` |
 | `*` | `[*: 1:]` | unary-product | VALUE | `ordinary selected index/geometry profile` |
 | `+` | `[+: 0:1]` | trace-sum | VALUE | `ordinary selected index/geometry profile` |

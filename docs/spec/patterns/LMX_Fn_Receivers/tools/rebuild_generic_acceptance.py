@@ -84,8 +84,8 @@ def main():
     for scenario, expected in [
         ('missing versus empty axisRules', 'Missing chooses whole/automatic profile; present empty structure selects independent outer axes'),
         ('binary product versus min-plus', 'Same indexed term loop, independent kernel/reducer: */+ versus +/min; no inference of min or max from +'),
-        ('unary sums, products and diagonal', '[+ axis:] and [+ i:j] sum; [* axis:] and [* i:j] multiply; geometry forms do not reduce'),
-        ('whole and indexed division', '[/] solves X B=A; explicit [/ rules] applies the declared pairwise division plan, not solve'),
+        ('unary sums, products and diagonal', '[+: axis:] and [+: i:j] sum; [*: axis:] and [*: i:j] multiply; geometry forms do not reduce'),
+        ('whole and indexed division', '[/] solves X B=A; explicit [/: rules] applies the declared pairwise division plan, not solve'),
         ('empty reduction with S different from R', 'Identity/seed/factory starts still pass through finish S->R; first requires admission/mapToState Z->S'),
         ('short circuit before next term', 'An explicitly allowed stop state is checked before the next term/kernel invocation; skipped callbacks and errors remain skipped'),
         ('empty output frame versus empty reduced domain', 'Zero free axis gives no outputs/callbacks; an existing output with zero reduced terms needs its declared empty contract'),
@@ -106,7 +106,7 @@ def main():
         'runtime_executed':False,'source_fixture':'generic_operations.lmx',
         'specifications':['../../../GENERIC_EQUALITY.md','../../../MONADIC_OPERATIONS.md','../../../GENERIC_OPERATIONS.md','../../../OPERATION_FORMS.md','../../../OPERATOR_DEPTH.en.md','../PUBLICATION_CONTRACT.md'],
         'canonical_operations':len(catalog),'canonical_variants':sum(len(x['variants']) for x in catalog),'cases':cases}
-    (ROOT/'tests/generic_operations_acceptance.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    (ROOT/'tests/generic_operations_acceptance.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n', encoding='utf-8', newline='\n')
     print(json.dumps({'prepared_cases':len(cases),'canonical_variants':result['canonical_variants'],'runtime_executed':False}))
 
 if __name__=='__main__':main()

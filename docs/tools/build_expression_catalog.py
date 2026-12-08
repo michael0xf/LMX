@@ -22,8 +22,8 @@ add(':=','pointwise-assignment',['PLACE','VALUE'],r'FxArrayAssignPrepared\assign
 add('.:','slice-broadcast-assignment',['PLACE','VALUE'],r'broadcast RHS map -> FxArrayAssignPrepared\assign')
 for n in ['+','-','*','/','\\','**','=','!=']:
     add(n,'whole-linear-algebra',['VALUE'],r'FxArrayProduct\multiply -> FxArrayIndexed\apply' if n=='*' else (r'FxMatrixPower\power (integer exponent)' if n=='**' else 'selected declared whole profile'),surface='['+n+']')
-add('op','explicit-indexed-profile',['VALUE'],r'FxArrayIndexed\apply + FxArrayIndexedCell\at',surface='[op axisRules; options -> outputOrder]')
-for surface,family in [('[+ 1:]','unary-sum'),('[* 1:]','unary-product'),('[+ 0:1]','trace-sum'),('[* 0=1]','diagonal-view'),('[* -> 1,0]','permutation-view')]:
+add('op','explicit-indexed-profile',['VALUE'],r'FxArrayIndexed\apply + FxArrayIndexedCell\at',surface='[op: axisRules; options -> outputOrder]')
+for surface,family in [('[+: 1:]','unary-sum'),('[*: 1:]','unary-product'),('[+: 0:1]','trace-sum'),('[*: 0=1]','diagonal-view'),('[*: -> 1,0]','permutation-view')]:
     add(surface[1],family,['VALUE'],'ordinary selected index/geometry profile',surface=surface)
 add('fuse','minimum-scalar-map-fresh-result',['RAW'],r'FxFusePrepared\run',contract='spec/FUSION.en.md')
 add('?:','lazy-conditional',['VALUE','RAW','RAW'],'existing conditional demand',contract='spec/TERNARY_AND_SLICES.en.md#conditional')
@@ -46,7 +46,7 @@ def build():
         for key in ['name','family','receiver','expression_form','depth_input','depth_syntax','depth_default','implementation','source','contract','status','production_binding']:
             lines.append(f'        []char: {key} {json.dumps(row[key],ensure_ascii=False)}')
         lines.append('        int: executed 0')
-    (OUT/'array_expression_forms.lmx').write_text('\n'.join(lines)+'\n')
+    (OUT/'array_expression_forms.lmx').write_text('\n'.join(lines)+'\n', encoding='utf-8', newline='\n')
     text=r'''# Массивные, индексные и матричные профили
 
 Редакция 2026-11-28. [LMX-опись](array_expression_forms.lmx) и
@@ -61,10 +61,10 @@ def build():
 выбранное тело своего договора.
 
 Обычные арифметика, сравнения и обновления работают поэлементно. `*` и `[*]`
-различаются выбором Map и whole матричного профиля. Явные `[op rules]` выбирают
+различаются выбором Map и whole матричного профиля. Явные `[op: rules]` выбирают
 индексный kernel с независимо объявленным reducer. Бинарный `*` может иметь
-default суммирования; для `+`, `&`, `^` reducer не угадывается. `[+ 1:]` — сумма,
-`[* 1:]` — произведение, `[+ 0:1]` — след. Пустые axisRules дают внешнее
+default суммирования; для `+`, `&`, `^` reducer не угадывается. `[+: 1:]` — сумма,
+`[*: 1:]` — произведение, `[+: 0:1]` — след. Пустые axisRules дают внешнее
 произведение и не совпадают с отсутствующим списком в `[*]`.
 
 **left, depth, right** сохраняют отсутствие actual. `.(depth)` задаёт глубину обхода внешних осей; 0 означает максимум. `.op` не является

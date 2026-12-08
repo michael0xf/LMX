@@ -403,14 +403,19 @@ class Backend:
         return f"(-{bare(node.args[0]).value})" if node.kind == "unary" else node.value
 
     def terminal(self, field: Field) -> bool:
-        """The field is a {type value} record of the graph: no value, a literal value or a static reference.  A string
-        literal taken by a pointer place is converted to an address, from which the written literal cannot be restored
-        (semantics #primitive-declaration-is-the-element), so that declaration keeps its tree."""
+        """The field is a {type value} record of the graph: no value, a literal value or a static reference to a
+        Structure.  A value given to a pointer is an address checked by satisfies and the conversion table (PORT.md
+        decision 7, the author's order of 2 December: a number is an ADDRESS), so that declaration is a tree like any
+        computed initializer; the written literal cannot be restored from the address
+        (semantics #primitive-declaration-is-the-element)."""
+        if field.type.kind not in ("scalar", "pointer", "c"):
+            return False
         init = None if field.init is None else bare(field.init)
-        return field.type.kind in ("scalar", "pointer", "c") and (
-            init is None or literal_value(init) and init.kind != "string"
-            or self.static_pointer_target(field) is not None
-        )
+        if init is None:
+            return True
+        if field.type.kind == "pointer":
+            return self.static_pointer_target(field) is not None
+        return bool(literal_value(init)) and init.kind != "string"
 
     def static_pointer_target(self, field: Field) -> Scope | None:
         if field.type.kind != "pointer" or field.init is None:

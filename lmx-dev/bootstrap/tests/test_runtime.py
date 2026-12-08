@@ -489,6 +489,39 @@ class RuntimeRequirements(unittest.TestCase):
             completed = subprocess.run([str(executable)], text=True, capture_output=True, timeout=30)
             self.assertEqual(completed.returncode, 0, completed.stderr)
 
+    def test_a_value_given_to_a_pointer_is_a_tree_and_a_bare_pointer_is_a_record(self):
+        # PORT.md decision 7 (the author's order of 2 December: a number given to a pointer is an ADDRESS checked by
+        # satisfies and the conversion table): a pointer declared with a numeric value is a computed declaration, a
+        # tree, and the same kind of pointer without a value stays an uninitialized {type value} record
+        # (RECORD-OR-TREE: a value that is not a literal is a tree).
+        from compiler import Backend
+        from model import analyze
+
+        program = analyze([('pointers.lm2', '''P:
+    @int: p 0
+    @: q 16384
+    @int: r
+    return: int
+    run:
+        return: 0
+''')], abi=ABI, entry='P\\run')
+        backend = Backend(program, ABI)
+        package = program.roots[0]
+        self.assertFalse(backend.terminal(package.fields['p']))
+        self.assertFalse(backend.terminal(package.fields['q']))
+        self.assertTrue(backend.terminal(package.fields['r']))
+        self.assertNotIn('uintptr_t', GraphEmitter(program, backend).emit(),
+                         'a value given to a pointer went into the graph as a record')
+        generated = '#include <assert.h>\n' + backend.compile(package.children['run'], [])
+        with tempfile.TemporaryDirectory(dir=OUTPUT, prefix='lmx-pointer-value-') as directory:
+            executable = Path(directory) / 'pointer_value'
+            compiled = subprocess.run(
+                ['cc', '-std=c99', '-Wall', '-Wextra', '-Wno-unused-function', '-x', 'c', '-',
+                 '-o', str(executable)], input=generated, text=True, capture_output=True, timeout=30)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            completed = subprocess.run([str(executable)], text=True, capture_output=True, timeout=30)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()

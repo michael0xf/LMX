@@ -1,5 +1,4 @@
 structure fields=1
-  frame head="x" body=structure fields=2
-    atom "a."
-    Square structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="a.[" body=structure fields=1
       atom "1"

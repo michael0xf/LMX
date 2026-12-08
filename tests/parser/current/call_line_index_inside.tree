@@ -1,7 +1,5 @@
-structure fields=1 ##
-  frame head="y" body=structure fields=1 ## {COLON INLINE}
-    frame head="f" body=structure fields=4 ## {COMPACT}
-      atom "x" ##
-      atom "[" ##
-      atom "1" ##
-      atom "]" ##
+structure fields=1
+  frame head="y" body=structure fields=1
+    frame head="f" body=structure fields=1
+      frame head="x[" body=structure fields=1
+        atom "1"

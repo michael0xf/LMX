@@ -359,9 +359,9 @@
   {
     "path": "tests/parser/current/group_index_end_closes_block.lmx",
     "exit": 0,
-    "authority": "Author 2026-11-11 (journal #same-parser-inside-brackets, #one-parser-everywhere-no-unwrap): inside the index brackets of `x[` the lines are read by the same parser; the fields stand between the atoms `[` and `]` as before. Rewritten on 8 Dec by the 6 Dec rules (Opus): a dedent completes any number of levels; end is an ordinary node at its written level, not a tail cutter; the square glued after an operand is a Square of its own (the square rule, ce68e6434).",
-    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=2\n    atom \"x\"\n    Square structure fields=3\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n      frame head=\"end\" body=structure fields=1\n        atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n",
-    "history": "former: flat atoms [ and ] with the fields between them, and the end trailer inside Point; now a Square of its own after x, and end is an ordinary node (8 Dec)"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    frame head=\"x[\" body=structure fields=3\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n      frame head=\"end\" body=structure fields=1\n        atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n",
+    "history": "former: former: flat atoms [ and ] with the fields between them, and the end trailer inside Point; now a Square of its own after x, and end is an ordinary node (8 Dec); square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/group_call_end_closes_block.lmx",
@@ -1397,8 +1397,9 @@
   {
     "path": "tests/parser/current/t233_d12_index_control.lmx",
     "exit": 0,
-    "authority": "Р156 G3: a Structure written in square brackets at a field start is the explicit group of elements and carries the flag (dump: `Square `); a round group, the brackets of an index and of a suffix do not. Control: the brackets of an index are atoms.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"[\"\n    atom \"1\"\n    atom \"]\"\n"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"a[\" body=structure fields=1\n      atom \"1\"\n",
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/t233_d13_two_groups.lmx",
@@ -1427,14 +1428,16 @@
   {
     "path": "tests/parser/current/t233_e02_index_empty_group.lmx",
     "exit": 0,
-    "authority": "P0 preserves the written nonempty index region and its internal Structure/field boundaries. Array construction in TYPE uses complete prefixes. This unchanged expected tree is a historical structural observation, not a new runtime/type-admission result.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"[\"\n    structure fields=0\n    atom \"]\"\n"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"a[\" body=structure fields=1\n      structure fields=0\n",
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/t233_e05_index_copy.lmx",
     "exit": 0,
-    "authority": "P0 preserves the written nonempty index region and its internal Structure/field boundaries. Array construction in TYPE uses complete prefixes. This unchanged expected tree is a historical structural observation, not a new runtime/type-admission result.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"[\"\n    frame head=\"copy\" body=structure fields=1\n      atom \"empty\"\n    atom \"]\"\n"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"a[\" body=structure fields=1\n      frame head=\"copy\" body=structure fields=1\n        atom \"empty\"\n",
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/t233_e06_index_name.lmx",
@@ -1458,8 +1461,9 @@
   {
     "path": "tests/parser/current/t233_e12_index_two_fields.lmx",
     "exit": 0,
-    "authority": "P0 preserves the written nonempty index region and its internal Structure/field boundaries. Array construction in TYPE uses complete prefixes. This unchanged expected tree is a historical structural observation, not a new runtime/type-admission result.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=5\n    atom \"a\"\n    atom \"[\"\n    atom \"1\"\n    atom \"2\"\n    atom \"]\"\n"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"a[\" body=structure fields=2\n      atom \"1\"\n      atom \"2\"\n",
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/t233_f03_prefix_name.lmx",
@@ -1482,8 +1486,9 @@
   {
     "path": "tests/parser/current/t233_f13_after_index.lmx",
     "exit": 0,
-    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=5\n    atom \"a\"\n    atom \"[\"\n    atom \"1\"\n    atom \"]\"\n    Postfix atom \"@\"\n"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    frame head=\"a[\" body=structure fields=1\n      atom \"1\"\n    Postfix atom \"@\"\n",
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/t233_f14_spaced_both_sides.lmx",
@@ -1565,9 +1570,9 @@
   {
     "path": "tests/parser/current/t236_q03_c_index.lmx",
     "exit": 0,
-    "authority": "Dotted word and square (Sonnet's set run after C9, 09c285fdb; grammar 1038 and the square rule): c.buf is one dotted word with no door; the square after it is a Square of its own; the arrow -> is one sign atom. Derived by hand, not run.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"c.buf\"\n    Square structure fields=1\n      atom \"i\"\n",
-    "history": "after C9 (09c285fdb): the dotted word and the square are separate atoms (Haiku, 8 Dec)"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"c.buf[\" body=structure fields=1\n      atom \"i\"\n",
+    "history": "former: after C9 (09c285fdb): the dotted word and the square are separate atoms (Haiku, 8 Dec); square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/t236_q04_c_name.lmx",
@@ -1578,9 +1583,9 @@
   {
     "path": "tests/parser/current/t236_q06_c_at_in_brackets.lmx",
     "exit": 0,
-    "authority": "Dotted word and square (Sonnet's set run after C9, 09c285fdb; grammar 1038 and the square rule): c.buf is one dotted word with no door; the square after it is a Square of its own; the arrow -> is one sign atom. Derived by hand, not run.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"c.a\"\n    Square structure fields=1\n      atom \"@\"\n",
-    "history": "after C9 (09c285fdb): the dotted word and the square are separate atoms (Haiku, 8 Dec)"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"c.a[\" body=structure fields=1\n      atom \"@\"\n",
+    "history": "former: after C9 (09c285fdb): the dotted word and the square are separate atoms (Haiku, 8 Dec); square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/t236_q07_c_arrow.lmx",
@@ -1668,12 +1673,12 @@
     "stdout_exact": "structure fields=15 ##\n  structure fields=3 ##\n    atom \"a\" ##\n    atom \"b\" ##\n    atom \"c\" ##\n  atom \".:\" ##\n  frame head=\"f\" body=structure fields=0 ## {COMPACT}\n  structure fields=3 ##\n    atom \"a\" ##\n    atom \"b\" ##\n    atom \"c\" ##\n  atom \".:\" ##\n  frame head=\"f\" body=structure fields=0 ## {COMPACT}\n  atom \"a\" ##\n  atom \".:\" ##\n  frame head=\"f\" body=structure fields=0 ## {COMPACT}\n  structure fields=2 ##\n    atom \"a\" ##\n    atom \"b\" ##\n  atom \".:\" ##\n  structure fields=2 ##\n    atom \"b\" ##\n    atom \"a\" ##\n  atom \"2.\" ##\n  atom \"=\" ##\n  atom \"3\" ##\n"
   },
   {
-    "authority": "DERIVED by hand, not run (8 Dec). R1: a colon with no head on its left is an atom (html/LMX_grammar.en.md:877). R5: the explicit depth modifier .(E) is a Frame headed by the dot, attached to nothing, and the parser never refuses it (html/LMX_grammar.en.md:904; LMX_blog/2026-12-08-depth-modifier-named-argument.md:50-51). R6: an attached suffix prints as flat atoms. The bare path Lib and op in a value position prints as flat atoms by Sonnet's printer (8 Dec: x: Lib and op gives the atoms Lib, backslash, op; x: a Lib and op b gives a, Lib, backslash, op, b). Flags are true, so the ## tails follow the stored flagged records 416, 295, 233, 244 and 245, and 417 and 419 for {INLINE DEPTH}. Settled (Opus and Sonnet, 8 Dec): in the graph the path is one field, a name record whose name is the Structure of its parts, as design/stage-2-parser/PORT.md:214 and :269 say; only the printer prints it flat, as the former dump did.",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
     "exit": 0,
     "flags": true,
-    "history": "Before Opus's decision on line 6 (8 December): exit 0, flags true, the former tree of all nine lines:\nstructure fields=25 ##\n  atom \"a\" ##\n  atom \"`.operator`\" ##\n  atom \"b\" ##\n  atom \"a\" ##\n  atom \"+\" ##\n  frame head=\"c.field\" body=structure fields=1 ## {COMPACT}\n    atom \"b\" ##\n  frame head=\"@(N)c.FILE\" body=structure fields=1 ## {COLON INLINE}\n    atom \"p\" ##\n  atom \"1\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"2\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"2\" ##\n  atom \"3\" ##\n  atom \"1\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"2\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"2\" ##\n  atom \"3\" ##\n  atom \"a\" ##\n  frame head=\":=\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"0\" ##\n  frame head=\"f\" body=structure fields=0 ## {COMPACT}\n  atom \"a\" ##\n  frame head=\"Lib\\op\" body=structure fields=1 ## {INLINE DEPTH}\n    frame head=\"probe\" body=structure fields=4 ## {COMPACT}\n      atom \"j\" ##\n      atom \"[\" ##\n      atom \"0\" ##\n      atom \"]\" ##\n  atom \"b\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"2\" ##\nAuthority before: v3 29.8.1: common operation designators, ordinary number boundaries and one parsed E per explicit depth | former: exit 1, diagnostic 6@6:7 (a refusal of the colon after the depth modifier; superseded by R1 and R5, 8 Dec)",
+    "history": "former: Before Opus's decision on line 6 (8 December): exit 0, flags true, the former tree of all nine lines:\nstructure fields=25 ##\n  atom \"a\" ##\n  atom \"`.operator`\" ##\n  atom \"b\" ##\n  atom \"a\" ##\n  atom \"+\" ##\n  frame head=\"c.field\" body=structure fields=1 ## {COMPACT}\n    atom \"b\" ##\n  frame head=\"@(N)c.FILE\" body=structure fields=1 ## {COLON INLINE}\n    atom \"p\" ##\n  atom \"1\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"2\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"2\" ##\n  atom \"3\" ##\n  atom \"1\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"2\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"2\" ##\n  atom \"3\" ##\n  atom \"a\" ##\n  frame head=\":=\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"0\" ##\n  frame head=\"f\" body=structure fields=0 ## {COMPACT}\n  atom \"a\" ##\n  frame head=\"Lib\\op\" body=structure fields=1 ## {INLINE DEPTH}\n    frame head=\"probe\" body=structure fields=4 ## {COMPACT}\n      atom \"j\" ##\n      atom \"[\" ##\n      atom \"0\" ##\n      atom \"]\" ##\n  atom \"b\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"2\" ##\nAuthority before: v3 29.8.1: common operation designators, ordinary number boundaries and one parsed E per explicit depth | former: exit 1, diagnostic 6@6:7 (a refusal of the colon after the depth modifier; superseded by R1 and R5, 8 Dec); square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word[",
     "path": "tests/parser/current/operand_depth_designators.lmx",
-    "stdout_exact": "structure fields=34 ##\n  atom \"a\" ##\n  atom \"`.operator`\" ##\n  atom \"b\" ##\n  atom \"a\" ##\n  atom \"+\" ##\n  frame head=\"c.field\" body=structure fields=1 ## {COMPACT}\n    atom \"b\" ##\n  frame head=\"@(N)c.FILE\" body=structure fields=1 ## {COLON INLINE}\n    atom \"p\" ##\n  atom \"1\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"+\" ##\n  atom \"2\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"2\" ##\n  atom \"+\" ##\n  atom \"3\" ##\n  atom \"1\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"+\" ##\n  atom \"2\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"2\" ##\n  atom \"+\" ##\n  atom \"3\" ##\n  atom \"a\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"0\" ##\n  atom \":\" ##\n  frame head=\"f\" body=structure fields=0 ## {COMPACT}\n  atom \"a\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    frame head=\"probe\" body=structure fields=4 ## {COMPACT}\n      atom \"j\" ##\n      atom \"[\" ##\n      atom \"0\" ##\n      atom \"]\" ##\n  atom \"Lib\" ##\n  atom \"\\\" ##\n  atom \"op\" ##\n  atom \"b\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"+\" ##\n  atom \"2\" ##\n"
+    "stdout_exact": "structure fields=34\n  atom \"a\"\n  atom \"`.operator`\"\n  atom \"b\"\n  atom \"a\"\n  atom \"+\"\n  frame head=\"c.field\" body=structure fields=1\n    atom \"b\"\n  frame head=\"@(N)c.FILE\" body=structure fields=1\n    atom \"p\"\n  atom \"1\"\n  frame head=\".\" body=structure fields=1\n    atom \"3\"\n  atom \"+\"\n  atom \"2\"\n  frame head=\".\" body=structure fields=1\n    atom \"2\"\n  atom \"+\"\n  atom \"3\"\n  atom \"1\"\n  frame head=\".\" body=structure fields=1\n    atom \"3\"\n  atom \"+\"\n  atom \"2\"\n  frame head=\".\" body=structure fields=1\n    atom \"2\"\n  atom \"+\"\n  atom \"3\"\n  atom \"a\"\n  frame head=\".\" body=structure fields=1\n    atom \"0\"\n  atom \":\"\n  frame head=\"f\" body=structure fields=0\n  atom \"a\"\n  frame head=\".\" body=structure fields=1\n    frame head=\"probe\" body=structure fields=1\n      frame head=\"j[\" body=structure fields=1\n        atom \"0\"\n  atom \"Lib\"\n  atom \"\\\"\n  atom \"op\"\n  atom \"b\"\n  frame head=\".\" body=structure fields=1\n    atom \"3\"\n  atom \"+\"\n  atom \"2\"\n"
   },
   {
     "path": "tests/parser/current/operand_depth_missing_designator.lmx",
@@ -1711,71 +1716,71 @@
     "history": "refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged"
   },
   {
-    "authority": "DERIVED by hand, not run (8 Dec). Each of the 13 source lines is derived from its own text under R1 (a colon with no head on its left is an atom: html/LMX_grammar.en.md:877), R5 (a nonempty group before a colon is a complete head printed as written, as records 212, 328 and 414 print them: html/LMX_grammar.en.md:425), R6 (an attached square suffix with no colon right after its closing bracket prints as flat atoms: records 274 and 295 and html/LMX_grammar.en.md:912-922), R6b (an attached suffix with a colon right after its closing bracket is a composed head printed as its text, as record 295 prints T[5]; line 7 a[::2]:6) and R7 (an empty colon body prints fields=0 with {COLON}, as record 287; an inline body prints {COLON INLINE}). Flags are true, so every node carries ## and the tails of its node kind. Open points for Opus: (1) line 3, values[():()], reads the empty group () before a colon as a head (record 214); (2) line 10, the compact calls f(x), g(y) and step(z) followed by colons inside the suffix give atom colons (R1; record 267 line 6); a literal reading of R5 would make them heads. The stored SliceSeparator authority is superseded by R6 and records 274 and 328.",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
     "exit": 0,
     "flags": true,
-    "history": "former: square structures with SliceSeparator atoms and [SLICE_SEPARATOR] tails (before 8 Dec) 8 Dec (Sonnet, Opus): the head of the nested slice is printed a[:: 2]: the dump separates the fields of a square with a space, and the graph keeps no writing.",
+    "history": "former: former: square structures with SliceSeparator atoms and [SLICE_SEPARATOR] tails (before 8 Dec) 8 Dec (Sonnet, Opus): the head of the nested slice is printed a[:: 2]: the dump separates the fields of a square with a space, and the graph keeps no writing.; square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word[",
     "path": "tests/parser/current/slice_fields.lmx",
-    "stdout_exact": "structure fields=13 ##\n  frame head=\"omitted\" body=structure fields=5 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    atom \"::\" ##\n    atom \"2\" ##\n    atom \"]\" ##\n  frame head=\"negative\" body=structure fields=9 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    atom \"5\" ##\n    atom \":\" ##\n    atom \"1\" ##\n    atom \":\" ##\n    atom \"-\" ##\n    atom \"1\" ##\n    atom \"]\" ##\n  frame head=\"emptyGroups\" body=structure fields=4 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    frame head=\"()\" body=structure fields=1 ## {COLON INLINE}\n      structure fields=0 ##\n    atom \"]\" ##\n  frame head=\"bound\" body=structure fields=10 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    atom \"flag\" ##\n    atom \"?\" ##\n    atom \"1\" ##\n    atom \":\" ##\n    atom \"2\" ##\n    atom \":\" ##\n    atom \"6\" ##\n    atom \"]\" ##\n  frame head=\"grouped\" body=structure fields=4 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    frame head=\"(flag ? 1 : 2)\" body=structure fields=1 ## {COLON INLINE}\n      atom \"6\" ##\n    atom \"]\" ##\n  frame head=\"stop\" body=structure fields=10 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    atom \"1\" ##\n    atom \":\" ##\n    atom \"flag\" ##\n    atom \"?\" ##\n    atom \"5\" ##\n    atom \":\" ##\n    atom \"6\" ##\n    atom \"]\" ##\n  frame head=\"nested\" body=structure fields=4 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    frame head=\"a[:: 2]\" body=structure fields=1 ## {COLON INLINE}\n      atom \"6\" ##\n    atom \"]\" ##\n  frame head=\"signature\" body=structure fields=4 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    frame head=\"(a :: T)\" body=structure fields=0 ## {COLON}\n    atom \"]\" ##\n  frame head=\"outer\" body=structure fields=15 ## {COLON INLINE}\n    atom \"flag\" ##\n    atom \"?\" ##\n    atom \"values\" ##\n    atom \"[\" ##\n    atom \"1\" ##\n    atom \":\" ##\n    atom \"3\" ##\n    atom \"]\" ##\n    atom \":\" ##\n    atom \"values\" ##\n    atom \"[\" ##\n    atom \"2\" ##\n    atom \":\" ##\n    atom \"6\" ##\n    atom \"]\" ##\n  frame head=\"calls\" body=structure fields=8 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    frame head=\"f\" body=structure fields=1 ## {COMPACT}\n      atom \"x\" ##\n    atom \":\" ##\n    frame head=\"g\" body=structure fields=1 ## {COMPACT}\n      atom \"y\" ##\n    atom \":\" ##\n    frame head=\"step\" body=structure fields=1 ## {COMPACT}\n      atom \"z\" ##\n    atom \"]\" ##\n  frame head=\"protected\" body=structure fields=4 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    frame head=\"`a::b`\" body=structure fields=1 ## {COLON INLINE}\n      atom \"\"c:d\"\" ##\n    atom \"]\" ##\n  frame head=\"index\" body=structure fields=5 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    atom \"-\" ##\n    atom \"1\" ##\n    atom \"]\" ##\n  frame head=\"zeroStep\" body=structure fields=5 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    atom \"::\" ##\n    atom \"0\" ##\n    atom \"]\" ##\n"
+    "stdout_exact": "structure fields=13\n  frame head=\"omitted\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=2\n      atom \"::\"\n      atom \"2\"\n  frame head=\"negative\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=6\n      atom \"5\"\n      atom \":\"\n      atom \"1\"\n      atom \":\"\n      atom \"-\"\n      atom \"1\"\n  frame head=\"emptyGroups\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=1\n      frame head=\"()\" body=structure fields=1\n        structure fields=0\n  frame head=\"bound\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=7\n      atom \"flag\"\n      atom \"?\"\n      atom \"1\"\n      atom \":\"\n      atom \"2\"\n      atom \":\"\n      atom \"6\"\n  frame head=\"grouped\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=1\n      frame head=\"(flag ? 1 : 2)\" body=structure fields=1\n        atom \"6\"\n  frame head=\"stop\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=7\n      atom \"1\"\n      atom \":\"\n      atom \"flag\"\n      atom \"?\"\n      atom \"5\"\n      atom \":\"\n      atom \"6\"\n  frame head=\"nested\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=1\n      frame head=\"a[:: 2]\" body=structure fields=1\n        atom \"6\"\n  frame head=\"signature\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=1\n      frame head=\"(a :: T)\" body=structure fields=0\n  frame head=\"outer\" body=structure fields=5\n    atom \"flag\"\n    atom \"?\"\n    frame head=\"values[\" body=structure fields=3\n      atom \"1\"\n      atom \":\"\n      atom \"3\"\n    atom \":\"\n    frame head=\"values[\" body=structure fields=3\n      atom \"2\"\n      atom \":\"\n      atom \"6\"\n  frame head=\"calls\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=5\n      frame head=\"f\" body=structure fields=1\n        atom \"x\"\n      atom \":\"\n      frame head=\"g\" body=structure fields=1\n        atom \"y\"\n      atom \":\"\n      frame head=\"step\" body=structure fields=1\n        atom \"z\"\n  frame head=\"protected\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=1\n      frame head=\"`a::b`\" body=structure fields=1\n        atom \"\"c:d\"\"\n  frame head=\"index\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=2\n      atom \"-\"\n      atom \"1\"\n  frame head=\"zeroStep\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=2\n      atom \"::\"\n      atom \"0\"\n"
   },
   {
     "path": "tests/parser/current/slice_omissions_spans.lmx",
-    "authority": "DERIVED by hand, not run. Attached slice suffix values[::2]: the bracket signs are atoms, :: is one operator token read whole (html/LMX_grammar.en.md:647), 2 is an atom; the builder reads the slice later (Opus, 8 Dec; Sonnet's dump for x: a[::2] has the same atoms). Spans are computed from the source offsets.",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
     "exit": 0,
     "nodes": true,
-    "stdout_exact": "structure fields=1 ## @0+15 0:0\n  frame head=\"r\" body=structure fields=5 ## @0+14 1:1 {COLON INLINE}\n    atom \"values\" ## @3+6 1:4\n    atom \"[\" ## @9+1 1:10\n    atom \"::\" ## @10+2 1:11\n    atom \"2\" ## @12+1 1:13\n    atom \"]\" ## @13+1 1:14\n",
-    "history": "former: square structure with SliceSeparator atoms (rule B, before 8 Dec)"
+    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=2\n      atom \"::\"\n      atom \"2\"\n",
+    "history": "former: former: square structure with SliceSeparator atoms (rule B, before 8 Dec); square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
-    "authority": "DERIVED by hand, not run (Opus, 8 Dec). The parser has no slice notion: the square subparser is gone, so a third colon is no parser refusal. values[1:2:3:4] parses with exit 0 into the attached square form, with flat atoms as in Sonnet's printer dump for x: a[1:2]: values, [, 1, :, 2, :, 3, :, 4, ]. The builder refuses the fourth part later, not the parser. The former refusal 6@1:16 is superseded.",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
     "exit": 0,
-    "history": "former: exit 1, diagnostic 6@1:16 (a refusal of a third colon in the slice; superseded by the parser rule, 8 Dec)",
+    "history": "former: former: exit 1, diagnostic 6@1:16 (a refusal of a third colon in the slice; superseded by the parser rule, 8 Dec); square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word[",
     "path": "tests/parser/current/slice_too_many_separators.lmx",
-    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=10\n    atom \"values\"\n    atom \"[\"\n    atom \"1\"\n    atom \":\"\n    atom \"2\"\n    atom \":\"\n    atom \"3\"\n    atom \":\"\n    atom \"4\"\n    atom \"]\"\n"
+    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=7\n      atom \"1\"\n      atom \":\"\n      atom \"2\"\n      atom \":\"\n      atom \"3\"\n      atom \":\"\n      atom \"4\"\n"
   },
   {
     "path": "tests/parser/current/slice_cannot_close_outer_conditional.lmx",
-    "authority": "Conditional rule (Opus, f57f91719; grammar 3.5): the parser has no ?/: pairing rule. ? and a spaced : are ordinary sign atoms, and a colon directly after a name makes a Frame head. The fault of a missing colon, arm or end belongs to the semantic analysis. Derived by hand, not run.",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
     "exit": 0,
-    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=4\n    atom \"flag\"\n    atom \"?\"\n    atom \"values\"\n    Square structure fields=3\n      atom \"2\"\n      atom \":\"\n      atom \"6\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged"
+    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=3\n    atom \"flag\"\n    atom \"?\"\n    frame head=\"values[\" body=structure fields=3\n      atom \"2\"\n      atom \":\"\n      atom \"6\"\n",
+    "history": "former: refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged; square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/slice_cannot_close_inner_conditional.lmx",
-    "authority": "Conditional rule (Opus, f57f91719; grammar 3.5): the parser has no ?/: pairing rule. ? and a spaced : are ordinary sign atoms, and a colon directly after a name makes a Frame head. The fault of a missing colon, arm or end belongs to the semantic analysis. Derived by hand, not run.",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
     "exit": 0,
-    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=7\n    atom \"flag\"\n    atom \"?\"\n    atom \"values\"\n    Square structure fields=3\n      atom \"alt\"\n      atom \"?\"\n      atom \"1\"\n    atom \":\"\n    atom \"values\"\n    Square structure fields=1\n      atom \"2\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged"
+    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=5\n    atom \"flag\"\n    atom \"?\"\n    frame head=\"values[\" body=structure fields=3\n      atom \"alt\"\n      atom \"?\"\n      atom \"1\"\n    atom \":\"\n    frame head=\"values[\" body=structure fields=1\n      atom \"2\"\n",
+    "history": "former: refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged; square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/slice_cannot_supply_conditional_else.lmx",
-    "authority": "Conditional rule (Opus, f57f91719; grammar 3.5): the parser has no ?/: pairing rule. ? and a spaced : are ordinary sign atoms, and a colon directly after a name makes a Frame head. The fault of a missing colon, arm or end belongs to the semantic analysis. Derived by hand, not run.",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
     "exit": 0,
-    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=2\n    atom \"values\"\n    Square structure fields=6\n      atom \"flag\"\n      atom \"?\"\n      atom \"1\"\n      atom \":\"\n      atom \":\"\n      atom \"6\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged"
+    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=6\n      atom \"flag\"\n      atom \"?\"\n      atom \"1\"\n      atom \":\"\n      atom \":\"\n      atom \"6\"\n",
+    "history": "former: refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged; square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/slice_double_separator_cannot_close_conditional.lmx",
-    "authority": "Conditional rule (Opus, f57f91719; grammar 3.5): the parser has no ?/: pairing rule. ? and a spaced : are ordinary sign atoms, and a colon directly after a name makes a Frame head. The fault of a missing colon, arm or end belongs to the semantic analysis. Derived by hand, not run.",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
     "exit": 0,
-    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=2\n    atom \"values\"\n    Square structure fields=5\n      atom \"flag\"\n      atom \"?\"\n      atom \"1\"\n      atom \"::\"\n      atom \"2\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged"
+    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=5\n      atom \"flag\"\n      atom \"?\"\n      atom \"1\"\n      atom \"::\"\n      atom \"2\"\n",
+    "history": "former: refusal moved to compile semantics, Opus 8 Dec; re-derived under f57f91719 (Haiku, 8 Dec): unchanged; square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/slice_multiline.lmx",
-    "authority": "DERIVED by hand, not run (8 Dec). Each source entry is derived from its text. R1: a colon with no head on its left is an atom: after a number, or after another colon, or at the start of the region (html/LMX_grammar.en.md:877); a number is never a head. So the colon after 1 (lines 1 and 4) and the two colons of line 9 are atoms. R6: the general parser reads a suffix like any region (docs/spec/LMX_grammar.en.md:1063); values and [ are atoms, and the slice reading is the builder's, so the SliceSeparator kind and the [SLICE_SEPARATOR] tail are gone (as in records 274 and 295). Vertical children inside a bracket: the rule at html/LMX_grammar.en.md:301 is about a colon Frame's inline tail; inside a bracket grammar 2.5 applies (html/LMX_grammar.en.md:412-423): the first continuation line sets the body's level and only a deeper line nests, so lines 4-5 and lines 8-9 are flat fields of the bracket body (decided by Opus, 8 Dec). [DOCUMENT]: the fields of a multi-line bracket keep it, as in accepted records 223, 281 and 282, and as the former P0 marks the fields of a nested document (seed/c/backend.c:7856-7873, call at :7953); the opener values and [ and the closer ] do not carry it. Whether such P0 flags belong in the clean graph is open (Opus and Sonnet). Flags true, exit 0; R2, R5 and R6b are not exercised.",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
     "exit": 0,
     "flags": true,
-    "stdout_exact": "structure fields=3 ##\n  frame head=\"omitted\" body=structure fields=5 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    atom \"1\" ## [DOCUMENT]\n    atom \":\" ## [DOCUMENT]\n    atom \"]\" ##\n  frame head=\"split\" body=structure fields=6 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    atom \"1\" ## [DOCUMENT]\n    atom \":\" ## [DOCUMENT]\n    atom \"2\" ## [DOCUMENT]\n    atom \"]\" ##\n  frame head=\"conditional\" body=structure fields=10 ## {COLON INLINE}\n    atom \"values\" ##\n    atom \"[\" ##\n    atom \"flag\" ## [DOCUMENT]\n    atom \"?\" ## [DOCUMENT]\n    atom \"1\" ## [DOCUMENT]\n    atom \":\" ## [DOCUMENT]\n    atom \"2\" ## [DOCUMENT]\n    atom \":\" ## [DOCUMENT]\n    atom \"6\" ## [DOCUMENT]\n    atom \"]\" ##\n",
-    "history": "former: SliceSeparator atoms and [SLICE_SEPARATOR] tails on the colons of the suffix (before 8 Dec)"
+    "stdout_exact": "structure fields=3\n  frame head=\"omitted\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=2\n      atom \"1\"\n      atom \":\"\n  frame head=\"split\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=3\n      atom \"1\"\n      atom \":\"\n      atom \"2\"\n  frame head=\"conditional\" body=structure fields=1\n    frame head=\"values[\" body=structure fields=7\n      atom \"flag\"\n      atom \"?\"\n      atom \"1\"\n      atom \":\"\n      atom \"2\"\n      atom \":\"\n      atom \"6\"\n",
+    "history": "former: former: SliceSeparator atoms and [SLICE_SEPARATOR] tails on the colons of the suffix (before 8 Dec); square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/slice_dotted_document.lmx",
-    "authority": "Grammar §§15, 30: structural source levels and bounded conditional and slice separators Rewritten on 8 Dec by the 6 Dec rules (Opus): a dedent completes any number of levels; end is an ordinary node at its written level, not a tail cutter; the square glued after an operand is a Square of its own (the square rule, ce68e6434).",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
     "exit": 0,
     "flags": true,
-    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=2\n    atom \"x\"\n    Square structure fields=3\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n      frame head=\"end\" body=structure fields=1\n        atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n",
-    "history": "former: flat atoms [ and ] and the end trailer inside Point (before 8 Dec); now a Square of its own after x, end ordinary (8 Dec)"
+    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    frame head=\"x[\" body=structure fields=3\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n      frame head=\"end\" body=structure fields=1\n        atom \"Point\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n",
+    "history": "former: former: flat atoms [ and ] and the end trailer inside Point (before 8 Dec); now a Square of its own after x, end ordinary (8 Dec); square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/conditional_multiline_group.lmx",
@@ -1981,15 +1986,17 @@
     "path": "tests/parser/current/call_line_in_index.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Slice 1a (coder, 2026-11-28; DESIGN-G1 section 8; Sol, Request ID CODER-SOL-DESIGN-G1A-20261128-01): the body of a call on one line is read in a context of the loop of fields that stops before its closing parenthesis and leaves it to the owner; the tree is that of the accepted P0 before the slice (coder-gen05), reviewed against the input",
-    "stdout_file": "tests/parser/current/call_line_in_index.tree"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_file": "tests/parser/current/call_line_in_index.tree",
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/call_line_index_inside.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Slice 1a (coder, 2026-11-28; DESIGN-G1 section 8; Sol, Request ID CODER-SOL-DESIGN-G1A-20261128-01): the body of a call on one line is read in a context of the loop of fields that stops before its closing parenthesis and leaves it to the owner; the tree is that of the accepted P0 before the slice (coder-gen05), reviewed against the input",
-    "stdout_file": "tests/parser/current/call_line_index_inside.tree"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_file": "tests/parser/current/call_line_index_inside.tree",
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/call_line_trailing_comma.lmx",
@@ -2087,37 +2094,41 @@
     "path": "tests/parser/current/group_line_in_index.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Slice 1b (coder, 2026-11-28; CODER-SOL-DESIGN-G1B-20261128-01; the boundary by Sol and Astra): a round group on one line is read by return where its role is known before its body is read -- inside an index, or with a conditional question open at the same level; the head of a colon Frame is excluded there. The tree is that of the accepted P0 before the slice (coder-g1a03), reviewed against the input",
-    "stdout_file": "tests/parser/current/group_line_in_index.tree"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_file": "tests/parser/current/group_line_in_index.tree",
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/group_line_in_index_two.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Slice 1b (coder, 2026-11-28; CODER-SOL-DESIGN-G1B-20261128-01; the boundary by Sol and Astra): a round group on one line is read by return where its role is known before its body is read -- inside an index, or with a conditional question open at the same level; the head of a colon Frame is excluded there. The tree is that of the accepted P0 before the slice (coder-g1a03), reviewed against the input",
-    "stdout_file": "tests/parser/current/group_line_in_index_two.tree"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_file": "tests/parser/current/group_line_in_index_two.tree",
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/group_line_in_index_slice.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "DERIVED by hand, not run. Attached slice suffix: flat atoms x and [. The group (a) before the glued colon is a complete head (html/LMX_grammar.en.md, section 5.5.1; precedent record 212 frame head (Model)), so it prints as the frame head (a) with body b. The former square structure and SliceSeparator are superseded (Opus, 8 Dec).",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
     "stdout_file": "tests/parser/current/group_line_in_index_slice.tree",
-    "history": "former: square structure with a SliceSeparator atom and a group field (rule B, before 8 Dec)"
+    "history": "former: former: square structure with a SliceSeparator atom and a group field (rule B, before 8 Dec); square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/group_line_in_index_empty.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Slice 1b (coder, 2026-11-28; CODER-SOL-DESIGN-G1B-20261128-01; the boundary by Sol and Astra): a round group on one line is read by return where its role is known before its body is read -- inside an index, or with a conditional question open at the same level; the head of a colon Frame is excluded there. The tree is that of the accepted P0 before the slice (coder-g1a03), reviewed against the input",
-    "stdout_file": "tests/parser/current/group_line_in_index_empty.tree"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_file": "tests/parser/current/group_line_in_index_empty.tree",
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/group_line_in_index_nested.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Slice 1b (coder, 2026-11-28; CODER-SOL-DESIGN-G1B-20261128-01; the boundary by Sol and Astra): a round group on one line is read by return where its role is known before its body is read -- inside an index, or with a conditional question open at the same level; the head of a colon Frame is excluded there. The tree is that of the accepted P0 before the slice (coder-g1a03), reviewed against the input",
-    "stdout_file": "tests/parser/current/group_line_in_index_nested.tree"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_file": "tests/parser/current/group_line_in_index_nested.tree",
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/group_line_in_index_unclosed_refused.lmx",
@@ -2296,9 +2307,9 @@
   {
     "path": "tests/parser/current/depth_joined_index_refused.lmx",
     "exit": 0,
-    "authority": "Leading dot rule (grammar 14, NS-15; Opus 8 Dec): a dot that starts a token is the ordinary atom '.', and the name after it is its own atom. Derived by hand, not run.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    Square structure fields=1\n      atom \"1\"\n    atom \".\"\n    atom \"b\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec; the leading dot is the atom '.' (grammar 14, NS-15; Haiku, 8 Dec)"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    frame head=\"a[\" body=structure fields=1\n      atom \"1\"\n    atom \".\"\n    atom \"b\"\n",
+    "history": "former: refusal moved to compile semantics, Opus 8 Dec; the leading dot is the atom '.' (grammar 14, NS-15; Haiku, 8 Dec); square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/depth_joined_call_head_refused.lmx",
@@ -2405,9 +2416,9 @@
     "path": "tests/parser/current/depth_kept_dot_then_index.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Trailing dot (Sonnet's set run after C9, 09c285fdb; grammar 1038): a. is one dotted word, as the bare door c. was; the square and the spaces separate fields as usual. Derived by hand, not run.",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
     "stdout_file": "tests/parser/current/depth_kept_dot_then_index.tree",
-    "history": "after C9 (09c285fdb): a trailing dot stays in the word (Haiku, 8 Dec)"
+    "history": "former: after C9 (09c285fdb): a trailing dot stays in the word (Haiku, 8 Dec); square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/depth_kept_dot_in_group.lmx",
@@ -2664,8 +2675,9 @@
     "path": "tests/parser/current/assign_kept_in_index.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "`:=` at the start of a field (coder, 2026-11-28; DESIGN-ASSIGN-1 D2): the form is outside the condition (the ASSIGN Frame with a non-empty head, the separators of a slice, the token `::`, the head of a colon Frame) and keeps the tree of the accepted P0 before the slice (coder-depth02), reviewed against the input H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"a\" {INLINE ASSIGN} for the name (the historical output of this record).",
-    "stdout_exact": "structure fields=4 ##\n  atom \"x\" ##\n  atom \"[\" ##\n  structure fields=3 ##\n    atom \"a\" ##\n    atom \":=\" ##\n    atom \"b\" ##\n  atom \"]\" ##\n"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x[\" body=structure fields=1\n    structure fields=3\n      atom \"a\"\n      atom \":=\"\n      atom \"b\"\n",
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/assign_kept_two_names.lmx",
@@ -2706,17 +2718,17 @@
     "path": "tests/parser/current/assign_kept_slice.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "DERIVED by hand, not run. Attached slice suffix (no space before the bracket) prints as flat atoms, the form of t233_d12 and of Sonnet's printer for x: a[1] (Opus, 8 Dec): x and [ are atoms; a:b gives the Frame a with body b, a colon right after a name heads a Frame (html/LMX_grammar.en.md, section 5.5.1). The flags follow the accepted form of the flagged records.",
-    "stdout_exact": "structure fields=4 ##\n  atom \"x\" ##\n  atom \"[\" ##\n  frame head=\"a\" body=structure fields=1 ## {COLON INLINE}\n    atom \"b\" ##\n  atom \"]\" ##\n",
-    "history": "former: square structure with a SliceSeparator atom (rule B, before 8 Dec)"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x[\" body=structure fields=1\n    frame head=\"a\" body=structure fields=1\n      atom \"b\"\n",
+    "history": "former: former: square structure with a SliceSeparator atom (rule B, before 8 Dec); square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/assign_kept_index_group_assign.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "DERIVED by hand, not run. Attached index suffix: flat atoms x and [. The bounded group (a := b) followed by a glued colon is a complete head (grammar 5.5.1; precedent record 410 frame head (Model)), so it prints as the frame head with the text as written, and its body is c. The former square structure and SliceSeparator are superseded (Opus, 8 Dec).",
-    "stdout_exact": "structure fields=4 ##\n  atom \"x\" ##\n  atom \"[\" ##\n  frame head=\"(a := b)\" body=structure fields=1 ## {COLON INLINE}\n    atom \"c\" ##\n  atom \"]\" ##\n",
-    "history": "former: square structure with a SliceSeparator atom (rule B, before 8 Dec)"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x[\" body=structure fields=1\n    frame head=\"(a := b)\" body=structure fields=1\n      atom \"c\"\n",
+    "history": "former: former: square structure with a SliceSeparator atom (rule B, before 8 Dec); square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "authority": "DERIVED by hand, not run. Rule A (html/LMX_grammar.en.md:877; docs/spec/LMX_grammar.en.md:1063): a colon with no head on its left is an atom. The group (a b c) followed by a space is not a head: a head is a sign or a name with the colon glued to it (html/LMX_grammar.en.md:924; EBNF at line 1248). So the colon is an atom, = is an atom operator token, and f() is a compact Frame with an empty body. The former refusal 6@1:9 was former P0 behaviour.",
@@ -3063,16 +3075,16 @@
   {
     "path": "tests/parser/current/foreign_empty_index_c.lmx",
     "exit": 0,
-    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"c.\"\n    Square structure fields=1\n      atom \"1\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"c.[\" body=structure fields=1\n      atom \"1\"\n",
+    "history": "former: refusal moved to compile semantics, Opus 8 Dec; square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/foreign_empty_index_py.lmx",
     "exit": 0,
-    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"py.\"\n    Square structure fields=1\n      atom \"1\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"py.[\" body=structure fields=1\n      atom \"1\"\n",
+    "history": "former: refusal moved to compile semantics, Opus 8 Dec; square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/foreign_empty_paren_c.lmx",
@@ -3185,9 +3197,9 @@
     "path": "tests/parser/current/foreign_empty_index_c.lmx",
     "parts": "each:offsets:4,5,6",
     "exit": 0,
-    "authority": "Parts record (Opus, 8 Dec): the tree of the input, then the PARTS line as it stands (it counts how the input was fed). Derived by hand, not run.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"c.\"\n    Square structure fields=1\n      atom \"1\"\nPARTS parts 6 need-more 3 readings 3 equal 3 moves 6\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"c.[\" body=structure fields=1\n      atom \"1\"\nPARTS parts 6 need-more 3 readings 3 equal 3 moves 6\n",
+    "history": "former: refusal moved to compile semantics, Opus 8 Dec; square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "path": "tests/parser/current/foreign_empty_group_py.lmx",
@@ -3757,9 +3769,10 @@
   {
     "path": "tests/parser/current/operand_depth_designators_without_line6.lmx",
     "exit": 0,
-    "authority": "DERIVED, not an author record: record 267 without its refused line 6 (`a .(0): f()`; the refusal is record 267, 6@6:7). Expectations written from the grammar with the `.(E)` decision of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md; html/LMX_grammar.en.md section 5.6): each `.(E)` is its own field, a Frame headed by `.` whose body is E, and the operation after it is an ordinary field; the composite name `Lib\\op` in an ordinary field is printed as its flat atoms (design/stage-2-parser/PORT.md line 202). Opus, 8 December: placed at step 4.",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
     "flags": true,
-    "stdout_exact": "structure fields=30 ##\n  atom \"a\" ##\n  atom \"`.operator`\" ##\n  atom \"b\" ##\n  atom \"a\" ##\n  atom \"+\" ##\n  frame head=\"c.field\" body=structure fields=1 ## {COMPACT}\n    atom \"b\" ##\n  frame head=\"@(N)c.FILE\" body=structure fields=1 ## {COLON INLINE}\n    atom \"p\" ##\n  atom \"1\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"+\" ##\n  atom \"2\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"2\" ##\n  atom \"+\" ##\n  atom \"3\" ##\n  atom \"1\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"+\" ##\n  atom \"2\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"2\" ##\n  atom \"+\" ##\n  atom \"3\" ##\n  atom \"a\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    frame head=\"probe\" body=structure fields=4 ## {COMPACT}\n      atom \"j\" ##\n      atom \"[\" ##\n      atom \"0\" ##\n      atom \"]\" ##\n  atom \"Lib\" ##\n  atom \"\\\" ##\n  atom \"op\" ##\n  atom \"b\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"+\" ##\n  atom \"2\" ##\n"
+    "stdout_exact": "structure fields=30\n  atom \"a\"\n  atom \"`.operator`\"\n  atom \"b\"\n  atom \"a\"\n  atom \"+\"\n  frame head=\"c.field\" body=structure fields=1\n    atom \"b\"\n  frame head=\"@(N)c.FILE\" body=structure fields=1\n    atom \"p\"\n  atom \"1\"\n  frame head=\".\" body=structure fields=1\n    atom \"3\"\n  atom \"+\"\n  atom \"2\"\n  frame head=\".\" body=structure fields=1\n    atom \"2\"\n  atom \"+\"\n  atom \"3\"\n  atom \"1\"\n  frame head=\".\" body=structure fields=1\n    atom \"3\"\n  atom \"+\"\n  atom \"2\"\n  frame head=\".\" body=structure fields=1\n    atom \"2\"\n  atom \"+\"\n  atom \"3\"\n  atom \"a\"\n  frame head=\".\" body=structure fields=1\n    frame head=\"probe\" body=structure fields=1\n      frame head=\"j[\" body=structure fields=1\n        atom \"0\"\n  atom \"Lib\"\n  atom \"\\\"\n  atom \"op\"\n  atom \"b\"\n  frame head=\".\" body=structure fields=1\n    atom \"3\"\n  atom \"+\"\n  atom \"2\"\n",
+    "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
     "authority": "DERIVED by hand, not run (the translator is not yet fixed). Rule 2c3a040b9 (html/LMX_grammar.en.md:540, section 2.7): a # written immediately before a structure disables it and its name becomes #name. The composite name a\\b is one head text, printed with one backslash (blank_01_factory.tree).",

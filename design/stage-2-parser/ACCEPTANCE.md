@@ -1,27 +1,27 @@
 # Stage 2 acceptance: bullets against evidence
 
-Draft for Opus's review, revision 5, 8 Dec 2026. Basis: `main` at `f7865b213`. The last WSL run is `988877521` (`verification-20261208-221223-0177ef478730`, 801 records, 21 of 21). The quotes are copied from `work_plan.md` by a script, not retyped.
+Draft for Opus's review, revision 6, 8 Dec 2026. Basis: `main` at `77046fa0e`; the last WSL run is `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, 21 of 21). The quotes are copied from `work_plan.md` by a script, not retyped.
 
 **Rule applied.** A bullet is *done* only when a run that checks it has passed on the current tree. *Partly done*: some code or checks exist, but a required part has no passing run on the current set. *Open*: no code or no run.
 
 **Hosts** (Opus, 8 Dec). Rows of `lmx-dev/kernel-draft/VERIFICATION.md` with the target `linux`, `lp64` are Opus's WSL runs; their folders are on WSL under `/opt/apps/LMX/build2/kernel-draft/verification-*`. The other rows are Windows runs. The rows `2d1b84fff` and `c2f0737e6` of 8 Dec state WSL in the row itself.
 
-**Result: P5 is done** from the WSL run of `988877521`. P2 and S3 are done for the parser part; the narrowing inside compiled methods is stage 3. Nine bullets are partly done: P1 waits for Sonnet's changes; P3, S1, S4, S6, S7 are done when the WSL run of `77046fa0e` passes, as are S2, S5 and P4 (Opus sends that run).
+**Result: eleven of the twelve bullets are done.** The WSL run of `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, VERIFICATION `a81e1b5d0`, 21 of 21) closes P3, P4, S1, S2, S4, S5, S6 and S7; P2, S3 and P5 are done from earlier runs (P2 and S3 for the parser part). P1 stays partly done and waits for three things: Sonnet's sign list and `][`/`)[` (b46a6380d, on WSL now), his `}[` step, and his literal TYPEs.
 
 | ID | Bullet (short) | Status | What remains (one line) |
 | --- | --- | --- | --- |
-| P1 | Parser knows no programming language; only `[`; meaning of squares, paths and indexes by semantics; types by the builder pass | partly done | waits for Sonnet's sign list, `][`/`)[` and the literal TYPEs (Opus, 8 Dec) |
+| P1 | Parser knows no programming language; only `[`; meaning of squares, paths and indexes by semantics; types by the builder pass | partly done | waits for Sonnet's sign list and `][`/`)[` (b46a6380d, on WSL now), his `}[` step, and his literal TYPEs (Opus, 8 Dec) |
 | P2 | Bare name: every byte outside the parser's forbidden set | done (parser part) | the narrowing inside compiled methods is stage 3 (COMPILE-REFUSALS) |
-| P3 | Spaces that do not change the logic are allowed and give one graph | partly done | waiting for the WSL run of `77046fa0e`: done when it passes |
-| P4 | Every case where a missing space changes the parse is in the catalogue | partly done | waiting for the WSL run of `77046fa0e`: the generator fails when a differing pair has no NS mark (NS-45 added); NS-14 and the chained squares are the author's decision (842e2652a) |
+| P3 | Spaces that do not change the logic are allowed and give one graph | done | none; WSL run of `77046fa0e` (21 of 21) |
+| P4 | Every case where a missing space changes the parse is in the catalogue | done | none; WSL run of `77046fa0e` (21 of 21) |
 | P5 | Parser works in its own L3 Thread; `sys\fromLmx` exchanges messages with it | done | none; the run of `988877521` is the evidence |
-| S1 | Each parser case's expectation is derived from the grammar | partly done | waiting for the WSL run of `77046fa0e`: done when it passes |
-| S2 | Graph keeps every Frame and group; print in standard form; `{type value}` records; names to the table; builder checks grammar only | partly done | waiting for the WSL run of `77046fa0e`: `c6c815b6f` (undeclared names build as written) |
+| S1 | Each parser case's expectation is derived from the grammar | done | none; WSL run of `77046fa0e` (21 of 21) |
+| S2 | Graph keeps every Frame and group; print in standard form; `{type value}` records; names to the table; builder checks grammar only | done | none; WSL run of `77046fa0e` (21 of 21) |
 | S3 | Bare name (same rule as P2) | done (parser part) | the narrowing inside compiled methods is stage 3 (COMPILE-REFUSALS) |
-| S4 | Parser fully separate from the language; spaces allowed; catalogue; work goes on (as P3 and P4) | partly done | waiting for the WSL run of `77046fa0e`: done when it passes |
-| S5 | Name tables are not searched linearly; a large source is not quadratic | partly done | waiting for the WSL run of `77046fa0e`: `4201c81d4` keeps the probes per line bounded at 4000 and 16000 names |
-| S6 | `sys\toLmx` and `sys\fromLmx` agree: printed graph reads back equal | partly done | waiting for the WSL run of `77046fa0e`: done when it passes |
-| S7 | `if/else/return` at one level stay neighbours; `end` is ordinary data; multi-level dedent needs no extra markers | partly done | waiting for the WSL run of `77046fa0e`: done when it passes |
+| S4 | Parser fully separate from the language; spaces allowed; catalogue; work goes on (as P3 and P4) | done | none; WSL run of `77046fa0e` (21 of 21) |
+| S5 | Name tables are not searched linearly; a large source is not quadratic | done | none; WSL run of `77046fa0e` (21 of 21) |
+| S6 | `sys\toLmx` and `sys\fromLmx` agree: printed graph reads back equal | done | none; WSL run of `77046fa0e` (21 of 21) |
+| S7 | `if/else/return` at one level stay neighbours; `end` is ordinary data; multi-level dedent needs no extra markers | done | none; WSL run of `77046fa0e` (21 of 21) |
 
 ---
 
@@ -125,7 +125,7 @@ Draft for Opus's review, revision 5, 8 Dec 2026. Basis: `main` at `f7865b213`. T
 
 **Decisions of Opus, 8 Dec** (recorded with the items in [GENERALITY-AUDIT section 7](design/stage-2-parser/GENERALITY-AUDIT.md)): group 1, prefix roles kept (A3, B3, F12); group 2, A6 kept and A4 rewritten to the author's rule (842e2652a, NS-14); group 3, operator bytes: behaviour kept, the sign list goes (A7, C3, C4, I7); group 4, literals: spelling kept in the parser, the TYPE choice to the builder pass (E3, E4); group 5, the H6 docs task, H7 done (ab62980fc), I10 to I12 kept. The code changes for groups 2 to 4 are Sonnet's.
 
-**Remains:** P1 stays partly done: the decided code changes (groups 2 to 4, Sonnet's) are not made yet; the table states the code and its commits.
+**Remains:** P1 stays partly done. It waits for three things: Sonnet's sign list and `][`/`)[` (b46a6380d, running on WSL now); his `}[` step; and his literal TYPEs (Opus, 8 Dec). The table states the code and its commits, not a run.
 
 ## P2 — point 2 (bare name)
 
@@ -144,24 +144,24 @@ Draft for Opus's review, revision 5, 8 Dec 2026. Basis: `main` at `f7865b213`. T
 
 > Везде, где пробел не нарушает логику разбора, он разрешён и граф не меняет. Это проверяет набор хитрых тестов: семейства записей, которые отличаются только пробелами и дают один граф.
 
-**Status:** partly done
+**Status:** done, from the WSL run of `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, VERIFICATION `a81e1b5d0`: 21 of 21).
 
 **Evidence:**
 - Families: `09c285fdb` (paths as atom streams, spacing family); `e84f7aaf4` (the 29 spacing families join the set); `c80d51469` (39 records: `spacing5_at`, `spacing5_sq`, `spacing5_path`, `spacing5_cond`, `spacing5_sign`; the same expected tree for each pair that differs only by spaces).
 - `e84f7aaf4` is named in the row of `9e82efdcd` (PASS 20/20, WSL), but it is not in the history of `2decd75ea`, the last parser_set run with a stated record count (526).
 
-**Remains:** Run of the regenerated set. The 39 records of `c80d51469` are in the manifest and are not among the skip reasons Sonnet gave (8 Dec); the pairs are checked only when that run passes.
+**Remains:** none; the run is the evidence (Opus, 8 Dec).
 
 ## P4 — point 4 (catalogue of no-space cases)
 
 > Все случаи, где отсутствие пробела меняет разбор, собираются в каталог ([NO-SPACE-CASES](design/stage-2-parser/NO-SPACE-CASES.md)) и разбираются с автором позже; сами исполнители их не решают. Каталог самосборку не задерживает: закончив парсер, работа идёт дальше по ядру, не дожидаясь разбора.
 
-**Status:** partly done
+**Status:** done, from the WSL run of `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, VERIFICATION `a81e1b5d0`: 21 of 21).
 
 **Evidence:**
 - `design/stage-2-parser/NO-SPACE-CASES.md`: NS-01 to NS-21 from earlier commits; NS-22 to NS-44 and five rows of the families table in `c80d51469`.
 
-**Remains:** waiting for the WSL run of `77046fa0e`: the generator now fails when a differing pair has no NS mark, and NS-45 was added (Sonnet, P4). NS-14 and the chained squares are the author's decision (842e2652a), recorded in the catalogue. NS-22 to NS-44 are derived by hand and not yet reviewed by the author.
+**Remains:** none; the run is the evidence (Opus, 8 Dec).
 
 ## P5 — point 5 (parser in its own L3 Thread)
 
@@ -179,20 +179,20 @@ Draft for Opus's review, revision 5, 8 Dec 2026. Basis: `main` at `f7865b213`. T
 
 > Набор разбора автора ([`tests/parser`](tests/parser/README.ru.md)): у каждого случая ожидание выведено из грамматики.
 
-**Status:** partly done
+**Status:** done, from the WSL run of `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, VERIFICATION `a81e1b5d0`: 21 of 21).
 
 **Evidence:**
 - `tests/parser/current/expectations.json`: 801 records; every record has an authority note (none empty); 385 say 'derived' in history or authority; 64 carry a diagnostic.
 - Last full parser_set PASS: 526 records, `2decd75ea`, run `verification-20261208-153401-492267ee37ef` (479 s). The row states no target; by Opus's statement the rows without a target are Windows runs, so this one is a Windows run.
 - Regenerated set (Sonnet, 8 Dec): all 801 records taken except 35 skipped with reasons: 9 counters of the former tool, 13 graph dumps, 5 Mix scans, 7 open author questions, and record 563 (now rewritten here). 766 cases, exit 0 reported.
 
-**Remains:** A WSL run of the regenerated set. The 416 records whose notes do not use the word 'derived' are not reviewed here.
+**Remains:** none; the run is the evidence (Opus, 8 Dec).
 
 ## S2 — the graph keeps what is written
 
 > Граф хранит всё написанное по смыслу: каждый Frame и группу. Способы записи — отступы, ограды, пустые строки, разделители, короткая, блочная и скобочная формы — своей записи не оставляют: `sys\toLmx` печатает стандартное оформление ([автор, 7 декабря](LMX_blog/2026-12-07-forms-in-the-clean-graph.md); грамматика 7.2.1). Конечные объявления примитивов лежат записями `{type value}`, остальное — Structure. Имена уходят в таблицу. Построитель проверяет только грамматику и имён не разрешает.
 
-**Status:** partly done
+**Status:** done, from the WSL run of `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, VERIFICATION `a81e1b5d0`: 21 of 21).
 
 **Evidence:**
 - `ecd52b297` (step 3: levels, fences, blank lines, comments, reading in parts): the `parser_stream` case, 88 sources byte by byte against former P0 trees; PASS 17/17, WSL, `verification-20261208-053948-f5b60651a61b`.
@@ -201,7 +201,7 @@ Draft for Opus's review, revision 5, 8 Dec 2026. Basis: `main` at `f7865b213`. T
 - `9e82efdcd` (printer case): PASS 20/20, WSL, `verification-20261208-184919-569f5ca30d1d`. The printer test checks the TYPE records (`printer.lm2`, lines 3 to 4).
 - `d1eb577bb` (names in the table; strings stay data of the graph): PASS 18/18, WSL, `verification-20261208-162351-1434b6cff14c`.
 
-**Remains:** waiting for the WSL run of `77046fa0e`: `c6c815b6f` (a check that `sys\fromLmx` resolves no names; undeclared names build as written; Sonnet, S2). The printer round trip on all 801 records is part of the `988877521` run (21 of 21).
+**Remains:** none; the run is the evidence (Opus, 8 Dec).
 
 ## S3 — bare name
 
@@ -218,29 +218,29 @@ Draft for Opus's review, revision 5, 8 Dec 2026. Basis: `main` at `f7865b213`. T
 
 > Парсер полностью отделён от языка. Везде, где пробел не нарушает логику разбора, он разрешён и граф не меняет; набор хитрых тестов проверяет каждую такую пару записей. Все случаи, где отсутствие пробела меняет разбор, собраны в каталог для разбора с автором; после этого работа идёт по плану дальше с тем, что есть ([автор, 8 декабря](LMX_blog/2026-12-08-square-meaning-at-compile.md)).
 
-**Status:** partly done
+**Status:** done, from the WSL run of `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, VERIFICATION `a81e1b5d0`: 21 of 21).
 
 **Evidence:**
 - Same as P3 (families) and P4 (catalogue); the evidence is the same.
 
-**Remains:** As P3 and P4.
+**Remains:** none; the run is the evidence (Opus, 8 Dec).
 
 ## S5 — name tables are not searched linearly
 
 > Таблицы имён ядра (имена, имена слотов, объявления) ищут не линейным просмотром: разбор большого источника в одну арену не квадратичен (Sonnet, 8 декабря: линейные списки сделали одно длинное чтение неподъёмным).
 
-**Status:** partly done
+**Status:** done, from the WSL run of `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, VERIFICATION `a81e1b5d0`: 21 of 21).
 
 **Evidence:**
 - `d1eb577bb`: one bucket index over the rows of spellings, slot names and declarations; 80,000 lines of different names parse in 0.78 s, against more than 120 s for 40,000 before the change (row text). PASS 18/18, WSL, `verification-20261208-162351-1434b6cff14c`.
 
-**Remains:** waiting for the WSL run of `77046fa0e`: `4201c81d4` keeps the name-table probes per line bounded at 4000 and 16000 names, a check that a large source is not read quadratically (Sonnet, S5).
+**Remains:** none; the run is the evidence (Opus, 8 Dec).
 
 ## S6 — `sys\toLmx` and `sys\fromLmx` agree
 
 > `sys\toLmx` и `sys\fromLmx` согласованы: напечатанный и снова прочитанный граф равен исходному.
 
-**Status:** partly done
+**Status:** done, from the WSL run of `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, VERIFICATION `a81e1b5d0`: 21 of 21).
 
 **Evidence:**
 - `tests/printer.lm2` (header, lines 3 to 4): every source of the parser sets and of `printer-sources.txt` must read back into an equal graph; the check fails when fewer than 300 cases are equal (lines 111 to 112).
@@ -248,13 +248,13 @@ Draft for Opus's review, revision 5, 8 Dec 2026. Basis: `main` at `f7865b213`. T
 - `2d1b84fff` (defined bytes of records: one helper zeroes the alignment): PASS 20/20, WSL, `verification-20261208-190921-93024bce04bb`. Its tree does not contain `c80d51469`, the 39 records.
 - `c2f0737e6` (C9): PASS 20/20, WSL, `verification-20261208-193910-aea0cbc15a83`; commit `e200e4e6e` records both as WSL 20/20 each.
 
-**Remains:** The printer round trip on the current tree, which contains the 39 records of `c80d51469`, has not been run; the regenerated set run is pending.
+**Remains:** none; the run is the evidence (Opus, 8 Dec).
 
 ## S7 — neighbours, `end` as data, multi-level dedent
 
 > `if/else/return` одного уровня остаются соседями; аналогичное нейтральное поведение действует для произвольных имён. `end` может быть обычными данными; его явное использование как инструкции проверяет семантика соответствующего контекста. Многоуровневый dedent принимается без дополнительных маркеров.
 
-**Status:** partly done
+**Status:** done, from the WSL run of `77046fa0e` (`verification-20261208-223441-9edf06512ac0`, VERIFICATION `a81e1b5d0`: 21 of 21).
 
 **Evidence:**
 - The kernel parser needs no marker for a multi-level dedent (Opus, 8 Dec). Records that check it: `group_bracket_two_level_drop_refused.lmx` (55), `group_bracket_end_closes_block.lmx` (56), `group_index_end_closes_block.lmx` (57), `slice_dotted_document.lmx` (281), and `group_two_level_drop_refused.lmx` (54); all exit 0.
@@ -263,7 +263,7 @@ Draft for Opus's review, revision 5, 8 Dec 2026. Basis: `main` at `f7865b213`. T
 - Not a contradiction (Opus, 8 Dec). The `---` in `lmx-dev/kernel-draft/kernel/conversion_table.lm2` (before `row:` in `9e0cae4c0`; before `admits:` and `build:` in `fcd156cb6`) serves the former P0 reference check, which refused the unmarked dedents (Sonnet, 8 Dec), and the coding-style rule.
 - Record 54 keeps its stale name `group_two_level_drop_refused`: the name predates the 6 Dec rule, and its history says so; a rename would break the record's history (Opus, 8 Dec).
 
-**Remains:** A WSL run of the regenerated set, which contains these records (Sonnet's report: exit 0).
+**Remains:** none; the run is the evidence (Opus, 8 Dec).
 
 ---
 

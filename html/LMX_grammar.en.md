@@ -787,7 +787,7 @@ Square brackets bound their own source region:
 [arr2]
 ```
 
-The first group contains three fields, the second is empty and the third contains one atom, `arr2`. Nested forms inside square brackets follow the common rules for levels, literals and separators. The graph retains the contents as a Structure headed `[`.
+The first group contains three fields, the second is empty and the third contains one atom, `arr2`. Nested forms inside square brackets follow the common rules for levels, literals and separators. The graph retains the contents as a Structure headed `[`. Inside square brackets the general parser runs, as inside parentheses; there is no separate parser for square regions. What a square Structure is, a group, a prefix of a head, an index, a slice or a matrix operation, the builder of the clean graph decides from its position and contents (5.5.1, 5.7).
 
 <a id="sized-array-postfix"></a>
 ### 5.2 Square prefixes
@@ -874,7 +874,9 @@ In the last line the bounded region contains an `index` Frame with an empty body
 <a id="array-slices"></a>
 #### 5.5.1 Colons inside a suffix
 
-One or two colons at the current level separate the fields of slice notation: start, stop and step. Any of these fields can be omitted:
+The general parser reads colons inside a suffix as anywhere else. A colon right after a name heads a Frame; a colon with no head on its left, after a number, after another colon or at the start of the region, is an atom. A number, signed or not, is never a head. So `values[-1:1:0]` and `values[-1 : 1 : 0]` give the same atoms, and `values[lo:hi]` gives a Frame `lo` with the body `hi`.
+
+The builder of the clean graph reads a suffix that names no matrix operation (5.7) as slice notation: one or two colons separate start, stop and step, and any of these can be omitted:
 
 ```lmx
 values[lo():hi():step()]
@@ -884,9 +886,9 @@ values[flag ? 1 : 2:6]
 values[(flag ? 1 : 2):6]
 ```
 
-Every present field retains its expression. `values[::2]` has two omissions before `2`; `values[0::2]` has an explicit `0` in the first position and one omission in the second. An empty group, as in `a[()]`, is a written field.
+In the slice it builds every present field keeps its expression. `values[::2]` has two omissions before `2`; `values[0::2]` has an explicit `0` in the first position and one omission in the second. An empty group, as in `a[()]`, is a written field.
 
-A colon first matches a pending `?` in the same region. At the current index-suffix level, `::` is two slice separators; inside a nested ordinary group it remains one operator token. `:=` and `.:` stay whole in both contexts.
+The builder pairs a colon with a pending `?` in the same region first and reads `::` as two slice separators. `:=` and `.:` stay whole.
 
 <a id="operation-depth"></a>
 ### 5.6 The depth modifier
@@ -905,21 +907,25 @@ The grouper gives the item immediately after the modifier, an operation or a cal
 
 ### 5.7 Compact square operations
 
-The form `[op …]` begins with an operator symbol immediately after its opening bracket. Recognition uses the whole compact form, rather than just one initial symbol. A space in `[ op]` leaves an ordinary square group.
+A matrix operation is named in square brackets. Without arguments the bracket closes at once: `a [-] b`. Arguments follow a colon right after the operation: `a [*: 1:0] b`. The general parser reads the brackets; there is no separate parser:
 
-Recognition goes in a fixed order. First it is determined, in general form, whether the square holds an operation and which one: a sign right after `[` starts a compact head, and the rest must be its whole configuration. Then the operation's admissibility is checked: the operation must exist with this configuration, and it needs its operands, an infix one on both sides, a prefix one on its right. Only a square that is definitely an index or a slice is then checked for the item it is attached to, on the left, on the right or on both sides. Attachment never decides first: operations can be extended, and an operation may be attached on both sides. So `values[-1:]` is a slice, because there is no operation `[- 1:]`; `f(x[-1:] y)` is that slice and `y`; `f(x [-1:] y)` is an error, because the square is neither an operation nor attached to anything. `arr[i][*]arr2` is the operation `[*]` between `arr[i]` and `arr2`; `struct\[i]field` is a path step.
+| Source | General parser | Builder of the clean graph |
+|---|---|---|
+| `A [*] B` | Structure `[` with the atom `*` | the atom `[*]`: the operation without arguments |
+| `A [*: -> 1 0] B` | Frame `*` with the body `-> 1 0` | the operation with the output part `-> 1 0` |
+| `A [*: ()] B` | Frame `*` whose body is an empty group | the operation with a present empty list |
+| `A [*: 1:0] B` | Frame `*` with the atoms `1`, `:`, `0` | the operation with the pair `1:0` |
+| `A [+: 1:0; reduce := min] B` | Frame `+`, then the setting field | the operation with the pair and the setting `reduce := min` |
+| `A [/: 0=0] B` | Frame `/` with the atoms `0`, `=`, `0` | the operation with the pair `0=0` |
+| `[+: 1:] A` | Frame `+` with the atoms `1`, `:` | the prefix operation with a pair whose right part is omitted |
+| `A [*(1:0)] B` | Frame `*` with an attached group | the same as `A [*: 1:0] B` |
+| `values[-1:1:0]` | atoms `-`, `1`, `:`, `1`, `:`, `0` | the slice: start `-1`, stop `1`, step `0` |
 
-| Source | What follows the operator symbol |
-|---|---|
-| `A [*] B` | Nothing |
-| `A [* -> 1 0] B` | The output part `-> 1 0` |
-| `A [* ()] B` | An explicit empty group |
-| `A [* 1:0] B` | The pair `1:0` |
-| `A [+ 1:0; reduce := min] B` | A pair and the setting field `reduce := min` |
-| `A [/ 0=0] B` | The pair `0=0` |
-| `[+ 1:] A` | A pair with its right part omitted |
+`op:` is the ordinary head form: a sign or a name with a colon right after it heads a Frame. Arguments are everything after the colon up to `]`.
 
-An empty group `()` and an absent group are retained separately. An output part `->` or setting field does not supply an empty group in place of an absent one. Nested expressions and options follow the same notation rules.
+The builder decides what a square Structure is. The bracket means that a slice, an index or a matrix operation is expected, and the builder first decides whether the bracket names an operation. A single operation atom is the operation without arguments. A Frame `op: …` is the operation `op` with arguments when `op` names a matrix operation, and the start of a slice otherwise. Operators and other names share one namespace, so in a given scope `op` is one of the two: `[op: a : b]` is the operation `op` with the arguments `a : b` if `op` is a matrix operator, and the slice `op : a : b` if `op` is a value. `[-1:1:0]` is a slice, because `-` is followed by `1`, not by a colon; the operation `-` with these arguments is written `[-: 1:1:0]`. Only a bracket that names no operation is an index or a slice, attached to the item on its left. The operation's arguments are read by one templated LMX method under the [matrix operator template](../docs/spec/TENSOR_EXPRESSIONS.md#matrix-operator-template); a slice or an index goes to the expression grouper.
+
+An empty group `()` and an absent group are retained separately. An output part `->` or setting field does not supply an empty group in place of an absent one.
 
 Exact `` `[* 1:0]` `` is one identifier, including its backticks; its square characters create no separate region. The behavior of compact square operations is described in the [section on square operations](LMX_semantics.en.md#whole-indexed-square-operations).
 
@@ -1259,7 +1265,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                           | common_composed_head
 
     head_base           ::= bare_identifier | exact_identifier | foreign_head
-                          | symbolic_head | square_form(HEAD)
+                          | symbolic_head | square_form
                           | bounded_structure
 
     foreign_head        ::= ("c." | "py.") compact_foreign_tail
@@ -1267,8 +1273,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
     prefix_form         ::= square_prefix | attached_square_prefix
                           | at_prefix | attached_at_prefix
-    square_prefix       ::= square_form(PREFIX)
-    attached_square_prefix ::= square_form(EMPTY_PREFIX) bounded_structure
+    square_prefix       ::= square_form
+    attached_square_prefix ::= square_form bounded_structure
     at_prefix           ::= "@"
     attached_at_prefix  ::= "@" bounded_structure
     // Prefixes and their attached groups are retained as written.
@@ -1358,42 +1364,21 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
     access_suffix       ::= index_access_suffix | path_step
                             attached to the preceding source item
-    index_access_suffix ::= square_form(INDEX)
+    index_access_suffix ::= square_form
     path_step           ::= "\" name
-                          | "\" square_form(INDEX)
-                          | "\" square_form(OCCURRENCE) name
+                          | "\" square_form
+                          | "\" square_form name
     // A backslash separates path steps. The name following an occurrence
     // region belongs to that same step, rather than to the next field.
 
-    square_form(context) ::= "[" square_body(context) "]"
-    // Every structural [ enters this same subparser. The common P0
-    // validates the recognized production against the enclosing position.
-    // Recognize the full compact operation production first; a leading
-    // sign alone is insufficient. Whitespace before the designator keeps
-    // the ordinary group production. An operation that cannot stand where
-    // it is written leaves an index or slice; only then is the item it is
-    // attached to checked. The helper owns its final ] and
-    // delegates each source_region and nested region to the common P0.
-    square_body(PREFIX)           ::= [ source_region ]
-    square_body(EMPTY_PREFIX)     ::= empty
-    square_body(HEAD)             ::= empty
-    square_body(GROUP)            ::= [ field_list | vertical_field_list ]
-    square_body(INDEX)             ::= index_body
-    square_body(OCCURRENCE)        ::= source_region
-    square_body(OPERATION)         ::= square_operation_body
-
-    index_body          ::= source_region
-                          | [ source_region ] ":" [ source_region ]
-                            [ ":" [ source_region ] ]
-    // A pending conditional consumes its own colon first. At the current
-    // INDEX level :: is two slice separators; nested :: remains one operator token.
-    // := and .: are complete tokens, never split into these colons.
-
-    square_operation_body ::= operation_designator
-                              [ explicit_axis_rules ]
-                              [ output_permutation ] { ordinary_option }
-    // An absent list and a written empty () remain distinct. An option
-    // or -> part adds no implicit list. Nested fields use the common P0.
+    square_form         ::= "[" [ field_list | vertical_field_list ] "]"
+    // The general parser reads a square region like any bounded region;
+    // there is no separate square parser. A colon right after a name or a
+    // sign heads a Frame; a colon with no head on its left is an atom, and a
+    // number is never a head. The builder of the clean graph decides what
+    // the square Structure is from its position and contents: a head
+    // prefix, a group, an index, a slice, an occurrence or a matrix
+    // operation (5.5.1, 5.7).
 
     depth_modifier      ::= "." bounded_structure
                             ? a field of its own: a Frame headed by "."
@@ -1414,8 +1399,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     structural_value
                          ::= compact_frame
                           | bounded_structure
-                          | square_form(GROUP)
-                          | square_form(OPERATION)
+                          | square_form
                           | item_with_suffixes
                           | depth_modifier
                           | mix_structure

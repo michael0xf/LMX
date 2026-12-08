@@ -1060,7 +1060,7 @@ These are source forms of the existing Expression/method mechanism. The [square 
 
 The conditional precedence is below `||` and above assignments, with right association. Each chosen region retains its live context and ordinary demand rules. `` `?:`(a b c) `` uses the same lazy body, not eager argument evaluation. Examples and complete contracts: [conditional](TERNARY_AND_SLICES.en.md#conditional).
 
-Within an INDEX suffix, one or two current-level colons not owned by a conditional divide start/stop/step. `a[::2]` therefore has two slice separators; this contextual tokenization does not change `::` inside a nested ordinary group or outside INDEX. `:=` and `.:` remain complete tokens and never become slice separators.
+The general parser reads a suffix like any region: a colon with no head on its left is an atom, and a number is never a head. The builder of the clean graph reads an INDEX suffix that names no matrix operation as a slice: one or two current-level colons not owned by a conditional divide start/stop/step, and `::` counts as two separators, so `a[::2]` has two slice separators. `:=` and `.:` remain complete tokens and never become slice separators.
 
 ```lmx
 values[lo():hi():step()]
@@ -1625,7 +1625,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                           | common_composed_head
 
     head_base           ::= bare_identifier | exact_identifier | foreign_head
-                          | symbolic_head | square_form(HEAD)
+                          | symbolic_head | square_form
                           | bounded_structure
 
     foreign_head        ::= ("c." | "py.") compact_foreign_tail
@@ -1633,8 +1633,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
     prefix_form         ::= square_prefix | attached_square_prefix
                           | at_prefix | attached_at_prefix
-    square_prefix       ::= square_form(PREFIX)
-    attached_square_prefix ::= square_form(EMPTY_PREFIX) bounded_structure
+    square_prefix       ::= square_form
+    attached_square_prefix ::= square_form bounded_structure
     at_prefix           ::= "@"
     attached_at_prefix  ::= "@" bounded_structure
     // Prefixes and their attached groups are retained as written.
@@ -1724,42 +1724,21 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
     access_suffix       ::= index_access_suffix | path_step
                             attached to the preceding source item
-    index_access_suffix ::= square_form(INDEX)
+    index_access_suffix ::= square_form
     path_step           ::= "\" name
-                          | "\" square_form(INDEX)
-                          | "\" square_form(OCCURRENCE) name
+                          | "\" square_form
+                          | "\" square_form name
     // A backslash separates path steps. The name following an occurrence
     // region belongs to that same step, rather than to the next field.
 
-    square_form(context) ::= "[" square_body(context) "]"
-    // Every structural [ enters this same subparser. The common P0
-    // validates the recognized production against the enclosing position.
-    // Recognize the full compact operation production first; a leading
-    // sign alone is insufficient. Whitespace before the designator keeps
-    // the ordinary group production. An operation that cannot stand where
-    // it is written leaves an index or slice; only then is the item it is
-    // attached to checked. The helper owns its final ] and
-    // delegates each source_region and nested region to the common P0.
-    square_body(PREFIX)           ::= [ source_region ]
-    square_body(EMPTY_PREFIX)     ::= empty
-    square_body(HEAD)             ::= empty
-    square_body(GROUP)            ::= [ field_list | vertical_field_list ]
-    square_body(INDEX)             ::= index_body
-    square_body(OCCURRENCE)        ::= source_region
-    square_body(OPERATION)         ::= square_operation_body
-
-    index_body          ::= source_region
-                          | [ source_region ] ":" [ source_region ]
-                            [ ":" [ source_region ] ]
-    // A pending conditional consumes its own colon first. At the current
-    // INDEX level :: is two slice separators; nested :: remains one operator token.
-    // := and .: are complete tokens, never split into these colons.
-
-    square_operation_body ::= operation_designator
-                              [ explicit_axis_rules ]
-                              [ output_permutation ] { ordinary_option }
-    // An absent list and a written empty () remain distinct. An option
-    // or -> part adds no implicit list. Nested fields use the common P0.
+    square_form         ::= "[" [ field_list | vertical_field_list ] "]"
+    // The general parser reads a square region like any bounded region;
+    // there is no separate square parser. A colon right after a name or a
+    // sign heads a Frame; a colon with no head on its left is an atom, and a
+    // number is never a head. The builder of the clean graph decides what
+    // the square Structure is from its position and contents: a head
+    // prefix, a group, an index, a slice, an occurrence or a matrix
+    // operation (5.5.1, 5.7).
 
     depth_modifier      ::= "." bounded_structure
                             ? a field of its own: a Frame headed by "."
@@ -1780,8 +1759,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     structural_value
                          ::= compact_frame
                           | bounded_structure
-                          | square_form(GROUP)
-                          | square_form(OPERATION)
+                          | square_form
                           | item_with_suffixes
                           | depth_modifier
                           | mix_structure

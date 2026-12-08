@@ -1047,7 +1047,7 @@ Expression использует общий граф и группировку в
 
 Приоритет условного слабее `||` и сильнее присваиваний, вложение справа. Каждая выбранная область сохраняет живой контекст и обычную востребованность. `` `?:`(a b c) `` использует то же ленивое тело, не eager-вычисление аргументов. Примеры и полный договор: [условная форма](TERNARY_AND_SLICES.ru.md#conditional).
 
-В INDEX-суффиксе одно или два двоеточия текущего уровня, не занятые условной формой, разделяют start/stop/step. Поэтому `a[::2]` содержит два разделителя среза; этот контекстный разбор не меняет `::` во вложенной обычной группе или вне INDEX. `:=` и `.:` остаются цельными токенами и не становятся разделителями.
+Суффикс общий парсер читает как любую область: двоеточие без головы слева — атом, число головой не бывает. INDEX-суффикс, который не называет матричную операцию, построитель чистого графа читает как срез: одно или два двоеточия текущего уровня, не занятые условной формой, разделяют start/stop/step, а `::` считается двумя разделителями, поэтому `a[::2]` содержит два разделителя среза. `:=` и `.:` остаются цельными токенами и не становятся разделителями.
 
 ```lmx
 values[lo():hi():step()]
@@ -1617,7 +1617,7 @@ EBNF компактно записывает описанные выше фор�
                           | common_composed_head
 
     head_base           ::= bare_identifier | exact_identifier | foreign_head
-                          | symbolic_head | square_form(HEAD)
+                          | symbolic_head | square_form
                           | bounded_structure
 
     foreign_head        ::= ("c." | "py.") compact_foreign_tail
@@ -1625,8 +1625,8 @@ EBNF компактно записывает описанные выше фор�
 
     prefix_form         ::= square_prefix | attached_square_prefix
                           | at_prefix | attached_at_prefix
-    square_prefix       ::= square_form(PREFIX)
-    attached_square_prefix ::= square_form(EMPTY_PREFIX) bounded_structure
+    square_prefix       ::= square_form
+    attached_square_prefix ::= square_form bounded_structure
     at_prefix           ::= "@"
     attached_at_prefix  ::= "@" bounded_structure
     // Префиксы и прикреплённые группы сохраняются как написаны.
@@ -1713,43 +1713,21 @@ EBNF компактно записывает описанные выше фор�
 
     access_suffix       ::= index_access_suffix | path_step
                             прикрепляется к предшествующему элементу исходника
-    index_access_suffix ::= square_form(INDEX)
+    index_access_suffix ::= square_form
     path_step           ::= "\" name
-                          | "\" square_form(INDEX)
-                          | "\" square_form(OCCURRENCE) name
+                          | "\" square_form
+                          | "\" square_form name
     // Обратная косая черта разделяет шаги пути. Имя после области выбора
     // вхождения относится к тому же шагу, а не к следующему полю.
 
-    square_form(context) ::= "[" square_body(context) "]"
-    // Каждая структурная [ входит в один и тот же подпарсер. Общий P0
-    // проверяет, допустима ли распознанная форма в окружающей позиции.
-    // Сначала распознаётся полная форма компактной операции;
-    // одного начального знака недостаточно. Пробел перед обозначением
-    // сохраняет обычную форму группы. Операция, которая не может стоять
-    // там, где записана, оставляет индекс или срез; только тогда
-    // проверяется, к чему он прилеплен. Подпарсер закрывает собственную ]
-    // и передаёт каждую source_region и вложенную область общему P0.
-    square_body(PREFIX)           ::= [ source_region ]
-    square_body(EMPTY_PREFIX)     ::= empty
-    square_body(HEAD)             ::= empty
-    square_body(GROUP)            ::= [ field_list | vertical_field_list ]
-    square_body(INDEX)             ::= index_body
-    square_body(OCCURRENCE)        ::= source_region
-    square_body(OPERATION)         ::= square_operation_body
-
-    index_body          ::= source_region
-                          | [ source_region ] ":" [ source_region ]
-                            [ ":" [ source_region ] ]
-    // Незавершённое условное выражение первым забирает своё двоеточие.
-    // На текущем уровне INDEX запись :: — два разделителя среза;
-    // вложенное :: остаётся одним токеном оператора.
-    // := и .: — целые токены, которые не делятся на эти двоеточия.
-
-    square_operation_body ::= operation_designator
-                              [ explicit_axis_rules ]
-                              [ output_permutation ] { ordinary_option }
-    // Отсутствие списка и записанное пустое () различаются.
-    // Опция или часть -> не добавляет неявный список. Вложенные поля разбирает общий P0.
+    square_form         ::= "[" [ field_list | vertical_field_list ] "]"
+    // Квадратную область общий парсер читает как любую ограниченную область;
+    // отдельного парсера квадратных скобок нет. Двоеточие сразу после имени
+    // или знака делает его головой Frame; двоеточие без головы слева — атом,
+    // число головой не бывает. Чем является квадратная Structure — префиксом
+    // головы, группой, индексом, срезом, номером вхождения или матричной
+    // операцией, — решает построитель чистого графа по её месту и
+    // содержимому (5.5.1, 5.7).
 
     depth_modifier      ::= "." bounded_structure
                             ? отдельное поле: Frame с головой "." и телом
@@ -1769,8 +1747,7 @@ EBNF компактно записывает описанные выше фор�
     structural_value
                          ::= compact_frame
                           | bounded_structure
-                          | square_form(GROUP)
-                          | square_form(OPERATION)
+                          | square_form
                           | item_with_suffixes
                           | depth_modifier
                           | mix_structure

@@ -3,8 +3,7 @@ r"""The expected results of tests/parser_set.lm2: the records of the author's pa
 usage: python -I -B parser_set_samples.py REPO_ROOT OUT_FILE
 
 The records are those of tests/parser/current/expectations.json that haiku/parser-port/author-set/steps.tsv gives steps
-4 and 5; the records of AWAITING, the rows of the former Mix scan and the trees with marks inside strings are left out,
-each with its reason. An expected tree is the record's tree without the spellings
+4 and 5; the records of AWAITING and the rows of the former Mix scan are left out, each with its reason. An expected tree is the record's tree without the spellings
 the graph does not keep (PORT, answer 1): the `##` tails and the `Postfix` word; a string written as the value it holds
 (grammar 1.4: a backslash before a line end splices it out; in multiline quotes or a block of N, an interior run of
 M > N loses one); the value of a declaration record written canonically (PORT: its base, suffix or character form is not
@@ -24,17 +23,11 @@ import sys
 
 # records left out, each with its reason
 AWAITING: dict[int, str] = dict.fromkeys(
-    (267, 273),
+    (273,),
     "the general reading of squares and headless colons (8 December) changes its tree; the record is being rewritten")
 AWAITING.update(dict.fromkeys(
-    (55, 56, 57, 223, 227, 228, 280, 281, 282, 299, 426, 427, 428, 437, 449),
+    (55, 56, 57, 223, 227, 228, 281, 282, 299, 426, 427, 428),
     "paused by the step 5 audit: the new square rules change its tree"))
-AWAITING.update(dict.fromkeys(
-    (69, 88, 93, 124), "% disables only a Structure it is glued to (8 December); the record is being rewritten"))
-AWAITING.update(dict.fromkeys(
-    (445, 446), "the refusal 22 of an unterminated % block is removed: a dedent or the end closes it"))
-# marks inside a string stay in its text, and the graph holds nothing beside the string (8 December)
-STRING_MARK = re.compile(r"^\s*MIX at \d+ ", re.M)
 INTEGERS = {"int", "uint", "short", "ushort", "long", "ulong", "longlong", "ulonglong", "size_t", "ssize_t", "uchar",
             "schar", "intptr_t", "uintptr_t", "ptrdiff_t", "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t",
             "uint32_t", "int64_t", "uint64_t"}
@@ -73,6 +66,16 @@ def declared(lines: list[str]) -> list[str]:
     return lines
 
 
+FLOAT = re.compile(r'( *atom ")((?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[0-9]+[eE][+-]?[0-9]+)(")$')
+
+
+def shortest(found: re.Match) -> str:
+    """A double as the shortest %g that reads back to it: the graph keeps its value, not its spelling."""
+    value = float(found[2])
+    spelled = next(text for text in (f"{value:.{digits}g}" for digits in range(1, 18)) if float(text) == value)
+    return found[1] + spelled + found[3]
+
+
 def tree(text: str) -> str:
     text = text.replace("\r\n", "\n")
     text = BLOCK.sub(lambda found: f'atom ""{escaped(raw_value(found[1], found[2] or ""))}""\n', text)
@@ -84,7 +87,7 @@ def tree(text: str) -> str:
         line = TAIL.sub("", line)
         if line.startswith("PARTS "):
             continue
-        lines.append(line.replace("Postfix atom ", "atom "))
+        lines.append(FLOAT.sub(shortest, line.replace("Postfix atom ", "atom ")))
     # a NUL of a string is printed \0, as a tracked text file holds no NUL
     return "".join(line + "\n" for line in declared(lines)).replace("\0", "\\0")
 
@@ -110,9 +113,6 @@ def main(argv: list[str]) -> None:
             text = (root / record["stdout_file"]).read_bytes().decode("utf-8")
         if row["kind"] == "MIX":
             left[number] = "the former tool's rows of its Mix scan, which is no tree"
-            continue
-        if record["exit"] == 0 and text and STRING_MARK.search(text):
-            left[number] = "a mark inside a string stays in its text; the record is being rewritten"
             continue
         if "parts" in record and row["kind"] != "WAIT":
             mode = 1

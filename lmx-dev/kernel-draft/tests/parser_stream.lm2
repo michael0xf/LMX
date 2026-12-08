@@ -46,7 +46,7 @@ ParserStreamCheck:
                 if: source = 0
                     return: 4
                 size_t: size from_bytes_to\unescaped(reference + next, source_bytes, source)
-                int: result ParserStreamCheck\arena_source_size_comments_expected_bytes\check(arena, source, size, (cast: (int) comments), reference + next + source_bytes, tree_bytes)
+                int: result ParserStreamCheck\source_size_comments_expected_bytes\check(source, size, (cast: (int) comments), reference + next + source_bytes, tree_bytes)
                 Memory\address\free(source)
                 if: result != 0
                     reference[space] := 0
@@ -92,8 +92,7 @@ ParserStreamCheck:
                     i := i + 1U
                 return: made
     ---
-    arena_source_size_comments_expected_bytes:
-        @KernelArena: arena
+    source_size_comments_expected_bytes:
         @char: source
         size_t: size
         int: comments
@@ -117,9 +116,13 @@ ParserStreamCheck:
             size_t: first
             size_t: each
             return: int
-            # a reading whose parts hold first bytes, then each bytes (0: the rest at once)
+            # A reading whose parts hold first bytes, then each bytes (0: the rest at once), in an arena of its own, so
+            # that none searches the names the others left.
             matches:
-                @P0Document: document Parser\arena_to_ref_P0Document\parse_begin(arena)
+                @KernelArena: own Arena\chunk_size\create(4096U)
+                if: own = 0 || Types\arena_to_int\start(own) != 0
+                    return: 5
+                @P0Document: document Parser\arena_to_ref_P0Document\parse_begin(own)
                 if: document = 0
                     return: 5
                 size_t: at 0U
@@ -136,8 +139,9 @@ ParserStreamCheck:
                     if: take = 0U
                         take := size
                     ---
-                @char: printed ParserStreamCheck\arena_document_comments\rendered(arena document comments)
+                @char: printed ParserStreamCheck\arena_document_comments\rendered(own document comments)
                 Parser\document\close(document)
+                Arena\arena\release(own)
                 if: printed = 0
                     return: 6
                 int: result 0

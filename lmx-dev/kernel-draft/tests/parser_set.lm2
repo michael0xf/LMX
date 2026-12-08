@@ -60,13 +60,13 @@ ParserSetCheck:
                 @char: expected reference + cursor + path_bytes
                 int: matched 0
                 if: mode = 2U
-                    matched := ParserSetCheck\arena_source_size_expected_bytes_split_offset_line_phase\waiting(arena, source, size, expected, expected_bytes, split, offset, line, (cast: (int) phase))
+                    matched := ParserSetCheck\source_size_expected_bytes_split_offset_line_phase\waiting(source, size, expected, expected_bytes, split, offset, line, (cast: (int) phase))
                 else:
-                    matched := ParserSetCheck\arena_source_size_expected_bytes_splits\read(arena, source, size, expected, expected_bytes, (cast: (int) mode))
+                    matched := ParserSetCheck\source_size_expected_bytes_splits\read(source, size, expected, expected_bytes, (cast: (int) mode))
                 if: matched = 0
                     Platform\text_code\line(path (cast: (int) record))
                     if: failed < 3U
-                        @char: printed ParserSetCheck\arena_source_size_first_each_to_ref_char\printed(arena source size size 0U)
+                        @char: printed ParserSetCheck\source_size_first_each_to_ref_char\printed(source size size 0U)
                         if: printed != 0
                             Platform\text\line(printed)
                             Memory\address\free(printed)
@@ -93,8 +93,7 @@ ParserSetCheck:
                 \cursor := \cursor + 1U
                 return: value
     ---
-    arena_source_size_expected_bytes_splits:
-        @KernelArena: arena
+    source_size_expected_bytes_splits:
         @char: source
         size_t: size
         @char: expected
@@ -120,15 +119,14 @@ ParserSetCheck:
             size_t: each
             return: int
             matches:
-                @char: printed ParserSetCheck\arena_source_size_first_each_to_ref_char\printed(arena source size first each)
+                @char: printed ParserSetCheck\source_size_first_each_to_ref_char\printed(source size first each)
                 if: printed = 0
                     return: 0
                 int: result ParserSetCheck\printed_expected_bytes\matches(printed expected bytes)
                 Memory\address\free(printed)
                 return: result
     ---
-    arena_source_size_expected_bytes_split_offset_line_phase:
-        @KernelArena: arena
+    source_size_expected_bytes_split_offset_line_phase:
         @char: source
         size_t: size
         @char: expected
@@ -140,7 +138,10 @@ ParserSetCheck:
         return: int
         # a first part of split bytes, after which the reading waits at offset, line and phase; then the rest
         waiting:
-            @P0Document: document Parser\arena_to_ref_P0Document\parse_begin(arena)
+            @KernelArena: own Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 0
+            @P0Document: document Parser\arena_to_ref_P0Document\parse_begin(own)
             if: document = 0 || split > size
                 return: 0
             if: Parser\document_bytes_count_complete\parse_append(document source split 0) != 0 || Parser\document_to_int\parse_continue(document) != Parser\step\more
@@ -153,24 +154,28 @@ ParserSetCheck:
             if: Parser\document_bytes_count_complete\parse_append(document, source + split, size - split, 1) != 0
                 return: 0
             Parser\document_to_int\parse_continue(document)
-            @char: printed ParserStreamCheck\arena_document_comments\rendered(arena document 0)
+            @char: printed ParserStreamCheck\arena_document_comments\rendered(own document 0)
             Parser\document\close(document)
+            Arena\arena\release(own)
             if: printed = 0
                 return: 0
             int: result ParserSetCheck\printed_expected_bytes\matches(printed expected bytes)
             Memory\address\free(printed)
             return: result
     ---
-    arena_source_size_first_each_to_ref_char:
-        @KernelArena: arena
+    source_size_first_each_to_ref_char:
         @char: source
         size_t: size
         size_t: first
         size_t: each
         return: @char
-        # the tree or refusal of a reading whose parts hold first bytes, then each bytes (0: the rest at once)
+        # The tree or refusal of a reading whose parts hold first bytes, then each bytes (0: the rest at once). A reading
+        # has an arena of its own, so that none searches the names the others left.
         printed:
-            @P0Document: document Parser\arena_to_ref_P0Document\parse_begin(arena)
+            @KernelArena: own Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 0
+            @P0Document: document Parser\arena_to_ref_P0Document\parse_begin(own)
             if: document = 0
                 return: 0
             size_t: at 0U
@@ -187,8 +192,9 @@ ParserSetCheck:
                 if: take = 0U
                     take := size
                 ---
-            @char: out ParserStreamCheck\arena_document_comments\rendered(arena document 0)
+            @char: out ParserStreamCheck\arena_document_comments\rendered(own document 0)
             Parser\document\close(document)
+            Arena\arena\release(own)
             return: out
     ---
     printed_expected_bytes:

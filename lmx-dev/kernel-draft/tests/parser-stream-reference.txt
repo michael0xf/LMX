@@ -647,6 +647,14 @@ structure fields=1
     atom "b"
     MIX structure fields=1
       atom "m"
+== mix_end_inline 9 111 0
+a: x
+{m}
+structure fields=2
+  frame head="a" body=structure fields=1
+    atom "x"
+  MIX structure fields=1
+    atom "m"
 == mix_blank 17 177 0
 a:
 {m}
@@ -711,6 +719,52 @@ structure fields=2
           atom "r"
   frame head="y" body=structure fields=1
     atom "1"
+== string_mark 20 209 0
+x: "a{m}" b, c
+y: 1
+structure fields=2
+  frame head="x" body=structure fields=3
+    atom ""a{m}""
+      MIX at 2 structure fields=1
+        atom "m"
+    atom "b"
+    atom "c"
+  frame head="y" body=structure fields=1
+    atom "1"
+== string_mark_faults 19 149 0
+x: "{(}{a ?}{z}" y
+structure fields=1
+  frame head="x" body=structure fields=2
+    atom ""{(}{a ?}{z}""
+      MIX at 9 structure fields=1
+        atom "z"
+    atom "y"
+== string_mark_unmatched 20 86 0
+x: """{ "{y}" {z"""
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""{ \"{y}\" {z""
+== string_mark_nested 22 256 0
+x: """a{p: "q{r}"}"""
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a{p: \"q{r}\"}""
+      MIX at 4 structure fields=1
+        frame head="p" body=structure fields=1
+          atom ""q{r}""
+            MIX at 2 structure fields=1
+              atom "r"
+== string_mark_group 19 172 0
+D: (
+    "{a}" b
+)
+structure fields=1
+  frame head="D" body=structure fields=1
+    structure fields=2
+      atom ""{a}""
+        MIX at 1 structure fields=1
+          atom "a"
+      atom "b"
 == off_atom 3 49 0
 #x
 REFUSED 6 1:1 unexpected character in field list

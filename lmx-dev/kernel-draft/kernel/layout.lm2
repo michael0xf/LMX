@@ -202,6 +202,21 @@ layout:
         size_t: scan_index
         size_t: scan_line
         int: refusal
+    # a string whose marks are being read: the slice that holds the atom, the content still to scan there, the
+    # characters of the atom counted up to counted, the body of the atom, the { of the content that find no } and how
+    # many of them are passed, and the late fault kept while a mark is read
+    P0Quoted:
+        @P0Slice: slice
+        size_t: next
+        size_t: stop
+        size_t: counted
+        size_t: chars
+        @P0Body: body
+        @size_t: open
+        size_t: open_count
+        size_t: open_room
+        size_t: passed
+        int: late
     # the stream of a document between its steps
     P0Stream:
         size_t: offset
@@ -245,6 +260,10 @@ layout:
         @lmx: hash
         @lmx: modifier
         @lmx: brace
+        # the string whose marks are read after it, and whether this stream reads one: it fails with no diagnostic
+        @P0Quoted: quoted
+        int: quoting
+        int: of_string
         # a stream read inside another: the outer one, the bytes [start, limit) of the source, and the column of start
         @P0Stream: under
         size_t: start

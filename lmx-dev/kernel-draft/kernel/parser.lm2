@@ -102,6 +102,179 @@ Parser:
                 return: 1
             return: document\stream\form = Parser\form\mix && position + 1U = document\stream\limit && source[position] = '#'
     ---
+    text_count_out_start_out_stop_to_int:
+        const: @char: text
+        size_t: count
+        @size_t: out_start
+        @size_t: out_stop
+        return: int
+        # the content of a string word whose marks are read (grammar 2.8.3): of "...", L"...", a series of quotes or a
+        # block text; 0 where the word is no string
+        string_content:
+            if: count < 2U
+                return: 0
+            char: sign text[0]
+            size_t: fence 0U
+            while: fence < count && text[fence] = sign
+                fence := fence + 1U
+            if: (sign = '"' || sign = '\'' || sign = '=') && fence >= 3U && fence + fence <= count
+                size_t: start fence
+                size_t: stop count - fence
+                if: sign = '='
+                    # a block text: after its fence line, before the break of its closing one
+                    while: start < stop && Text\value\is_horizontal_space(text[start]) != 0
+                        start := start + 1U
+                    start := start + Text\source_byte_count_index\line_break_width_at(text count start)
+                    if: stop > start && text[stop - 1U] = '\n'
+                        stop := stop - 1U
+                    if: stop > start && text[stop - 1U] = '\r'
+                        stop := stop - 1U
+                    ---
+                \out_start := start
+                \out_stop := stop
+                return: 1
+            size_t: quote 0U
+            if: sign = 'L'
+                quote := 1U
+            if: text[quote] != '"' || count < quote + 2U
+                return: 0
+            \out_start := quote + 1U
+            \out_stop := count - 1U
+            return: 1
+    ---
+    document_slice_start_stop_body_to_int:
+        @P0Document: document
+        @P0Slice: slice
+        size_t: start
+        size_t: stop
+        @P0Body: body
+        return: int
+        # The marks of the string atom slice[start, stop), just added to body, are read next (grammar 2.8.3): the { of its
+        # content that find no } are text and are kept first, and each other one starts a mark. 0, or 1 without memory.
+        quote_marks:
+            size_t: from 0U
+            size_t: to 0U
+            if: Parser\text_count_out_start_out_stop_to_int\string_content(slice\text + start, stop - start, @from, @to) = 0
+                return: 0
+            @char: text slice\text
+            size_t: i start + from
+            size_t: end start + to
+            while: i < end && text[i] != '{'
+                i := i + 1U
+            if: i >= end
+                return: 0
+            @P0Stream: stream document\stream
+            if: stream\quoted = 0
+                stream\quoted := (cast: (@P0Quoted) Parser\document_bytes_alignment\zeroed(document sizeof(P0Quoted) sys\alignof(P0Quoted)))
+                if: stream\quoted = 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                ---
+            @P0Quoted: quoted stream\quoted
+            quoted\slice := slice
+            quoted\next := i
+            quoted\stop := end
+            quoted\counted := start
+            quoted\chars := 0U
+            quoted\body := body
+            quoted\open_count := 0U
+            quoted\passed := 0U
+            while: i < end
+                if: quoted\open_count != 0U
+                    size_t: skipped Scan\text_end_index_start_to_size_t\protected_end(text end i)
+                    if: skipped > i
+                        i := skipped
+                        continue
+                    ---
+                if: text[i] = '{'
+                    if: quoted\open_count = quoted\open_room
+                        size_t: room 2U * quoted\open_room + 8U
+                        @size_t: grown (cast: (@size_t) Parser\document_block_used_bytes_alignment\grown(document, quoted\open, quoted\open_count * sizeof(size_t), room * sizeof(size_t), sys\alignof(size_t)))
+                        if: grown = 0
+                            return: Parser\document_to_int\out_of_memory(document)
+                        quoted\open := grown
+                        quoted\open_room := room
+                    ---
+                    quoted\open[quoted\open_count] := i
+                    quoted\open_count := quoted\open_count + 1U
+                else:
+                    if: text[i] = '}' && quoted\open_count != 0U
+                        quoted\open_count := quoted\open_count - 1U
+                    ---
+                i := i + 1U
+            stream\quoting := 1
+            return: 0
+    ---
+    document_start_past_to_int:
+        @P0Document: document
+        size_t: start
+        size_t: past
+        return: int
+        # the mark [start, past) of the string being read: a context for a stream of its own to read, or its empty
+        # Structure now where it holds nothing
+        quoted_mark:
+            @P0Stream: stream document\stream
+            @P0Quoted: quoted stream\quoted
+            @char: text quoted\slice\text
+            # the characters of the atom before the mark, by the first byte of each
+            while: quoted\counted < start
+                if: ((cast: (uint) (cast: (uchar) text[quoted\counted])) & 192U) != 128U
+                    quoted\chars := quoted\chars + 1U
+                quoted\counted := quoted\counted + 1U
+            if: past - start = 2U
+                @P0Body: empty Parser\document_to_ref_P0Body\body(document)
+                @lmx: mark 0
+                if: empty != 0
+                    mark := Parser\document_body_to_ref_lmx\close(document empty)
+                if: mark = 0
+                    Parser\document_to_int\out_of_memory(document)
+                    return: Parser\step\stopped
+                if: Parser\document_value_chars_body_to_int\attach(document mark quoted\chars quoted\body) != 0
+                    return: Parser\step\stopped
+                return: Parser\step\advanced
+            size_t: line 0U
+            size_t: column 0U
+            Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(text, quoted\slice\count, start + 1U, quoted\slice\line, quoted\slice\column, @line, @column)
+            @P0Slice: inside Fields\document_text_count_line_column_to_ref_P0Slice\made(document, text + start + 1U, past - start - 2U, line, column)
+            @P0Context: context 0
+            if: inside != 0
+                context := Fields\document_kind_slice_at_end_to_ref_P0Context\pushed(document, Fields\kind\quoted, inside, 0U, past - start - 2U)
+            if: context = 0
+                Parser\document_to_int\out_of_memory(document)
+                return: Parser\step\stopped
+            stream\nested := context
+            return: Parser\step\advanced
+    ---
+    document_value_chars_body_to_int:
+        @P0Document: document
+        @lmx: mark
+        size_t: chars
+        @P0Body: body
+        return: int
+        # the tree of a mark of a string, after its atom: a field named { and the number of the atom's characters before
+        # the mark, which takes no part in the fields
+        attach:
+            @char: spelled (cast: (@char) Parser\document_bytes_alignment\zeroed(document 24U 1U))
+            if: spelled = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            size_t: digits 1U
+            size_t: rest chars / 10U
+            while: rest != 0U
+                digits := digits + 1U
+                rest := rest / 10U
+            spelled[0] := '{'
+            size_t: value chars
+            size_t: i digits
+            while: i != 0U
+                spelled[i] := (cast: (char) ((cast: (size_t) '0') + value % 10U))
+                value := value / 10U
+                i := i - 1U
+            @lmx: name Names\arena_bytes_count\intern(document\arena spelled digits + 1U)
+            if: name = 0 || Parser\document_body_value_name\field(document, body, (cast: (@byte) mark), name) != 0
+                return: Parser\document_to_int\out_of_memory(document)
+            @P0Field: made body\fields + (body\count - 1U)
+            made\flags := Fields\flag\inactive
+            return: 0
+    ---
     text_byte_count_line_column:
         const: @char: text
         size_t: byte_count
@@ -770,6 +943,9 @@ Parser:
             int: status Parser\step\advanced
             while: status = Parser\step\advanced
                 status := advance()
+                if: status = Parser\step\stopped
+                    status := forgive()
+                ---
             if: status = Parser\step\more
                 return: status
             if: status != Parser\step\stopped && document\code = 0
@@ -782,14 +958,60 @@ Parser:
         advance:
             if: document\stream\nested != 0
                 return: descend()
+            if: document\stream\quoting != 0
+                return: next_quoted()
             int: status read_line()
             if: status != Parser\step\ended
                 return: status
-            if: document\stream\nested != 0
+            if: document\stream\nested != 0 || document\stream\quoting != 0
                 return: Parser\step\advanced
             if: document\stream\under = 0
                 return: status
             return: ascend()
+        # a failure inside a mark of a string gives that mark no tree and no diagnostic (grammar 2.8.3): the stream that
+        # holds the string goes on
+        forgive:
+            @P0Stream: reading document\stream
+            while: reading != 0 && reading\of_string = 0
+                reading := reading\under
+            if: reading = 0 || document\code = 1
+                return: Parser\step\stopped
+            @P0Stream: outer reading\under
+            document\stream := outer
+            outer\nested := 0
+            outer\context_count := outer\context_count - 1U
+            document\code := 0
+            document\late_code := outer\quoted\late
+            return: Parser\step\advanced
+        # the next mark of the string being read, or its end, where the reader that added the string goes on
+        next_quoted:
+            @P0Stream: stream document\stream
+            @P0Quoted: quoted stream\quoted
+            @char: text quoted\slice\text
+            while: quoted\next < quoted\stop
+                size_t: i quoted\next
+                if: quoted\passed != 0U
+                    size_t: skipped Scan\text_end_index_start_to_size_t\protected_end(text quoted\stop i)
+                    if: skipped > i
+                        quoted\next := skipped
+                        continue
+                    ---
+                quoted\next := i + 1U
+                if: text[i] != '{'
+                    continue
+                if: quoted\passed < quoted\open_count && quoted\open[quoted\passed] = i
+                    quoted\passed := quoted\passed + 1U
+                    continue
+                size_t: closed Scan\text_end_index_start_to_size_t\mark_end(text quoted\stop i)
+                if: closed != 0U
+                    quoted\next := closed
+                    return: Parser\document_start_past_to_int\quoted_mark(document i closed)
+                ---
+            stream\quoting := 0
+            if: stream\context_count != 0U && Fields\document_to_int\resume(document) = 1
+                Parser\document_line_start_line_end\blank_after_open_pair(document stream\line_start stream\line_end)
+                return: Parser\step\stopped
+            return: Parser\step\advanced
         # the form the top stream left is read by a stream of its own, over the bytes of the form, into its body
         descend:
             @P0Stream: outer document\stream
@@ -807,8 +1029,13 @@ Parser:
             inner\start_column := context\slice\column
             @P0Level: first inner\levels
             first\body := context\body
-            if: context\kind = Fields\kind\mix
+            if: context\kind = Fields\kind\mix || context\kind = Fields\kind\quoted
                 inner\form := Parser\form\mix
+                if: context\kind = Fields\kind\quoted
+                    inner\of_string := 1
+                    outer\quoted\late := document\late_code
+                    document\late_code := 0
+                ---
             else:
                 inner\form := Parser\form\group
                 inner\item_kind := context\kind
@@ -833,6 +1060,8 @@ Parser:
                 return: Parser\step\stopped
             @P0Stream: inner document\stream
             @P0Stream: outer inner\under
+            if: inner\of_string != 0
+                return: quoted_ascend()
             document\stream := outer
             @P0Context: context outer\nested
             outer\nested := 0
@@ -849,6 +1078,23 @@ Parser:
             context\at := context\end
             if: Fields\document_to_int\resume(document) = 1
                 Parser\document_line_start_line_end\blank_after_open_pair(document outer\line_start outer\line_end)
+                return: Parser\step\stopped
+            return: Parser\step\advanced
+        # a mark of a string is read: it gives no tree where it left a conditional fault, and else follows the atom
+        quoted_ascend:
+            @P0Stream: outer document\stream\under
+            @P0Context: context outer\nested
+            @lmx: mark Parser\document_body_to_ref_lmx\close(document context\body)
+            if: mark = 0
+                out_of_memory()
+                return: Parser\step\stopped
+            if: document\late_code != 0
+                return: Parser\step\stopped
+            document\stream := outer
+            outer\nested := 0
+            outer\context_count := outer\context_count - 1U
+            document\late_code := outer\quoted\late
+            if: Parser\document_value_chars_body_to_int\attach(document mark outer\quoted\chars outer\quoted\body) != 0
                 return: Parser\step\stopped
             return: Parser\step\advanced
         # one step of the top stream: a mark of the line read, its event, a layout line, a *** or === block, or the end
@@ -1033,7 +1279,7 @@ Parser:
                 return: 1
             return: 0
         # no line follows the waiting delimiter at a level, the waiting comments and marks go by their own lines, and
-        # every level closes to the root; at the end of a stream a mark joins the deepest block open
+        # every level closes to the root; at the end of a stream a mark stays in the block of the last line (grammar 2.8)
         boundary:
             if: Parser\document_next_level_to_int\resolve_pending_delimiter(document, (cast: (size_t) -1)) != 0
                 return: 1
@@ -1043,7 +1289,10 @@ Parser:
                 @P0Comment: comment stream\comments + i
                 size_t: at comment\level
                 if: stream\at_end != 0 && comment\name = stream\brace
-                    at := stream\level_count
+                    at := 0U
+                    if: stream\has_last_level != 0
+                        at := stream\last_level
+                    ---
                 size_t: depth Parser\document_level_to_size_t\open_level_at_most(document at)
                 @P0Body: body Parser\document_level_to_ref_P0Body\comment_body(document depth)
                 if: Parser\document_body_first_limit_to_int\place_comments(document, body, i, i + 1U) != 0
@@ -1745,7 +1994,12 @@ Parser:
             if: Parser\document_level_to_int\truncate_deeper(document level) != 0
                 return: 1
             if: kind = Parser\event\block_string
-                return: Parser\document_body_text_count\word(document body text count)
+                if: Parser\document_body_text_count\word(document body text count) != 0
+                    return: 1
+                @P0Slice: block Fields\document_text_count_line_column_to_ref_P0Slice\made(document text count line column)
+                if: block = 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                return: Parser\document_slice_start_stop_body_to_int\quote_marks(document block 0U count body)
             return: Fields\document_body_level_text_count_line_column_to_int\read(document, body, level, text, count, line, column)
         code_message:
             int: code

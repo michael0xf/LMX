@@ -178,6 +178,9 @@ GraphDump:
                 return: Records\value\type_of(value) = Types\arena_to_ref_lmx\name(arena) && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
             index:
                 return: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena) && name_word\equals(name "[")
+            # the tree of a mark of a string: a Structure named { and the number of the atom's characters before it
+            string_mark:
+                return: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena) && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(arena) && length(name) > 1U && \(cast: (@char) name\storage) = '{'
         ---
         counted:
             @lmx: counted
@@ -201,6 +204,8 @@ GraphDump:
                         i := i + 1U
                         # a comment is a char array named #; a disabled anonymous Structure is named # too
                         if: name_word\equals(name "#") != 0 && Records\value\type_of(value) = Types\arena_to_ref_lmx\characters(arena) && comments = 0
+                            continue
+                        if: value_name\string_mark(value name) != 0
                             continue
                         if: value_name\composite(value name) = 0
                             total := total + 1U
@@ -243,6 +248,16 @@ GraphDump:
                     return: 0
                 if: value_name\composite(value name)
                     return: name
+                if: value_name\string_mark(value name)
+                    @lmx: tree (cast: (@lmx) value)
+                    indent\add(\indent_at + 1U)
+                    word\add("MIX at ")
+                    bytes_count\add((cast: (@char) name\storage) + 1U, length(name) - 1U)
+                    word\add(" structure fields=")
+                    decimal\add((cast: (ulonglong) counted\fields(tree)))
+                    word\add("\n")
+                    \indent_at := \indent_at + 2U
+                    return: tree
                 @lmx: type Records\value\type_of(value)
                 @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
                 @lmx: family type_fields\family

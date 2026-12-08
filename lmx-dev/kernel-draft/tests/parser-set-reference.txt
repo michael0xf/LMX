@@ -498,6 +498,15 @@ tests/parser/current/group_in_mark.lmxstructure fields=1
         frame head="int" body=structure fields=2
           atom "y"
           atom "2"
+== 69 44 190 0 0 0 0 0
+tests/parser/current/group_disabled_item.lmxstructure fields=1
+  frame head="D" body=structure fields=1
+    structure fields=4
+      atom "a"
+      atom "%"
+      frame head="b" body=structure fields=1
+        atom "c"
+      atom "d"
 == 70 47 15 0 0 0 0 0
 tests/parser/current/group_lost_paren_after.lmxREFUSED 33 3:1
 == 71 44 113 0 0 0 0 0
@@ -542,6 +551,18 @@ tests/parser/current/disabled_lost_bracket.lmxREFUSED 33 1:8
 tests/parser/current/disabled_lost_bracket_in_call.lmxREFUSED 33 1:10
 == 87 60 15 0 0 0 0 0
 tests/parser/current/disabled_lost_paren_in_bracket_form.lmxREFUSED 33 1:9
+== 88 48 269 0 0 0 0 0
+tests/parser/current/disabled_balanced_forms.lmxstructure fields=2
+  atom "%"
+  frame head="x" body=structure fields=2
+    frame head="f" body=structure fields=2
+      atom "a"
+      Square structure fields=2
+        atom "b"
+        structure fields=1
+          atom "c"
+    Square structure fields=1
+      atom "d"
 == 89 51 14 0 0 0 0 0
 tests/parser/current/mark_comment_ends_at_brace.lmxREFUSED 6 1:7
 == 90 45 14 0 0 0 0 0
@@ -562,6 +583,13 @@ tests/parser/current/mark_comment_nested.lmxstructure fields=1
       atom "a"
       MIX structure fields=0
       atom "b"
+== 93 46 124 0 0 0 0 0
+tests/parser/current/disabled_mark_comment.lmxstructure fields=2
+  atom "%"
+  frame head="x" body=structure fields=3
+    atom "a"
+    MIX structure fields=0
+    atom "b"
 == 94 54 284 0 0 0 0 0
 tests/parser/current/mark_inline_body_wrapped_once.lmxstructure fields=1
   MIX structure fields=1
@@ -605,6 +633,83 @@ tests/parser/current/brace_in_protected_content.lmxstructure fields=1
     atom ""}""
     atom "'}'"
     atom "`}`"
+== 106 41 144 0 0 0 0 0
+tests/parser/current/string_mark_tree.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""text{)}text{mix}""
+      MIX at 12 structure fields=1
+        atom "mix"
+== 107 42 112 0 0 0 0 0
+tests/parser/current/string_mark_empty.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a{}b""
+      MIX at 2 structure fields=0
+== 108 40 234 0 0 0 0 0
+tests/parser/current/string_mark_two.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""{a}{b: c}""
+      MIX at 1 structure fields=1
+        atom "a"
+      MIX at 4 structure fields=1
+        frame head="b" body=structure fields=1
+          atom "c"
+== 109 43 203 0 0 0 0 0
+tests/parser/current/string_mark_nested.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""p{a {b} c}q""
+      MIX at 2 structure fields=3
+        atom "a"
+        MIX structure fields=1
+          atom "b"
+        atom "c"
+== 110 57 130 0 0 0 0 0
+tests/parser/current/string_mark_unclosed_then_closed.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""{ {a}""
+      MIX at 3 structure fields=1
+        atom "a"
+== 111 55 139 0 0 0 0 0
+tests/parser/current/string_mark_error_passed_whole.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""{) {ok} } {z}""
+      MIX at 11 structure fields=1
+        atom "z"
+== 112 53 140 0 0 0 0 0
+tests/parser/current/string_mark_character_number.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""жёлтый{a}""
+      MIX at 7 structure fields=1
+        atom "a"
+== 113 45 131 0 0 0 0 0
+tests/parser/current/string_mark_c_prefix.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom "L"ab{c}""
+      MIX at 4 structure fields=1
+        atom "c"
+== 114 43 129 0 0 0 0 0
+tests/parser/current/string_mark_triple.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a{b}""
+      MIX at 4 structure fields=1
+        atom "b"
+== 115 53 188 0 0 0 0 0
+tests/parser/current/string_mark_triple_multiline.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""line\n{a: b\n}""
+      MIX at 8 structure fields=1
+        frame head="a" body=structure fields=1
+          atom "b"
+== 116 42 312 0 0 0 0 0
+tests/parser/current/string_mark_block.lmxstructure fields=2
+  frame head="doc" body=structure fields=1
+    atom ""alpha {m: 1} beta\n{) {z}""
+      MIX at 10 structure fields=1
+        frame head="m" body=structure fields=1
+          atom "1"
+      MIX at 25 structure fields=1
+        atom "z"
+  frame head="end" body=structure fields=1
+    atom "doc"
 == 117 57 93 0 0 0 0 0
 tests/parser/current/string_mark_not_in_char_or_exact.lmxstructure fields=1
   frame head="x" body=structure fields=2
@@ -614,10 +719,288 @@ tests/parser/current/string_mark_not_in_char_or_exact.lmxstructure fields=1
 tests/parser/current/string_mark_not_in_head.lmxstructure fields=1
   frame head=""a{b}"" body=structure fields=1
     atom "c"
+== 119 44 213 0 0 0 0 0
+tests/parser/current/string_mark_in_mark.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    MIX structure fields=1
+      frame head="y" body=structure fields=1
+        atom ""s{m}""
+          MIX at 2 structure fields=1
+            atom "m"
+== 120 45 224 0 0 0 0 0
+tests/parser/current/string_mark_in_group.lmxstructure fields=1
+  frame head="D" body=structure fields=1
+    structure fields=2
+      frame head="a" body=structure fields=1
+        atom ""s{m}""
+          MIX at 2 structure fields=1
+            atom "m"
+      atom "b"
+== 121 44 80 0 0 0 0 0
+tests/parser/current/string_mark_comment.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a{#)}b""
 == 122 49 84 0 0 0 0 0
 tests/parser/current/string_mark_quote_inside.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a{b \" c}d""
+== 123 52 131 0 0 0 0 0
+tests/parser/current/string_mark_backslash_brace.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a\{b}c""
+      MIX at 3 structure fields=1
+        atom "b"
+== 124 50 90 0 0 0 0 0
+tests/parser/current/string_mark_disabled_item.lmxstructure fields=2
+  atom "%"
+  frame head="x" body=structure fields=1
+    atom ""a{)}b""
+== 125 54 132 0 0 0 0 0
+tests/parser/current/string_mark_non_bmp_character.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""🙂{a}""
+      MIX at 2 structure fields=1
+        atom "a"
+== 126 71 267 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/brace_mark_string_payload.lmxstructure fields=2
+  frame head="root" body=structure fields=1
+    frame head="text" body=structure fields=1
+      atom ""keep {mark} inside string""
+        MIX at 6 structure fields=1
+          atom "mark"
+  frame head="end" body=structure fields=1
+    atom "root"
+== 127 71 769 0 0 0 0 0
+tests/parser/imported/02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmxstructure fields=2
+  frame head="root" body=structure fields=5
+    MIX structure fields=1
+      frame head="meta" body=structure fields=2
+        atom ""broken { stays in string""
+        frame head="after" body=structure fields=1
+          atom "ok"
+    frame head="balanced" body=structure fields=1
+      atom ""keep {mark: nested} exact""
+        MIX at 6 structure fields=1
+          frame head="mark" body=structure fields=1
+            atom "nested"
+    frame head="quoted_close" body=structure fields=1
+      atom ""keep {text: \"}\" tail} exact""
+    frame head="unclosed" body=structure fields=1
+      atom ""keep {unclosed exact""
+    frame head="after" body=structure fields=1
+      atom "survives"
+  frame head="end" body=structure fields=1
+    atom "root"
+== 128 48 3582 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/t0.lmxstructure fields=6
+  MIX structure fields=1
+    frame head="style" body=structure fields=1
+      atom "system"
+  frame head="dataset" body=structure fields=2
+    atom "harvest"
+    structure fields=1
+      frame head="meta" body=structure fields=11
+        MIX structure fields=1
+          frame head="style" body=structure fields=1
+            atom "title"
+        MIX structure fields=1
+          frame head="color" body=structure fields=1
+            atom "blue"
+        frame head="title" body=structure fields=1
+          atom ""Regional harvest report""
+        MIX structure fields=1
+          frame head="style" body=structure fields=1
+            atom "date"
+        frame head="season" body=structure fields=1
+          atom "2026"
+        MIX structure fields=1
+          frame head="end" body=structure fields=1
+            atom "title"
+        frame head="month" body=structure fields=1
+          atom "April"
+        MIX structure fields=1
+          frame head="end" body=structure fields=1
+            atom "date"
+        frame head="source" body=structure fields=2
+          frame head="organization" body=structure fields=1
+            atom "`Field Bureau`"
+          frame head="system" body=structure fields=1
+            atom "`manual survey`"
+        frame head="location" body=structure fields=3
+          MIX structure fields=1
+            frame head="color" body=structure fields=1
+              atom "green"
+          frame head="country" body=structure fields=1
+            atom "Uruguay"
+          frame head="region" body=structure fields=1
+            atom "`north field group`"
+        frame head="note" body=structure fields=2
+          MIX structure fields=1
+            frame head="color" body=structure fields=1
+              atom "blue"
+          structure fields=1
+            atom ""This part is {color: red} marked {end} document data over ordinary Structures.""
+              MIX at 14 structure fields=1
+                frame head="color" body=structure fields=1
+                  atom "red"
+              MIX at 34 structure fields=1
+                atom "end"
+  structure fields=1
+    MIX structure fields=1
+      frame head="end" body=structure fields=1
+        atom "blue"
+  structure fields=2
+    frame head="table" body=structure fields=2
+      frame head="columns" body=structure fields=5
+        structure fields=1
+          frame head="int" body=structure fields=1
+            atom "id"
+        structure fields=1
+          frame head="Text" body=structure fields=1
+            atom "region"
+        structure fields=1
+          frame head="Text" body=structure fields=1
+            atom "crop"
+        structure fields=1
+          frame head="real" body=structure fields=1
+            atom "tons"
+        structure fields=1
+          frame head="decimal" body=structure fields=1
+            atom "moisture"
+      frame head="rows" body=structure fields=20
+        atom "1"
+        atom "`north field`"
+        atom "wheat"
+        atom "12.5"
+        atom "0.14"
+        atom "2"
+        atom "`south field`"
+        atom "corn"
+        atom "8.75"
+        atom "0.19"
+        atom "3"
+        atom "`east ridge`"
+        atom "barley"
+        atom "1e+01"
+        atom "0.16"
+        atom "4"
+        atom "`river lowland`"
+        atom "rice"
+        atom "21.3"
+        atom "0.22"
+    MIX structure fields=1
+      frame head="end" body=structure fields=1
+        atom "green"
+  frame head="end" body=structure fields=1
+    atom "harvest"
+  MIX structure fields=1
+    frame head="end" body=structure fields=1
+      atom "system"
+== 129 51 3443 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/test4.lmxstructure fields=6
+  MIX structure fields=1
+    frame head="style" body=structure fields=1
+      atom "system"
+  frame head="dataset" body=structure fields=2
+    atom "harvest"
+    structure fields=1
+      frame head="meta" body=structure fields=11
+        MIX structure fields=1
+          frame head="style" body=structure fields=1
+            atom "title"
+        MIX structure fields=1
+          atom "blue"
+        frame head="title" body=structure fields=1
+          atom ""Regional harvest report""
+        MIX structure fields=1
+          frame head="style" body=structure fields=1
+            atom "date"
+        frame head="season" body=structure fields=1
+          atom "2026"
+        MIX structure fields=1
+          frame head="end" body=structure fields=1
+            atom "title"
+        frame head="month" body=structure fields=1
+          atom "April"
+        MIX structure fields=1
+          frame head="end" body=structure fields=1
+            atom "date"
+        frame head="source" body=structure fields=2
+          frame head="organization" body=structure fields=1
+            atom "`Field Bureau`"
+          frame head="system" body=structure fields=1
+            atom "`manual survey`"
+        frame head="location" body=structure fields=3
+          MIX structure fields=1
+            atom "green"
+          frame head="country" body=structure fields=1
+            atom "Uruguay"
+          frame head="region" body=structure fields=1
+            atom "`north field group`"
+        frame head="note" body=structure fields=1
+          atom ""This part is {red} marked {end} document data over ordinary Structures.""
+            MIX at 14 structure fields=1
+              atom "red"
+            MIX at 27 structure fields=1
+              atom "end"
+  MIX structure fields=1
+    frame head="end" body=structure fields=1
+      atom "blue"
+  structure fields=1
+    frame head="table" body=structure fields=3
+      frame head="columns" body=structure fields=5
+        structure fields=1
+          frame head="serial" body=structure fields=1
+            atom "id"
+        structure fields=1
+          frame head="Text" body=structure fields=1
+            atom "region"
+        structure fields=1
+          frame head="Text" body=structure fields=1
+            atom "crop"
+        structure fields=1
+          frame head="real" body=structure fields=1
+            atom "tons"
+        structure fields=1
+          frame head="decimal" body=structure fields=1
+            atom "moisture"
+      MIX structure fields=1
+        frame head="end" body=structure fields=1
+          atom "green"
+      frame head="rows" body=structure fields=24
+        MIX structure fields=1
+          atom "gray"
+        atom "1"
+        atom ""north field""
+        atom "wheat"
+        atom "12.5"
+        atom "0.14"
+        MIX structure fields=1
+          atom "cyan"
+        atom "2"
+        atom ""south field""
+        atom "corn"
+        atom "8.75"
+        atom "0.19"
+        MIX structure fields=1
+          atom "gray"
+        atom "3"
+        atom ""east ridge""
+        atom "barley"
+        atom "1e+01"
+        atom "0.16"
+        MIX structure fields=1
+          atom "cyan"
+        atom "4"
+        atom ""river lowland""
+        atom "rice"
+        atom "21.3"
+        atom "0.22"
+  frame head="end" body=structure fields=1
+    atom "harvest"
+  MIX structure fields=1
+    frame head="end" body=structure fields=1
+      atom "system"
 == 130 51 976 0 0 0 0 0
 tests/parser/imported/01-old-worked/tests/test3.lmxstructure fields=3
   frame head="f" body=structure fields=9
@@ -1717,7 +2100,7 @@ tests/parser/current/t237_a14_flags_mark.lmxstructure fields=3
   MIX structure fields=1
     atom "x"
   atom "b"
-== 266 49 450 0 0 0 0 0
+== 266 49 449 0 0 0 0 0
 tests/parser/current/operand_depth_one_tokens.lmxstructure fields=15
   structure fields=3
     atom "a"
@@ -1741,9 +2124,58 @@ tests/parser/current/operand_depth_one_tokens.lmxstructure fields=15
   structure fields=2
     atom "b"
     atom "a"
-  atom "2."
+  atom "2"
   atom "="
   atom "3"
+== 267 50 933 0 0 0 0 0
+tests/parser/current/operand_depth_designators.lmxstructure fields=34
+  atom "a"
+  atom "`.operator`"
+  atom "b"
+  atom "a"
+  atom "+"
+  frame head="c.field" body=structure fields=1
+    atom "b"
+  frame head="@(N)c.FILE" body=structure fields=1
+    atom "p"
+  atom "1"
+  frame head="." body=structure fields=1
+    atom "3"
+  atom "+"
+  atom "2"
+  frame head="." body=structure fields=1
+    atom "2"
+  atom "+"
+  atom "3"
+  atom "1"
+  frame head="." body=structure fields=1
+    atom "3"
+  atom "+"
+  atom "2"
+  frame head="." body=structure fields=1
+    atom "2"
+  atom "+"
+  atom "3"
+  atom "a"
+  frame head="." body=structure fields=1
+    atom "0"
+  atom ":"
+  frame head="f" body=structure fields=0
+  atom "a"
+  frame head="." body=structure fields=1
+    frame head="probe" body=structure fields=4
+      atom "j"
+      atom "["
+      atom "0"
+      atom "]"
+  atom "Lib"
+  atom "\"
+  atom "op"
+  atom "b"
+  frame head="." body=structure fields=1
+    atom "3"
+  atom "+"
+  atom "2"
 == 268 57 84 0 0 0 0 0
 tests/parser/current/operand_depth_missing_designator.lmxstructure fields=2
   atom "a"
@@ -1854,6 +2286,32 @@ tests/parser/current/slice_cannot_close_inner_conditional.lmxREFUSED 6 1:22
 tests/parser/current/slice_cannot_supply_conditional_else.lmxREFUSED 6 1:22
 == 279 72 15 0 0 0 0 0
 tests/parser/current/slice_double_separator_cannot_close_conditional.lmxREFUSED 6 1:16
+== 280 40 454 0 0 0 0 0
+tests/parser/current/slice_multiline.lmxstructure fields=3
+  frame head="omitted" body=structure fields=5
+    atom "values"
+    atom "["
+    atom "1"
+    atom ":"
+    atom "]"
+  frame head="split" body=structure fields=6
+    atom "values"
+    atom "["
+    atom "1"
+    atom ":"
+    atom "2"
+    atom "]"
+  frame head="conditional" body=structure fields=10
+    atom "values"
+    atom "["
+    atom "flag"
+    atom "?"
+    atom "1"
+    atom ":"
+    atom "2"
+    atom ":"
+    atom "6"
+    atom "]"
 == 283 50 263 0 0 0 0 0
 tests/parser/current/prefix_type_grouped_heads.lmxstructure fields=4
   frame head="@(Model)" body=structure fields=1
@@ -2534,20 +2992,20 @@ tests/parser/current/depth_kept_two_dots.lmxstructure fields=1
     atom "."
     atom "."
     atom "b"
-== 375 51 100 0 0 0 0 0
+== 375 51 99 0 0 0 0 0
 tests/parser/current/depth_kept_number_dot_plus.lmxstructure fields=1
   frame head="x" body=structure fields=3
-    atom "1."
+    atom "1"
     atom "+"
     atom "2"
 == 376 52 75 0 0 0 0 0
 tests/parser/current/depth_kept_number_dot_digit.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom "1.2"
-== 377 53 100 0 0 0 0 0
+== 377 53 99 0 0 0 0 0
 tests/parser/current/depth_kept_number_dot_assign.lmxstructure fields=1
   frame head="x" body=structure fields=3
-    atom "2."
+    atom "2"
     atom "="
     atom "3"
 == 378 56 77 0 0 0 0 0
@@ -2625,6 +3083,12 @@ tests/parser/current/depth_kept_exact_operator.lmxstructure fields=3
   atom "a"
   atom "`.operator`"
   atom "b"
+== 390 49 132 0 0 0 0 0
+tests/parser/current/depth_kept_mix_in_string.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a {b} c""
+      MIX at 3 structure fields=1
+        atom "b"
 == 391 45 168 0 0 0 0 0
 tests/parser/current/depth_kept_mix_plain.lmxstructure fields=1
   frame head="x" body=structure fields=2
@@ -2636,6 +3100,14 @@ tests/parser/current/depth_kept_mix_plain.lmxstructure fields=1
 tests/parser/current/depth_mix_in_string_dotted_kept.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a {b.c} d""
+== 393 59 208 0 0 0 0 0
+tests/parser/current/depth_mix_in_string_neighbors_kept.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a {left} {b.c} {right} d""
+      MIX at 3 structure fields=1
+        atom "left"
+      MIX at 16 structure fields=1
+        atom "right"
 == 394 49 132 0 0 0 0 0
 tests/parser/current/assign_group_call_spaced.lmxstructure fields=3
   structure fields=3
@@ -2828,6 +3300,21 @@ tests/parser/current/depth_line_next_line_kept.lmxstructure fields=1
     atom "b"
     structure fields=1
       atom "c"
+== 420 54 144 0 0 0 0 0
+tests/parser/current/depth_line_quiet_call_control.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a {f(a ] b)} {ok}""
+      MIX at 14 structure fields=1
+        atom "ok"
+== 421 52 240 0 0 0 0 0
+tests/parser/current/depth_line_quiet_depth_mark.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a {.(2)} {ok}""
+      MIX at 3 structure fields=1
+        frame head="." body=structure fields=1
+          atom "2"
+      MIX at 10 structure fields=1
+        atom "ok"
 == 422 60 15 0 0 0 0 0
 tests/parser/current/depth_line_bracket_unclosed_refused.lmxREFUSED 33 1:8
 == 423 62 15 0 0 0 0 0
@@ -2844,6 +3331,62 @@ tests/parser/current/depth_line_bracket_group_kept.lmxstructure fields=1
       atom "+"
       atom "-"
     atom "b"
+== 429 37 1093 1 0 0 0 0
+tests/parser/current/parts_tokens.lmxstructure fields=10
+  frame head="x" body=structure fields=1
+    atom "`a.b`"
+  frame head="y" body=structure fields=1
+    atom ""M🙂{a}""
+      MIX at 3 structure fields=1
+        atom "a"
+  frame head="c" body=structure fields=1
+    atom ""a\"b{d}e""
+      MIX at 5 structure fields=1
+        atom "d"
+  frame head="d" body=structure fields=1
+    atom "`a``b`"
+  frame head="e" body=structure fields=1
+    atom "'q'"
+  frame head="f" body=structure fields=1
+    atom "L"g""
+  frame head="g" body=structure fields=1
+    atom ""py ( ) [ ] string""
+  frame head="long" body=structure fields=1
+    atom ""aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(z)""
+  frame head="name" body=structure fields=1
+    atom "`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`"
+  frame head="h" body=structure fields=1
+    structure fields=2
+      atom "a"
+      atom "b"
+== 430 37 1093 1 0 0 0 0
+tests/parser/current/parts_tokens.lmxstructure fields=10
+  frame head="x" body=structure fields=1
+    atom "`a.b`"
+  frame head="y" body=structure fields=1
+    atom ""M🙂{a}""
+      MIX at 3 structure fields=1
+        atom "a"
+  frame head="c" body=structure fields=1
+    atom ""a\"b{d}e""
+      MIX at 5 structure fields=1
+        atom "d"
+  frame head="d" body=structure fields=1
+    atom "`a``b`"
+  frame head="e" body=structure fields=1
+    atom "'q'"
+  frame head="f" body=structure fields=1
+    atom "L"g""
+  frame head="g" body=structure fields=1
+    atom ""py ( ) [ ] string""
+  frame head="long" body=structure fields=1
+    atom ""aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(z)""
+  frame head="name" body=structure fields=1
+    atom "`aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb`"
+  frame head="h" body=structure fields=1
+    structure fields=2
+      atom "a"
+      atom "b"
 == 431 46 359 1 0 0 0 0
 tests/parser/current/parts_marks_multiline.lmxstructure fields=3
   frame head="x" body=structure fields=1
@@ -2932,6 +3475,107 @@ tests/parser/current/parts_mix_pending.lmxstructure fields=3
   structure fields=1
     frame head="b" body=structure fields=1
       atom "1"
+== 437 44 2647 1 0 0 0 0
+tests/parser/current/parts_disabled_long.lmxstructure fields=3
+  atom "%"
+  frame head="x" body=structure fields=2
+    frame head="f" body=structure fields=2
+      atom "a"
+      Square structure fields=1
+        atom "b"
+    structure fields=60
+      atom "%"
+      frame head="y01" body=structure fields=1
+        atom "1"
+      atom "%"
+      frame head="y02" body=structure fields=1
+        atom "2"
+      atom "%"
+      frame head="y03" body=structure fields=1
+        atom "3"
+      atom "%"
+      frame head="y04" body=structure fields=1
+        atom "4"
+      atom "%"
+      frame head="y05" body=structure fields=1
+        atom "5"
+      atom "%"
+      frame head="y06" body=structure fields=1
+        atom "6"
+      atom "%"
+      frame head="y07" body=structure fields=1
+        atom "7"
+      atom "%"
+      frame head="y08" body=structure fields=1
+        atom "8"
+      atom "%"
+      frame head="y09" body=structure fields=1
+        atom "9"
+      atom "%"
+      frame head="y10" body=structure fields=1
+        atom "10"
+      atom "%"
+      frame head="y11" body=structure fields=1
+        atom "11"
+      atom "%"
+      frame head="y12" body=structure fields=1
+        atom "12"
+      atom "%"
+      frame head="y13" body=structure fields=1
+        atom "13"
+      atom "%"
+      frame head="y14" body=structure fields=1
+        atom "14"
+      atom "%"
+      frame head="y15" body=structure fields=1
+        atom "15"
+      atom "%"
+      frame head="y16" body=structure fields=1
+        atom "16"
+      atom "%"
+      frame head="y17" body=structure fields=1
+        atom "17"
+      atom "%"
+      frame head="y18" body=structure fields=1
+        atom "18"
+      atom "%"
+      frame head="y19" body=structure fields=1
+        atom "19"
+      atom "%"
+      frame head="y20" body=structure fields=1
+        atom "20"
+      atom "%"
+      frame head="y21" body=structure fields=1
+        atom "21"
+      atom "%"
+      frame head="y22" body=structure fields=1
+        atom "22"
+      atom "%"
+      frame head="y23" body=structure fields=1
+        atom "23"
+      atom "%"
+      frame head="y24" body=structure fields=1
+        atom "24"
+      atom "%"
+      frame head="y25" body=structure fields=1
+        atom "25"
+      atom "%"
+      frame head="y26" body=structure fields=1
+        atom "26"
+      atom "%"
+      frame head="y27" body=structure fields=1
+        atom "27"
+      atom "%"
+      frame head="y28" body=structure fields=1
+        atom "28"
+      atom "%"
+      frame head="y29" body=structure fields=1
+        atom "29"
+      atom "%"
+      frame head="y30" body=structure fields=1
+        atom "30"
+  frame head="z" body=structure fields=1
+    atom "1"
 == 438 45 15 1 0 0 0 0
 tests/parser/current/parts_unclosed_paren.lmxREFUSED 5 2:12
 == 439 45 15 1 0 0 0 0
@@ -2944,6 +3588,107 @@ tests/parser/current/parts_newline_in_string.lmxREFUSED 19 2:8
 tests/parser/current/parts_newline_in_string.lmxREFUSED 19 2:8
 == 444 49 15 1 0 0 0 0
 tests/parser/current/parts_unterminated_fence.lmxREFUSED 24 2:1
+== 449 44 2647 1 0 0 0 0
+tests/parser/current/parts_disabled_long.lmxstructure fields=3
+  atom "%"
+  frame head="x" body=structure fields=2
+    frame head="f" body=structure fields=2
+      atom "a"
+      Square structure fields=1
+        atom "b"
+    structure fields=60
+      atom "%"
+      frame head="y01" body=structure fields=1
+        atom "1"
+      atom "%"
+      frame head="y02" body=structure fields=1
+        atom "2"
+      atom "%"
+      frame head="y03" body=structure fields=1
+        atom "3"
+      atom "%"
+      frame head="y04" body=structure fields=1
+        atom "4"
+      atom "%"
+      frame head="y05" body=structure fields=1
+        atom "5"
+      atom "%"
+      frame head="y06" body=structure fields=1
+        atom "6"
+      atom "%"
+      frame head="y07" body=structure fields=1
+        atom "7"
+      atom "%"
+      frame head="y08" body=structure fields=1
+        atom "8"
+      atom "%"
+      frame head="y09" body=structure fields=1
+        atom "9"
+      atom "%"
+      frame head="y10" body=structure fields=1
+        atom "10"
+      atom "%"
+      frame head="y11" body=structure fields=1
+        atom "11"
+      atom "%"
+      frame head="y12" body=structure fields=1
+        atom "12"
+      atom "%"
+      frame head="y13" body=structure fields=1
+        atom "13"
+      atom "%"
+      frame head="y14" body=structure fields=1
+        atom "14"
+      atom "%"
+      frame head="y15" body=structure fields=1
+        atom "15"
+      atom "%"
+      frame head="y16" body=structure fields=1
+        atom "16"
+      atom "%"
+      frame head="y17" body=structure fields=1
+        atom "17"
+      atom "%"
+      frame head="y18" body=structure fields=1
+        atom "18"
+      atom "%"
+      frame head="y19" body=structure fields=1
+        atom "19"
+      atom "%"
+      frame head="y20" body=structure fields=1
+        atom "20"
+      atom "%"
+      frame head="y21" body=structure fields=1
+        atom "21"
+      atom "%"
+      frame head="y22" body=structure fields=1
+        atom "22"
+      atom "%"
+      frame head="y23" body=structure fields=1
+        atom "23"
+      atom "%"
+      frame head="y24" body=structure fields=1
+        atom "24"
+      atom "%"
+      frame head="y25" body=structure fields=1
+        atom "25"
+      atom "%"
+      frame head="y26" body=structure fields=1
+        atom "26"
+      atom "%"
+      frame head="y27" body=structure fields=1
+        atom "27"
+      atom "%"
+      frame head="y28" body=structure fields=1
+        atom "28"
+      atom "%"
+      frame head="y29" body=structure fields=1
+        atom "29"
+      atom "%"
+      frame head="y30" body=structure fields=1
+        atom "30"
+  frame head="z" body=structure fields=1
+    atom "1"
 == 450 45 15 1 0 0 0 0
 tests/parser/current/parts_unclosed_paren.lmxREFUSED 5 2:12
 == 451 50 14 1 0 0 0 0

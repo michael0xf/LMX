@@ -17,6 +17,7 @@ Fields:
         int: depth 6
         int: run 7
         int: mix 8
+        int: quoted 9
     # how the context under takes what a bounded context or a run built
     then:
         int: field 0
@@ -103,7 +104,7 @@ Fields:
                     failed := Fields\document_context_to_int\field(document top)
                 if: failed != 0 || document\code != 0
                     return: 1
-                if: stream\nested != 0
+                if: stream\nested != 0 || stream\quoting != 0
                     return: 2
                 ---
             return: 0
@@ -441,7 +442,9 @@ Fields:
                     ---
                 context\at := stop
                 context\expect_field := 0
-                return: span\atom(start stop)
+                if: span\atom(start stop) != 0
+                    return: 1
+                return: Parser\document_slice_start_stop_body_to_int\quote_marks(document, context\slice, start, stop, context\body)
             context\at := stop
             context\expect_field := 0
             return: Fields\document_context_start_stop_implicit_to_int\atoms(document context start stop bare)

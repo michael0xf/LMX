@@ -129,6 +129,10 @@ GRAMMAR = {
     "mix_end": ("a:\n    b\n{m}\n",
                 'structure fields=1\n  frame head="a" body=structure fields=2\n    atom "b"\n'
                 '    MIX structure fields=1\n      atom "m"\n'),
+    # at the end it stays in the block of the last line, not in a body that no line opened
+    "mix_end_inline": ("a: x\n{m}\n",
+                       'structure fields=2\n  frame head="a" body=structure fields=1\n    atom "x"\n'
+                       '  MIX structure fields=1\n    atom "m"\n'),
     "mix_blank": ("a:\n{m}\n\n    b: 1\n",
                   'structure fields=3\n  frame head="a" body=structure fields=0\n  MIX structure fields=1\n'
                   '    atom "m"\n  structure fields=1\n    frame head="b" body=structure fields=1\n      atom "1"\n'),
@@ -149,6 +153,27 @@ GRAMMAR = {
                       'structure fields=2\n  frame head="x" body=structure fields=1\n    MIX structure fields=1\n'
                       '      frame head="p" body=structure fields=1\n        structure fields=2\n'
                       '          atom "q"\n          atom "r"\n  frame head="y" body=structure fields=1\n    atom "1"\n'),
+    # the marks of a string are Mix trees kept after its atom at the number of its characters before them; one that
+    # fails gives nothing, an unmatched { is text, and the reader goes on after them (grammar 2.8.3)
+    "string_mark": ('x: "a{m}" b, c\ny: 1\n',
+                    'structure fields=2\n  frame head="x" body=structure fields=3\n    atom ""a{m}""\n'
+                    '      MIX at 2 structure fields=1\n        atom "m"\n    atom "b"\n    atom "c"\n'
+                    '  frame head="y" body=structure fields=1\n    atom "1"\n'),
+    "string_mark_faults": ('x: "{(}{a ?}{z}" y\n',
+                           'structure fields=1\n  frame head="x" body=structure fields=2\n    atom ""{(}{a ?}{z}""\n'
+                           '      MIX at 9 structure fields=1\n        atom "z"\n    atom "y"\n'),
+    "string_mark_unmatched": ('x: """{ "{y}" {z"""\n',
+                              'structure fields=1\n  frame head="x" body=structure fields=1\n'
+                              '    atom ""{ \\"{y}\\" {z""\n'),
+    "string_mark_nested": ('x: """a{p: "q{r}"}"""\n',
+                           'structure fields=1\n  frame head="x" body=structure fields=1\n'
+                           '    atom ""a{p: \\"q{r}\\"}""\n      MIX at 4 structure fields=1\n'
+                           '        frame head="p" body=structure fields=1\n          atom ""q{r}""\n'
+                           '            MIX at 2 structure fields=1\n              atom "r"\n'),
+    "string_mark_group": ('D: (\n    "{a}" b\n)\n',
+                          'structure fields=1\n  frame head="D" body=structure fields=1\n    structure fields=2\n'
+                          '      atom ""{a}""\n        MIX at 1 structure fields=1\n          atom "a"\n'
+                          '      atom "b"\n'),
     # a # glued to a Structure disables it and goes into its name; followed by a space or the line end it opens a
     # comment; before anything else it is refused. % is only the remainder sign (grammar 2.7)
     "off_atom": ("#x\n", "REFUSED 6 1:1 unexpected character in field list\n"),

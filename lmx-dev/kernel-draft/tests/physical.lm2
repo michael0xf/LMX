@@ -44,7 +44,7 @@ PhysicalCheck:
                     return: 17
                 if: Records\value\type_of((cast: (@byte) fields\bytes)) != size_type || Records\value\type_of((cast: (@byte) fields\alignment)) != size_type
                     return: 18
-                if: Records\value\type_of((cast: (@byte) fields\target)) != pointer_type || Records\value\type_of((cast: (@byte) fields\axes)) != pointer_type || Records\value\type_of((cast: (@byte) fields\requirements)) != pointer_type
+                if: Records\value\type_of((cast: (@byte) fields\target)) != pointer_type || Records\value\type_of((cast: (@byte) fields\axes)) != pointer_type || Records\value\type_of((cast: (@byte) fields\requirements)) != pointer_type || Records\value\type_of((cast: (@byte) fields\numeric)) != pointer_type
                     return: 19
                 i += 1U
             if: roots\message = roots\thread_type || roots\structure = roots\message
@@ -254,6 +254,98 @@ PhysicalCheck:
                 return: 79
             Arena\arena\release(child)
             return: 0
+        # the numeric class of each system TYPE, and the exact conversion of a literal's value (Р137)
+        classes:
+            @lmx: signed_class Types\arena_to_ref_lmx\signed_class(arena)
+            @lmx: unsigned_class Types\arena_to_ref_lmx\unsigned_class(arena)
+            @lmx: floating_class Types\arena_to_ref_lmx\floating_class(arena)
+            []@char: signed_spellings ["schar" "sbyte" "short" "int" "long" "longlong" "ptrdiff_t" "ssize_t" "intptr_t" "int8_t" "int16_t" "int32_t" "int64_t"]
+            []@char: unsigned_spellings ["uchar" "byte" "ushort" "uint" "ulong" "ulonglong" "size_t" "uintptr_t" "uint8_t" "uint16_t" "uint32_t" "uint64_t"]
+            []@char: floating_spellings ["float" "double" "ldouble"]
+            size_t: i 0U
+            while: i < length(signed_spellings)
+                if: Types\item_to_ref_lmx\numeric(spelled\system(signed_spellings[i])) != signed_class
+                    return: 90
+                i := i + 1U
+            i := 0U
+            while: i < length(unsigned_spellings)
+                if: Types\item_to_ref_lmx\numeric(spelled\system(unsigned_spellings[i])) != unsigned_class
+                    return: 91
+                i := i + 1U
+            i := 0U
+            while: i < length(floating_spellings)
+                if: Types\item_to_ref_lmx\numeric(spelled\system(floating_spellings[i])) != floating_class
+                    return: 92
+                i := i + 1U
+            if: Types\item_to_ref_lmx\numeric(spelled\system("bool")) != Types\arena_to_ref_lmx\logical_class(arena) || Types\item_to_ref_lmx\numeric(spelled\system("void")) != 0 || Types\item_to_ref_lmx\numeric(spelled\system("lmx")) != 0
+                return: 93
+            @lmx: char_class unsigned_class
+            if: (cast: (int) (cast: (char) -1)) < 0
+                char_class := signed_class
+            if: Types\item_to_ref_lmx\numeric(spelled\system("char")) != char_class || Types\item_to_ref_lmx\numeric(spelled\system("wchar_t")) = 0
+                return: 94
+            return: 0
+        # the record of an integer literal written in decimal over int
+        integer:
+            int: integer
+            return: @byte
+            literal:
+                @lmx: type Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) Types\arena_to_ref_lmx\integer(arena))
+                return: Records\arena_description_source\write(arena type @integer)
+        ---
+        real:
+            double: real
+            return: @byte
+            literal:
+                @lmx: type Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) Types\arena_to_ref_lmx\real(arena))
+                return: Records\arena_description_source\write(arena type @real)
+        ---
+        word_record_negate:
+            @char: word
+            @byte: record
+            int: negate
+            return: @byte
+            exact:
+                @lmx: type spelled\system(word)
+                return: Types\arena_type_record_negate\exact(arena type record negate)
+        ---
+        conversions:
+            @byte: five integer\literal(5)
+            @byte: minus_five word_record_negate\exact("int" five 1)
+            if: minus_five = 0 || \(cast: (@int) minus_five) != -5
+                return: 100
+            @byte: three_hundred integer\literal(300)
+            @byte: one integer\literal(1)
+            @byte: two integer\literal(2)
+            if: word_record_negate\exact("char" three_hundred 0) != 0 || word_record_negate\exact("uint" one 1) != 0 || word_record_negate\exact("bool" two 0) != 0
+                return: 101
+            @byte: truth word_record_negate\exact("bool" one 0)
+            @byte: whole word_record_negate\exact("double" one 0)
+            if: truth = 0 || \(cast: (@int) truth) != 1 || whole = 0 || \(cast: (@double) whole) != 1.0
+                return: 102
+            @byte: tenth real\literal(0.1)
+            @byte: half real\literal(1.5)
+            @byte: even real\literal(2.0)
+            if: word_record_negate\exact("float" tenth 0) != 0 || word_record_negate\exact("double" tenth 0) = 0 || word_record_negate\exact("float" half 0) = 0
+                return: 103
+            @byte: integral word_record_negate\exact("short" even 1)
+            if: word_record_negate\exact("int" half 0) != 0 || integral = 0 || (cast: (int) \(cast: (@short) integral)) != -2
+                return: 104
+            ulonglong: large 9007199254740993ULL
+            @lmx: wide_literal Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) spelled\system("ulonglong"))
+            @byte: inexact Records\arena_description_source\write(arena wide_literal @large)
+            large := 9007199254740992ULL
+            @byte: exact Records\arena_description_source\write(arena wide_literal @large)
+            if: word_record_negate\exact("double" inexact 0) != 0 || word_record_negate\exact("double" exact 0) = 0
+                return: 105
+            char: high (cast: (char) 255)
+            @lmx: quoted_literal Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\quoted(arena) Types\arena_to_ref_lmx\character(arena))
+            @byte: quoted Records\arena_description_source\write(arena quoted_literal @high)
+            if: word_record_negate\exact("char" quoted 0) = 0
+                return: 106
+            if: (cast: (int) high) < 0 && word_record_negate\exact("uchar" quoted 0) != 0
+                return: 107
+            return: 0
         spelled:
             @char: spelled
             return: @lmx
@@ -271,7 +363,13 @@ PhysicalCheck:
             result := growth()
             if: result != 0
                 return: result
-            return: system()
+            result := system()
+            if: result != 0
+                return: result
+            result := classes()
+            if: result != 0
+                return: result
+            return: conversions()
     ---
     order:
         return: int

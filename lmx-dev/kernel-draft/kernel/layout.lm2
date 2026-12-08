@@ -12,6 +12,7 @@ layout:
         @@: target
         @@: axes
         @@: requirements
+        @@: numeric
     KernelRootFields:
         @lmx: meta
         @lmx: size
@@ -35,6 +36,10 @@ layout:
         @lmx: hex
         @lmx: octal
         @lmx: quoted
+        @lmx: signed_class
+        @lmx: unsigned_class
+        @lmx: logical_class
+        @lmx: floating_class
         @lmx: types
         @@: type_rows
         @@: names

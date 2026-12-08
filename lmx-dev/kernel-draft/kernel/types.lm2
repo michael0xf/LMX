@@ -181,7 +181,8 @@ Types:
                     fields\target := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @target_address))
                     fields\axes := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                     fields\requirements := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
-                    if: fields\bytes = 0 || fields\alignment = 0 || fields\target = 0 || fields\axes = 0 || fields\requirements = 0
+                    fields\numeric := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                    if: fields\bytes = 0 || fields\alignment = 0 || fields\target = 0 || fields\axes = 0 || fields\requirements = 0 || fields\numeric = 0
                         return: 1
                     return: 0
                 ---
@@ -308,7 +309,49 @@ Types:
                 if: Records\value\type_of((cast: (@byte) slots[i])) != roots\meta
                     return: 1
                 i := i + 1U
+            # the numeric class of the TYPEs that hold numbers; plain char and wchar_t keep the target's signedness
+            # (L2 17)
+            roots\signed_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
+            roots\unsigned_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
+            roots\logical_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
+            roots\floating_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
+            if: roots\signed_class = 0 || roots\unsigned_class = 0 || roots\logical_class = 0 || roots\floating_class = 0
+                return: 1
+            []@char: signed_spellings ["schar" "short" "int" "long" "longlong" "ptrdiff_t" "intptr_t" "int8_t" "int16_t" "int32_t" "int64_t"]
+            []@char: unsigned_spellings ["uchar" "ushort" "uint" "ulong" "ulonglong" "size_t" "uintptr_t" "uint8_t" "uint16_t" "uint32_t" "uint64_t"]
+            []@char: floating_spellings ["float" "double" "ldouble"]
+            words_numeric\mark(signed_spellings roots\signed_class)
+            words_numeric\mark(unsigned_spellings roots\unsigned_class)
+            words_numeric\mark(floating_spellings roots\floating_class)
+            spelled_numeric\mark("bool" roots\logical_class)
+            @lmx: char_class roots\unsigned_class
+            if: (cast: (int) (cast: (char) -1)) < 0
+                char_class := roots\signed_class
+            spelled_numeric\mark("char" char_class)
+            @lmx: wide_class roots\unsigned_class
+            if: (cast: (longlong) (cast: (wchar_t) -1)) < 0
+                wide_class := roots\signed_class
+            spelled_numeric\mark("wchar_t" wide_class)
             return: 0
+        words_numeric:
+            []@char: words
+            @lmx: numeric
+            mark:
+                size_t: i 0U
+                while: i < length(words)
+                    spelled_numeric\mark(words[i] numeric)
+                    i := i + 1U
+        ---
+        spelled_numeric:
+            @char: spelled
+            @lmx: numeric
+            mark:
+                @@: slot Types\arena_spelled\slot(arena spelled)
+                if: slot != 0
+                    @lmx: description (cast: (@lmx) \slot)
+                    @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
+                    \fields\numeric := numeric
+        ---
         spelled_bytes_alignment:
             @char: spelled
             size_t: bytes
@@ -369,7 +412,8 @@ Types:
             fields\target := (cast: (@@) Records\arena_description_source\write(arena pointer_type @target_address))
             fields\axes := (cast: (@@) Records\arena_description_source\write(arena pointer_type @axes_address))
             fields\requirements := (cast: (@@) Records\arena_description_source\write(arena pointer_type @empty))
-            if: fields\bytes = 0 || fields\alignment = 0 || fields\target = 0 || fields\axes = 0 || fields\requirements = 0
+            fields\numeric := (cast: (@@) Records\arena_description_source\write(arena pointer_type @empty))
+            if: fields\bytes = 0 || fields\alignment = 0 || fields\target = 0 || fields\axes = 0 || fields\requirements = 0 || fields\numeric = 0
                 return: 1
             @lmx: row Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelLinkFields) / sizeof(@))
             if: row = 0
@@ -439,6 +483,133 @@ Types:
             @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
             return: fields\family = type && \fields\bytes != 0U && type != Types\arena_to_ref_lmx\meta(arena) && type != Types\arena_to_ref_lmx\structure(arena) && type != Types\arena_to_ref_lmx\characters(arena) && type != Types\arena_to_ref_lmx\pointer(arena)
         ---
+    # a new record of the numeric TYPE type holding exactly the number record holds (a numeric scalar, or a literal over
+    # one), negated where negate; 0 where it is not exactly a value of type (Р137: no inexact result)
+    arena_type_record_negate:
+        @KernelArena: arena
+        @lmx: type
+        @byte: record
+        int: negate
+        return: @byte
+        exact:
+            if: arena = 0 || type = 0 || record = 0 || Types\item_to_ref_lmx\numeric(type) = 0
+                return: 0
+            @lmx: source Records\value\type_of(record)
+            @KernelTypeFields: source_fields (cast: (@KernelTypeFields) source\storage)
+            if: source_fields\family = Types\arena_to_ref_lmx\decimal(arena) || source_fields\family = Types\arena_to_ref_lmx\hex(arena) || source_fields\family = Types\arena_to_ref_lmx\octal(arena) || source_fields\family = Types\arena_to_ref_lmx\quoted(arena)
+                source := (cast: (@lmx) \source_fields\target)
+            @lmx: numeric Types\item_to_ref_lmx\numeric(source)
+            if: numeric = 0
+                return: 0
+            size_t: width Types\item\bytes(source)
+            if: numeric = Types\arena_to_ref_lmx\floating_class(arena)
+                ldouble: held width_to_ldouble\read(width)
+                if: negate != 0
+                    held := -held
+                return: number\written(held)
+            ulonglong: magnitude width_to_ulonglong\read(width)
+            ulonglong: greatest (cast: (ulonglong) -1) >> (64U - 8U * width)
+            int: negative 0
+            if: numeric = Types\arena_to_ref_lmx\signed_class(arena) && magnitude > (greatest >> 1U)
+                negative := 1
+                magnitude := ((cast: (ulonglong) 0) - magnitude) & greatest
+            if: negate != 0 && magnitude != 0
+                negative := 1 - negative
+            return: negative_magnitude\written(negative magnitude)
+        # the bytes of record read at its width
+        width_to_ulonglong:
+            size_t: width
+            return: ulonglong
+            read:
+                if: width = sizeof(uchar)
+                    return: (cast: (ulonglong) \(cast: (@uchar) record))
+                if: width = sizeof(ushort)
+                    return: (cast: (ulonglong) \(cast: (@ushort) record))
+                if: width = sizeof(uint)
+                    return: (cast: (ulonglong) \(cast: (@uint) record))
+                return: \(cast: (@ulonglong) record)
+        ---
+        width_to_ldouble:
+            size_t: width
+            return: ldouble
+            read:
+                if: width = sizeof(float)
+                    return: (cast: (ldouble) \(cast: (@float) record))
+                if: width = sizeof(double)
+                    return: (cast: (ldouble) \(cast: (@double) record))
+                return: \(cast: (@ldouble) record)
+        ---
+        negative_magnitude:
+            int: negative
+            ulonglong: magnitude
+            return: @byte
+            written:
+                @lmx: numeric Types\item_to_ref_lmx\numeric(type)
+                if: numeric = Types\arena_to_ref_lmx\floating_class(arena)
+                    ldouble: value (cast: (ldouble) magnitude)
+                    if: negative != 0
+                        value := -value
+                    return: number\written(value)
+                size_t: width Types\item\bytes(type)
+                ulonglong: greatest (cast: (ulonglong) -1) >> (64U - 8U * width)
+                if: numeric = Types\arena_to_ref_lmx\logical_class(arena)
+                    greatest := (cast: (ulonglong) 1)
+                if: numeric = Types\arena_to_ref_lmx\signed_class(arena)
+                    greatest := greatest >> 1U
+                if: negative != 0 && magnitude != 0
+                    if: numeric != Types\arena_to_ref_lmx\signed_class(arena) || magnitude > greatest + (cast: (ulonglong) 1)
+                        return: 0
+                else:
+                    if: magnitude > greatest
+                        return: 0
+                    ---
+                ulonglong: bits magnitude
+                if: negative != 0
+                    bits := (cast: (ulonglong) 0) - magnitude
+                uchar: byte_value (cast: (uchar) bits)
+                ushort: short_value (cast: (ushort) bits)
+                uint: int_value (cast: (uint) bits)
+                if: width = sizeof(uchar)
+                    return: Records\arena_description_source\write(arena type @byte_value)
+                if: width = sizeof(ushort)
+                    return: Records\arena_description_source\write(arena type @short_value)
+                if: width = sizeof(uint)
+                    return: Records\arena_description_source\write(arena type @int_value)
+                return: Records\arena_description_source\write(arena type @bits)
+        ---
+        number:
+            ldouble: number
+            return: @byte
+            written:
+                # a finite value only
+                if: number - number != 0.0
+                    return: 0
+                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)
+                    size_t: width Types\item\bytes(type)
+                    if: width = sizeof(float)
+                        float: single (cast: (float) number)
+                        if: (cast: (ldouble) single) != number
+                            return: 0
+                        return: Records\arena_description_source\write(arena type @single)
+                    if: width = sizeof(double)
+                        double: twice (cast: (double) number)
+                        if: (cast: (ldouble) twice) != number
+                            return: 0
+                        return: Records\arena_description_source\write(arena type @twice)
+                    return: Records\arena_description_source\write(arena type @number)
+                # a whole number that fits an integer TYPE
+                int: negative 0
+                ldouble: positive number
+                if: number < 0.0
+                    negative := 1
+                    positive := -number
+                if: positive >= 18446744073709551616.0
+                    return: 0
+                ulonglong: magnitude (cast: (ulonglong) positive)
+                if: (cast: (ldouble) magnitude) != positive
+                    return: 0
+                return: negative_magnitude\written(negative magnitude)
+    ---
     # a literal TYPE: how a number or a character is written (decimal, hex, octal, quoted) over its C type
     arena_family_target:
         @KernelArena: arena
@@ -581,6 +752,26 @@ Types:
         quoted:
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: roots\quoted
+        signed_class:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: roots\signed_class
+        unsigned_class:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: roots\unsigned_class
+        logical_class:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: roots\logical_class
+        floating_class:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: roots\floating_class
+        ---
+    # the numeric class of a description: signed, unsigned, logical or floating, or 0
+    item_to_ref_lmx:
+        @lmx: item
+        return: @lmx
+        numeric:
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) item\storage)
+            return: (cast: (@lmx) \fields\numeric)
         ---
     item:
         @lmx: item

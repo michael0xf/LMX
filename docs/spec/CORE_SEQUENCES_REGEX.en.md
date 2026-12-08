@@ -337,7 +337,7 @@ the target definition is explicitly selected before filling DATA. The shared tra
 omissions, named actuals, source order and all non-VALUE roles; it does not
 blindly reinterpret one callable's DATA as another ABI. Built-in receivers
 already enter Expression through P0 and need semantic lowering. Square
-operation configurations use the [delegated source subparser](BRACKET_SUBPARSER.en.md);
+operation configurations use the [bracket contract](BRACKET_SUBPARSER.en.md);
 it reuses the common expression parser rather than introducing a second one. Library-built VALUE operands reuse `FxAsOperand`. See
 [operation forms](OPERATION_FORMS.md) and [publication](GENERIC_OPERATIONS.md#32-публикация-под-одним-именем-и-пересечение-перегрузок).
 

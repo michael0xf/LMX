@@ -47,7 +47,7 @@ A short colon receiver inside an arm must be bounded, as in `flag ? (f: x) : (g:
 <a id="slice-contract"></a>
 ## 3. `[start:stop:step]`
 
-The [square-form subparser](BRACKET_SUBPARSER.en.md) is a delegated part of the common parser, entered at `[`. It owns only the current square form's separators and `]`. Every bound expression, nested group, string and `{...}` region is parsed by the common parser, which returns `nextPosition`; the helper never scans for a nested `}`. In particular, the common parser consumes a ternary's colon before exposing an outer slice colon. Full expressions are admitted in every present field; syntax success does not replace integer admission.
+The [bracket contract](BRACKET_SUBPARSER.en.md) describes the square form that the common parser reads at `[`: the form's separators and its `]` belong to the square structure. Every bound expression, nested group, string and `{...}` region is parsed by the common parser, which returns the position after it; no part of the reading searches for a nested `}`. In particular, the common parser consumes a ternary's colon before exposing an outer slice colon. Full expressions are admitted in every present field; syntax success does not replace integer admission.
 
 An attached index suffix containing one or two slice separators selects a slice. Any field can be explicitly absent. Absence is distinct from zero, -1, null, an empty Structure, or a request for dynamic autofill.
 

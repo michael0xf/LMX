@@ -891,4 +891,4 @@ The sized declarations above preserve the canonical TypeRef rule. The [Array exa
 - [Type declaration forms](TYPE_DECLARATION_FORMS.md).
 - [Array expressions](ARRAY_EXPRESSIONS.en.md).
 - [Full tensor specification](TENSOR_EXPRESSIONS.md).
-- [Bracket-subparser grammar](BRACKET_SUBPARSER.en.md).
+- [Bracket contract](BRACKET_SUBPARSER.en.md).

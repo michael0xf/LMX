@@ -11,7 +11,7 @@ Complete the common parser and Expression grouper first. The kernel then complet
 Every build excludes `third_party` until kernel acceptance. Full runtime SLJIT follows that boundary. Its acceptance covers all four interpreter/native call directions, explicit compilation with interpreted build tests before installation, direct known calls, fallback on unsupported targets, and separate measurements of generation time, code size, memory and run time. [Interpreter/JIT design](INTERPRETER_AND_NATIVE.md#kernel-before-jit) · [Runtime implementation and checks](../../projects/kernel-runtime.md#jit-rollout).
 
 
-**Shared implementation requirement, 2026-11-27.** The target has one main LMX parser containing the square subparser, which calls that same main parser for every expression and `{...}` region and resumes at its returned position. After parsing, every Expression consumer calls one shared implementation of semantic grouping. Duplicate parsers, independent binding algorithms and their tables are removed; independent scale adapters do not satisfy this requirement. Backend emission and actual preparation consume the common grouping result. [Architecture contract](EXPRESSION_ALGORITHM.md#single-parser-and-grouper).
+**Shared implementation requirement, 2026-11-27.** The target has one main LMX parser, which reads the square brackets as ordinary structure together with every expression and `{...}` region. The clean-graph builder resolves each square Structure by its position and content, operation first ([bracket contract](BRACKET_SUBPARSER.en.md)). After parsing, every Expression consumer calls one shared implementation of semantic grouping. Duplicate parsers, independent binding algorithms and their tables are removed; independent scale adapters do not satisfy this requirement. Backend emission and actual preparation consume the common grouping result. [Architecture contract](EXPRESSION_ALGORITHM.md#single-parser-and-grouper).
 
 **Current extension:** [types, universal sequences, generic patterns, and callable adapters](CORE_SEQUENCES_REGEX.en.md). The root specifications of this uploaded archive govern this edition; old contradictory spellings are superseded.
 
@@ -1484,7 +1484,7 @@ No second runtime-name registry or exact-name string parser is introduced.
 Pointwise `:=` and slice-broadcast `.:` share snapshot/admission/write through
 FxArrayAssignPrepared, with distinct prepared RHS maps. Minimum fuse accepts
 Scalar/Map with a fresh result; unsupported plans are diagnostics.
-The `[op` subparser is described in [BRACKET_SUBPARSER](BRACKET_SUBPARSER.en.md);
+The bracket notation `[op` is described in [BRACKET_SUBPARSER](BRACKET_SUBPARSER.en.md);
 its production implementation is not part of this documentation archive.
 See [TENSOR_EXPRESSIONS](TENSOR_EXPRESSIONS.md), [traversal depth](OPERATOR_DEPTH.en.md)
 and [provider PD01](patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md#pd01).

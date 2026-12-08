@@ -117,7 +117,7 @@ common parser builds these ordinary DATA records from the parsed graph. Its
 production integration remains to be implemented and tested. The source
 algorithms never reparse a quoted identifier or use strings as operator dispatch.
 
-The [complete bracket-subparser contract](../../BRACKET_SUBPARSER.ru.md) applies
+The [complete bracket contract](../../BRACKET_SUBPARSER.ru.md) applies
 at an adjacent `[op` opener, without a space between `[` and the operation
 designator, in a context that admits an operation. The same helper also handles
 Python-style `value[start:stop:step]` index syntax. TYPE prefixes and ordinary

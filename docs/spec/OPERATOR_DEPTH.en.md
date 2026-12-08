@@ -16,7 +16,7 @@ The common modifier `.(expression)op` supplies **depth**, not cell rank. A posit
 
 There are no general `.op`, `..op` or `...op` abbreviations. `.:` is a dedicated slice-broadcast assignment, not depth-one `:=`; `.(d):` is not an assignment alias. Suffix `method.(d)(...)` is not introduced.
 
-A dot immediately followed by `(` starts this modifier rather than a decimal fraction. Inner expressions use the common parser and retain source context. Strings, comments and quoted exact names retain shielding. Written boundaries are specified in the [bracket-subparser grammar](BRACKET_SUBPARSER.en.md). This documentation does not claim production parser/translator/runtime acceptance.
+A dot immediately followed by `(` starts this modifier rather than a decimal fraction. Inner expressions use the common parser and retain source context. Strings, comments and quoted exact names retain shielding. Written boundaries are specified in the [bracket contract](BRACKET_SUBPARSER.en.md). This documentation does not claim production parser/translator/runtime acceptance.
 
 <a id="abi"></a>
 ## 2. Presence and common transport

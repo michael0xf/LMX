@@ -6,7 +6,7 @@ The source algorithms, descriptors and acceptance cases are integrated in this
 package. Production binding and execution remain **NOT_RUN**.
 
 All source entries must use one common parser with the internal `[]` helper
-specified by the [bracket delegation contract](../../BRACKET_SUBPARSER.ru.md).
+specified by the [bracket contract](../../BRACKET_SUBPARSER.ru.md).
 One Expression grouping implementation consumes every admitted graph and
 prepares the plan for interpretation or native translation. Production
 integration removes duplicate parser/grouping algorithms and precedence tables;

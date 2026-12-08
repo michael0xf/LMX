@@ -382,10 +382,7 @@ The common depth transport accepts a signed integer and preserves absence. A cus
 
 The binary infix header is left/depth/right; separate unary prefix and suffix templates have depth/right and left/depth. Each side is one argument, and depth is a separate parameter. The bilateral template is checked first and PRIORITY remains explicit. A binary operation does not acquire a prefix form or an arbitrary right tail. Operations with C counterparts preserve exactly their relative precedence and associativity; additional operations extend that ordering. Omitted depth remains absent; explicit zero means maximum only under the standard Array contract. Whole [op] keeps its default without a modifier. RAW/PLACE/TYPE/DATA roles retain their declared consumption; []@ is a raw void-pointer Array and lmx is the distinct lmx-link type referencing an existing graph Structure. @link produces an ordinary pointer with the same target Structure address, not a pointer to the link record.
 
-The [bracket subparser](BRACKET_SUBPARSER.en.md) delegates expression and brace
-contents to the main parser, which returns nextPosition. The subparser owns
-only its top-level separators and closing bracket. This is an integration
-specification, not a claim of production parser implementation.
+The [bracket contract](BRACKET_SUBPARSER.en.md) describes how the clean-graph builder resolves a square structure that the one main parser has read. This is an integration specification, not a claim of production parser implementation.
 
 ## Integration and acceptance
 

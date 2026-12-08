@@ -11,7 +11,7 @@ The normative adapter requirements are [the current semantics](../../LMX_semanti
 
 ## 1. Common architecture
 
-Use one common parser with its `[]` subparser, one Expression grouping
+Use one common parser that reads `[]` as an ordinary structure, one Expression grouping
 implementation, one complete source graph, ordinary owner/DATA/CODE and existing
 Message arenas. All source entries call that parser; all graph consumers use the
 same grouping code and its prepared plan. Remove the replaced parser/grouping
@@ -21,7 +21,7 @@ A generated callable is an ordinary callable with genuine parent links. No
 second expanded executable graph, permanent namespace copy, hidden global
 closure environment, new lazy-array VM or alternative bytecode engine is permitted.
 
-The `[]` component follows the [full delegation contract](../../BRACKET_SUBPARSER.ru.md):
+The `[]` form follows the [full bracket contract](../../BRACKET_SUBPARSER.ru.md):
 adjacent `[op` and Python-style index/slice syntax enter the helper; every
 expression start and `{...}` region goes back to the same main parser, which
 returns the graph and continuation position. The helper never searches ahead

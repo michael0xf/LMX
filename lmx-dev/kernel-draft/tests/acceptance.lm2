@@ -25,6 +25,8 @@ DraftAcceptance:
             return: ParserSetCheck\run()
         if: Memory\left_right\compare(selected "printer") = 0
             return: PrinterCheck\run()
+        if: Memory\left_right\compare(selected "parser_random") = 0
+            return: ParserRandomCheck\run()
         if: Memory\left_right\compare(selected "graph_tables") = 0
             return: GraphTablesCheck\run()
         if: Memory\left_right\compare(selected "arrays") = 0

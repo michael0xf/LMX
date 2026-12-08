@@ -1,0 +1,556 @@
+include: "<stddef.h>"
+# parser_random (author, 8 Dec: a generator of sources, not hand-made cases). Each source is written from the rules of the
+# grammar together with its expected GraphDump text. Seed k is 88172645463325252 + 7919 * k for k from 0 to 15, and each
+# seed writes 64 sources from one xorshift64 stream, so every failure reproduces from its seed and index. A source the
+# parser reads differently, or refuses, is printed with its seed, its index, the source, the expected dump and the actual
+# dump. Each graph also goes round sys\toLmx: the printed text read again must give the same dump.
+# Word bytes: the set written out in grammar 1.2; every other byte, including @, $, _ and non-ASCII, is a word byte.
+# The sign and structure lists are those of grammar 1.2 (commit 8b6c65e0b).
+# A dot inside a word is a byte of the word (7.3): inside, at the end and doubled; only a leading dot is the sign. Strings keep their spelling as written.
+ParserRandomCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        size_t: failures 0U
+        size_t: seed_index 0U
+        while: seed_index < 16U
+            failures := failures + ParserRandomCheck\sequence\run(arena, 88172645463325252ULL + (cast: (ulonglong) seed_index) * 7919ULL)
+            seed_index := seed_index + 1U
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 6
+        if: failures != 0U
+            return: 1
+        Platform\text\line("kernel parser random: PASS")
+        return: 0
+    ---
+    sequence:
+        @KernelArena: arena
+        ulonglong: seed
+        return: size_t
+        ulonglong: state 0ULL
+        @char: text 0
+        size_t: text_used 0U
+        size_t: text_room 0U
+        @char: dump 0
+        size_t: dump_used 0U
+        size_t: dump_room 0U
+        @size_t: st_mode 0
+        @size_t: st_closer 0
+        @size_t: st_left 0
+        @size_t: st_depth 0
+        @size_t: st_indent 0
+        @size_t: st_first 0
+        @size_t: st_root 0
+        size_t: st_top 0U
+        size_t: failures 0U
+        size_t: case_index 0U
+        run:
+            state := seed
+            st_mode := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_closer := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_left := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_depth := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_indent := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_first := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_root := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            case_index := 0U
+            while: case_index < 64U
+                one_source()
+                check\run()
+                case_index := case_index + 1U
+            Memory\address\free(st_mode)
+            Memory\address\free(st_closer)
+            Memory\address\free(st_left)
+            Memory\address\free(st_depth)
+            Memory\address\free(st_indent)
+            Memory\address\free(st_first)
+            Memory\address\free(st_root)
+            Memory\address\free(text)
+            Memory\address\free(dump)
+            return: failures
+        # one source and its expected dump, written with an explicit stack of open bodies (no recursion)
+        ---
+        one_source:
+            text_used := 0U
+            dump_used := 0U
+            st_top := 0U
+            size_t: roots 1U + pick\value(6U)
+            dump_str\add("structure fields=")
+            dump_num\add(roots)
+            dump_str\add("\n")
+            push\add(0U, 1U, roots, 1U, 0U, 1U)
+            while: st_top != 0U
+                size_t: top st_top - 1U
+                if: st_left[top] = 0U
+                    if: st_closer[top] = 1U
+                        text_str\add(")")
+                    if: st_closer[top] = 2U
+                        text_str\add("]")
+                    if: st_root[top] = 1U
+                        text_str\add("\n")
+                    st_top := top
+                    continue
+                size_t: depth st_depth[top]
+                size_t: last 0U
+                if: st_left[top] = 1U
+                    last := 1U
+                if: st_mode[top] = 1U
+                    if: st_first[top] = 1U || st_root[top] = 0U
+                        if: pick\value(4U) = 0U
+                            text_str\add("  ")
+                        text_str\add("\n")
+                        indent_text\add(st_indent[top])
+                if: st_mode[top] = 0U && st_first[top] = 1U
+                    separator\run()
+                st_first[top] := 1U
+                st_left[top] := st_left[top] - 1U
+                size_t: kind pick\value(12U)
+                if: depth >= 6U || st_top >= 60U
+                    kind := pick\value(6U)
+                if: st_mode[top] = 0U && kind = 11U
+                    kind := 0U
+                if: st_mode[top] = 0U && kind = 10U && last = 0U
+                    kind := 0U
+                field\run(kind, depth, top)
+        # one field of the body on top: its text goes to the source, its dump lines to the expected dump
+        ---
+        field:
+            size_t: kind
+            size_t: depth
+            size_t: top
+            run:
+                size_t: start text_used
+                size_t: width 0U
+                size_t: fields 0U
+                if: kind < 4U
+                    word\run(0U)
+                    width := text_used - start
+                    dump_indent\add(depth)
+                    dump_str\add("atom \"")
+                    dump_slice\add(start, width)
+                    dump_str\add("\"\n")
+                    return
+                if: kind = 4U
+                    quoted\run()
+                    width := text_used - start
+                    dump_indent\add(depth)
+                    dump_str\add("atom \"")
+                    dump_slice\add(start, width)
+                    dump_str\add("\"\n")
+                    return
+                if: kind = 5U
+                    text_num\add(pick\value(10000U))
+                    width := text_used - start
+                    dump_indent\add(depth)
+                    dump_str\add("atom \"")
+                    dump_slice\add(start, width)
+                    dump_str\add("\"\n")
+                    return
+                if: kind = 6U
+                    text_str\add("(")
+                    fields := pick\value(4U)
+                    dump_indent\add(depth)
+                    dump_str\add("structure fields=")
+                    dump_num\add(fields)
+                    dump_str\add("\n")
+                    push\add(1U, 0U, fields, depth + 1U, 0U, 0U)
+                    return
+                if: kind = 7U
+                    word\run(1U)
+                    width := text_used - start
+                    text_str\add("(")
+                    fields := pick\value(4U)
+                    dump_indent\add(depth)
+                    dump_str\add("frame head=\"")
+                    dump_slice\add(start, width)
+                    dump_str\add("\" body=structure fields=")
+                    dump_num\add(fields)
+                    dump_str\add("\n")
+                    push\add(1U, 0U, fields, depth + 1U, 0U, 0U)
+                    return
+                if: kind = 8U
+                    text_str\add("[")
+                    fields := pick\value(4U)
+                    dump_indent\add(depth)
+                    dump_str\add("Square structure fields=")
+                    dump_num\add(fields)
+                    dump_str\add("\n")
+                    push\add(2U, 0U, fields, depth + 1U, 0U, 0U)
+                    return
+                if: kind = 9U
+                    word\run(1U)
+                    width := text_used - start
+                    text_str\add("[")
+                    fields := pick\value(4U)
+                    dump_indent\add(depth)
+                    dump_str\add("frame head=\"")
+                    dump_slice\add(start, width)
+                    dump_str\add("[\" body=structure fields=")
+                    dump_num\add(fields)
+                    dump_str\add("\n")
+                    push\add(2U, 0U, fields, depth + 1U, 0U, 0U)
+                    return
+                if: kind = 10U
+                    word\run(1U)
+                    width := text_used - start
+                    text_str\add(": ")
+                    fields := 1U + pick\value(3U)
+                    dump_indent\add(depth)
+                    dump_str\add("frame head=\"")
+                    dump_slice\add(start, width)
+                    dump_str\add("\" body=structure fields=")
+                    dump_num\add(fields)
+                    dump_str\add("\n")
+                    push\add(0U, 0U, fields, depth + 1U, 0U, 0U)
+                    return
+                word\run(1U)
+                width := text_used - start
+                text_str\add(":")
+                fields := pick\value(4U)
+                dump_indent\add(depth)
+                dump_str\add("frame head=\"")
+                dump_slice\add(start, width)
+                dump_str\add("\" body=structure fields=")
+                dump_num\add(fields)
+                dump_str\add("\n")
+                push\add(0U, 1U, fields, depth + 1U, st_indent[top] + 4U, 0U)
+        # the separator of two fields in one inline body: spaces, a tab or a comma, with optional spaces around it
+        ---
+        separator:
+            run:
+                size_t: choice pick\value(6U)
+                if: choice = 0U
+                    text_str\add(" ")
+                if: choice = 1U
+                    text_str\add("  ")
+                if: choice = 2U
+                    text_str\add("\t")
+                if: choice = 3U
+                    text_str\add(",")
+                if: choice = 4U
+                    text_str\add(", ")
+                if: choice = 5U
+                    text_str\add(" , ")
+        # a word: 1 to 8 scalar values; the first is not a digit or a dot, a dot is never last and never doubled
+        ---
+        word:
+            size_t: dotless
+            run:
+                size_t: count 1U + pick\value(8U)
+                size_t: index 0U
+                size_t: code 0U
+                size_t: first_flag 0U
+                while: index < count
+                    first_flag := 0U
+                    if: index = 0U
+                        first_flag := 1U
+                    code := codepoint\draw(first_flag, 0U)
+                    if: code = 46U && index + 1U = count && dotless = 1U
+                        code := 97U
+                    utf8\put(code)
+                    index := index + 1U
+        # a string literal as written: quotes, scalar values, and the escapes \" \\ \t \n
+        ---
+        quoted:
+            run:
+                text_str\add("\"")
+                size_t: count pick\value(7U)
+                size_t: index 0U
+                size_t: code 0U
+                while: index < count
+                    code := codepoint\draw(0U, 1U)
+                    if: code = 34U
+                        text_str\add("\\\"")
+                    if: code = 92U
+                        text_str\add("\\\\")
+                    if: code = 9U
+                        text_str\add("\\t")
+                    if: code = 10U
+                        text_str\add("\\n")
+                    if: code != 34U && code != 92U && code != 9U && code != 10U
+                        utf8\put(code)
+                    index := index + 1U
+                text_str\add("\"")
+        # a scalar value: printable ASCII or a scalar above 127, never a surrogate; for a word (quoted = 0) also not a
+        # forbidden byte, and for the first byte of a word not a digit and not a dot
+        ---
+        codepoint:
+            size_t: first
+            size_t: quoted
+            return: size_t
+            draw:
+                size_t: code 0U
+                size_t: tries 0U
+                while: tries < 256U
+                    tries := tries + 1U
+                    size_t: ascii_choice pick\value(2U)
+                    if: ascii_choice = 0U
+                        code := 1U + pick\value(127U)
+                    if: ascii_choice != 0U
+                        code := 128U + pick\value(1114112U - 128U)
+                    if: code >= 55296U && code <= 57343U
+                        continue
+                    if: quoted = 1U
+                        return: code
+                    if: forbidden\is(code) != 0
+                        continue
+                    if: first != 0U && code >= 48U && code <= 57U
+                        continue
+                    if: first != 0U && code = 46U
+                        continue
+                    return: code
+                return: 97U
+        # the bytes a word may not contain: controls, space, and the ASCII punctuation except the dot, the dollar sign, the underscore
+        # and the at sign
+        ---
+        forbidden:
+            size_t: code
+            return: int
+            is:
+                if: code = 9U || code = 10U || code = 13U || code = 32U || code = 0U
+                    return: 1
+                if: code > 127U
+                    return: 0
+                @char: list "\"#'(),;[]{}`!%&*+-/:<=>?\\^|~"
+                size_t: at 0U
+                size_t: total Memory\text\measure(list)
+                while: at < total
+                    if: (cast: (size_t) list[at]) = code
+                        return: 1
+                    at := at + 1U
+                return: 0
+        # one scalar value as UTF-8 bytes on the source
+        ---
+        utf8:
+            size_t: code
+            put:
+                if: code < 128U
+                    text_byte\add((cast: (char) code))
+                    return
+                if: code < 2048U
+                    text_byte\add((cast: (char) (192U + code / 64U)))
+                    text_byte\add((cast: (char) (128U + code % 64U)))
+                    return
+                if: code < 65536U
+                    text_byte\add((cast: (char) (224U + code / 4096U)))
+                    text_byte\add((cast: (char) (128U + code / 64U % 64U)))
+                    text_byte\add((cast: (char) (128U + code % 64U)))
+                    return
+                text_byte\add((cast: (char) (240U + code / 262144U)))
+                text_byte\add((cast: (char) (128U + code / 4096U % 64U)))
+                text_byte\add((cast: (char) (128U + code / 64U % 64U)))
+                text_byte\add((cast: (char) (128U + code % 64U)))
+        # the expected dump against the parser, the graph dump, and the printer round trip
+        ---
+        check:
+            run:
+                @lmx: graph sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena, text, text_used)))
+                if: graph = 0
+                    report\run("the parser refuses a generated source", "")
+                    return
+                @char: actual GraphDump\arena_structure\print(arena, graph)
+                if: Memory\left_right\compare(dump, actual) != 0
+                    report\run("the graph dump differs", actual)
+                    Memory\address\free(actual)
+                    return
+                Memory\address\free(actual)
+                @lmx: printed sys\toLmx(graph)
+                if: printed = 0
+                    report\run("the printer gives no text", "")
+                    return
+                @lmx: again sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena, (cast: (@char) printed\storage), length(printed))))
+                if: again = 0
+                    report\run("the printed text is refused", "")
+                    return
+                @char: round GraphDump\arena_structure\print(arena, again)
+                if: Memory\left_right\compare(dump, round) != 0
+                    report\run("the printed text reads back differently", round)
+                    Memory\address\free(round)
+                    return
+                Memory\address\free(round)
+        # a mismatch: the seed, the index, the source, the expected dump and the actual one
+        ---
+        report:
+            @char: reason
+            @char: actual
+            run:
+                failures := failures + 1U
+                @char: seed_text digits\make((cast: (size_t) seed))
+                @char: index_text digits\make(case_index)
+                Platform\text\line("parser random mismatch")
+                Platform\text\line(reason)
+                Platform\text\line("seed")
+                Platform\text\line(seed_text)
+                Platform\text\line("index")
+                Platform\text\line(index_text)
+                Platform\text\line("source")
+                Platform\text\line(text)
+                Platform\text\line("expected dump")
+                Platform\text\line(dump)
+                Platform\text\line("actual dump")
+                Platform\text\line(actual)
+                Memory\address\free(seed_text)
+                Memory\address\free(index_text)
+        # a body on the stack: its closer (0 none, 1 parenthesis, 2 square), its mode (1 vertical), the fields left,
+        # the dump depth of its fields, the source indentation of its lines, and whether it is the root
+        ---
+        push:
+            size_t: closer
+            size_t: mode
+            size_t: left
+            size_t: depth
+            size_t: indent
+            size_t: root
+            add:
+                if: st_top >= 64U
+                    return
+                st_closer[st_top] := closer
+                st_mode[st_top] := mode
+                st_left[st_top] := left
+                st_depth[st_top] := depth
+                st_indent[st_top] := indent
+                st_first[st_top] := 0U
+                st_root[st_top] := root
+                st_top := st_top + 1U
+        ---
+        pick:
+            size_t: bound
+            return: size_t
+            value:
+                ulonglong: x state
+                x := x ^ (x << 13U)
+                x := x ^ (x >> 7U)
+                x := x ^ (x << 17U)
+                state := x
+                return: (cast: (size_t) (x % (cast: (ulonglong) bound)))
+        ---
+        text_str:
+            @char: bytes
+            add:
+                text_put\add(bytes, Memory\text\measure(bytes))
+        ---
+        text_byte:
+            char: value
+            add:
+                @char: one (cast: (@char) Memory\count_size\allocate(1U, 1U))
+                one[0] := value
+                text_put\add(one, 1U)
+                Memory\address\free(one)
+        ---
+        text_num:
+            size_t: value
+            add:
+                @char: digit_text digits\make(value)
+                text_str\add(digit_text)
+                Memory\address\free(digit_text)
+        ---
+        text_put:
+            @char: bytes
+            size_t: count
+            add:
+                if: text_used + count + 1U > text_room
+                    size_t: wider (text_used + count + 1U) * 2U
+                    @char: grown (cast: (@char) Memory\count_size\allocate(wider, 1U))
+                    if: grown = 0
+                        return
+                    if: text_used != 0U
+                        Memory\destination_source_count\copy(grown, text, text_used)
+                    if: text != 0
+                        Memory\address\free(text)
+                    text := grown
+                    text_room := wider
+                if: count != 0U
+                    Memory\destination_source_count\copy(text + text_used, bytes, count)
+                text_used := text_used + count
+                text[text_used] := 0
+        ---
+        dump_str:
+            @char: bytes
+            add:
+                dump_put\add(bytes, Memory\text\measure(bytes))
+        ---
+        dump_num:
+            size_t: value
+            add:
+                @char: digit_text digits\make(value)
+                dump_str\add(digit_text)
+                Memory\address\free(digit_text)
+        ---
+        dump_slice:
+            size_t: start
+            size_t: count
+            add:
+                dump_put\add(text + start, count)
+        ---
+        dump_indent:
+            size_t: level
+            add:
+                size_t: columns 2U * level
+                while: columns != 0U
+                    dump_str\add(" ")
+                    columns := columns - 1U
+        ---
+        indent_text:
+            size_t: columns
+            add:
+                while: columns != 0U
+                    text_str\add(" ")
+                    columns := columns - 1U
+        ---
+        dump_put:
+            @char: bytes
+            size_t: count
+            add:
+                if: dump_used + count + 1U > dump_room
+                    size_t: wider (dump_used + count + 1U) * 2U
+                    @char: grown (cast: (@char) Memory\count_size\allocate(wider, 1U))
+                    if: grown = 0
+                        return
+                    if: dump_used != 0U
+                        Memory\destination_source_count\copy(grown, dump, dump_used)
+                    if: dump != 0
+                        Memory\address\free(dump)
+                    dump := grown
+                    dump_room := wider
+                if: count != 0U
+                    Memory\destination_source_count\copy(dump + dump_used, bytes, count)
+                dump_used := dump_used + count
+                dump[dump_used] := 0
+        # the decimal digits of a value, as a new text
+        ---
+        digits:
+            size_t: value
+            return: @char
+            make:
+                @char: out (cast: (@char) Memory\count_size\allocate(24U, 1U))
+                size_t: rest value
+                size_t: count 0U
+                if: rest = 0U
+                    out[0] := (cast: (char) 48)
+                    count := 1U
+                while: rest != 0U
+                    out[count] := (cast: (char) (48U + rest % 10U))
+                    rest := rest / 10U
+                    count := count + 1U
+                size_t: low 0U
+                size_t: high count - 1U
+                while: low < high
+                    char: swap out[low]
+                    out[low] := out[high]
+                    out[high] := swap
+                    low := low + 1U
+                    high := high - 1U
+                out[count] := 0
+                return: out

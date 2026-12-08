@@ -346,10 +346,10 @@ LEAD_STEP_MOVES = {
           "Frame (docs/spec/OPERATOR_DEPTH.en.md section 1)",
           "line 6 `a .(0): f()`: a colon with no head is refused, code 6 at the colon (Opus, 8 December); the former P0 "
           "printed `:=` from the deleted depth code, so the former definition is deleted"),
-    425: ("4b",
-          "5.7 compact square operation: `[+ -]` after the depth field `.(0)` (grammar 5.7; BRACKET_SUBPARSER section 2): "
-          "the compact operation needs the compact square subparser",
-          "compact square operation after a depth field: the compact square subparser is needed (step 4b, 8 December)"),
+    425: ("4",
+          "5.7 and BRACKET_SUBPARSER section 2: `[+ -]` has no compact configuration after `+`, so it is an ordinary square "
+          "group, which the step-4 parser reads as a Structure; the depth modifier is a field (grammar 5.6)",
+          "ordinary square group after the depth field (Opus, 8 December; record 425 is not a compact operation)"),
 }
 
 

@@ -30,7 +30,7 @@ M6 (7) дали ожидаемые коды; M4 (ядро) дал 5 вместо
 | 2a | Скаляр или указатель без значения — один TypeRef | покрыто | physical.lm2, `value_records`, L84–L92; graph_tables.lm2, `run`, L18–L19 |
 | 2b | `Array` без инициализатора имеет дескриптор экземпляра | покрыто | arrays.lm2, `ArrayCheck\run`, L31–L40, L75–L77, L92–L94 |
 | 3 | Первичные описания: устойчивые адреса, связаны до первой записи, без числового реестра | покрыто | physical.lm2, `PhysicalCheck\order\check`, L212–L274 (коды 90–99; TypeRef равен адресу описания — код 95, L239); связность — `arena\primary`, L32–L55; «без числового реестра» — ворота: [BANNED.txt](../../../gate/BANNED.txt), строки 15–39, образец `row5_carriers.lm2`, L4–L8, и нулевой результат на черновике, [test_gate.py](../../../bootstrap/tests/test_gate.py), L97–L100 |
-| 4 | Арена создаётся для Message; глобальной арены процесса нет | покрыто | memory.lm2, `MemoryCheck\run`, L7–L16 и L27–L31 (владелец обоих открывателей); ворота, правило 7: [rules.lm2](../../../../gate/rules.lm2), L26–L31; образец [row7_root_arena.lm2](../../../../gate/samples/refused/row7_root_arena.lm2), L6; [test_gate.py](../../../bootstrap/tests/test_gate.py), L33 и L48. Производственные пути — EVIDENCE, раздел 1 |
+| 4 | Арена создаётся для Message; глобальной арены процесса нет | покрыто | memory.lm2, `MemoryCheck\run`, L7–L16 и L27–L31 (владелец обоих открывателей); ворота, правило 7: [rules.lm2](../../../../gate/rules.lm2), L26–L28 (вызов) и L74–L116 (`root_arena`); образцы [row7_root_arena.lm2](../../../../gate/samples/refused/row7_root_arena.lm2), L6, и [row7_root_arena_forms.lm2](../../../../gate/samples/refused/row7_root_arena_forms.lm2), L2–L5; [test_gate.py](../../../bootstrap/tests/test_gate.py), L33 и L48–L49. Производственные пути — EVIDENCE, раздел 1 |
 | 5 | Записи разных типов вперемешку в одном куске; тип из TypeRef | покрыто | physical.lm2, `value_records`, L85–L108; `growth`, L185–L190 |
 | 6 | Адреса выданных записей не меняются при росте арены | покрыто | physical.lm2, `PhysicalCheck\arena\growth`, L168–L200; при росте по порядку — `order`, код 98, L212–L274 |
 | 7 | Один TypeRef для равных нормализованных требований | покрыто (проверка Соннета, `aa2e65934`) | arrays.lm2, `ArrayCheck\run`, L9–L19 (`[2][3]` и `[3][2]`), L21–L27 (код 31: `[][]int` и `[](2)int` — один TypeRef; `arena_count`, L138–L157); тождество указателей — physical.lm2, L70 → 31 |
@@ -134,14 +134,20 @@ base-bring-up, шаги 2 и 5):
 
 Глобальная арена — правило ворот 7 (автоматическая проверка):
 
-- [rules.lm2](../../../../gate/rules.lm2), L26–L31: слово `KernelArena` в первой колонке строки (после знака `@`) — находка
-  `gate row 7: a root-level declaration of KernelArena (a process-global arena)`.
-- Образец [row7_root_arena.lm2](../../../../gate/samples/refused/row7_root_arena.lm2): строка 6 — отказ; строка 4 того же
-  образца, внутри группы, — не отказ.
-- [test_gate.py](../../../bootstrap/tests/test_gate.py): `ROOT_ARENA`, L33; запись образца, L48;
+- [rules.lm2](../../../../gate/rules.lm2), L26–L28 (вызов) и L74–L116 (`root_arena`): корневое объявление, базовый тип
+  которого — `KernelArena`, с любыми префиксами `@`, `@@`, `[]@`, `[N]` — находка
+  `gate row 7: a root-level declaration of KernelArena (a process-global arena)`. Собственный заголовок структуры
+  `KernelArena:` без имени на той же строке после двоеточия не отказывается.
+- Образцы: [row7_root_arena.lm2](../../../../gate/samples/refused/row7_root_arena.lm2) — строка 6 отказ, строка 4 внутри
+  группы не отказ; [row7_root_arena_forms.lm2](../../../../gate/samples/refused/row7_root_arena_forms.lm2) — строки 2–4
+  отказ (значение, `@@`, массив `[4]`), строка 5 собственный заголовок, не отказ.
+- [test_gate.py](../../../bootstrap/tests/test_gate.py): `ROOT_ARENA`, L33; записи образцов, L48–L49;
   `test_every_refused_sample_is_named_line_by_line`, L88, сравнивает все находки построчно.
 - Прогон на Windows: `tests.test_gate`, 6 из 6 OK. WSL — в ближайшей приёмке.
 - Текст и каталог дают то же (EVIDENCE, раздел 2): 0 строк и 0 объявлений `KernelArena` без области.
+- Предел, работа этапа 2 (ворота на результате P0): объявление, вложенное в корневую структуру-пространство (например,
+  `Ns:` и с отступом `@KernelArena: x`), правилом 7 не отказывается — оно не в первой колонке. Это записано как работа
+  этапа 2, а не как покрытие.
 
 Фикстуры (вне пункта, решение Опуса): 12 прямых вызовов конструктора в тестах — `arrays.lm2:4`, `base.lm2:6`,
 `graph_tables.lm2:4, 9`, `names.lm2:5, 45, 68`, `physical.lm2:156, 222, 281`, `running.lm2:150, 347`. Контракт 9 — про

@@ -46,6 +46,7 @@ REFUSED = {
         (7, CARRIER + "reset_gen"), (8, CARRIER + "LmxOp")],
     "row6_extents.lm2": [(4, FIXED), (5, FIXED), (6, FIXED), (7, FIXED), (8, FIXED)],
     "row7_root_arena.lm2": [(6, ROOT_ARENA)],
+    "row7_root_arena_forms.lm2": [(2, ROOT_ARENA), (3, ROOT_ARENA), (4, ROOT_ARENA)],
 }
 
 

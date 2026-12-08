@@ -304,11 +304,11 @@ line two
 
 Source: §4.10.
 
-Outside a shielded literal, `#` starts a comment through the end of the physical line or of the document; preceding code is parsed normally. A parsed comment is retained in the clean graph and is available when [emitting LMX text](LMX_semantics.en.md#source-codec). The comment text does not execute. `%` written immediately before a structure disables it, together with its vertical body, while retaining them in the graph: right before the head of a Frame (`%Draft:`, `%block: a b`) or right before the opening bracket of an anonymous Structure (`%(a b)`). The `%` becomes part of the structure's name: `%Draft` for a named structure, `%` for an anonymous one; the translator ignores such names. `%` disables only a structure, and only where a prefix stands: at the start of an item or after a comma, a semicolon or an opening bracket. With a left operand in the same expression, `x %(y + 1)` is the remainder operation. `% Draft:` with a space, `% a b` and `%: a b` are not disabled structures. The marker does not affect the level. The disabled fragment must remain grammatically valid: levels, brackets and literals follow the ordinary rules. Indentation alone completes vertical blocks in the disabled source too. Execution completion contracts do not apply to the disabled data; ordinary semantic processing and definition registration are not performed for the disabled body.
+Outside a shielded literal, `#` followed by a space, a tab or the line end starts a comment through the end of the physical line or of the document; preceding code is parsed normally. A parsed comment is retained in the clean graph and is available when [emitting LMX text](LMX_semantics.en.md#source-codec). The comment text does not execute. `#` written immediately before a structure disables it, together with its vertical body, while retaining them in the graph: right before the head of a Frame (`#Draft:`, `#block: a b`) or right before the opening bracket of an anonymous Structure (`#(a b)`). The `#` becomes part of the structure's name: `#Draft` for a named structure, `#` for an anonymous one; the translator ignores such names. A comment `#` is followed by whitespace or the line end, so `# Draft:` is a comment. A `#` followed by anything else, such as `#abc` or `#)`, is an error. The marker does not affect the level. The disabled fragment must remain grammatically valid: levels, brackets and literals follow the ordinary rules. Indentation alone completes vertical blocks in the disabled source too. Execution completion contracts do not apply to the disabled data; ordinary semantic processing and definition registration are not performed for the disabled body.
 
 A raw file-comment fence is a column-zero line of N `*` characters, where 3 ≤ N ≤ 80, with only optional trailing spaces and tabs. Its closing fence must have the same length. Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text. A word of M asterisks, where M > N, loses one character: M − 1 remain, and the word stays content. Shorter runs are kept in full. The comment text is retained in the graph. Fences do not nest; a closing fence is required.
 
-A comment `#` acts through the end of the physical line or of the current document, whichever comes first. The main document ends at input end; a Mix document ends at its closing `}` ([§19](#mix)). Thus `x: a {#)} b` ends the comment at `}` and closes the mark without a lost-parenthesis error. A physical line containing `#` is not a blank-line boundary, even if comment stripping would leave whitespace. Implementation status remains separate from this normative grammar; the [implementation notes](implementation-notes.en.md) are not evidence that every current requirement has been tested.
+A comment `#` acts through the end of the physical line or of the current document, whichever comes first. The main document ends at input end; a Mix document ends at its closing `}` ([§19](#mix)). Thus `x: a {# )} b` ends the comment at `}` and closes the mark without a lost-parenthesis error. A physical line containing `#` is not a blank-line boundary, even if comment stripping would leave whitespace. Implementation status remains separate from this normative grammar; the [implementation notes](implementation-notes.en.md) are not evidence that every current requirement has been tested.
 
 **Source excerpt** — `Lingvamyxa_spec.txt`, 4016–4017.
 
@@ -807,7 +807,7 @@ method: ()
 
 Sources: §§0.0.2, 3.4.4.4, 15.0.
 
-`{...}` is a bounded Mix form. Outside shielded content, `{` enters the same P0 with its own local level-0 root; the opener's column does not become the indentation base. Quotes, comments, levels, and nested forms use the common rules. A `}` within a shielded literal does not close the mark. A `#` comment in the mark ends at newline or the document's closing `}`, so `{#)}` is valid. The parsed result is retained as a Mix-flagged Structure with its source span. Internal newlines do not produce outer level events. A blank line completes the current local block only; it neither closes the outer document nor replaces the Mix wrapper's required `}`.
+`{...}` is a bounded Mix form. Outside shielded content, `{` enters the same P0 with its own local level-0 root; the opener's column does not become the indentation base. Quotes, comments, levels, and nested forms use the common rules. A `}` within a shielded literal does not close the mark. A `#` comment in the mark ends at newline or the document's closing `}`, so `{# )}` is valid. The parsed result is retained as a Mix-flagged Structure with its source span. Internal newlines do not produce outer level events. A blank line completes the current local block only; it neither closes the outer document nor replaces the Mix wrapper's required `}`.
 
 Each `{...}` form is parsed as a separate document. In `{end: blue}`, the parser retains a separate Structure headed by `end` with the field `blue`. Mix semantics then connects such documents into markup and uses `blue` as the range's closing value.
 
@@ -1571,7 +1571,9 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // Their semantic roles follow their written DATA/CODE context.
     // An optional end is handled semantically; return stays in its own context.
 
-    comment_body        ::= "#" ignored_until_newline_or_document_end
+    comment_body        ::= "#" ? followed by a space, a tab, the line end
+                            or the document end ?
+                            ignored_until_newline_or_document_end
 
     compact_frame       ::= head "(" [ field_list ] ")"
 
@@ -1597,13 +1599,11 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                           | bare_atom_body
                           | [ disable_prefix ] structural_value
 
-    disable_prefix      ::= "%" ? written with no space before a Frame head
+    disable_prefix      ::= "#" ? written with no space before a Frame head
                             or the opening bracket of an anonymous
-                            Structure, where a prefix stands: at the
-                            start of an item or after a comma, a
-                            semicolon or an opening bracket; the %
-                            joins the structure's name (%name, or %
-                            for an anonymous Structure) ?
+                            Structure; the # joins the structure's
+                            name (#name, or # for an anonymous
+                            Structure) ?
 
     colon_frame_body    ::= head ":" [ line_fields ]
                             inline tail and following vertical children at

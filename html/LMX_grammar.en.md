@@ -530,28 +530,28 @@ Complete block closure does not supply missing `)` or `]` characters: an unmatch
 <a id="comments"></a>
 ### 2.7 Comments and disabled source
 
-`#` starts a comment through the physical line end or current document end, whichever comes first. The preceding source is parsed normally. Comments remain in the retained graph for source printing.
+`#` followed by a space, a tab or the line end starts a comment through the physical line end or current document end, whichever comes first. The preceding source is parsed normally. Comments remain in the retained graph for source printing.
 
 ```lmx
 print: count # current count
 # a comment-only line is not a blank line
 ```
 
-`%` written immediately before a structure disables it, together with its vertical body, while retaining them in the graph: right before the head of a Frame (`%Draft:`, `%block: a b`) or right before the opening bracket of an anonymous Structure (`%(a b)`). The `%` becomes part of the structure's name: `%Draft` for a named structure, `%` for an anonymous one; the translator ignores such names. `%` disables only a structure, and only where a prefix stands: at the start of an item or after a comma, a semicolon or an opening bracket. With a left operand in the same expression, `x %(y + 1)` is the remainder operation. `% Draft:` with a space, `% a b` and `%: a b` are not disabled structures. The disabled fragment must remain grammatically valid: levels, brackets and literals follow the ordinary rules.
+`#` written immediately before a structure disables it, together with its vertical body, while retaining them in the graph: right before the head of a Frame (`#Draft:`, `#block: a b`) or right before the opening bracket of an anonymous Structure (`#(a b)`). The `#` becomes part of the structure's name: `#Draft` for a named structure, `#` for an anonymous one; the translator ignores such names. A comment `#` is followed by whitespace or the line end, so `# Draft:` is a comment. A `#` followed by anything else, such as `#abc` or `#)`, is an error. The disabled fragment must remain grammatically valid: levels, brackets and literals follow the ordinary rules.
 
 ```lmx
-%Draft:
+#Draft:
     title: "Draft"
     pages: 12
 Published:
     title: "First edition"
 ```
 
-The `%` applies to `Draft` together with its two nested lines. `Published` begins at the same level as `Draft`, outside the disabled fragment.
+The `#` applies to `Draft` together with its two nested lines. `Published` begins at the same level as `Draft`, outside the disabled fragment.
 
 A pure column-zero line of N asterisks, where 3 ≤ N ≤ 80, opens a raw file comment; an equally long pure line closes it. Only trailing spaces or tabs are allowed on those fences. Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text. A word of M asterisks, where M > N, loses one character: M − 1 remain, and the word stays content. Shorter runs are kept in full. Fences do not nest; a closing fence is required.
 
-Within a Mix document, the closing `}` ends a line comment. Consequently `{#)}` is valid: the `)` is comment text and `}` closes the local document.
+Within a Mix document, the closing `}` ends a line comment. Consequently `{# )}` is valid: the `)` is comment text and `}` closes the local document.
 
 <a id="mix"></a>
 ### 2.8 Mix markup
@@ -1211,7 +1211,9 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // P0 retains their fields at the written levels; the semantic handler
     // reads them in DATA, CODE or Mix. An explicit end is optional.
 
-    comment_body        ::= "#" ignored_until_newline_or_document_end
+    comment_body        ::= "#" ? followed by a space, a tab, the line end
+                            or the document end ?
+                            ignored_until_newline_or_document_end
 
     compact_frame       ::= head "(" [ field_list ] ")"
 
@@ -1237,13 +1239,11 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                           | bare_atom_body
                           | [ disable_prefix ] structural_value
 
-    disable_prefix      ::= "%" ? written with no space before a Frame head
+    disable_prefix      ::= "#" ? written with no space before a Frame head
                             or the opening bracket of an anonymous
-                            Structure, where a prefix stands: at the
-                            start of an item or after a comma, a
-                            semicolon or an opening bracket; the %
-                            joins the structure's name (%name, or %
-                            for an anonymous Structure) ?
+                            Structure; the # joins the structure's
+                            name (#name, or # for an anonymous
+                            Structure) ?
 
     colon_frame_body    ::= head ":" [ line_fields ]
                             inline tail and following vertical children at

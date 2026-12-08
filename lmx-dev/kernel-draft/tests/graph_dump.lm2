@@ -199,7 +199,8 @@ GraphDump:
                         @lmx: name Names\arena_slot\lookup(arena @slots[i])
                         @byte: value (cast: (@byte) slots[i])
                         i := i + 1U
-                        if: name_word\equals(name "#") != 0 && comments = 0
+                        # a comment is a char array named #; a disabled anonymous Structure is named # too
+                        if: name_word\equals(name "#") != 0 && Records\value\type_of(value) = Types\arena_to_ref_lmx\characters(arena) && comments = 0
                             continue
                         if: value_name\composite(value name) = 0
                             total := total + 1U
@@ -233,7 +234,7 @@ GraphDump:
             @size_t: indent_at
             return: @lmx
             lines:
-                if: name_word\equals(name "#")
+                if: name_word\equals(name "#") != 0 && Records\value\type_of(value) = Types\arena_to_ref_lmx\characters(arena)
                     if: comments != 0
                         indent\add(\indent_at)
                         word\add("comment ")

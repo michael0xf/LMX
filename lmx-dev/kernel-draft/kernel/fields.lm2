@@ -175,7 +175,7 @@ Fields:
                 return: 0
             # a list that keeps skipped positions expects a field from its start
             made\expect_field := kind != Fields\kind\item
-            # the context a % was written before is the Structure it disables
+            # the context a # was written before is the Structure it disables
             if: stream\disable != 0U && stream\context_count = stream\disable
                 made\disabled := 1
                 stream\disable := 0U
@@ -199,19 +199,9 @@ Fields:
                 return: ended()
             char: here text[i]
             if: here = '#'
-                return: comment()
+                return: hash()
             if: here = '{'
                 return: mix()
-            # % glued to a Structure where a prefix stands disables it (grammar 2.7)
-            if: here = '%'
-                int: prefix disables()
-                if: document\code != 0
-                    return: 1
-                if: prefix != 0
-                    context\at := i + 1U
-                    document\stream\disable := document\stream\context_count
-                    return: 0
-                ---
             # after a short form its ; closed, a field that starts no Frame opens a headless group
             if: context\headless != 0 && document\stream\disable = 0U && here != '(' && here != ')' && Text\value\is_field_separator(here) = 0
                 int: explicit Scan\document_slice_end_index_implicit_to_int\explicit_frame(document, context\slice, end, i, 0)
@@ -238,15 +228,23 @@ Fields:
                     return: square()
                 ---
             return: head()
-        # whether the % at the field disables: nothing of its list stands before it since the last separator, or it starts
-        # the item, and the Structure it disables follows it with no space
+        # a # (grammar 2.7): a comment, or glued to a Structure it disables it; before anything else it is refused
+        hash:
+            size_t: from 0U
+            if: Parser\document_pointer_out_offset\pointer_source_offset(document, context\slice\text, @from) = 0
+                return: fault\refused(context\at, 1, "a comment lies outside its source")
+            if: Parser\document_position_to_int\comment_at(document, from + context\at) != 0
+                return: comment()
+            int: glued disables()
+            if: document\code != 0
+                return: 1
+            if: glued = 0
+                return: fault\refused(context\at, 6, "unexpected character in field list")
+            context\at := context\at + 1U
+            document\stream\disable := document\stream\context_count
+            return: 0
+        # whether a Structure follows the # at the field with no space: a bracket, or a head of a Frame
         disables:
-            @P0Body: body context\body
-            size_t: k context\part_start
-            while: k < body\count && (body\fields[k]\flags & Fields\flag\inactive) != 0
-                k := k + 1U
-            if: k < body\count && context\at != 0U
-                return: 0
             @char: text context\slice\text
             size_t: i context\at + 1U
             if: i >= context\end

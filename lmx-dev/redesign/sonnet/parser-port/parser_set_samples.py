@@ -24,10 +24,10 @@ import sys
 
 # records left out, each with its reason
 AWAITING: dict[int, str] = dict.fromkeys(
-    (167, 267, 273, 274, 275, 328, 413, 414, 415),
+    (267, 273),
     "the general reading of squares and headless colons (8 December) changes its tree; the record is being rewritten")
 AWAITING.update(dict.fromkeys(
-    (55, 56, 57, 223, 227, 228, 280, 281, 282, 299, 385, 426, 427, 428, 437, 449),
+    (55, 56, 57, 223, 227, 228, 280, 281, 282, 299, 426, 427, 428, 437, 449),
     "paused by the step 5 audit: the new square rules change its tree"))
 AWAITING.update(dict.fromkeys(
     (69, 88, 93, 124), "% disables only a Structure it is glued to (8 December); the record is being rewritten"))
@@ -116,6 +116,9 @@ def main(argv: list[str]) -> None:
             continue
         if "parts" in record and row["kind"] != "WAIT":
             mode = 1
+        if row["kind"] == "PARTS" and record["exit"] == 0 and "diagnostic" not in record:
+            left[number] = "its record holds only the former tool's counts of the parts, no tree"
+            continue
         if row["kind"] == "PARTS" or record["exit"] != 0:
             code, place = record["diagnostic"].split("@")
             expected = f"REFUSED {code} {place}\n"

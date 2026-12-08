@@ -245,7 +245,6 @@ layout:
         @lmx: hash
         @lmx: modifier
         @lmx: brace
-        @lmx: percent
         # a stream read inside another: the outer one, the bytes [start, limit) of the source, and the column of start
         @P0Stream: under
         size_t: start
@@ -279,7 +278,7 @@ layout:
         size_t: event_column
         # the last line has been read
         int: at_end
-        # the item whose fields are being read, and the place on the context stack of the Structure a % disables, 0 none
+        # the item whose fields are being read, and the place on the context stack of the Structure a # disables, 0 none
         size_t: item_level
         @P0Body: item_body
         size_t: disable

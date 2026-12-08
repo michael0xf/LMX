@@ -676,8 +676,8 @@ structure fields=3
   MIX structure fields=1
     atom "m"
   atom "b"
-== mix_comment 12 113 0
-f(a {#)} b)
+== mix_comment 13 113 0
+f(a {# )} b)
 structure fields=1
   frame head="f" body=structure fields=3
     atom "a"
@@ -711,32 +711,39 @@ structure fields=2
           atom "r"
   frame head="y" body=structure fields=1
     atom "1"
-== off_item 3 41 0
-%x
-structure fields=2
-  atom "%"
+== off_atom 3 49 0
+#x
+REFUSED 6 1:1 unexpected character in field list
+== off_paren 5 49 0
+x #)
+REFUSED 6 1:3 unexpected character in field list
+== off_mark_paren 12 49 0
+x: a {#)} b
+REFUSED 6 1:7 unexpected character in field list
+== off_remainder 11 101 0
+x %(y + 1)
+structure fields=3
   atom "x"
-== off_spaced 7 84 0
-% x: 1
-structure fields=2
   atom "%"
-  frame head="x" body=structure fields=1
+  structure fields=3
+    atom "y"
+    atom "+"
     atom "1"
 == off_frame 8 85 0
-%x: 1
+#x: 1
 y
 structure fields=2
-  frame head="%x" body=structure fields=1
+  frame head="#x" body=structure fields=1
     atom "1"
   atom "y"
 == off_block 79 321 0
-%Draft:
+#Draft:
     title: "Draft"
     pages: 12
 Published:
     title: "First edition"
 structure fields=2
-  frame head="%Draft" body=structure fields=2
+  frame head="#Draft" body=structure fields=2
     frame head="title" body=structure fields=1
       atom ""Draft""
     frame head="pages" body=structure fields=1
@@ -744,73 +751,64 @@ structure fields=2
   frame head="Published" body=structure fields=1
     frame head="title" body=structure fields=1
       atom ""First edition""
-== off_headless 8 63 0
-% a b
-c
-structure fields=4
-  atom "%"
-  atom "a"
-  atom "b"
-  atom "c"
-== off_remainder 21 160 0
-%Draft: 1
-x %(y + 1)
-structure fields=4
-  frame head="%Draft" body=structure fields=1
+== off_after_atom 21 169 0
+#Draft: 1
+x #(y + 1)
+structure fields=3
+  frame head="#Draft" body=structure fields=1
     atom "1"
   atom "x"
-  atom "%"
-  structure fields=3
+  frame head="#" body=structure fields=3
     atom "y"
     atom "+"
     atom "1"
 == off_composite 9 76 0
-%a\\b: 1
+#a\\b: 1
 structure fields=1
-  frame head="%a\b" body=structure fields=1
+  frame head="#a\b" body=structure fields=1
     atom "1"
 == off_anonymous 9 97 0
-%(a b) c
+#(a b) c
 structure fields=2
-  frame head="%" body=structure fields=2
+  frame head="#" body=structure fields=2
     atom "a"
     atom "b"
   atom "c"
 == off_after_comma 13 129 0
-%f(a), %g: 1
+#f(a), #g: 1
 structure fields=2
-  frame head="%f" body=structure fields=1
+  frame head="#f" body=structure fields=1
     atom "a"
-  frame head="%g" body=structure fields=1
+  frame head="#g" body=structure fields=1
     atom "1"
 == off_in_call 11 131 0
-f(a, %(b))
+f(a, #(b))
 structure fields=1
   frame head="f" body=structure fields=2
     atom "a"
-    frame head="%" body=structure fields=1
+    frame head="#" body=structure fields=1
       atom "b"
 == off_declaration 10 89 0
-%int: x 5
+#int: x 5
 structure fields=1
-  frame head="%int" body=structure fields=2
+  frame head="#int" body=structure fields=2
     atom "x"
     atom "5"
 == off_nested 18 171 0
-%x: f
-    %y: 1
+#x: f
+    #y: 1
 z
 structure fields=2
-  frame head="%x" body=structure fields=2
+  frame head="#x" body=structure fields=2
     atom "f"
     structure fields=1
-      frame head="%y" body=structure fields=1
+      frame head="#y" body=structure fields=1
         atom "1"
   atom "z"
 == off_group 37 176 0
 D: (
     a
-    %b:
+    #b:
         c
     d
 )
@@ -818,15 +816,11 @@ structure fields=1
   frame head="D" body=structure fields=1
     structure fields=3
       atom "a"
-      frame head="%b" body=structure fields=1
+      frame head="#b" body=structure fields=1
         atom "c"
       atom "d"
-== off_empty 2 30 0
-%
-structure fields=1
-  atom "%"
 == off_lost 10 45 0
-%x: a ) b
+#x: a ) b
 REFUSED 33 1:7 unmatched closing parenthesis
 == comment_places 37 176 1
 # top
@@ -987,6 +981,20 @@ structure fields=2
   frame head="a" body=structure fields=1
     atom "b"
   comment " head"
+== comment_spaced_forms 9 50 1
+# x: 1
+#
+structure fields=2
+  comment " x: 1"
+  comment ""
+== comment_in_mark 13 132 1
+x: a {# )} b
+structure fields=1
+  frame head="x" body=structure fields=3
+    atom "a"
+    MIX structure fields=1
+      comment " )"
+    atom "b"
 == comment_spaces 21 58 1
 #  two  spaces 	\r
 #
@@ -1003,10 +1011,10 @@ structure fields=2
     atom "b"
   comment " two"
 == comment_disabled 14 102 1
-%x: 1 # off
+#x: 1 # off
 y
 structure fields=3
-  frame head="%x" body=structure fields=1
+  frame head="#x" body=structure fields=1
     atom "1"
   comment " off"
   atom "y"

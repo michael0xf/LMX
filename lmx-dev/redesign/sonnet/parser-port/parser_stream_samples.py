@@ -137,7 +137,7 @@ GRAMMAR = {
                     '      atom "c"\n    atom "b"\n'),
     "mix_dashes": ("a\n--- {m}\nb\n",
                    'structure fields=3\n  atom "a"\n  MIX structure fields=1\n    atom "m"\n  atom "b"\n'),
-    "mix_comment": ("f(a {#)} b)\n",
+    "mix_comment": ("f(a {# )} b)\n",
                     'structure fields=1\n  frame head="f" body=structure fields=3\n    atom "a"\n'
                     '    MIX structure fields=0\n    atom "b"\n'),
     "mix_empty": ("x: {}\n", 'structure fields=1\n  frame head="x" body=structure fields=1\n    MIX structure fields=0\n'),
@@ -149,45 +149,46 @@ GRAMMAR = {
                       'structure fields=2\n  frame head="x" body=structure fields=1\n    MIX structure fields=1\n'
                       '      frame head="p" body=structure fields=1\n        structure fields=2\n'
                       '          atom "q"\n          atom "r"\n  frame head="y" body=structure fields=1\n    atom "1"\n'),
-    # a % glued to a Structure where a prefix stands disables it and goes into its name; elsewhere it is the sign
-    # (grammar 2.7)
-    "off_item": ("%x\n", 'structure fields=2\n  atom "%"\n  atom "x"\n'),
-    "off_spaced": ("% x: 1\n", 'structure fields=2\n  atom "%"\n  frame head="x" body=structure fields=1\n    atom "1"\n'),
-    "off_frame": ("%x: 1\ny\n",
-                  'structure fields=2\n  frame head="%x" body=structure fields=1\n    atom "1"\n  atom "y"\n'),
-    "off_block": ('%Draft:\n    title: "Draft"\n    pages: 12\nPublished:\n    title: "First edition"\n',
-                  'structure fields=2\n  frame head="%Draft" body=structure fields=2\n'
+    # a # glued to a Structure disables it and goes into its name; followed by a space or the line end it opens a
+    # comment; before anything else it is refused. % is only the remainder sign (grammar 2.7)
+    "off_atom": ("#x\n", "REFUSED 6 1:1 unexpected character in field list\n"),
+    "off_paren": ("x #)\n", "REFUSED 6 1:3 unexpected character in field list\n"),
+    "off_mark_paren": ("x: a {#)} b\n", "REFUSED 6 1:7 unexpected character in field list\n"),
+    "off_remainder": ("x %(y + 1)\n",
+                      'structure fields=3\n  atom "x"\n  atom "%"\n  structure fields=3\n    atom "y"\n'
+                      '    atom "+"\n    atom "1"\n'),
+    "off_frame": ("#x: 1\ny\n",
+                  'structure fields=2\n  frame head="#x" body=structure fields=1\n    atom "1"\n  atom "y"\n'),
+    "off_block": ('#Draft:\n    title: "Draft"\n    pages: 12\nPublished:\n    title: "First edition"\n',
+                  'structure fields=2\n  frame head="#Draft" body=structure fields=2\n'
                   '    frame head="title" body=structure fields=1\n      atom ""Draft""\n'
                   '    frame head="pages" body=structure fields=1\n      atom "12"\n'
                   '  frame head="Published" body=structure fields=1\n'
                   '    frame head="title" body=structure fields=1\n      atom ""First edition""\n'),
-    "off_headless": ("% a b\nc\n",
-                     'structure fields=4\n  atom "%"\n  atom "a"\n  atom "b"\n  atom "c"\n'),
-    "off_remainder": ("%Draft: 1\nx %(y + 1)\n",
-                      'structure fields=4\n  frame head="%Draft" body=structure fields=1\n    atom "1"\n  atom "x"\n'
-                      '  atom "%"\n  structure fields=3\n    atom "y"\n    atom "+"\n    atom "1"\n'),
-    "off_composite": ("%a\\b: 1\n",
-                      'structure fields=1\n  frame head="%a\\b" body=structure fields=1\n    atom "1"\n'),
-    "off_anonymous": ("%(a b) c\n",
-                      'structure fields=2\n  frame head="%" body=structure fields=2\n    atom "a"\n    atom "b"\n'
+    "off_after_atom": ("#Draft: 1\nx #(y + 1)\n",
+                       'structure fields=3\n  frame head="#Draft" body=structure fields=1\n    atom "1"\n  atom "x"\n'
+                       '  frame head="#" body=structure fields=3\n    atom "y"\n    atom "+"\n    atom "1"\n'),
+    "off_composite": ("#a\\b: 1\n",
+                      'structure fields=1\n  frame head="#a\\b" body=structure fields=1\n    atom "1"\n'),
+    "off_anonymous": ("#(a b) c\n",
+                      'structure fields=2\n  frame head="#" body=structure fields=2\n    atom "a"\n    atom "b"\n'
                       '  atom "c"\n'),
-    "off_after_comma": ("%f(a), %g: 1\n",
-                        'structure fields=2\n  frame head="%f" body=structure fields=1\n    atom "a"\n'
-                        '  frame head="%g" body=structure fields=1\n    atom "1"\n'),
-    "off_in_call": ("f(a, %(b))\n",
+    "off_after_comma": ("#f(a), #g: 1\n",
+                        'structure fields=2\n  frame head="#f" body=structure fields=1\n    atom "a"\n'
+                        '  frame head="#g" body=structure fields=1\n    atom "1"\n'),
+    "off_in_call": ("f(a, #(b))\n",
                     'structure fields=1\n  frame head="f" body=structure fields=2\n    atom "a"\n'
-                    '    frame head="%" body=structure fields=1\n      atom "b"\n'),
-    "off_declaration": ("%int: x 5\n",
-                        'structure fields=1\n  frame head="%int" body=structure fields=2\n    atom "x"\n    atom "5"\n'),
-    "off_nested": ("%x: f\n    %y: 1\nz\n",
-                   'structure fields=2\n  frame head="%x" body=structure fields=2\n    atom "f"\n'
-                   '    structure fields=1\n      frame head="%y" body=structure fields=1\n        atom "1"\n'
+                    '    frame head="#" body=structure fields=1\n      atom "b"\n'),
+    "off_declaration": ("#int: x 5\n",
+                        'structure fields=1\n  frame head="#int" body=structure fields=2\n    atom "x"\n    atom "5"\n'),
+    "off_nested": ("#x: f\n    #y: 1\nz\n",
+                   'structure fields=2\n  frame head="#x" body=structure fields=2\n    atom "f"\n'
+                   '    structure fields=1\n      frame head="#y" body=structure fields=1\n        atom "1"\n'
                    '  atom "z"\n'),
-    "off_group": ("D: (\n    a\n    %b:\n        c\n    d\n)\n",
+    "off_group": ("D: (\n    a\n    #b:\n        c\n    d\n)\n",
                   'structure fields=1\n  frame head="D" body=structure fields=1\n    structure fields=3\n'
-                  '      atom "a"\n      frame head="%b" body=structure fields=1\n        atom "c"\n      atom "d"\n'),
-    "off_empty": ("%\n", 'structure fields=1\n  atom "%"\n'),
-    "off_lost": ("%x: a ) b\n", "REFUSED 33 1:7 unmatched closing parenthesis\n"),
+                  '      atom "a"\n      frame head="#b" body=structure fields=1\n        atom "c"\n      atom "d"\n'),
+    "off_lost": ("#x: a ) b\n", "REFUSED 33 1:7 unmatched closing parenthesis\n"),
 }
 # comments are fields named # (PORT): each source with its tree, comments shown
 COMMENTS = {
@@ -234,13 +235,18 @@ COMMENTS = {
                           'structure fields=2\n  atom "x"\n  structure fields=2\n    comment " c"\n    atom "y"\n'),
     "comment_head": ("a: # head\n    b\n",
                      'structure fields=2\n  frame head="a" body=structure fields=1\n    atom "b"\n  comment " head"\n'),
+    "comment_spaced_forms": ("# x: 1\n#\n",
+                             'structure fields=2\n  comment " x: 1"\n  comment ""\n'),
+    "comment_in_mark": ("x: a {# )} b\n",
+                        'structure fields=1\n  frame head="x" body=structure fields=3\n    atom "a"\n'
+                        '    MIX structure fields=1\n      comment " )"\n    atom "b"\n'),
     "comment_spaces": ("#  two  spaces \t\r\n#\n",
                        'structure fields=2\n  comment "  two  spaces"\n  comment ""\n'),
     "comment_group": ("f(a, # one\n    b) # two\n",
                       'structure fields=2\n  frame head="f" body=structure fields=3\n    atom "a"\n'
                       '    comment " one"\n    atom "b"\n  comment " two"\n'),
-    "comment_disabled": ("%x: 1 # off\ny\n",
-                         'structure fields=3\n  frame head="%x" body=structure fields=1\n    atom "1"\n'
+    "comment_disabled": ("#x: 1 # off\ny\n",
+                         'structure fields=3\n  frame head="#x" body=structure fields=1\n    atom "1"\n'
                          '  comment " off"\n  atom "y"\n'),
     "comment_mix": ("x: {a # in\n    b}\n",
                     'structure fields=1\n  frame head="x" body=structure fields=1\n    MIX structure fields=3\n'

@@ -234,7 +234,8 @@ Scan:
             if: here = '\''
                 return: Scan\text_end_index_start_to_size_t\scan_c_char_token(source end first)
             size_t: i first
-            if: here = '#'
+            # the } of the mark ends its document, and so its comment
+            if: here = '#' && (Scan\text_end_index_start_to_int\comment_at(source end first) != 0 || (first + 1U < end && source[first + 1U] = '}'))
                 while: i < end && Text\value\is_line_break(source[i]) = 0 && source[i] != '}'
                     i := i + 1U
                 return: i
@@ -311,8 +312,8 @@ Scan:
                     i := i + 1U
                 ---
             return: run
-        # where the trailing comment of the last line starts: a # outside quoted tokens and closed marks whose physical
-        # line runs to end_index; end_index where none does
+        # where the trailing comment of the last line starts: a comment # outside quoted tokens and closed marks whose
+        # physical line runs to end_index; end_index where none does
         comment_start:
             size_t: i start
             while: i < end_index
@@ -351,7 +352,7 @@ Scan:
                         i := past
                         continue
                     ---
-                if: here = '#'
+                if: here = '#' && Scan\text_end_index_start_to_int\comment_at(text end_index i) != 0
                     if: Scan\text_end_index_start_to_size_t\find_physical_line_end(text end_index i) = end_index
                         return: i
                     return: end_index
@@ -388,12 +389,17 @@ Scan:
                     return: 0
                 i := i + 1U
             return: 1
+        # a # opens a comment where a space, a tab, a line break or the end follows it (grammar 2.7)
+        comment_at:
+            if: start >= end_index || text[start] != '#'
+                return: 0
+            return: start + 1U >= end_index || Text\value\is_field_space(text[start + 1U]) != 0
         # nothing but spaces and a comment from start to end_index
         line_rest_is_comment:
             size_t: i start
             while: i < end_index && Text\value\is_horizontal_space(text[i]) != 0
                 i := i + 1U
-            return: i >= end_index || text[i] = '#'
+            return: i >= end_index || comment_at(text end_index i) != 0
         # the sign .: alone, the assignment family as a token of its own
         dot_operator_at:
             if: start + 1U >= end_index || text[start] != '.' || text[start + 1U] != ':'
@@ -513,7 +519,7 @@ Scan:
                 if: Text\value\is_field_space(text[i]) != 0
                     i := i + 1U
                     continue
-                if: text[i] = '#'
+                if: Scan\text_end_index_start_to_int\comment_at(text end_index i) != 0
                     while: i < end_index && Text\value\is_line_break(text[i]) = 0
                         i := i + 1U
                     continue
@@ -689,7 +695,7 @@ Scan:
                 if: Text\value\is_horizontal_space(text[i])
                     i := i + 1U
                     continue
-                if: text[i] = '#'
+                if: Scan\text_end_index_start_to_int\comment_at(text byte_count i) != 0
                     return: Scan\dash\fence
                 # Mix marks after the dashes
                 if: text[i] = '{'
@@ -1057,8 +1063,12 @@ Scan:
             if: opened_quote() != 0
                 return: Scan\answer\none
             if: here = '#'
-                layout\token := Scan\token\comment
-                return: Scan\answer\none
+                if: incomplete != 0 && i + 1U >= byte_count
+                    return: Scan\answer\more
+                if: Scan\text_end_index_start_to_int\comment_at(text byte_count i) != 0
+                    layout\token := Scan\token\comment
+                    return: Scan\answer\none
+                ---
             if: here = '{'
                 layout\region := Scan\region\mark
                 layout\mark_depth := 1U
@@ -1086,8 +1096,12 @@ Scan:
             if: opened_quote() != 0
                 return: Scan\answer\none
             if: here = '#'
-                layout\token := Scan\token\comment
-                return: Scan\answer\none
+                if: incomplete != 0 && i + 1U >= byte_count
+                    return: Scan\answer\more
+                if: Scan\text_end_index_start_to_int\comment_at(text byte_count i) != 0 || (i + 1U < byte_count && text[i + 1U] = '}')
+                    layout\token := Scan\token\comment
+                    return: Scan\answer\none
+                ---
             if: here = '{'
                 layout\mark_depth := layout\mark_depth + 1U
             if: here = '}' && layout\mark_depth > 0U
@@ -1378,7 +1392,7 @@ Scan:
             @char: text slice\text
             if: text[\cursor] = '{'
                 return: marked()
-            if: text[\cursor] = '#'
+            if: Scan\text_end_index_start_to_int\comment_at(text, end_index, \cursor) != 0
                 while: \cursor < end_index && Text\value\is_line_break(text[\cursor]) = 0
                     \cursor := \cursor + 1U
                 return: 1

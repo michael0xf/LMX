@@ -91,6 +91,17 @@ Parser:
             \out_offset := (cast: (size_t) (pointer - begin))
             return: 1
     ---
+    document_position_to_int:
+        @P0Document: document
+        size_t: position
+        return: int
+        # whether the # at position of the source opens a comment (grammar 2.7); in a Mix mark its } ends the document
+        comment_at:
+            @char: source document\source
+            if: Scan\text_end_index_start_to_int\comment_at(source document\source_length position) != 0
+                return: 1
+            return: document\stream\form = Parser\form\mix && position + 1U = document\stream\limit && source[position] = '#'
+    ---
     text_byte_count_line_column:
         const: @char: text
         size_t: byte_count
@@ -347,16 +358,16 @@ Parser:
         @P0Document: document
         @lmx: head
         return: @lmx
-        # The name a % gives the Structure it disables: %name, or % where it has none (grammar 2.7). The translator
+        # The name a # gives the Structure it disables: #name, or # where it has none (grammar 2.7). The translator
         # ignores a Structure so named.
         disabled:
             if: head = 0
-                return: document\stream\percent
+                return: document\stream\hash
             size_t: size length(head)
             @char: spelled (cast: (@char) Parser\document_bytes_alignment\zeroed(document size + 1U 1U))
             if: spelled = 0
                 return: 0
-            spelled[0] := '%'
+            spelled[0] := '#'
             if: size != 0U
                 Memory\destination_source_count\copy(spelled + 1U, head\storage, size)
             return: Names\arena_bytes_count\intern(document\arena spelled size + 1U)
@@ -652,8 +663,7 @@ Parser:
             stream\hash := Names\arena_bytes_count\intern(document\arena "#" 1U)
             stream\modifier := Names\arena_bytes_count\intern(document\arena "." 1U)
             stream\brace := Names\arena_bytes_count\intern(document\arena "{" 1U)
-            stream\percent := Names\arena_bytes_count\intern(document\arena "%" 1U)
-            if: stream\question = 0 || stream\colon = 0 || stream\square = 0 || stream\hash = 0 || stream\modifier = 0 || stream\brace = 0 || stream\percent = 0
+            if: stream\question = 0 || stream\colon = 0 || stream\square = 0 || stream\hash = 0 || stream\modifier = 0 || stream\brace = 0
                 return: 0
             return: stream
     ---
@@ -904,7 +914,7 @@ Parser:
                 past := Scan\text_end_index_start_to_size_t\mark_end(source stream\marks_end i)
             if: past = 0U
                 stream\marks_at := stream\marks_end
-                if: i < stream\marks_end && source[i] = '#' && Parser\document_text_count_level_to_int\queue_comment(document, source + i + 1U, stream\marks_end - i - 1U, stream\marks_level) != 0
+                if: i < stream\marks_end && Parser\document_position_to_int\comment_at(document i) != 0 && Parser\document_text_count_level_to_int\queue_comment(document, source + i + 1U, stream\marks_end - i - 1U, stream\marks_level) != 0
                     return: Parser\step\stopped
                 return: Parser\step\advanced
             stream\marks_at := past
@@ -1276,7 +1286,7 @@ Parser:
             if: tail != 0
                 if: p = text_end
                     return: next()
-                if: source[p] = '#'
+                if: Parser\document_position_to_int\comment_at(document p) != 0
                     return: content\comment_line(p text_end 0U)
                 ---
             else:
@@ -1285,7 +1295,7 @@ Parser:
                         if: line_end = count
                             return: last()
                         return: blank()
-                    if: source[p] = '#'
+                    if: Parser\document_position_to_int\comment_at(document p) != 0
                         return: content\comment_line(p, text_end, Parser\document_column_to_size_t\comment_level(document, indent))
                     if: Parser\document_column_source_column_out_level\line_level(document, indent, p - line_start + stream\line_column, @level) != 0
                         return: Parser\step\stopped
@@ -1324,7 +1334,7 @@ Parser:
                 @P0Stream: stream document\stream
                 @char: source document\source
                 size_t: stop content_end
-                if: first < stop && source[first] = '#'
+                if: first < stop && Parser\document_position_to_int\comment_at(document first) != 0
                     if: Parser\document_text_count_level_to_int\queue_comment(document, source + first + 1U, stop - first - 1U, level) != 0
                         return: Parser\step\stopped
                     stop := first

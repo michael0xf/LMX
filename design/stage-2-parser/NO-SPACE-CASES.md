@@ -7,7 +7,7 @@ Scope: the spacing families and cases of the parser corpus (`tests/parser/curren
 under «spacing families») and the grammar sections they cite. Work plan: stage 2, commit c87cc1681.
 
 Not run: the corpus runner (`tools/run_parser.py`) needs a `printTree` executable that this checkout does not provide,
-so no tree below is confirmed by a run. Parser code is quoted from `lmx-dev/kernel-draft/kernel/fields.lm2`; whether the
+so no tree below is confirmed by a corpus run; the parser-set check (`ParserSetCheck`) is the run that counts. Parser code is quoted from `lmx-dev/kernel-draft/kernel/fields.lm2`; whether the
 built parser matches that code is not checked here.
 
 ## How to read an entry
@@ -218,13 +218,13 @@ built parser matches that code is not checked here.
   ```
 - B: `f(a) [i]` — tree: the same as A. The spaced form writes the Square of its own, and the rule makes the two one graph.
 - Rule: the square rule of 8 December (commit ce68e6434); grammar 28 (the index has the same meaning with or without a space).
-- Open in the kernel: the square branch at `lmx-dev/kernel-draft/kernel/fields.lm2` (the `here = '['` test) still excludes a `[` that follows `)` directly, so whether the rule covers this form there was not checked.
+- Closed in the kernel: the parser-set check of commit e84f7aaf4 (Sonnet, 8 Dec) gives one graph for both spacings. The earlier note about the square branch in `lmx-dev/kernel-draft/kernel/fields.lm2` is superseded.
 - Meaning: **language** (the index reading is semantic, author, 8 December).
 - Status: **today's parse kept until the author's review.**
 
 ## Families that touch these entries
 
-The spacing families are records in `tests/parser/current/expectations.json` with the history «added by Opus, 8 Dec, spacing families». Each family has one canonical record, and every variant carries that record's tree as its expectation. The canonical trees are the recorded trees of the named records, copied as they stand, with one exception: `t233_e06_index_name`, whose tree follows the square rule (commit ce68e6434); its family copies are updated to it. The parser-set check (`ParserSetCheck`) reads `lmx-dev/kernel-draft/tests/parser-set-reference.txt`, which holds the author's set of steps 4 and 5 (521 blocks); these 29 records are not in that file. A variant whose expectation depends on an open entry carries the field `catalogue` with that identifier.
+The spacing families are records in `tests/parser/current/expectations.json` with the history «added by Opus, 8 Dec, spacing families». Each family has one canonical record, and every variant carries that record's tree as its expectation. The canonical trees are the recorded trees of the named records, copied as they stand, with one exception: `t233_e06_index_name`, whose tree follows the square rule (commit ce68e6434); its family copies are updated to it. The parser-set check (`ParserSetCheck`) reads `lmx-dev/kernel-draft/tests/parser-set-reference.txt`, which Sonnet's `parser_set_samples.py` builds from `expectations.json`; Sonnet reported that the first 29 spacing records pass there (559 cases, 8 Dec). The growth families (`spacing2_*`, 103 sources in 28 families, commit 46d9150ab) wait for that regeneration. A variant whose expectation depends on an open entry carries the field `catalogue` with that identifier.
 
 | Family | Variants | Canonical record | Catalogue |
 | --- | --- | --- | --- |

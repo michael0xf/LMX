@@ -2,10 +2,9 @@ r"""The expected results of tests/parser_set.lm2: the records of the author's pa
 
 usage: python -I -B parser_set_samples.py REPO_ROOT OUT_FILE
 
-The records are every one of tests/parser/current/expectations.json but those of AWAITING and the former tool's rows
-that are no parser tree, its Mix scan and its graph dumps (kinds of haiku/parser-port/author-set/steps.tsv). Each one
-left out goes to parser-set-skips.tsv next to OUT_FILE, its record, source and reason: the owner of its defect, or the
-question waiting for the author. An expected tree is the record's tree without the spellings
+The records are every one of tests/parser/current/expectations.json but those of AWAITING. Each one left out goes to
+parser-set-skips.tsv next to OUT_FILE, its record, source and reason: the owner of its defect, or the question waiting
+for the author. An expected tree is the record's tree without the spellings
 the graph does not keep (PORT, answer 1): the `##` tails and the `Postfix` word; a string written as the value it holds
 (grammar 1.4: a backslash before a line end splices it out; in multiline quotes or a block of N, an interior run of
 M > N loses one); the value of a declaration record written canonically (PORT: its base, suffix or character form is not
@@ -25,14 +24,8 @@ import pathlib
 import re
 import sys
 
-# records left out, each with its reason; the former parser reads their sources as the port does
-AWAITING: dict[int, str] = dict.fromkeys(
-    (671, 672, 673, 674), "defect, Haiku: the ; that closes x: ends the segment too, so b is a segment of its own, "
-                          "a Structure (grammar, separators; the former parser)")
-AWAITING.update(dict.fromkeys(
-    (689, 690, 691), "defect, Haiku: a Mix region is read from level zero, so its indented lines are one Structure "
-                     "(grammar, mix_structure; the former parser)"))
-AWAITING[479] = "defect, Haiku: its tree predates the removal of the doors; record 458 reads the same source whole"
+# records left out, each with its reason: the owner of its defect, or the question waiting for the author
+AWAITING: dict[int, str] = {}
 INTEGERS = {"int", "uint", "short", "ushort", "long", "ulong", "longlong", "ulonglong", "size_t", "ssize_t", "uchar",
             "schar", "intptr_t", "uintptr_t", "ptrdiff_t", "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t",
             "uint32_t", "int64_t", "uint64_t"}
@@ -197,12 +190,6 @@ def main(argv: list[str]) -> None:
         if text is None and "stdout_file" in record:
             # bytes as written: the former tool's text mode made each line end of a token CR CR LF
             text = (root / record["stdout_file"]).read_bytes().decode("utf-8")
-        if row["kind"] == "MIX":
-            left[number] = "defect, Haiku: the former tool's rows of its Mix scan; no record of this source's tree"
-            continue
-        if row["kind"].startswith("GRAPH"):
-            left[number] = "defect, Haiku: the former tool's graph of its build; no record of this source's tree"
-            continue
         if "parts" in record and row["kind"] != "WAIT":
             mode = 1
         if record["exit"] != 0 or "diagnostic" in record:

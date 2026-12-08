@@ -4344,6 +4344,14 @@ tests/parser/current/foreign_empty_index_c.lmxstructure fields=1
   frame head="x" body=structure fields=1
     frame head="c.[" body=structure fields=1
       atom "1"
+== 479 47 169 0 0 0 0 0 0
+tests/parser/current/foreign_empty_group_py.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    structure fields=2
+      structure fields=1
+        atom "py."
+      structure fields=1
+        atom "a"
 == 480 51 217 1 0 0 0 0 0
 tests/parser/current/foreign_empty_space_dot_py.lmxstructure fields=2
   frame head="x" body=structure fields=3
@@ -4652,6 +4660,244 @@ tests/parser/current/resume_empty_line_crlf.lmxstructure fields=2
     frame head="f" body=structure fields=2
       atom "a"
       atom "b"
+== 514 41 336 0 0 0 0 0 0
+tests/parser/current/graph_mix_nested.lmxstructure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="x" body=structure fields=2
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "red"
+    atom "a"
+  frame head="y" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "1"
+      atom "2"
+== 515 41 336 0 0 0 0 0 0
+tests/parser/current/graph_mix_nested.lmxstructure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="x" body=structure fields=2
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "red"
+    atom "a"
+  frame head="y" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "1"
+      atom "2"
+== 516 40 416 0 0 0 0 0 0
+tests/parser/current/graph_nested_l2.lm2structure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="y" body=structure fields=1
+    Square structure fields=2
+      frame head="f" body=structure fields=2
+        atom "1"
+        atom "2"
+      atom "3"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "2"
+        atom "3"
+== 517 40 416 0 0 0 0 0 0
+tests/parser/current/graph_nested_l2.lm2structure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="y" body=structure fields=1
+    Square structure fields=2
+      frame head="f" body=structure fields=2
+        atom "1"
+        atom "2"
+      atom "3"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "2"
+        atom "3"
+== 518 49 416 0 0 0 0 0 0
+tests/parser/current/graph_nested_square_call.lmxstructure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="y" body=structure fields=1
+    Square structure fields=2
+      frame head="f" body=structure fields=2
+        atom "1"
+        atom "2"
+      atom "3"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "2"
+        atom "3"
+== 519 49 416 0 0 0 0 0 0
+tests/parser/current/graph_nested_square_call.lmxstructure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="y" body=structure fields=1
+    Square structure fields=2
+      frame head="f" body=structure fields=2
+        atom "1"
+        atom "2"
+      atom "3"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "2"
+        atom "3"
+== 520 49 416 0 0 0 0 0 0
+tests/parser/current/graph_nested_square_call.lmxstructure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="y" body=structure fields=1
+    Square structure fields=2
+      frame head="f" body=structure fields=2
+        atom "1"
+        atom "2"
+      atom "3"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "2"
+        atom "3"
+== 521 49 416 0 0 0 0 0 0
+tests/parser/current/graph_nested_square_call.lmxstructure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="y" body=structure fields=1
+    Square structure fields=2
+      frame head="f" body=structure fields=2
+        atom "1"
+        atom "2"
+      atom "3"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "2"
+        atom "3"
+== 522 47 14 0 0 0 0 0 0
+tests/parser/current/graph_refused_unclosed.lmxREFUSED 5 2:5
+== 523 47 14 0 0 0 0 0 0
+tests/parser/current/graph_refused_unclosed.lmxREFUSED 5 2:5
+== 524 43 367 0 0 0 0 0 0
+tests/parser/current/graph_square_lines.lmxstructure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "2"
+        atom "3"
+  frame head="y" body=structure fields=1
+    Square structure fields=3
+      atom "1"
+      atom "2"
+      atom "3"
+== 525 43 367 0 0 0 0 0 0
+tests/parser/current/graph_square_lines.lmxstructure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "2"
+        atom "3"
+  frame head="y" body=structure fields=1
+    Square structure fields=3
+      atom "1"
+      atom "2"
+      atom "3"
+== 526 43 367 0 0 0 0 0 0
+tests/parser/current/graph_square_lines.lmxstructure fields=3
+  frame head="z" body=structure fields=1
+    atom "0"
+  frame head="x" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "a"
+      frame head="g" body=structure fields=2
+        atom "2"
+        atom "3"
+  frame head="y" body=structure fields=1
+    Square structure fields=3
+      atom "1"
+      atom "2"
+      atom "3"
+== 527 39 282 0 0 0 0 0 0
+tests/parser/current/mix_mark_plain.lmxstructure fields=2
+  frame head="x" body=structure fields=2
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "red"
+    atom "a"
+  frame head="y" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "1"
+      atom "2"
+== 528 39 282 0 0 0 0 0 0
+tests/parser/current/mix_mark_plain.lmxstructure fields=2
+  frame head="x" body=structure fields=2
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "red"
+    atom "a"
+  frame head="y" body=structure fields=1
+    frame head="f" body=structure fields=2
+      atom "1"
+      atom "2"
+== 529 40 406 0 0 0 0 0 0
+tests/parser/current/mix_marks_chars.lmxstructure fields=3
+  frame head="x" body=structure fields=1
+    atom ""é{a: 1}""
+      MIX at 2 structure fields=1
+        frame head="a" body=structure fields=1
+          atom "1"
+  frame head="y" body=structure fields=1
+    atom ""\"{b}""
+      MIX at 3 structure fields=1
+        atom "b"
+  frame head="z" body=structure fields=1
+    atom ""ab{c}de""
+      MIX at 3 structure fields=1
+        atom "c"
+== 530 40 406 0 0 0 0 0 0
+tests/parser/current/mix_marks_chars.lmxstructure fields=3
+  frame head="x" body=structure fields=1
+    atom ""é{a: 1}""
+      MIX at 2 structure fields=1
+        frame head="a" body=structure fields=1
+          atom "1"
+  frame head="y" body=structure fields=1
+    atom ""\"{b}""
+      MIX at 3 structure fields=1
+        atom "b"
+  frame head="z" body=structure fields=1
+    atom ""ab{c}de""
+      MIX at 3 structure fields=1
+        atom "c"
+== 531 40 406 0 0 0 0 0 0
+tests/parser/current/mix_marks_chars.lmxstructure fields=3
+  frame head="x" body=structure fields=1
+    atom ""é{a: 1}""
+      MIX at 2 structure fields=1
+        frame head="a" body=structure fields=1
+          atom "1"
+  frame head="y" body=structure fields=1
+    atom ""\"{b}""
+      MIX at 3 structure fields=1
+        atom "b"
+  frame head="z" body=structure fields=1
+    atom ""ab{c}de""
+      MIX at 3 structure fields=1
+        atom "c"
 == 532 34 135 0 0 0 0 0 0
 tests/parser/current/quotes_n3.lmxstructure fields=2
   frame head="x" body=structure fields=1
@@ -5572,6 +5818,30 @@ tests/parser/current/spacing2_fence_2.lmxstructure fields=1
 tests/parser/current/spacing2_fence_3.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom ""a""
+== 671 45 107 0 0 0 0 0 0
+tests/parser/current/spacing2_semicolon_1.lmxstructure fields=2
+  frame head="x" body=structure fields=1
+    atom "a"
+  structure fields=1
+    atom "b"
+== 672 45 107 0 0 0 0 0 0
+tests/parser/current/spacing2_semicolon_2.lmxstructure fields=2
+  frame head="x" body=structure fields=1
+    atom "a"
+  structure fields=1
+    atom "b"
+== 673 45 107 0 0 0 0 0 0
+tests/parser/current/spacing2_semicolon_3.lmxstructure fields=2
+  frame head="x" body=structure fields=1
+    atom "a"
+  structure fields=1
+    atom "b"
+== 674 45 107 0 0 0 0 0 0
+tests/parser/current/spacing2_semicolon_4.lmxstructure fields=2
+  frame head="x" body=structure fields=1
+    atom "a"
+  structure fields=1
+    atom "b"
 == 675 42 157 0 0 0 0 0 0
 tests/parser/current/spacing2_nested_1.lmxstructure fields=1
   frame head="x" body=structure fields=1
@@ -5651,6 +5921,27 @@ tests/parser/current/spacing2_trailing_2.lmxstructure fields=1
 tests/parser/current/spacing2_trailing_3.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom "a"
+== 689 47 146 0 0 0 0 0 0
+tests/parser/current/spacing2_mixvertical_1.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    MIX structure fields=1
+      structure fields=2
+        atom "a"
+        atom "b"
+== 690 47 146 0 0 0 0 0 0
+tests/parser/current/spacing2_mixvertical_2.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    MIX structure fields=1
+      structure fields=2
+        atom "a"
+        atom "b"
+== 691 47 146 0 0 0 0 0 0
+tests/parser/current/spacing2_mixvertical_3.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    MIX structure fields=1
+      structure fields=2
+        atom "a"
+        atom "b"
 == 692 50 120 0 0 0 0 0 0
 tests/parser/current/spacing2_squarevertical_1.lmxstructure fields=1
   frame head="x" body=structure fields=1

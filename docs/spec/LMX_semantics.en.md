@@ -2575,6 +2575,49 @@ Ordinary Array indexing has no from-end interpretation: `array[-1]` is not a val
 An Array copy has separate backing; passing a reference does not itself create it. Returning a reference must not hide copying to repair lifetime. Shared backing retains ordinary Message ownership boundaries.
 
 <a id="array-expression-revision"></a>
+<a id="dynamic-type-prefix-counts"></a>
+
+### Dynamic type-prefix counts
+
+`[](N)T` has the same complete
+requirement as N consecutive `[]` prefixes before T; `@(N)T` applies N `@`
+prefixes. Repeated forms remain available: `[](3)int` equals `[][][]int`,
+and `@(3)int` equals `@@@int`.
+In short: `@(2)T` is `@@T`, `[](2)T` is `[][]T`, and `[]([2 3])T` is `[2][3]T`.
+
+The element base may be omitted. In TYPE position, `[](3)` is a complete
+void-array requirement: three axes with unspecified sizes and no specified
+element type. `[](3)int` has the same axes and explicitly requires int elements.
+Here void does not mean the specific reference-array type `[]@`; an explicit
+`@` is a separate element requirement. The examples are in [the grammar](LMX_grammar.en.md#dynamic-type-postfix).
+
+Both declarations create dynamic instance descriptors despite having no initializer. The count 3 selects rank, without guessing axis extents or initializing primitive elements. When the element type is omitted, as in untyped `[]`, the implied element size is `sizeof(unsigned char)`: one C byte. Arbitrary flat data can be copied into this byte storage bytewise. Length and allocation follow the ordinary Array rules.
+
+In `[](sizes)T`, the same region may yield a nonempty one-dimensional Array of integer extents. Each element gives one exact axis size, from outermost to innermost. After `[]int: sizes [2 2 3 3]`, `[](sizes)T: customTypeArray` is equivalent to `[2][2][3][3]T: customTypeArray`. The consumer obtains the Array once and normalizes its extents to the shared TypeRef. The array of sizes may be written in place: `[]([2 3])Model` is `[2][3]Model`. Without an element base, `[]([2 3])` is the corresponding void-array TYPE with those two fixed sizes. The number of axes or their sizes are stored in the canonical type description. The general spelling is `[](axes)` with an optional element base such as `Model`: the axes are given by a number (axes without sizes) or by an array (axes with sizes). A more general type admits a less general one at assignment, and the types do not change; the reverse is not admitted. [Axis-size Array contract](TYPE_DECLARATION_FORMS.md#extent-vector-prefix).
+
+N is an ordinary integer expression, not length, capacity, or a digits-only
+lexer token. The receiving TYPE contract obtains it once when consuming the
+complete requirement, in its original context. P0 retains the prefix and
+expression region without evaluation. N must be a positive finite integer
+supported by available resources; zero, negative, and noninteger values gain
+no new meaning. Rank zero and type erasure are not introduced. Ordinary
+type-requirement diagnostics and resource contracts apply.
+
+The attached `(N)` region belongs to the TYPE prefix. It is not a subsequent
+call to the resulting TypeRef, an index, or an initializer. Common bounded
+forms and the ordinary TYPE/prefix consumer handle it without a second parser
+or expansion of the graph into N textual prefixes. Forms `@(name)` and
+`[](name)` without a following type retain their compact declaration reading when a NAME is expected.
+In TYPE a group attached to a prefix is always a count: the rank or the array of axis sizes after `[]`, the depth after `@`. It is never a description of the base: an Array of `Model` is written `[]Model`, and `[](R)Model` is `R` axes with the `Model` requirement (the author's clarification of 2026-12-01).
+When an element base is written, it follows the prefix chain, as in `[](3)int`. Without it, the Array requirement remains void, as in `[](3)`; the presence of a following T is not needed to identify the count. An Array prefix chain can also end in a counted address prefix with an implicit address base. Thus `[](2)@(3)` and `[][]@@@` describe one TYPE, with an explicit depth-three address element requirement. `[](3)`, `[]@`, `[5]@` and `[](2)@(3)` stand alone in TYPE position; adding `: NAME` declares a place of the same type.
+The receiving role and the written type boundary decide this before evaluation.
+
+Composition reads from the outermost constructor to the base: `[](R)@(P)int` has R Array axes with a
+depth-P pointer element requirement; `@(P)[](R)int` has P pointer levels to an
+Array with R axes. Each written count expression is obtained once in consumption
+order. Pointers allocate no chain of objects; an Array declaration without an
+initializer still creates an instance descriptor and chooses no unspecified extents.
+
 ### Array expressions, conditional expressions and slices
 
 The [array contract](ARRAY_EXPRESSIONS.en.md) defines ordinary elementwise `a * b + e`, comparison `=`, assignment `:=` and the distinct slice assignment with broadcasting `.:`. Matrix multiplication is explicitly `a [*] b`; general square methods and axis rules are specified in [TENSOR_EXPRESSIONS](TENSOR_EXPRESSIONS.md). The [conditional/slice contract](TERNARY_AND_SLICES.en.md) defines lazy `a ? b : c` and `source[start:stop:step]`, including `[::-1]`. [fuse](FUSION.en.md) consumes RAW and initially guarantees only supported Scalar/Map plans with a fresh result; other plan classes require declared support. All use the same live graph and ordinary receiving roles.

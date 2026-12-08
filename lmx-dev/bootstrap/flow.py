@@ -108,7 +108,7 @@ class _Recorder:
     rid: int = 0    # start order on the recorder stack; a later recorder has a larger rid
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class _Memo:
     """A region outcome in symbolic form: the footprint to check, the effects to replay, and the returned value."""
 
@@ -270,6 +270,10 @@ class _Analysis:
         self.last_touch: dict[Place, int] = {}
         self.last_owner: dict[Scope, int] = {}
         self.memo: dict[Scope, dict[tuple, list[_Memo]]] = {}
+        # A large entry stores millions of references to a few thousand memo symbols and cell shapes: equal symbols are
+        # one object, and each distinct shape of a call state is one bit of its set
+        self.symbols: dict = {}
+        self.shape_bits: dict[tuple, int] = {}
         self.memo_enabled = os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO", "1") != "0"
         self.memo_verify = self.memo_enabled and os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO_VERIFY") == "1"
         self.callback_touches = 0
@@ -410,11 +414,11 @@ class _Analysis:
                 return
             symbol_place = _sym_place(place, table, serial0, serial_end)
             if post is not None:
-                effects.append((symbol_place, _sym_cell(post, table, serial0, serial_end)))
+                effects.append(self._shared((symbol_place, _sym_cell(post, table, serial0, serial_end))))
             if pre is not None:
-                footprint.append((symbol_place, _sym_cell(pre, table, serial0, serial_end)))
+                footprint.append(self._shared((symbol_place, _sym_cell(pre, table, serial0, serial_end))))
             elif not _has_new(symbol_place):
-                footprint.append((symbol_place, None))
+                footprint.append(self._shared((symbol_place, None)))
         owner_footprint = []
         owner_effects = []
         for owner, pre in recorder.owners.items():
@@ -426,10 +430,18 @@ class _Analysis:
             if post is not None:
                 owner_effects.append((owner, _sym_number(post, table, serial0, serial_end)))
         self.memo.setdefault(recorder.target, {}).setdefault(recorder.key, []).append(_Memo(
-            tuple(footprint), tuple(owner_footprint), tuple(effects), tuple(owner_effects),
-            _sym_value(returned, table, serial0, serial_end), had_exits, serial_end - serial0,
-            tuple(recorder.deps.items()), recorder.key))
+            self._shared(tuple(footprint)), self._shared(tuple(owner_footprint)), self._shared(tuple(effects)),
+            self._shared(tuple(owner_effects)), self._shared(_sym_value(returned, table, serial0, serial_end)),
+            had_exits, serial_end - serial0, self._shared(tuple(map(self._shared, recorder.deps.items()))),
+            recorder.key))
         self.memo_stats["stored"] += 1
+
+    def _shared(self, symbol):
+        """The one object of an equal symbol.  A cell with a pending initializer holds an unhashable Expr: it stays."""
+        try:
+            return self.symbols.setdefault(symbol, symbol)
+        except TypeError:
+            return symbol
 
     def _memo_verify(self, target: Scope, shadow: State, shadow_returned: Value, shadow_exits: bool,
                      state: State, returned: Value, had_exits: bool) -> None:
@@ -659,14 +671,18 @@ class _Analysis:
                         pointed.pending is not None if pointed is not None else None)
             return ()
 
-        cells = set()
+        shapes = 0    # the set of the cell shapes, one bit of shape_bits each
         for place, cell in state.cells.items():
             if place.space in {"local", "fallback"}:
                 continue
             if place.space == "data" and state.active.get(place.field.scope) != place.activation:
                 continue
-            cells.add((place_shape(place), cell.ready, cell.pending is not None, value_shape(cell.value)))
-        return (target, frozenset(cells))
+            shape = (place_shape(place), cell.ready, cell.pending is not None, value_shape(cell.value))
+            bit = self.shape_bits.get(shape)
+            if bit is None:
+                bit = self.shape_bits[shape] = 1 << len(self.shape_bits)
+            shapes |= bit
+        return (target, shapes)
 
     def graph_place(self, item: Field) -> Place:
         return Place("graph", item)
@@ -712,6 +728,10 @@ class _Analysis:
             for place in state.cells:
                 if place not in live:
                     self._touch(place, state)
+        # a dead place is not touched again; without its entry a touch would only visit more recorders
+        for place in state.cells:
+            if place not in live:
+                self.last_touch.pop(place, None)
         state.cells = {place: cell for place, cell in state.cells.items() if place in live}
 
     def cell(self, place: Place, state: State) -> Cell:

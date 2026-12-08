@@ -2,8 +2,8 @@
 
 Задача Опуса (шаг 2, эталон для шага 4): дамп каждого источника `tests/parser/current` прежним P0
 (`0 entry 0 -- p0 FILE flags`, `win-s5-19`) со снятыми флагами написания по
-[STEP2-PLAN §5](../../sonnet/parser-port/STEP2-PLAN.md). Генератор лежит рядом с `lexer_reference.py` Соннета:
-[`parser_output_reference.py`](../../sonnet/parser-port/parser_output_reference.py). Запуск:
+[STEP2-PLAN §5](../../../sonnet/parser-port/STEP2-PLAN.md). Генератор лежит рядом с `lexer_reference.py` Соннета:
+[`parser_output_reference.py`](../../../sonnet/parser-port/parser_output_reference.py). Запуск:
 
     python -I -B parser_output_reference.py GRAPH_TRANS_PROD_EXE REPO_ROOT OUT_DIR
 

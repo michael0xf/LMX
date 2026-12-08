@@ -550,16 +550,16 @@
     "stdout_exact": "structure fields=1\n  Inactive disabled \"x: f(a, [b, (c)]) [d]\"\n"
   },
   {
-    "path": "tests/parser/current/mark_comment_ends_at_brace.lmx",
-    "exit": 0,
-    "authority": "Author 2026-11-11 (journal #lost-bracket-comment-in-mix-scanner): a `#` comment runs to the end of the line or of the document, and the document of a Mix mark ends at its `}` -- `{#)}` is a mark holding a comment.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    MIX structure fields=0\n    atom \"b\"\n"
+    "authority": "x: a {#)} b: Rule 2c3a040b9 (commit 2c3a040b9, grammar 2.7; Opus, 8 Dec): a # followed by a non-space, here #), is neither a comment nor a disabling sign, so it is refused as an unexpected character in a field list (code 6, the diagnostic table DIAGNOSTICS.md, D066) at the #. Code 6 is the closest existing code; to confirm with Opus. The former expectation read the glued # as a comment. Column 7 is the #.",
+    "diagnostic": "6@1:7",
+    "exit": 1,
+    "path": "tests/parser/current/mark_comment_ends_at_brace.lmx"
   },
   {
-    "path": "tests/parser/current/mark_comment_in_call.lmx",
-    "exit": 0,
-    "authority": "Author 2026-11-11 (journal #lost-bracket-comment-in-mix-scanner): the parenthesis inside the comment of a mark pairs with nothing; the call closes at its own parenthesis.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=3\n      atom \"a\"\n      MIX structure fields=0\n      atom \"b\"\n"
+    "authority": "x: f(a {#)} b): Rule 2c3a040b9 (commit 2c3a040b9, grammar 2.7; Opus, 8 Dec): a # followed by a non-space, here #), is neither a comment nor a disabling sign, so it is refused as an unexpected character in a field list (code 6, the diagnostic table DIAGNOSTICS.md, D066) at the #. Code 6 is the closest existing code; to confirm with Opus. The former expectation read the glued # as a comment. Column 9 is the #.",
+    "diagnostic": "6@1:9",
+    "exit": 1,
+    "path": "tests/parser/current/mark_comment_in_call.lmx"
   },
   {
     "path": "tests/parser/current/mark_comment_multiline.lmx",
@@ -3714,5 +3714,19 @@
     "history": "rule 2c3a040b9",
     "path": "tests/parser/current/remainder_percent_group.lmx",
     "stdout_exact": "structure fields=3\n  atom \"x\"\n  atom \"%\"\n  structure fields=3\n    atom \"y\"\n    atom \"+\"\n    atom \"1\"\n"
+  },
+  {
+    "authority": "DERIVED by hand, not run. Rule 2c3a040b9 (html/LMX_grammar.en.md:554, section 2.7): within a Mix document the closing } ends a line comment, so { # )} is valid: ) is comment text and } closes the local document. The former tree of record 89 is kept.",
+    "exit": 0,
+    "history": "rule 2c3a040b9",
+    "path": "tests/parser/current/mark_comment_spaced_at_brace.lmx",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    MIX structure fields=0\n    atom \"b\"\n"
+  },
+  {
+    "authority": "DERIVED by hand, not run. Rule 2c3a040b9 (html/LMX_grammar.en.md:554, section 2.7): the closing } of the Mix document ends the comment, so { # )} is valid. The former tree of record 90 is kept.",
+    "exit": 0,
+    "history": "rule 2c3a040b9",
+    "path": "tests/parser/current/mark_comment_spaced_in_call.lmx",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=3\n      atom \"a\"\n      MIX structure fields=0\n      atom \"b\"\n"
   }
 ]

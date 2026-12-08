@@ -355,7 +355,7 @@ before it. A blank line closes every open level, to the document root
 ([blank-line boundary](../../html/LMX_grammar.en.md#blank-line-boundary)): it is the closer where the line
 returns to the root. Where the line stays inside an outer block, the complex inner case, the closer is `---`
 (or `end:`) at the level that stays open; in a module body every such place is of this kind. A dedent by one
-level needs nothing. The author, 7 December 2026: «лучше всего в таких случаях закрывать уровни пустой строкой и только если это какой-то сложный внутренний вариант -- закрывать "---" или "end:"» and «отсутствие закрытия одного уровня старый парсер пропускает -- все подряд закрывать не надо».
+level needs nothing. The author, 7 December 2026: «лучше всего в таких случаях закрывать уровни пустой строкой и только если это какой-то сложный внутренний вариант -- закрывать "---" или "end:"» and «отсутствие закрытия одного уровня старый парсер пропускает -- все подряд закрывать не надо». Inside a block, `---` here plays a role like that of `;` in a line: it ends the deeper forms and returns to its own level. The author, 8 December 2026: «да он похожую  на ";" роль  теперь играет в некоторых местах, только в контексте блочной записи».
 
 The same parser/checker boundary applies to the Python checks and the new kernel. The author's unfenced
 `if/else/return` example parses, translates and runs with the return in the enclosing block

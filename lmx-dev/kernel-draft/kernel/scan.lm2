@@ -14,9 +14,6 @@ Scan:
         # a byte that starts a word or a path segment: a word byte that is no digit, which starts a number
         is_word_start_byte:
             return: Text\value\is_word_byte(character) != 0 && Text\value\is_decimal_digit(character) = 0
-        # a byte of an operator: before ( it is no call head, and a part of a comma list that holds one is a group
-        is_depth_operator_byte:
-            return: character = '+' || character = '-' || character = '*' || character = '/' || character = '%' || character = '=' || character = '!' || character = '<' || character = '>' || character = '&' || character = '|' || character = '^' || character = '~'
         ---
     text_end_index_start_to_size_t:
         const: @char: text
@@ -339,7 +336,7 @@ Scan:
         number_at:
             return: start < end_index && (Text\value\is_decimal_digit(text[start]) != 0 || (text[start] = '.' && start + 1U < end_index && Text\value\is_decimal_digit(text[start + 1U]) != 0))
         # a base or a further prefix follows a prefix square or a counted group
-        type_base_follows:
+        base_follows:
             if: start >= end_index
                 return: 0
             if: text[start] = '[' || text[start] = '(' || text[start] = '`'
@@ -1588,7 +1585,7 @@ Scan:
                     return: start
                 if: next <= i
                     break
-                if: Scan\character\is_depth_operator_byte(text[i]) != 0 || (text[i] = '.' && next = i + 1U) || text[i] = '\\'
+                if: Text\value\is_sign(text[i]) != 0
                     if: next >= stop
                         return: i
                     found := next

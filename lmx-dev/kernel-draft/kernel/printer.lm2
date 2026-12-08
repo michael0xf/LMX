@@ -205,10 +205,13 @@ Printer:
             if: before != at && state\closed = 0 && kind != Printer\field\comment
                 glued := kind = Printer\field\mark || kind = Printer\field\disabled_mark || Printer\arena_place\operator(arena slots + at) != 0 || Printer\arena_place\operator(arena slots + before) != 0
             ---
-            if: glued != 0
-                Printer\state\space(state)
-            else:
-                Printer\state_column\newline(state column)
+            # a [...] glued after a closing bracket is written against it
+            if: Printer\arena_place\closing(arena slots + at) = 0
+                if: glued != 0
+                    Printer\state\space(state)
+                else:
+                    Printer\state_column\newline(state column)
+                ---
             state\closed := 0
             if: kind = Printer\field\frame || kind = Printer\field\record
                 ending()
@@ -227,7 +230,7 @@ Printer:
             if: next < length(list)
                 int: after Printer\arena_place\field(arena slots + next)
                 mark := after = Printer\field\mark || after = Printer\field\disabled_mark
-                glued := mark != 0 || Printer\arena_place\operator(arena slots + next) != 0
+                glued := mark != 0 || Printer\arena_place\operator(arena slots + next) != 0 || Printer\arena_place\closing(arena slots + next) != 0
             ---
             if: glued != 0 && Printer\arena_place\callable(arena slots + at) != 0
                 Printer\state_list_at_column_flags\field(state list at column 0)
@@ -269,7 +272,7 @@ Printer:
                 return
             size_t: before Printer\arena_list_at\previous(arena list at)
             if: before != at || (flags & Printer\flag\led) != 0
-                if: kind != Printer\field\skip || before = at
+                if: (kind != Printer\field\skip || before = at) && Printer\arena_place\closing(arena slots + at) = 0
                     Printer\state\space(state)
                 ---
             if: kind != Printer\field\skip
@@ -320,11 +323,14 @@ Printer:
                 Printer\state_text\push(state ":")
                 Printer\state_name_column\written(state name column)
                 return
-            # a square is written by its name, which ends with its [
+            # a square is written by its name, which ends with its [; of ][ and )[ the bracket before is already written
             if: kind = Printer\field\square || kind = Printer\field\disabled_square
                 Printer\state_text\push(state "]")
                 Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner 0)
-                Printer\state_name_column\written(state name column)
+                if: Printer\arena_place\closing(arena place) != 0
+                    Printer\state_word\write(state "[")
+                else:
+                    Printer\state_name_column\written(state name column)
                 return
             @char: opening "("
             @char: closing ")"
@@ -918,6 +924,16 @@ Printer:
             if: count = 1U && bytes[0] = '.'
                 return: Printer\field\depth
             return: Printer\field\frame
+        # a field glued after a closing bracket: a [...] named ][ or )[, or one whose composite head starts with such a
+        # [...], as f(x)[0]: y
+        closing:
+            @lmx: name Names\arena_slot\lookup(arena place)
+            if: name != 0 && Printer\arena_name\composite(arena name) != 0
+                name := Names\arena_slot\lookup(arena, (cast: (@@) name\storage))
+            if: name = 0 || Printer\arena_name\composite(arena name) != 0 || length(name) != 2U
+                return: 0
+            char: first \(cast: (@char) name\storage)
+            return: first = ']' || first = ')'
         # an operator, which keeps its neighbours on its line: a sign atom
         operator:
             if: field() != Printer\field\atom

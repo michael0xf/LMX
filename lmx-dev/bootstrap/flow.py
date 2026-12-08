@@ -105,6 +105,7 @@ class _Recorder:
     owners: dict = field(default_factory=dict)
     snapshot: dict = field(default_factory=dict)
     active_snapshot: dict = field(default_factory=dict)
+    rid: int = 0    # start order on the recorder stack; a later recorder has a larger rid
 
 
 @dataclass(frozen=True)
@@ -264,6 +265,10 @@ class _Analysis:
         self.started = time.monotonic() if diagnostics else 0.0
         self.next_progress = self.started
         self.recorders: list[_Recorder] = []
+        self.recorder_serial = 0
+        # the innermost recorder's rid at the last touch of a place or an owner: every recorder with an rid up to it has seen it
+        self.last_touch: dict[Place, int] = {}
+        self.last_owner: dict[Scope, int] = {}
         self.memo: dict[Scope, dict[tuple, list[_Memo]]] = {}
         self.memo_enabled = os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO", "1") != "0"
         self.memo_verify = self.memo_enabled and os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO_VERIFY") == "1"
@@ -274,14 +279,30 @@ class _Analysis:
         self.memo_mismatch_log: list[dict] = []
 
     def _touch(self, place: Place, state: State) -> None:
-        for recorder in self.recorders:
-            if place not in recorder.pre:
-                recorder.pre[place] = state.cells.get(place)
+        # Recorders are a stack in rid order. A recorder that started after the last touch of this place has not seen it;
+        # every older recorder on the stack has, so only the recorders above that point are visited.
+        recorders = self.recorders
+        if not recorders:
+            return
+        last = self.last_touch.get(place, 0)
+        index = len(recorders) - 1
+        while index >= 0 and recorders[index].rid > last:
+            if place not in recorders[index].pre:
+                recorders[index].pre[place] = state.cells.get(place)
+            index -= 1
+        self.last_touch[place] = recorders[-1].rid
 
     def _touch_owner(self, owner: Scope, state: State) -> None:
-        for recorder in self.recorders:
-            if owner not in recorder.owners:
-                recorder.owners[owner] = state.active.get(owner)
+        recorders = self.recorders
+        if not recorders:
+            return
+        last = self.last_owner.get(owner, 0)
+        index = len(recorders) - 1
+        while index >= 0 and recorders[index].rid > last:
+            if owner not in recorders[index].owners:
+                recorders[index].owners[owner] = state.active.get(owner)
+            index -= 1
+        self.last_owner[owner] = recorders[-1].rid
 
     def _mark_backedge(self) -> None:
         self.backedges += 1
@@ -303,9 +324,10 @@ class _Analysis:
             del self.call_positions[key]
 
     def _memo_begin(self, target: Scope, context: Context, state: State, key: tuple) -> _Recorder:
+        self.recorder_serial += 1
         return _Recorder(target, self.serial, _number_table(state, context), self.callback_touches,
                          key=key, depth=len(self.calls),
-                         snapshot=dict(state.cells), active_snapshot=dict(state.active))
+                         snapshot=dict(state.cells), active_snapshot=dict(state.active), rid=self.recorder_serial)
 
     def _memo_find(self, target: Scope, context: Context, state: State, call_state: tuple):
         entries = self.memo.get(target, {}).get(call_state)

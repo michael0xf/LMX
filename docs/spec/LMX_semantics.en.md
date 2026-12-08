@@ -914,6 +914,9 @@ LMX precedence is a superset of C precedence: every operation corresponding to a
 | Conditional | `? :` | right to left; only the selected RAW branch is consumed |
 | Assignment | `:=`, `.:` and supported compound assignments | right to left |
 
+<a id="formatting-check"></a>
+**Formatting check.** A unary operator, prefix or suffix, is written directly next to its operand, with no space, as C formatting standards write it; this is a formatting convention, not a rule of the language. The translator checks it and reports the error «bad formatting»: `(+ 2)`, `y := - x`, `@ x` and `(i --)` are refused, while `(+2)`, `y := -x`, `@x` and `(i--)` are accepted. `1 +2` is a binary addition and is not refused. The parser accepts every spelling and forms no unary atoms: `1 +2` is `1`, `+`, `2`.
+
 <a id="power-priority"></a>
 **Power priority, 2026-11-27.** Standard `**` has `sys\priority("**") = 131`, with a derived right-hand minimum of `131`. Larger numbers bind more strongly. On the existing scale, multiplication has level `110` and prefix `+`/`-` use argument threshold `130`; the least integer strictly above both is `max(110, 130) + 1 = 131`, still below the existing `!` argument threshold `140`. A right-hand minimum equal to the operator's level includes the next equal-priority power, giving `a ** b ** c` → `a ** (b ** c)`. Raising the number while retaining a strict RHS threshold would still group left. The internal binding pair `(131, 131)` expresses the common binding policy; it adds no public operand field and does not encode associativity in a sign or bit of `PRIORITY`. The same level and right grouping apply to `.(depth)**` and `[**]`. Compound `**=` remains at assignment priority. The [derivation, examples and source audit](EXPRESSION_ALGORITHM.md#power-priority) distinguish this normative addition from the inspected selfbuild implementation, which does not yet implement `**`.
 

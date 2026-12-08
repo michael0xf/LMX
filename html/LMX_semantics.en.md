@@ -421,6 +421,9 @@ LMX precedence extends C: every operation with a C counterpart keeps that operat
 
 A modified operation retains its base operation's precedence, associativity and way of attaching to arguments. The same applies to whole and indexed operations in square brackets. Delimiters define the written structure rather than configuring an operation: commas and semicolons follow the grammar rules. LMX has no C comma operator; `=` means comparison and `:=` means assignment.
 
+<a id="formatting-check"></a>
+**Formatting check.** A unary operator, prefix or suffix, is written directly next to its operand, with no space, as C formatting standards write it; this is a formatting convention, not a rule of the language. The translator checks it and reports the error «bad formatting»: `(+ 2)`, `y := - x`, `@ x` and `(i --)` are refused, while `(+2)`, `y := -x`, `@x` and `(i--)` are accepted. `1 +2` is a binary addition and is not refused. The parser accepts every spelling and forms no unary atoms: `1 +2` is `1`, `+`, `2`.
+
 <a id="power-priority"></a>
 #### 6.1.1. Power's two-sided rule
 

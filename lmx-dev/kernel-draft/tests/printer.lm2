@@ -67,7 +67,7 @@ PrinterCheck:
             return: 0
         # forms the sets do not hold: literals with suffixes, floats, hexadecimal and octal, escapes and declarations
         literals:
-            @char: source "f(1.5f 100L 0x1FU 017 1.0e3 0x1p3 2.5L 'a' '\\'' '\\001' L'w' \"q\\\"\\n\\001{m}\" L\"w\\u0436\")\nfloat: x 0.1f\ndouble: y -2\nuint: u 5\nulonglong: v 18446744073709551615U\nchar: c 65\nint: n -2147483647\n[2][2]int: m [[1 -2] [3 4]]\n[]char: s \"ab\"\n@char: p \"ab\"\n@: q 4096\nint: z\n"
+            @char: source "f(1.5f 100L 0x1FU 017 1.0e3 0x1p3 2.5L 'a' '\\'' '\\001' L'w' \"q\\\"\\n\\001{m}\" L\"w\\u0436\")\nfloat: x 0.1f\ndouble: y -2\nuint: u 5\nulonglong: v 18446744073709551615U\nchar: c 65\nint: n -2147483647\n[2][2]int: m [[1 -2] [3 4]]\n[]char: s \"ab\"\n@char: p \"ab\"\n@: q 4096\nint: z\nldouble: w 2\n[2]ldouble: v [1.5L -3]\n"
             return: PrinterCheck\arena_source_count_label\trip(arena source Memory\text\measure(source) "literals")
         # the sources the parser set reads
         set:

@@ -630,9 +630,7 @@ Types:
                         if: (cast: (ldouble) twice) != number
                             return: 0
                         return: Records\arena_description_source\write(arena type @twice)
-                    ldouble: held 0
-                    Memory\ldouble_place\value(number @held)
-                    return: Records\arena_description_source\write(arena type @held)
+                    return: Records\arena_description_source\write(arena type @number)
                 # a whole number that fits an integer TYPE
                 int: negative 0
                 ldouble: positive number
@@ -856,6 +854,24 @@ Types:
             if: extents[0] = 0
                 return: 0
             return: Types\arena_family_bytes_alignment_target_shape_requirements\intern(arena, Types\arena_to_ref_lmx\string_literal(arena), sizeof(@), sys\alignof(@), target, shape, 0)
+        ---
+    arena_item_to_size_t:
+        @KernelArena: arena
+        @lmx: item
+        return: size_t
+        # the bytes of a value of item that hold it: all of its size, but the 10 of the x87 extended format of ldouble,
+        # the rest of which is padding
+        held:
+            size_t: bytes Types\item\bytes(item)
+            if: bytes != sizeof(ldouble) || Memory\ldouble_format\digits() != 64
+                return: bytes
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) item\storage)
+            @lmx: sized item
+            if: fields\family = Types\arena_to_ref_lmx\decimal(arena) || fields\family = Types\arena_to_ref_lmx\hex(arena)
+                sized := (cast: (@lmx) \fields\target)
+            if: Types\item_to_ref_lmx\numeric(sized) != Types\arena_to_ref_lmx\floating_class(arena)
+                return: bytes
+            return: 10U
         ---
     arena_item:
         @KernelArena: arena

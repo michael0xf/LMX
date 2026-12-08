@@ -28,12 +28,38 @@ Records:
             @byte: base Arena\arena_count_alignment\allocate(arena, prefix_span + bytes, record_alignment)
             if: base = 0
                 return: 0
+            # every byte of a record is defined: zeroes, then its description and value
+            Memory\destination_value_count\fill(base 0 prefix_span + bytes)
             @byte: value base + prefix_span
             @@: prefix (cast: (@@) (value - pointer_size))
             \prefix := description
             if: bytes != 0U && source != 0
-                Memory\destination_source_count\copy(value source bytes)
+                if: arena\ready != 0
+                    Records\arena_description_place_source_count\put(arena description value source 1U)
+                else:
+                    Memory\destination_source_count\copy(value source bytes)
+                ---
             return: value
+        ---
+    # The values of description from source into place with only defined bytes: those that hold each value, and zeroes
+    # where its size holds none, which a copy of a C variable would fill with anything.
+    arena_description_place_source_count:
+        @KernelArena: arena
+        @lmx: description
+        @byte: place
+        @: source
+        size_t: count
+        put:
+            size_t: bytes Types\item\bytes(description)
+            size_t: held Types\arena_item_to_size_t\held(arena description)
+            if: held = bytes
+                Memory\destination_source_count\move(place source count * bytes)
+                return
+            size_t: i 0U
+            while: i < count
+                Memory\destination_source_count\move(place + i * bytes, (cast: (@byte) source) + i * bytes, held)
+                Memory\destination_value_count\fill(place + i * bytes + held, 0, bytes - held)
+                i := i + 1U
         ---
     arena_item:
         @KernelArena: arena
@@ -188,7 +214,7 @@ Records:
                 if: fields\family != Types\arena_to_ref_lmx\pointer(arena) && Types\arena_type_to_int\scalar(arena description) = 0
                     return: 1
                 ---
-            Memory\destination_source_count\move(value source Types\item\bytes(description))
+            Records\arena_description_place_source_count\put(arena description value source 1U)
             return: 0
     ---
     value_destination_capacity:

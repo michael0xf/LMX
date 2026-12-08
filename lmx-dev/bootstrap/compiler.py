@@ -16,7 +16,7 @@ from model import (Type, Scope, Field, Signature, Program, analyze, declaration,
                    unqualified)
 from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, expr_path, literal_value
 from runtime import PRELUDE
-from numeric import NumericABI, guard_c
+from numeric import NumericABI, guard_c, literal_exact
 from semantic import (ASSIGNMENTS, COMPARISONS, LOGICAL, Callee, Measure, Result, analyse, analyse_elements,
                       c_member, condition_refusal, converted, door_callee, place_of, refused, require_storage_type)
 from ctables import (C_ATOMIC, C_CONSTANTS, C_RETURNS, CALLBACK_TYPES, CHAR, DOUBLE, FOREIGN_TYPES, INT, SIZE,
@@ -421,7 +421,24 @@ class Backend:
             return True
         if field.type.kind == "pointer":
             return self.address_value(init) is not None or self.string_record(field, init)
-        return bool(literal_value(init)) and init.kind != "string"
+        return bool(literal_value(init)) and init.kind != "string" and self.literal_admitted(field.type, init)
+
+    def literal_admitted(self, typ: Type, init: Expr) -> bool:
+        """A literal given to a scalar TYPE is admitted only when it is exactly a value of that TYPE (numeric.literal_exact,
+        the author's Р137). An integer literal, or one minus before it, is checked; a floating or character literal and any
+        other value are admitted as before."""
+        if typ.kind != "scalar":
+            return True
+        node = bare(init)
+        negative = node.kind == "unary" and node.value == "-"
+        if negative:
+            node = bare(node.args[0])
+        if node.kind != "number" or node.token is None or node.token.number is None or node.token.number.floating:
+            return True
+        value = node.token.number.value
+        if value is None:
+            return True
+        return literal_exact(-value if negative else value, typ, self.abi)
 
     def string_record(self, field: Field, init: Expr) -> bool:
         """A string given to a pointer is a record when the pointer's target is the string's element TYPE (the translator's
@@ -448,6 +465,8 @@ class Backend:
             for item in initializer_elements(typ, init, max_count=maximum):
                 analysis = self.program.result(item)
                 if self.literal_expr(item) is None or analysis.refusal is not None or analysis.type is None:
+                    return False
+                if not self.literal_admitted(element, item):
                     return False
                 self.compatible(element, Value("", analysis.type), None)
         except BootstrapError:
@@ -1352,6 +1371,9 @@ class Body:
 
     def expression(self, expr: Expr, expected: Type | None = None) -> Value:
         analysis = self.analysed(expr)
+        if expected is not None and expected.kind == "scalar" and literal_value(expr) and not self.b.literal_admitted(expected, expr):
+            raise BootstrapError(f"inexact literal {self.b.literal_expr(expr)} is not a value of {self.b.type_name(expected)}",
+                                 expr.token)
         if expr.kind == "number":
             return Value(self.b.literal_expr(expr), analysis.type)
         if expr.kind == "string":

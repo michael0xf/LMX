@@ -261,6 +261,23 @@ def literal_type(number: Number, abi: NumericABI) -> Type:
     raise BootstrapError(f"integer literal {number.spelling!r} is outside the selected C99 data model")
 
 
+def literal_exact(value: int, type_: Type, abi: NumericABI) -> bool:
+    """Whether the integer literal `value` is exactly a value of the scalar TYPE `type_` (the author's Р137: an inexact
+    result is refused, so the declaration of it is a tree and the translator refuses it). `bool` holds 0 and 1; an integer
+    TYPE holds its own range, with the signedness of the target (plain char follows abi.char_signed). Floating TYPEs and
+    other kinds are not checked here."""
+    if type_.kind != "scalar":
+        return True
+    if type_.name == "bool":
+        return value in (0, 1)
+    if type_.name in ("float", "double", "ldouble"):
+        return True
+    _, _, bits, signed = _integer_info(type_.name, abi)
+    if signed:
+        return -(1 << (bits - 1)) <= value < (1 << (bits - 1))
+    return 0 <= value < (1 << bits)
+
+
 def guard_c(abi: NumericABI) -> str:
     """C99 compile-time rejection of a compiler that uses another data model."""
     checks = {

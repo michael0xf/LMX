@@ -596,5 +596,39 @@ class ArrayLiteralRecords(unittest.TestCase):
             self.assertIs(Backend(program, abi).terminal(program.roots[0].fields[name]), record, declaration)
 
 
+class LiteralExactness(unittest.TestCase):
+    # the author's Р137 through decision 6: a literal that is not exactly a value of its TYPE makes a tree, and the translator
+    # refuses it ("inexact literal"); an exact literal of the TYPE stays a record
+    def program(self, declaration):
+        from model import analyze
+        text = f"P:\n    {declaration}\n    return: int\n    run:\n        return: 0\n"
+        return analyze([('exact.lm2', text)], abi=NumericABI.for_model('lp64'), entry='P\\run')
+
+    def test_an_inexact_literal_is_refused_by_the_translator(self):
+        from compiler import Backend
+        from flow import validate_entry
+        from model import resolve
+        from syntax import BootstrapError
+
+        abi = NumericABI.for_model('lp64')
+        for declaration in ('char: c 300', 'uint: u -1', 'bool: b 2', '[]char: c [300]'):
+            with self.subTest(declaration):
+                program = self.program(declaration)
+                entry = resolve(program.roots[0], 'run', program)
+                validate_entry(program, entry)
+                with self.assertRaises(BootstrapError) as raised:
+                    Backend(program, abi).compile(entry, [])
+                self.assertIn('inexact literal', raised.exception.message)
+
+    def test_an_exact_literal_stays_a_record(self):
+        from compiler import Backend
+
+        abi = NumericABI.for_model('lp64')
+        for declaration, name in (('int: n -5', 'n'), ('double: d 1', 'd'), ('bool: b 1', 'b')):
+            with self.subTest(declaration):
+                program = self.program(declaration)
+                self.assertTrue(Backend(program, abi).terminal(program.roots[0].fields[name]), declaration)
+
+
 if __name__ == '__main__':
     unittest.main()

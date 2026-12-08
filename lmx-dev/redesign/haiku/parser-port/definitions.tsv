@@ -1,368 +1,375 @@
-file	line	kind	old_name	method	inputs	result	root	group_id	group_name	new_path	rule	open
-parser	12	fn	lm_p0_document_init_owners	document_init_owners	c.LmP0Document@ document	int	Parser	G042	document_ref_LmP0Document_to_int	Parser\document_ref_LmP0Document_to_int\document_init_owners	9,2,4a,4b,3	-
-parser	43	fn	lm_p0_document_owners_belong_to_actor	document_owners_belong_to_actor	const: c.LmP0Document@ document	int	Parser	G013	document_const_ref_LmP0Document_to_int	Parser\document_const_ref_LmP0Document_to_int\document_owners_belong_to_actor	9,2,4a,4b,4q	-
-parser	48	sub	lm_p0_document_destroy_owners	document_destroy_owners	c.LmP0Document@ document	-	Parser	G004	document	Parser\document\document_destroy_owners	9,2,3	-
-parser	69	sub	lm_p0_document_freeze_tree	document_freeze_tree	c.LmP0Document@ document	-	Parser	G004	document	Parser\document\document_freeze_tree	9,2,3	-
-parser	78	fn	lm_p0_trailer_role	trailer_role	const: char@ text, size_t byte_count	c.LmP0TrailerRole	Parser	G243	text_byte_count_to_LmP0TrailerRole	Parser\text_byte_count_to_LmP0TrailerRole\trailer_role	9,2,4a,3	-
-parser	85	fn	lm_p0_node_kind_class_name	node_kind_class_name	c.LmP0NodeKind kind	const: char@	Parser	G143	kind	Parser\kind\node_kind_class_name	9,2	-
-parser	98	sub	lm_p0_indent_stack_free	indent_stack_free	c.LmP0IndentStack@ stack	-	Parser	G209	stack_ref_LmP0IndentStack	Parser\stack_ref_LmP0IndentStack\indent_stack_free	9,2,4b,3	-
-parser	106	sub	lm_p0_indent_stack_free_any	indent_stack_free_any	@ object	-	Parser	G145	object	Parser\object\indent_stack_free_any	9,2,3	-
-parser	113	fn	lm_p0_indent_stack_push	indent_stack_push	c.LmP0Document@ document, c.LmP0IndentStack@ stack, size_t column, size_t line, size_t source_column	int	Parser	G057	document_stack_column_line_source_column	Parser\document_stack_column_line_source_column\indent_stack_push	9,2	-
-parser	136	fn	lm_p0_indent_stack_init	indent_stack_init	c.LmP0Document@ document, c.LmP0IndentStack@ stack	int	Parser	G068	document_stack_ref_LmP0IndentStack_to_int	Parser\document_stack_ref_LmP0IndentStack_to_int\indent_stack_init	9,2,4a,4b	-
-parser	142	fn	lm_p0_indent_stack_new_empty	indent_stack_new_empty	-	c.LmP0IndentStack@	Parser	G172	ref_LmP0IndentStack	Parser\ref_LmP0IndentStack\indent_stack_new_empty	9,5	-
-parser	147	fn	lm_p0_indent_stack_new	indent_stack_new	c.LmP0Document@ document	c.LmP0IndentStack@	Parser	G116	document_to_ref_LmP0IndentStack	Parser\document_to_ref_LmP0IndentStack\indent_stack_new	9,2,4a	-
-parser	160	sub	lm_p0_indent_stack_delete	indent_stack_delete	c.LmP0IndentStack@ stack	-	Parser	G209	stack_ref_LmP0IndentStack	Parser\stack_ref_LmP0IndentStack\indent_stack_delete	9,2,4b,3	-
-parser	165	fn	lm_p0_indent_stack_copy	indent_stack_copy	c.LmP0Document@ document, c.LmP0IndentStack@ target, const: c.LmP0IndentStack@ source, size_t line, size_t column	int	Parser	G092	document_target_source_line_column	Parser\document_target_source_line_column\indent_stack_copy	9,2	-
-parser	187	fn	lm_p0_indent_stack_clone	indent_stack_clone	c.LmP0Document@ document, const: c.LmP0IndentStack@ source, size_t line, size_t column	c.LmP0IndentStack@	Parser	G053	document_source_line_column	Parser\document_source_line_column\indent_stack_clone	9,2	-
-parser	200	fn	lm_p0_indent_tab_column	indent_tab_column	size_t column	size_t	Parser	G002	column	Parser\column\indent_tab_column	9,2	-
-parser	205	sub	lm_p0_scan_indent_column	scan_indent_column	const: char@ source, size_t start, size_t limit_index, size_t@ out_offset, size_t@ out_column	-	Parser	G197	source_start_limit_index_out_offset_out_column	Parser\source_start_limit_index_out_offset_out_column\scan_indent_column	9,2	-
-parser	224	fn	lm_p0_visual_column_between	visual_column_between	const: char@ source, size_t start, size_t limit_index	size_t	Parser	G199	source_start_limit_index_to_size_t	Parser\source_start_limit_index_to_size_t\visual_column_between	9,2,4a,3	-
-parser	252	fn	lm_p0_count_line_breaks	count_line_breaks	const: char@ source, size_t start, size_t limit_index	size_t	Parser	G199	source_start_limit_index_to_size_t	Parser\source_start_limit_index_to_size_t\count_line_breaks	9,2,4a,3	-
-parser	274	fn	lm_p0_single_line_from	single_line_from	const: char@ source, size_t byte_count	size_t	Parser	G182	source_byte_count	Parser\source_byte_count\single_line_from	9,2	-
-parser	286	fn	lm_p0_single_line_known	single_line_known	const: char@ text, size_t byte_count, size_t known	size_t	Parser	G233	text_byte_count_known	Parser\text_byte_count_known\single_line_known	9,2	-
-parser	295	fn	lm_p0_body_spans_lines	body_spans_lines	const: char@ text, size_t byte_count, size_t open_index, size_t close_index, size_t@ single_line_from	int	Parser	G236	text_byte_count_open_index_close_index_single_line_from	Parser\text_byte_count_open_index_close_index_single_line_from\body_spans_lines	9,2	-
-parser	302	sub	lm_p0_position_in_slice	position_in_slice	const: char@ text, size_t byte_count, size_t index, size_t base_line, size_t base_column, size_t@ out_line, size_t@ out_column	-	Parser	G230	text_byte_count_index_base_line_base_column_out_line_out_column	Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice	9,2	-
-parser	328	sub	lm_p0_advance_layout_line	advance_layout_line	const: char@ source, size_t byte_count, size_t line_start, size_t line_end, size_t@ offset, size_t@ line	-	Parser	G186	source_byte_count_line_start_line_end_offset_line	Parser\source_byte_count_line_start_line_end_offset_line\advance_layout_line	9,2	-
-parser	344	fn	lm_p0_index_is_line_start	index_is_line_start	const: char@ text, size_t index	int	Parser	G253	text_index	Parser\text_index\index_is_line_start	9,2	-
-parser	351	fn	lm_p0_line_rest_is_horizontal_space	line_rest_is_horizontal_space	const: char@ source, size_t start, size_t limit_index	int	Parser	G198	source_start_limit_index_to_int	Parser\source_start_limit_index_to_int\line_rest_is_horizontal_space	9,2,4a	-
-parser	363	fn	lm_p0_find_physical_line_end	find_physical_line_end	const: char@ source, size_t byte_count, size_t start	size_t	Parser	G188	source_byte_count_start	Parser\source_byte_count_start\find_physical_line_end	9,2,3	-
-parser	373	fn	lm_p0_text_has_prefix_name	text_has_prefix_name	const: char@ text, size_t byte_count, const: char@ name, int allow_bare	int	Parser	G235	text_byte_count_name_allow_bare	Parser\text_byte_count_name_allow_bare\text_has_prefix_name	9,2	-
-parser	388	fn	lm_p0_legacy_trailer_role	legacy_trailer_role	const: char@ text, size_t byte_count	c.LmP0TrailerRole	Parser	G243	text_byte_count_to_LmP0TrailerRole	Parser\text_byte_count_to_LmP0TrailerRole\legacy_trailer_role	9,2,4a,3	-
-parser	399	fn	lm_p0_trailer_role_is_tail_cutter	trailer_role_is_tail_cutter	c.LmP0TrailerRole role	int	Parser	G178	role	Parser\role\trailer_role_is_tail_cutter	9,2	-
-parser	404	fn	lm_p0_node_head_is	node_head_is	const: c.LmP0Node@ p0_node, const: char@ name	int	Parser	G149	p0_node_name_const_ref_char_to_int	Parser\p0_node_name_const_ref_char_to_int\node_head_is	9,2,4a,4b,4q	-
-parser	422	fn	lm_p0_is_word_byte	is_word_byte	char value	int	Parser	G258	value_char_to_int	Parser\value_char_to_int\is_word_byte	9,2,4a,4b,3	-
-parser	429	fn	lm_p0_byte_ends_operand	byte_ends_operand	char value	int	Parser	G258	value_char_to_int	Parser\value_char_to_int\byte_ends_operand	9,2,4a,4b,3	-
-parser	433	fn	lm_p0_skip_exact	skip_exact	const: char@ text, size_t end_index, size_t start, size_t@ after	int	Parser	G247	text_end_index_start_after	Parser\text_end_index_start_after\skip_exact	9,2,3	-
-parser	447	fn	lm_p0_skip_bounded	skip_bounded	const: char@ text, size_t end_index, size_t start, size_t@ after	int	Parser	G247	text_end_index_start_after	Parser\text_end_index_start_after\skip_bounded	9,2,3	-
-parser	482	fn	lm_p0_empty_square_at	empty_square_at	const: char@ text, size_t end_index, size_t start, size_t@ after	int	Parser	G247	text_end_index_start_after	Parser\text_end_index_start_after\empty_square_at	9,2,3	-
-parser	502	fn	lm_p0_scan_suffix_run	scan_suffix_run	const: char@ text, size_t end_index, size_t start, size_t@ count	size_t	Parser	G248	text_end_index_start_count	Parser\text_end_index_start_count\scan_suffix_run	9,2	-
-parser	519	fn	lm_p0_split_base	split_base	const: char@ text, size_t head_size, size_t@ base_end, int@ kind	int	Parser	G252	text_head_size_base_end_kind	Parser\text_head_size_base_end_kind\split_base	9,2	-
-parser	573	fn	lm_p0_head_split	head_split	const: char@ text, size_t head_size, size_t@ base_end, size_t@ count, int@ kind	int	Parser	G251	text_head_size_base_end_count_kind	Parser\text_head_size_base_end_count_kind\head_split	9,2	-
-parser	583	fn	lm_p0_head_is_simple_word	head_is_simple_word	const: char@ text, size_t head_size	int	Parser	G249	text_head_size	Parser\text_head_size\head_is_simple_word	9,2	-
-parser	595	fn	lm_p0_head_is_call	head_is_call	const: c.LmP0Node@ target	int	Parser	G227	target	Parser\target\head_is_call	9,2,3	-
-parser	608	fn	lm_p0_return_closes_declaration	return_closes_declaration	const: c.LmP0Node@ target	int	Parser	G227	target	Parser\target\return_closes_declaration	9,2,3	-
-parser	621	fn	lm_p0_trailer_role_accepts_target	trailer_role_accepts_target	c.LmP0TrailerRole role, const: c.LmP0Node@ target	int	Parser	G179	role_target	Parser\role_target\trailer_role_accepts_target	9,2	-
-parser	640	fn	lm_p0_node_structure	node_structure	const: c.LmP0Node@ p0_node	const: c.LmP0Structure@	Parser	G152	p0_node_to_const_ref_LmP0Structure	Parser\p0_node_to_const_ref_LmP0Structure\node_structure	9,2,4a,4q	-
-parser	647	fn	lm_p0_node_frame	node_frame	const: c.LmP0Node@ p0_node	const: c.LmP0Frame@	Parser	G151	p0_node_to_const_ref_LmP0Frame	Parser\p0_node_to_const_ref_LmP0Frame\node_frame	9,2,4a,4q	-
-parser	654	fn	lm_p0_node_atom	node_atom	const: c.LmP0Node@ p0_node	const: c.LmP0Text@	Parser	G153	p0_node_to_const_ref_LmP0Text	Parser\p0_node_to_const_ref_LmP0Text\node_atom	9,2,4a,4q	-
-parser	661	fn	lm_p0_structure_trailer	structure_trailer	const: c.LmP0Structure@ structure	const: c.LmP0Trailer@	Parser	G224	structure_to_const_ref_LmP0Trailer	Parser\structure_to_const_ref_LmP0Trailer\structure_trailer	9,2,4a,4q	-
-parser	668	fn	lm_p0_frame_head	frame_head	const: c.LmP0Frame@ frame	const: c.LmP0Text@	Parser	G139	frame_to_const_ref_LmP0Text	Parser\frame_to_const_ref_LmP0Text\frame_head	9,2,4a,4q	-
-parser	675	fn	lm_p0_frame_body	frame_body	const: c.LmP0Frame@ frame	const: c.LmP0Structure@	Parser	G138	frame_to_const_ref_LmP0Structure	Parser\frame_to_const_ref_LmP0Structure\frame_body	9,2,4a,4q	-
-parser	682	fn	lm_p0_frame_trailer	frame_trailer	const: c.LmP0Frame@ frame	const: c.LmP0Trailer@	Parser	G140	frame_to_const_ref_LmP0Trailer	Parser\frame_to_const_ref_LmP0Trailer\frame_trailer	9,2,4a,4q	-
-parser	689	fn	lm_p0_trailer_spelling	trailer_spelling	const: c.LmP0Trailer@ trailer	const: c.LmP0Text@	Parser	G256	trailer_to_const_ref_LmP0Text	Parser\trailer_to_const_ref_LmP0Text\trailer_spelling	9,2,4a,4q	-
-parser	696	fn	lm_p0_trailer_body	trailer_body	const: c.LmP0Trailer@ trailer	const: c.LmP0Structure@	Parser	G255	trailer_to_const_ref_LmP0Structure	Parser\trailer_to_const_ref_LmP0Structure\trailer_body	9,2,4a,4q	-
-parser	703	fn	lm_p0_stream_event_is_tail_cutter	stream_event_is_tail_cutter	const: c.LmP0StreamEvent@ event	int	Parser	G134	event_to_int	Parser\event_to_int\stream_event_is_tail_cutter	9,2,4a,3	-
-parser	708	fn	lm_p0_find_python_string_end	find_python_string_end	const: char@ text, size_t byte_count, size_t start, size_t@ out_end	int	Parser	G242	text_byte_count_start_out_end	Parser\text_byte_count_start_out_end\find_python_string_end	9,2	-
-parser	735	fn	lm_p0_skip_python_string_unchecked	skip_python_string_unchecked	const: char@ text, size_t byte_count, size_t start	size_t	Parser	G238	text_byte_count_start	Parser\text_byte_count_start\skip_python_string_unchecked	9,2	-
-parser	744	fn	lm_p0_level_dot_at	level_dot_at	const: char@ text, size_t end_index, size_t index	int	Parser	G245	text_end_index_index	Parser\text_end_index_index\level_dot_at	9,2	-
-parser	761	fn	lm_p0_prefix_scan_step	prefix_scan_step	const: char@ source, size_t byte_count, int incomplete, c.LmP0LayoutScan@ scan	int	Parser	G183	source_byte_count_incomplete_scan	Parser\source_byte_count_incomplete_scan\prefix_scan_step	9,2	-
-parser	820	fn	lm_p0_layout_scan_prefix	layout_scan_prefix	const: char@ source, size_t byte_count, int incomplete, c.LmP0LayoutScan@ scan, size_t from	int	Parser	G184	source_byte_count_incomplete_scan_from	Parser\source_byte_count_incomplete_scan_from\layout_scan_prefix	9,2	-
-parser	833	sub	lm_p0_scan_layout_prefix	scan_layout_prefix	const: char@ source, size_t byte_count, size_t start, size_t@ out_offset, size_t@ out_indent_column, size_t@ out_dot_level	-	Parser	G190	source_byte_count_start_out_offset_out_indent_column_out_dot_level	Parser\source_byte_count_start_out_offset_out_indent_column_out_dot_level\scan_layout_prefix	9,2	-
-parser	850	fn	lm_p0_break_provisional	break_provisional	const: char@ source, size_t byte_count, size_t index, int incomplete	int	Parser	G185	source_byte_count_index_incomplete	Parser\source_byte_count_index_incomplete\break_provisional	9,2	-
-parser	857	fn	lm_p0_layout_prefix_is_deeper	layout_prefix_is_deeper	size_t indent_column, size_t dot_level, size_t base_indent_column, size_t base_dot_level	int	Parser	G142	indent_column_dot_level_base_indent_column_base_dot_level	Parser\indent_column_dot_level_base_indent_column_base_dot_level\layout_prefix_is_deeper	9,2	-
-parser	864	fn	lm_p0_dash_fence_status	dash_fence_status	const: char@ text, size_t byte_count, size_t@ out_dash_count	c.LmP0DashFenceStatus	Parser	G237	text_byte_count_out_dash_count	Parser\text_byte_count_out_dash_count\dash_fence_status	9,2,3	-
-parser	899	fn	lm_p0_validate_dash_fence_line	validate_dash_fence_line	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column	int	Parser	G102	document_text_byte_count_line_column	Parser\document_text_byte_count_line_column\validate_dash_fence_line	9,2,3	-
-parser	912	fn	lm_p0_match_block_string_fence_line	match_block_string_fence_line	const: char@ source, size_t line_start, size_t line_end, size_t eq_count	int	Parser	G191	source_line_start_line_end_eq_count	Parser\source_line_start_line_end_eq_count\match_block_string_fence_line	9,2	-
-parser	934	fn	lm_p0_match_raw_comment_fence_line	match_raw_comment_fence_line	const: char@ source, size_t line_start, size_t line_end, size_t star_count	int	Parser	G192	source_line_start_line_end_star_count	Parser\source_line_start_line_end_star_count\match_raw_comment_fence_line	9,2	-
-parser	950	sub	lm_p0_dump_append_size	dump_append_size	c.LmP0Dump@ dump, size_t value	-	Parser	G132	dump_value	Parser\dump_value\dump_append_size	9,2	-
-parser	966	sub	lm_p0_dump_append_field_count_line	dump_append_field_count_line	c.LmP0Dump@ dump, size_t field_count	-	Parser	G124	dump_field_count	Parser\dump_field_count\dump_append_field_count_line	9,2	-
-parser	973	fn	lm_p0_text_ref_new_empty	text_ref_new_empty	-	c.LmP0Text@	Parser	G177	ref_LmP0Text	Parser\ref_LmP0Text\text_ref_new_empty	9,5	-
-parser	978	sub	lm_p0_text_ref_delete	text_ref_delete	c.LmP0Text@ text	-	Parser	G228	text	Parser\text\text_ref_delete	9,2	-
-parser	983	fn	lm_p0_document_register_lazy_text	document_register_lazy_text	c.LmP0Document@ document, const: char@ source, size_t byte_count, const: char@@ patch_slot, size_t line, size_t column	int	Parser	G049	document_source_byte_count_patch_slot_line_column	Parser\document_source_byte_count_patch_slot_line_column\document_register_lazy_text	9,2	-
-parser	998	fn	lm_p0_new_text	new_text	c.LmP0Document@ document, const: char@ source, size_t byte_count, size_t line, size_t column	c.LmP0Text@	Parser	G045	document_source_byte_count_line_column	Parser\document_source_byte_count_line_column\new_text	9,2	-
-parser	1020	fn	lm_p0_new_structure	new_structure	c.LmP0Document@ document, size_t line, size_t column	c.LmP0Structure@	Parser	G025	document_line_column_to_ref_LmP0Structure	Parser\document_line_column_to_ref_LmP0Structure\new_structure	9,2,4a	-
-parser	1030	fn	lm_p0_new_frame	new_frame	c.LmP0Document@ document, size_t line, size_t column	c.LmP0Frame@	Parser	G024	document_line_column_to_ref_LmP0Frame	Parser\document_line_column_to_ref_LmP0Frame\new_frame	9,2,4a	-
-parser	1046	fn	lm_p0_new_trailer	new_trailer	c.LmP0Document@ document, const: char@ spelling, size_t spelling_length, size_t line, size_t column	c.LmP0Trailer@	Parser	G054	document_spelling_spelling_length_line_column	Parser\document_spelling_spelling_length_line_column\new_trailer	9,2	-
-parser	1062	sub	lm_p0_set_diagnostic	set_diagnostic	c.LmP0Document@ document, int code, size_t line, size_t column, const: char@ message	-	Parser	G012	document_code_line_column_message	Parser\document_code_line_column_message\set_diagnostic	9,2	-
-parser	1075	sub	lm_p0_trim_right	trim_right	const: char@@ text, size_t@ byte_count	-	Parser	G229	text_byte_count	Parser\text_byte_count\trim_right	9,2,3	-
-parser	1082	sub	lm_p0_trim_trailing_line_comment	trim_trailing_line_comment	const: char@@ text, size_t@ byte_count	-	Parser	G229	text_byte_count	Parser\text_byte_count\trim_trailing_line_comment	9,2,3	-
-parser	1148	fn	lm_p0_indent_level_from_column	indent_level_from_column	c.LmP0Document@ document, c.LmP0IndentStack@ stack, size_t column, size_t line, size_t source_column, size_t@ out_level	int	Parser	G058	document_stack_column_line_source_column_out_level	Parser\document_stack_column_line_source_column_out_level\indent_level_from_column	9,2	-
-parser	1170	fn	lm_p0_skip_fence_block_unchecked	skip_fence_block_unchecked	const: char@ text, size_t byte_count, size_t start, char fence_char	size_t	Parser	G240	text_byte_count_start_fence_char	Parser\text_byte_count_start_fence_char\skip_fence_block_unchecked	9,2	-
-parser	1224	fn	lm_p0_find_layout_line_end	find_layout_line_end	const: char@ source, size_t byte_count, size_t start	size_t	Parser	G188	source_byte_count_start	Parser\source_byte_count_start\find_layout_line_end	9,2,3	-
-parser	1236	sub	lm_p0_layout_scan_start	layout_scan_start	const: char@ source, size_t byte_count, c.LmP0LayoutScan@ scan, size_t start, int has_prefix, size_t prefix_indent, size_t prefix_dots	-	Parser	G187	source_byte_count_scan_start_has_prefix_prefix_indent_prefix_dots	Parser\source_byte_count_scan_start_has_prefix_prefix_indent_prefix_dots\layout_scan_start	9,2	-
-parser	1266	sub	lm_p0_layout_c_quoted_ends	layout_c_quoted_ends	c.LmP0LayoutScan@ scan	-	Parser	G180	scan	Parser\scan\layout_c_quoted_ends	9,2	-
-parser	1294	fn	lm_p0_layout_scan_run	layout_scan_run	c.LmP0Document@ document, const: char@ source, size_t byte_count, c.LmP0LayoutScan@ scan	int	Parser	G050	document_source_byte_count_scan	Parser\document_source_byte_count_scan\layout_scan_run	9,2	-
-parser	1662	fn	lm_p0_find_layout_line_end_from	find_layout_line_end_from	const: char@ source, size_t byte_count, size_t start, int has_prefix, size_t prefix_indent, size_t prefix_dots	size_t	Parser	G189	source_byte_count_start_has_prefix_prefix_indent_prefix_dots	Parser\source_byte_count_start_has_prefix_prefix_indent_prefix_dots\find_layout_line_end_from	9,2	-
-parser	1676	fn	lm_p0_mark_skip_protected	mark_skip_protected	const: char@ text, size_t byte_count, size_t index	size_t	Parser	G232	text_byte_count_index_to_size_t	Parser\text_byte_count_index_to_size_t\mark_skip_protected	9,2,4a	-
-parser	1734	fn	lm_p0_scan_brace_mark_unchecked	scan_brace_mark_unchecked	const: char@ text, size_t byte_count, size_t start, int@ closed	size_t	Parser	G239	text_byte_count_start_closed	Parser\text_byte_count_start_closed\scan_brace_mark_unchecked	9,2	-
-parser	1765	fn	lm_p0_skip_brace_mark_ex	skip_brace_mark_ex	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t@ index, size_t line, size_t column, int record	int	Parser	G083	document_structure_text_byte_count_index_line_column_record	Parser\document_structure_text_byte_count_index_line_column_record\skip_brace_mark_ex	9,2	-
-parser	1786	fn	lm_p0_skip_brace_mark	skip_brace_mark	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t@ index, size_t line, size_t column	int	Parser	G099	document_text_byte_count_index_line_column_ref_size_t_to_int	Parser\document_text_byte_count_index_line_column_ref_size_t_to_int\skip_brace_mark	9,2,4a,4b	-
-parser	1791	fn	lm_p0_consume_brace_mark	consume_brace_mark	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t@ index, size_t line, size_t column	int	Parser	G082	document_structure_text_byte_count_index_line_column	Parser\document_structure_text_byte_count_index_line_column\consume_brace_mark	9,2	-
-parser	1796	fn	lm_p0_skip_leading_brace_marks_ex	skip_leading_brace_marks_ex	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column, size_t@ index, int record	int	Parser	G105	document_text_byte_count_line_column_index_record	Parser\document_text_byte_count_line_column_index_record\skip_leading_brace_marks_ex	9,2	-
-parser	1811	fn	lm_p0_skip_leading_brace_marks	skip_leading_brace_marks	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column, size_t@ index	int	Parser	G104	document_text_byte_count_line_column_index	Parser\document_text_byte_count_line_column_index\skip_leading_brace_marks	9,2	-
-parser	1816	fn	lm_p0_line_is_standalone_mix_run	line_is_standalone_mix_run	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column, int@ out_is_mix	int	Parser	G107	document_text_byte_count_line_column_out_is_mix	Parser\document_text_byte_count_line_column_out_is_mix\line_is_standalone_mix_run	9,2	-
-parser	1845	fn	lm_p0_scan_leading_mix_prefix	scan_leading_mix_prefix	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column, size_t@ out_prefix_start, size_t@ out_prefix_end, size_t@ out_anchor	int	Parser	G108	document_text_byte_count_line_column_out_prefix_start_out_prefix_end_out_anchor	Parser\document_text_byte_count_line_column_out_prefix_start_out_prefix_end_out_anchor\scan_leading_mix_prefix	9,2	-
-parser	1887	fn	lm_p0_dash_fence_status_after_comment_trim	dash_fence_status_after_comment_trim	const: char@ text, size_t byte_count, size_t@ out_dash_count	c.LmP0DashFenceStatus	Parser	G237	text_byte_count_out_dash_count	Parser\text_byte_count_out_dash_count\dash_fence_status_after_comment_trim	9,2,3	-
-parser	1906	sub	lm_p0_fence_scan_start	fence_scan_start	c.LmP0FenceScan@ scan, int kind, size_t line_start, size_t line	-	Parser	G181	scan_kind_line_start_line	Parser\scan_kind_line_start_line\fence_scan_start	9,2	-
-parser	1919	fn	lm_p0_fence_scan_run	fence_scan_run	c.LmP0Document@ document, const: char@ source, size_t byte_count, c.LmP0FenceScan@ scan, size_t@ next_offset, size_t@ next_line, c.LmP0StreamEvent@ event	int	Parser	G051	document_source_byte_count_scan_next_offset_next_line_event	Parser\document_source_byte_count_scan_next_offset_next_line_event\fence_scan_run	9,2	-
-parser	2040	fn	lm_p0_scan_raw_comment_block	scan_raw_comment_block	c.LmP0Document@ document, const: char@ source, size_t byte_count, size_t line_start, size_t line, size_t@ next_offset, size_t@ next_line	int	Parser	G048	document_source_byte_count_line_start_line_next_offset_next_line	Parser\document_source_byte_count_line_start_line_next_offset_next_line\scan_raw_comment_block	9,2	-
-parser	2057	fn	lm_p0_scan_block_string_event	scan_block_string_event	c.LmP0Document@ document, const: char@ source, size_t byte_count, size_t line_start, size_t line, c.LmP0StreamEvent@ event, size_t@ next_offset, size_t@ next_line	int	Parser	G047	document_source_byte_count_line_start_line_event_next_offset_next_line	Parser\document_source_byte_count_line_start_line_event_next_offset_next_line\scan_block_string_event	9,2	-
-parser	2070	fn	lm_p0_new_node	new_node	c.LmP0Document@ document, c.LmP0NodeKind kind	c.LmP0Node@	Parser	G019	document_kind	Parser\document_kind\new_node	9,2	-
-parser	2107	sub	lm_p0_link_field	link_field	c.LmP0Structure@ structure, c.LmP0Field@ field	-	Parser	G223	structure_field	Parser\structure_field\link_field	9,2	-
-parser	2118	fn	lm_p0_append_field	append_field	c.LmP0Document@ document, c.LmP0Structure@ structure, c.LmP0Node@ p0_node	int	Parser	G079	document_structure_p0_node	Parser\document_structure_p0_node\append_field	9,2	-
-parser	2143	fn	lm_p0_segment_standalone	segment_standalone	c.LmP0Node@ value	int	Parser	G259	value_ref_LmP0Node_to_int	Parser\value_ref_LmP0Node_to_int\segment_standalone	9,2,4a,4b	-
-parser	2152	fn	lm_p0_group_segments	group_segments	c.LmP0Document@ document, c.LmP0Structure@ structure	int	Parser	G074	document_structure	Parser\document_structure\group_segments	9,2,3	-
-parser	2224	fn	lm_p0_pointer_source_offset	pointer_source_offset	const: c.LmP0Document@ document, const: char@ pointer, size_t@ out_offset	int	Parser	G039	document_pointer_out_offset	Parser\document_pointer_out_offset\pointer_source_offset	9,2	-
-parser	2238	fn	lm_p0_offset_from_line_column	offset_from_line_column	const: char@ text, size_t byte_count, size_t line, size_t column	size_t	Parser	G234	text_byte_count_line_column	Parser\text_byte_count_line_column\offset_from_line_column	9,2	-
-parser	2267	sub	lm_p0_copy_payload_diagnostic	copy_payload_diagnostic	c.LmP0Document@ document, const: c.LmP0Document@ payload_document, size_t payload_offset	-	Parser	G035	document_payload_document_payload_offset	Parser\document_payload_document_payload_offset\copy_payload_diagnostic	9,2	-
-parser	2282	sub	lm_p0_adjust_node_span_to_document	adjust_node_span_to_document	c.LmP0Document@ document, c.LmP0Node@ p0_node, size_t base_offset, size_t@ at_offset, size_t@ at_line, size_t@ at_column	-	Parser	G033	document_p0_node_base_offset_at_offset_at_line_at_column	Parser\document_p0_node_base_offset_at_offset_at_line_at_column\adjust_node_span_to_document	9,2	-
-parser	2312	sub	lm_p0_adjust_structure_spans_to_document	adjust_structure_spans_to_document	c.LmP0Document@ document, c.LmP0Structure@ structure, size_t base_offset, size_t@ at_offset, size_t@ at_line, size_t@ at_column	-	Parser	G077	document_structure_base_offset_at_offset_at_line_at_column	Parser\document_structure_base_offset_at_offset_at_line_at_column\adjust_structure_spans_to_document	9,2	-
-parser	2324	sub	lm_p0_mark_document_fields	mark_document_fields	c.LmP0Structure@ structure	-	Parser	G221	structure	Parser\structure\mark_document_fields	9,2,3	-
-parser	2337	fn	lm_p0_nested_chain	nested_chain	c.LmP0Document@ document, c.LmP0Document@ nested, size_t base_offset, size_t base_line, size_t base_column, int quiet, c.LmP0Structure@@ out_structure	int	Parser	G029	document_nested_base_offset_base_line_base_column_quiet_out_structure	Parser\document_nested_base_offset_base_line_base_column_quiet_out_structure\nested_chain	9,2	-
-parser	2374	fn	lm_p0_parse_nested	parse_nested	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t base_line, size_t base_column, int group, unsigned group_item_flags, size_t group_indent, size_t group_dots, int quiet, c.LmP0Structure@@ out_structure	int	Parser	G094	document_text_byte_count_base_line_base_column_group_group_item_flags_group_indent_group_dots_quiet_out_structure	Parser\document_text_byte_count_base_line_base_column_group_group_item_flags_group_indent_group_dots_quiet_out_structure\parse_nested	9,2	-
-parser	2425	sub	lm_p0_group_open_prefix	group_open_prefix	c.LmP0Document@ document, const: char@ bracket, size_t@ out_indent, size_t@ out_dots	-	Parser	G010	document_bracket_out_indent_out_dots	Parser\document_bracket_out_indent_out_dots\group_open_prefix	9,2	-
-parser	2449	fn	lm_p0_parse_group	parse_group	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column, size_t open_index, size_t close_index, unsigned item_flags, c.LmP0Structure@@ out_structure	int	Parser	G106	document_text_byte_count_line_column_open_index_close_index_item_flags_out_structure	Parser\document_text_byte_count_line_column_open_index_close_index_item_flags_out_structure\parse_group	9,2	-
-parser	2460	fn	lm_p0_record_mix_mark	record_mix_mark	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t start, size_t limit_index	int	Parser	G091	document_structure_text_byte_count_line_column_start_limit_index	Parser\document_structure_text_byte_count_line_column_start_limit_index\record_mix_mark	9,2	-
-parser	2491	fn	lm_p0_count_characters	count_characters	const: char@ text, size_t byte_count	size_t	Parser	G244	text_byte_count_to_size_t	Parser\text_byte_count_to_size_t\count_characters	9,2,4a	-
-parser	2511	fn	lm_p0_record_string_mark	record_string_mark	c.LmP0Document@ document, c.LmP0Node@ atom_node, const: char@ text, size_t start, size_t limit_index, size_t span_line, size_t span_column, size_t atom_char	int	Parser	G008	document_atom_node_text_start_limit_index_span_line_span_column_atom_char	Parser\document_atom_node_text_start_limit_index_span_line_span_column_atom_char\record_string_mark	9,2	-
-parser	2543	fn	lm_p0_positions_push	positions_push	c.LmP0IndentStack@ positions, size_t value	int	Parser	G166	positions_value	Parser\positions_value\positions_push	9,2	-
-parser	2581	fn	lm_p0_scan_string_marks	scan_string_marks	c.LmP0Document@ document, c.LmP0Node@ atom_node, const: char@ text, size_t content_start, size_t content_end, size_t atom_start, size_t atom_line, size_t atom_column	int	Parser	G007	document_atom_node_text_content_start_content_end_atom_start_atom_line_atom_column	Parser\document_atom_node_text_content_start_content_end_atom_start_atom_line_atom_column\scan_string_marks	9,2	-
-parser	2664	fn	lm_p0_scan_quoted_atom_marks	scan_quoted_atom_marks	c.LmP0Document@ document, c.LmP0Node@ atom_node, const: char@ text, size_t byte_count, size_t start, size_t end_index	int	Parser	G006	document_atom_node_text_byte_count_start_end_index	Parser\document_atom_node_text_byte_count_start_end_index\scan_quoted_atom_marks	9,2	-
-parser	2684	fn	lm_p0_scan_c_char	scan_c_char	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t@ index, size_t line, size_t base_column	int	Parser	G095	document_text_byte_count_index_line_base_column	Parser\document_text_byte_count_index_line_base_column\scan_c_char	9,2,3	-
-parser	2698	fn	lm_p0_scan_c_prefixed_quote	scan_c_prefixed_quote	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t@ index, size_t line, size_t base_column	int	Parser	G095	document_text_byte_count_index_line_base_column	Parser\document_text_byte_count_index_line_base_column\scan_c_prefixed_quote	9,2,3	-
-parser	2712	fn	lm_p0_append_atom_slice	append_atom_slice	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, size_t start, size_t end_index	int	Parser	G089	document_structure_text_byte_count_line_column_offset_start_end_index	Parser\document_structure_text_byte_count_line_column_offset_start_end_index\append_atom_slice	9,2	-
-parser	2729	fn	lm_p0_append_positional_skip	append_positional_skip	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, size_t index	int	Parser	G086	document_structure_text_byte_count_line_column_offset_index	Parser\document_structure_text_byte_count_line_column_offset_index\append_positional_skip	9,2	-
-parser	2748	fn	lm_p0_surface_tail_refused	surface_tail_refused	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t start, size_t line, size_t column	int	Parser	G112	document_text_byte_count_start_line_column	Parser\document_text_byte_count_start_line_column\surface_tail_refused	9,2	-
-parser	2758	fn	lm_p0_compact_piece	compact_piece	c.LmP0Document@ document, const: char@ text, size_t end_index, size_t start, int allow_signed_number, size_t line, size_t column, size_t@ piece_end	int	Parser	G113	document_text_end_index_start_allow_signed_number_line_column_piece_end	Parser\document_text_end_index_start_allow_signed_number_line_column_piece_end\compact_piece	9,2	-
-parser	2772	fn	lm_p0_index_has_deeper_event	index_has_deeper_event	const: char@ text, size_t open_index, size_t close_index	int	Parser	G254	text_open_index_close_index	Parser\text_open_index_close_index\index_has_deeper_event	9,2	-
-parser	2815	sub	lm_p0_append_field_chain	append_field_chain	c.LmP0Structure@ destination, c.LmP0Structure@ source	-	Parser	G003	destination_source	Parser\destination_source\append_field_chain	9,2	-
-parser	2828	fn	lm_p0_group_index_fields	group_index_fields	c.LmP0Document@ document, c.LmP0Structure@ structure, size_t separators	int	Parser	G081	document_structure_separators	Parser\document_structure_separators\group_index_fields	9,2	-
-parser	2865	fn	lm_p0_index_content	index_content	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, size_t open_index, size_t close_index	int	Parser	G088	document_structure_text_byte_count_line_column_offset_open_index_close_index	Parser\document_structure_text_byte_count_line_column_offset_open_index_close_index\index_content	9,2,3	-
-parser	2966	fn	lm_p0_append_prefix_group	append_prefix_group	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, size_t open_index, size_t close_index	int	Parser	G088	document_structure_text_byte_count_line_column_offset_open_index_close_index	Parser\document_structure_text_byte_count_line_column_offset_open_index_close_index\append_prefix_group	9,2,3	-
-parser	2989	fn	lm_p0_type_base_follows	type_base_follows	const: char@ text, size_t end_index, size_t pos	int	Parser	G246	text_end_index_pos	Parser\text_end_index_pos\type_base_follows	9,2	-
-parser	2999	fn	lm_p0_append_compact_atom_pieces	append_compact_atom_pieces	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, size_t start, size_t end_index, int implicit_address_base	int	Parser	G090	document_structure_text_byte_count_line_column_offset_start_end_index_implicit_address_base	Parser\document_structure_text_byte_count_line_column_offset_start_end_index_implicit_address_base\append_compact_atom_pieces	9,2	-
-parser	3114	sub	lm_p0_free_node	free_node	c.LmP0Node@ p0_node	-	Parser	G146	p0_node	Parser\p0_node\free_node	9,2,3	-
-parser	3119	fn	lm_p0_relaxed_level_from_column	relaxed_level_from_column	c.LmP0Document@ document, c.LmP0IndentStack@ stack, size_t column, size_t base_level, size_t line, size_t source_column, size_t@ out_level	int	Parser	G056	document_stack_column_base_level_line_source_column_out_level	Parser\document_stack_column_base_level_line_source_column_out_level\relaxed_level_from_column	9,2	-
-parser	3165	fn	lm_p0_source_level_after_line_break	source_level_after_line_break	c.LmP0Document@ document, c.LmP0IndentStack@ indent_stack, const: char@ text, size_t byte_count, size_t index, size_t line, size_t column, size_t base_level, size_t@ content_index, size_t@ out_level	int	Parser	G018	document_indent_stack_text_byte_count_index_line_column_base_level_content_index_out_level	Parser\document_indent_stack_text_byte_count_index_line_column_base_level_content_index_out_level\source_level_after_line_break	9,2	-
-parser	3204	fn	lm_p0_skip_field_space	skip_field_space	c.LmP0Document@ document, c.LmP0IndentStack@ indent_stack, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t@ index, size_t line, size_t column, unsigned flags, size_t short_source_level, size_t layout_base_level, size_t@ current_source_level, int@ stopped_by_source_level	int	Parser	G016	document_indent_stack_structure_text_byte_count_index_line_column_flags_short_source_level_layout_base_level_current_source_level_stopped_by_source_level	Parser\document_indent_stack_structure_text_byte_count_index_line_column_flags_short_source_level_layout_base_level_current_source_level_stopped_by_source_level\skip_field_space	9,2	-
-parser	3242	fn	lm_p0_scan_python_string	scan_python_string	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t@ index, size_t line, size_t base_column	int	Parser	G095	document_text_byte_count_index_line_base_column	Parser\document_text_byte_count_index_line_base_column\scan_python_string	9,2,3	-
-parser	3255	fn	lm_p0_scan_quoted	scan_quoted	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t@ index, char quote, size_t line, size_t base_column	int	Parser	G101	document_text_byte_count_index_quote_line_base_column	Parser\document_text_byte_count_index_quote_line_base_column\scan_quoted	9,2	-
-parser	3307	fn	lm_p0_require_quoted_token_boundary	require_quoted_token_boundary	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t index, size_t line, size_t column	int	Parser	G100	document_text_byte_count_index_line_column_size_t_to_int	Parser\document_text_byte_count_index_line_column_size_t_to_int\require_quoted_token_boundary	9,2,4a,4b	-
-parser	3318	fn	lm_p0_find_matching_paren	find_matching_paren	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t open_index, size_t line, size_t base_column, size_t@ close_index	int	Parser	G109	document_text_byte_count_open_index_line_base_column_close_index	Parser\document_text_byte_count_open_index_line_base_column_close_index\find_matching_paren	9,2,3	-
-parser	3372	fn	lm_p0_find_matching_bracket	find_matching_bracket	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t open_index, size_t line, size_t base_column, size_t@ close_index	int	Parser	G109	document_text_byte_count_open_index_line_base_column_close_index	Parser\document_text_byte_count_open_index_line_base_column_close_index\find_matching_bracket	9,2,3	-
-parser	3435	fn	lm_p0_find_colon	find_colon	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column, size_t@ colon_index	int	Parser	G103	document_text_byte_count_line_column_colon_index	Parser\document_text_byte_count_line_column_colon_index\find_colon	9,2	-
-parser	3509	fn	lm_p0_dot_operator_at	dot_operator_at	const: char@ text, size_t byte_count, size_t index	int	Parser	G231	text_byte_count_index_to_int	Parser\text_byte_count_index_to_int\dot_operator_at	9,2,4a,3	-
-parser	3519	fn	lm_p0_is_depth_operator_byte	is_depth_operator_byte	char value	int	Parser	G258	value_char_to_int	Parser\value_char_to_int\is_depth_operator_byte	9,2,4a,4b,3	-
-parser	3529	fn	lm_p0_dot_boundary_at	dot_boundary_at	const: char@ text, size_t byte_count, size_t index	int	Parser	G231	text_byte_count_index_to_int	Parser\text_byte_count_index_to_int\dot_boundary_at	9,2,4a,3	-
-parser	3546	fn	lm_p0_active_node	active_node	c.LmP0Node@ p0_node	int	Parser	G150	p0_node_ref_LmP0Node_to_int	Parser\p0_node_ref_LmP0Node_to_int\active_node	9,2,4a,4b,3	-
-parser	3560	fn	lm_p0_node_is_mark	node_is_mark	c.LmP0Node@ p0_node, char wanted	int	Parser	G157	p0_node_wanted	Parser\p0_node_wanted\node_is_mark	9,2	-
-parser	3573	fn	lm_p0_pending_conditionals	pending_conditionals	c.LmP0Structure@ structure	int	Parser	G225	structure_to_int	Parser\structure_to_int\pending_conditionals	9,2,4a	-
-parser	3598	fn	lm_p0_is_word_start_byte	is_word_start_byte	char value	int	Parser	G258	value_char_to_int	Parser\value_char_to_int\is_word_start_byte	9,2,4a,4b,3	-
-parser	3605	fn	lm_p0_dot_ends_piece	dot_ends_piece	const: char@ text, size_t byte_count, size_t start, size_t index	int	Parser	G241	text_byte_count_start_index	Parser\text_byte_count_start_index\dot_ends_piece	9,2,3	-
-parser	3633	fn	lm_p0_depth_stop_at	depth_stop_at	const: char@ text, size_t byte_count, size_t start, size_t index	int	Parser	G241	text_byte_count_start_index	Parser\text_byte_count_start_index\depth_stop_at	9,2,3	-
-parser	3645	fn	lm_p0_joined_dot_refused	joined_dot_refused	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t start, size_t index, size_t line, size_t column	int	Parser	G111	document_text_byte_count_start_index_line_column	Parser\document_text_byte_count_start_index_line_column\joined_dot_refused	9,2	-
-parser	3659	fn	lm_p0_depth_designator	depth_designator	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t index, size_t line, size_t column, size_t@ out_end, int@ out_canonical	int	Parser	G097	document_text_byte_count_index_line_column_out_end_out_canonical	Parser\document_text_byte_count_index_line_column_out_end_out_canonical\depth_designator	9,2	-
-parser	3721	fn	lm_p0_counter_after	counter_after	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t open_index, size_t line, size_t column, size_t@ after, size_t@ close_out	int	Parser	G110	document_text_byte_count_open_index_line_column_after_close_out	Parser\document_text_byte_count_open_index_line_column_after_close_out\counter_after	9,2	-
-parser	3760	fn	lm_p0_scan_head	scan_head	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t@ index, size_t line, size_t column, int@ quoted_head, int@ implicit_address_base	int	Parser	G098	document_text_byte_count_index_line_column_quoted_head_implicit_address_base	Parser\document_text_byte_count_index_line_column_quoted_head_implicit_address_base\scan_head	9,2	-
-parser	3869	fn	lm_p0_field_start_looks_explicit_frame	field_start_looks_explicit_frame	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t index, size_t line, size_t column, int include_implicit_type	int	Parser	G096	document_text_byte_count_index_line_column_include_implicit_type	Parser\document_text_byte_count_index_line_column_include_implicit_type\field_start_looks_explicit_frame	9,2	-
-parser	3893	sub	lm_p0_field_parse_loop_frame_delete_any	field_parse_loop_frame_delete_any	@ object	-	Parser	G145	object	Parser\object\field_parse_loop_frame_delete_any	9,2,3	-
-parser	3905	fn	lm_p0_field_parse_loop_stack_new	field_parse_loop_stack_new	c.LmP0Document@ document, size_t line, size_t column	c.LmOwnPtrStack@	Parser	G023	document_line_column_to_ref_LmOwnPtrStack	Parser\document_line_column_to_ref_LmOwnPtrStack\field_parse_loop_stack_new	9,2,4a	-
-parser	3916	sub	lm_p0_field_parse_loop_stack_delete	field_parse_loop_stack_delete	c.LmOwnPtrStack@ stack	-	Parser	G208	stack_ref_LmOwnPtrStack	Parser\stack_ref_LmOwnPtrStack\field_parse_loop_stack_delete	9,2,4b	-
-parser	3924	fn	lm_p0_field_parse_loop_push	field_parse_loop_push	c.LmP0Document@ document, c.LmOwnPtrStack@ stack, c.LmP0IndentStack@ indent_stack, int indent_stack_owned, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, unsigned flags, size_t short_source_level, size_t layout_base_level, size_t i, size_t current_source_level, int allow_empty_fields, int expect_field, int headless_group_after_separator, c.LmP0FieldParseLoopContinuation continuation, c.LmP0Node@ p0_node, size_t start, size_t close_index, size_t single_line_from, size_t probe_row	int	Parser	G060	document_stack_indent_stack_indent_stack_owned_structure_text_byte_count_line_column_offset_flags_short_source_level_layout_base_level_i_current_source_level_allow_empty_fields_expect_field_headless_group_after_separator_continuation_p0_node_start_close_index_single_line_from_probe_row	Parser\document_stack_indent_stack_indent_stack_owned_structure_text_byte_count_line_column_offset_flags_short_source_level_layout_base_level_i_current_source_level_allow_empty_fields_expect_field_headless_group_after_separator_continuation_p0_node_start_close_index_single_line_from_probe_row\field_parse_loop_push	9,2	-
-parser	3960	fn	lm_p0_field_parse_fail	field_parse_fail	c.LmOwnPtrStack@@ parse_stack, c.LmP0IndentStack@@ indent_stack, int@ indent_stack_owned	int	Parser	G158	parse_stack_indent_stack_indent_stack_owned	Parser\parse_stack_indent_stack_indent_stack_owned\field_parse_fail	9,2	-
-parser	3974	fn	lm_p0_parse_append_node_and_update	parse_append_node_and_update	c.LmP0Document@ document, c.LmP0Structure@ structure, c.LmP0Node@ p0_node, unsigned flags, int allow_empty_fields, int@ expect_field, int@ headless_group_after_separator	int	Parser	G080	document_structure_p0_node_flags_allow_empty_fields_expect_field_headless_group_after_separator	Parser\document_structure_p0_node_flags_allow_empty_fields_expect_field_headless_group_after_separator\parse_append_node_and_update	9,2	-
-parser	3989	fn	lm_p0_field_expects_next	field_expects_next	const: c.LmP0Node@ p0_node	int	Parser	G147	p0_node_const_ref_LmP0Node_to_int	Parser\p0_node_const_ref_LmP0Node_to_int\field_expects_next	9,2,4a,4b,3,4q	-
-parser	3996	fn	lm_p0_parse_fields_until_with_layout	parse_fields_until_with_layout	c.LmP0Document@ document, c.LmP0IndentStack@ indent_stack, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, unsigned flags, size_t short_source_level, size_t initial_source_level, size_t layout_base_level, size_t@ index	int	Parser	G017	document_indent_stack_structure_text_byte_count_line_column_offset_flags_short_source_level_initial_source_level_layout_base_level_index	Parser\document_indent_stack_structure_text_byte_count_line_column_offset_flags_short_source_level_initial_source_level_layout_base_level_index\parse_fields_until_with_layout	9,2	-
-parser	4970	fn	lm_p0_parse_fields_until	parse_fields_until	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, unsigned flags, size_t short_source_level, size_t initial_source_level, size_t@ index	int	Parser	G085	document_structure_text_byte_count_line_column_offset_flags_short_source_level_initial_source_level_index	Parser\document_structure_text_byte_count_line_column_offset_flags_short_source_level_initial_source_level_index\parse_fields_until	9,2	-
-parser	4983	fn	lm_p0_parse_fields_into	parse_fields_into	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset	int	Parser	G084	document_structure_text_byte_count_line_column_offset	Parser\document_structure_text_byte_count_line_column_offset\parse_fields_into	9,2	-
-parser	4992	fn	lm_p0_parse_item_fields_into	parse_item_fields_into	c.LmP0Document@ document, c.LmP0Structure@ structure, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, size_t level	int	Parser	G087	document_structure_text_byte_count_line_column_offset_level	Parser\document_structure_text_byte_count_line_column_offset_level\parse_item_fields_into	9,2	-
-parser	5003	fn	lm_p0_stream_dot_level	stream_dot_level	c.LmP0Document@ document, size_t dots, size_t line, size_t source_column, size_t@ out_level	int	Parser	G014	document_dots_line_source_column_out_level	Parser\document_dots_line_source_column_out_level\stream_dot_level	9,2	-
-parser	5018	fn	lm_p0_stream_indent_level	stream_indent_level	c.LmP0Document@ document, c.LmP0IndentStack@ indent_stack, int group_tail, int@ base_set, size_t indent_column, size_t line, size_t source_column, size_t@ out_level	int	Parser	G015	document_indent_stack_group_tail_base_set_indent_column_line_source_column_out_level	Parser\document_indent_stack_group_tail_base_set_indent_column_line_source_column_out_level\stream_indent_level	9,2	-
-parser	5037	fn	lm_p0_stack_ensure	stack_ensure	c.LmP0Document@ document, c.LmP0Stack@ stack, size_t level	int	Parser	G061	document_stack_level	Parser\document_stack_level\stack_ensure	9,2,3	-
-parser	5085	sub	lm_p0_stack_truncate_deeper	stack_truncate_deeper	c.LmP0Stack@ stack, size_t level	-	Parser	G203	stack_level	Parser\stack_level\stack_truncate_deeper	9,2	-
-parser	5099	fn	lm_p0_stack_top_level	stack_top_level	const: c.LmP0Stack@ stack	size_t	Parser	G214	stack_to_size_t	Parser\stack_to_size_t\stack_top_level	9,2,4a	-
-parser	5112	fn	lm_p0_stack_level_is_trailer_body	stack_level_is_trailer_body	const: c.LmP0Stack@ stack, size_t level	int	Parser	G204	stack_level_to_int	Parser\stack_level_to_int\stack_level_is_trailer_body	9,2,4a	-
-parser	5127	fn	lm_p0_stack_collapse_soft_to_event	stack_collapse_soft_to_event	c.LmP0Stack@ stack, size_t event_level	size_t	Parser	G200	stack_event_level	Parser\stack_event_level\stack_collapse_soft_to_event	9,2	-
-parser	5138	sub	lm_p0_stack_free	stack_free	c.LmP0Stack@ stack	-	Parser	G210	stack_ref_LmP0Stack	Parser\stack_ref_LmP0Stack\stack_free	9,2,4b,3	-
-parser	5149	sub	lm_p0_stack_free_any	stack_free_any	@ object	-	Parser	G145	object	Parser\object\stack_free_any	9,2,3	-
-parser	5154	fn	lm_p0_stack_new	stack_new	-	c.LmP0Stack@	Parser	G175	ref_LmP0Stack	Parser\ref_LmP0Stack\stack_new	9,5	-
-parser	5159	sub	lm_p0_stack_delete	stack_delete	c.LmP0Stack@ stack	-	Parser	G210	stack_ref_LmP0Stack	Parser\stack_ref_LmP0Stack\stack_delete	9,2,4b,3	-
-parser	5164	fn	lm_p0_pending_delimiter_new	pending_delimiter_new	-	c.LmP0PendingDelimiter@	Parser	G173	ref_LmP0PendingDelimiter	Parser\ref_LmP0PendingDelimiter\pending_delimiter_new	9,5	-
-parser	5169	fn	lm_p0_stream_event_new	stream_event_new	-	c.LmP0StreamEvent@	Parser	G176	ref_LmP0StreamEvent	Parser\ref_LmP0StreamEvent\stream_event_new	9,5	-
-parser	5174	fn	lm_p0_stream_event_new_copy	stream_event_new_copy	const: c.LmP0StreamEvent@ event	c.LmP0StreamEvent@	Parser	G135	event_to_ref_LmP0StreamEvent	Parser\event_to_ref_LmP0StreamEvent\stream_event_new_copy	9,2,4a	-
-parser	5186	sub	lm_p0_stream_event_delete	stream_event_delete	c.LmP0StreamEvent@ event	-	Parser	G133	event	Parser\event\stream_event_delete	9,2	-
-parser	5191	sub	lm_p0_pending_delimiter_clear	pending_delimiter_clear	c.LmP0PendingDelimiter@ pending	-	Parser	G162	pending_ref_LmP0PendingDelimiter	Parser\pending_ref_LmP0PendingDelimiter\pending_delimiter_clear	9,2,4b,3	-
-parser	5200	fn	lm_p0_pending_delimiter_set	pending_delimiter_set	c.LmP0Document@ document, c.LmP0PendingDelimiter@ pending, const: c.LmP0StreamEvent@ event	int	Parser	G036	document_pending_event_ref_LmP0PendingDelimiter_to_int	Parser\document_pending_event_ref_LmP0PendingDelimiter_to_int\pending_delimiter_set	9,2,4a,4b	-
-parser	5225	sub	lm_p0_pending_delimiter_delete	pending_delimiter_delete	c.LmP0PendingDelimiter@ pending	-	Parser	G162	pending_ref_LmP0PendingDelimiter	Parser\pending_ref_LmP0PendingDelimiter\pending_delimiter_delete	9,2,4b,3	-
-parser	5233	fn	lm_p0_pending_mix_new	pending_mix_new	-	c.LmP0PendingMix@	Parser	G174	ref_LmP0PendingMix	Parser\ref_LmP0PendingMix\pending_mix_new	9,5	-
-parser	5238	sub	lm_p0_pending_mix_free	pending_mix_free	c.LmP0PendingMix@ pending	-	Parser	G163	pending_ref_LmP0PendingMix	Parser\pending_ref_LmP0PendingMix\pending_mix_free	9,2,4b,3	-
-parser	5248	sub	lm_p0_pending_mix_free_any	pending_mix_free_any	@ object	-	Parser	G145	object	Parser\object\pending_mix_free_any	9,2,3	-
-parser	5253	sub	lm_p0_pending_mix_delete	pending_mix_delete	c.LmP0PendingMix@ pending	-	Parser	G163	pending_ref_LmP0PendingMix	Parser\pending_ref_LmP0PendingMix\pending_mix_delete	9,2,4b,3	-
-parser	5258	fn	lm_p0_pending_mix_push	pending_mix_push	c.LmP0Document@ document, c.LmP0PendingMix@ pending, const: c.LmP0StreamEvent@ event	int	Parser	G037	document_pending_event_ref_LmP0PendingMix_to_int	Parser\document_pending_event_ref_LmP0PendingMix_to_int\pending_mix_push	9,2,4a,4b	-
-parser	5282	fn	lm_p0_disabled_state_new	disabled_state_new	size_t base_level	c.LmP0DisabledState@	Parser	G001	base_level	Parser\base_level\disabled_state_new	9,2	-
-parser	5295	sub	lm_p0_disabled_state_delete	disabled_state_delete	c.LmP0DisabledState@ state	-	Parser	G219	state_ref_LmP0DisabledState	Parser\state_ref_LmP0DisabledState\disabled_state_delete	9,2,4b	-
-parser	5300	fn	lm_p0_node_keeps_source_child_level	node_keeps_source_child_level	c.LmP0Node@ p0_node	int	Parser	G150	p0_node_ref_LmP0Node_to_int	Parser\p0_node_ref_LmP0Node_to_int\node_keeps_source_child_level	9,2,4a,4b,3	-
-parser	5307	fn	lm_p0_node_child_structure	node_child_structure	c.LmP0Node@ p0_node	c.LmP0Structure@	Parser	G155	p0_node_to_ref_LmP0Structure	Parser\p0_node_to_ref_LmP0Structure\node_child_structure	9,2,4a	-
-parser	5316	fn	lm_p0_structure_last_colon_frame	structure_last_colon_frame	c.LmP0Structure@ structure	c.LmP0Node@	Parser	G226	structure_to_ref_LmP0Node	Parser\structure_to_ref_LmP0Node\structure_last_colon_frame	9,2,4a	-
-parser	5327	fn	lm_p0_stack_install_node_lineage	stack_install_node_lineage	c.LmP0Document@ document, c.LmP0Stack@ stack, size_t base_level, c.LmP0Node@ p0_node	int	Parser	G055	document_stack_base_level_p0_node	Parser\document_stack_base_level_p0_node\stack_install_node_lineage	9,2	-
-parser	5364	fn	lm_p0_stack_ensure_root_level_alias	stack_ensure_root_level_alias	c.LmP0Document@ document, c.LmP0Stack@ stack, size_t level	int	Parser	G061	document_stack_level	Parser\document_stack_level\stack_ensure_root_level_alias	9,2,3	-
-parser	5376	fn	lm_p0_stack_open_implicit_anonymous	stack_open_implicit_anonymous	c.LmP0Document@ document, c.LmP0Stack@ stack, size_t parent_level, size_t line, size_t column, size_t offset	int	Parser	G062	document_stack_parent_level_line_column_offset	Parser\document_stack_parent_level_line_column_offset\stack_open_implicit_anonymous	9,2	-
-parser	5403	fn	lm_p0_node_trailer_slot	node_trailer_slot	c.LmP0Node@ p0_node	c.LmP0Trailer@@	Parser	G156	p0_node_to_ref_ref_LmP0Trailer	Parser\p0_node_to_ref_ref_LmP0Trailer\node_trailer_slot	9,2,4a	-
-parser	5412	fn	lm_p0_attach_trailer	attach_trailer	c.LmP0Document@ document, c.LmP0Node@ p0_node, const: char@ spelling, size_t spelling_length, unsigned flags, size_t line, size_t column	c.LmP0Trailer@	Parser	G034	document_p0_node_spelling_spelling_length_flags_line_column	Parser\document_p0_node_spelling_spelling_length_flags_line_column\attach_trailer	9,2	-
-parser	5431	fn	lm_p0_parse_trailer_item	parse_trailer_item	c.LmP0Document@ document, c.LmP0Node@ target, const: char@ text, size_t byte_count, size_t line, size_t column, size_t offset, unsigned flags, c.LmP0Structure@@ out_body	int	Parser	G093	document_target_text_byte_count_line_column_offset_flags_out_body	Parser\document_target_text_byte_count_line_column_offset_flags_out_body\parse_trailer_item	9,2	-
-parser	5495	fn	lm_p0_stream_resolve_pending_delimiter	stream_resolve_pending_delimiter	c.LmP0Document@ document, c.LmP0Stack@ stack, c.LmP0PendingDelimiter@ pending, size_t next_level	int	Parser	G065	document_stack_pending_next_level	Parser\document_stack_pending_next_level\stream_resolve_pending_delimiter	9,2	-
-parser	5573	fn	lm_p0_stream_apply_item_event	stream_apply_item_event	c.LmP0Document@ document, c.LmP0Stack@ stack, const: c.LmP0StreamEvent@ event	int	Parser	G059	document_stack_event	Parser\document_stack_event\stream_apply_item_event	9,2,3	-
-parser	5698	fn	lm_p0_stream_apply_mix_event	stream_apply_mix_event	c.LmP0Document@ document, c.LmP0Stack@ stack, const: c.LmP0StreamEvent@ event	int	Parser	G059	document_stack_event	Parser\document_stack_event\stream_apply_mix_event	9,2,3	-
-parser	5744	fn	lm_p0_stream_apply_event	stream_apply_event	c.LmP0Document@ document, c.LmP0Stack@ stack, c.LmP0PendingDelimiter@ pending, const: c.LmP0StreamEvent@ event	int	Parser	G064	document_stack_pending_event	Parser\document_stack_pending_event\stream_apply_event	9,2	-
-parser	5762	fn	lm_p0_pending_mix_flush	pending_mix_flush	c.LmP0Document@ document, c.LmP0Stack@ stack, c.LmP0PendingDelimiter@ pending_delimiter, c.LmP0PendingMix@ pending_mix, size_t level	int	Parser	G063	document_stack_pending_delimiter_pending_mix_level	Parser\document_stack_pending_delimiter_pending_mix_level\pending_mix_flush	9,2	-
-parser	5791	fn	lm_p0_stream_block_string_level	stream_block_string_level	const: c.LmP0Stack@ stack, const: c.LmP0PendingDelimiter@ pending	size_t	Parser	G207	stack_pending	Parser\stack_pending\stream_block_string_level	9,2	-
-parser	5805	fn	lm_p0_validate_disabled_item_text	validate_disabled_item_text	c.LmP0Document@ document, const: char@ text, size_t byte_count, size_t line, size_t column	int	Parser	G102	document_text_byte_count_line_column	Parser\document_text_byte_count_line_column\validate_disabled_item_text	9,2,3	-
-parser	5898	fn	lm_p0_disabled_scan_next	disabled_scan_next	c.LmP0Document@ document, c.LmP0DisabledScan@ m, int@ has_event	int	Parser	G027	document_m_has_event	Parser\document_m_has_event\disabled_scan_next	9,2	-
-parser	6068	fn	lm_p0_disabled_event_is_tail_cutter	disabled_event_is_tail_cutter	const: c.LmP0StreamEvent@ event	int	Parser	G134	event_to_int	Parser\event_to_int\disabled_event_is_tail_cutter	9,2,4a,3	-
-parser	6075	fn	lm_p0_disabled_state_accept_event	disabled_state_accept_event	c.LmP0Document@ document, c.LmP0DisabledState@ state, c.LmP0StreamEvent@ event, int@ done_after_event, int@ done_before_event	int	Parser	G070	document_state_event_done_after_event_done_before_event	Parser\document_state_event_done_after_event_done_before_event\disabled_state_accept_event	9,2	-
-parser	6145	fn	lm_p0_disabled_scan_run	disabled_scan_run	c.LmP0Document@ document, c.LmP0DisabledScan@ m	int	Parser	G026	document_m	Parser\document_m\disabled_scan_run	9,2	-
-parser	6200	fn	lm_p0_disabled_scan_open	disabled_scan_open	c.LmP0Document@ document, c.LmP0DisabledScan@ m, c.LmP0IndentStack@ indent_stack, int group_base_set, size_t first_next_offset, size_t first_next_line, size_t base_level, size_t header_line, size_t header_column, size_t header_offset, size_t header_length, unsigned node_flags, c.LmP0LayoutScan@ layout, c.LmP0FenceScan@ fence	int	Parser	G028	document_m_indent_stack_group_base_set_first_next_offset_first_next_line_base_level_header_line_header_column_header_offset_header_length_node_flags_layout_fence	Parser\document_m_indent_stack_group_base_set_first_next_offset_first_next_line_base_level_header_line_header_column_header_offset_header_length_node_flags_layout_fence\disabled_scan_open	9,2	-
-parser	6244	sub	lm_p0_disabled_scan_close	disabled_scan_close	c.LmP0DisabledScan@ m	-	Parser	G144	m	Parser\m\disabled_scan_close	9,2	-
-parser	6264	fn	lm_p0_stream_apply_blank	stream_apply_blank	c.LmP0Document@ document, c.LmP0Stack@ stack, c.LmP0PendingDelimiter@ pending, c.LmP0PendingMix@ pending_mix, c.LmP0IndentStack@ indent_stack	int	Parser	G066	document_stack_pending_pending_mix_indent_stack	Parser\document_stack_pending_pending_mix_indent_stack\stream_apply_blank	9,2	-
-parser	6275	sub	lm_p0_blank_after_open_pair	blank_after_open_pair	c.LmP0Document@ document, const: char@ source, size_t byte_count, size_t line, size_t line_start, size_t line_end	-	Parser	G046	document_source_byte_count_line_line_start_line_end	Parser\document_source_byte_count_line_line_start_line_end\blank_after_open_pair	9,2	-
-parser	6314	sub	lm_p0_parse_stream_load	parse_stream_load	c.LmP0StreamState@ state, size_t@ offset, size_t@ line, c.LmP0IndentStack@@ indent_stack, c.LmP0Stack@@ stack, c.LmP0PendingDelimiter@@ pending, c.LmP0PendingMix@@ pending_mix, c.LmP0StreamEvent@@ event, int@ has_last_physical_level, int@ group_base_set, size_t@ last_physical_level	-	Parser	G217	state_offset_line_indent_stack_stack_pending_pending_mix_event_has_last_physical_level_group_base_set_last_physical_level	Parser\state_offset_line_indent_stack_stack_pending_pending_mix_event_has_last_physical_level_group_base_set_last_physical_level\parse_stream_load	9,2	-
-parser	6328	fn	lm_p0_parse_stream_leave	parse_stream_leave	c.LmP0StreamState@ state, size_t offset, size_t line, c.LmP0IndentStack@ indent_stack, c.LmP0Stack@ stack, c.LmP0PendingDelimiter@ pending, c.LmP0PendingMix@ pending_mix, c.LmP0StreamEvent@ event, int has_last_physical_level, int group_base_set, size_t last_physical_level, int answer	int	Parser	G218	state_offset_line_indent_stack_stack_pending_pending_mix_event_has_last_physical_level_group_base_set_last_physical_level_answer	Parser\state_offset_line_indent_stack_stack_pending_pending_mix_event_has_last_physical_level_group_base_set_last_physical_level_answer\parse_stream_leave	9,2	-
-parser	6342	fn	lm_p0_stream_state_new	stream_state_new	c.LmP0Document@ document	c.LmP0StreamState@	Parser	G118	document_to_ref_LmP0StreamState	Parser\document_to_ref_LmP0StreamState\stream_state_new	9,2,4a	-
-parser	6434	sub	lm_p0_stream_state_delete	stream_state_delete	c.LmP0StreamState@ state	-	Parser	G220	state_ref_LmP0StreamState	Parser\state_ref_LmP0StreamState\stream_state_delete	9,2,4b	-
-parser	6463	fn	lm_p0_stream_fence_finish	stream_fence_finish	c.LmP0Document@ document, c.LmP0StreamState@ state, size_t offset, size_t line, c.LmP0IndentStack@ indent_stack, c.LmP0Stack@ stack, c.LmP0PendingDelimiter@ pending, c.LmP0PendingMix@ pending_mix, c.LmP0StreamEvent@ event, int has_last_physical_level, int group_base_set, size_t last_physical_level	int	Parser	G072	document_state_offset_line_indent_stack_stack_pending_pending_mix_event_has_last_physical_level_group_base_set_last_physical_level	Parser\document_state_offset_line_indent_stack_stack_pending_pending_mix_event_has_last_physical_level_group_base_set_last_physical_level\stream_fence_finish	9,2,3	-
-parser	6493	fn	lm_p0_stream_disabled_open	stream_disabled_open	c.LmP0Document@ document, c.LmP0StreamState@ state, c.LmP0IndentStack@ indent_stack, int group_base_set, size_t first_next_offset, size_t first_next_line, size_t base_level, size_t header_line, size_t header_column, size_t header_offset, size_t header_length, unsigned node_flags	int	Parser	G071	document_state_indent_stack_group_base_set_first_next_offset_first_next_line_base_level_header_line_header_column_header_offset_header_length_node_flags	Parser\document_state_indent_stack_group_base_set_first_next_offset_first_next_line_base_level_header_line_header_column_header_offset_header_length_node_flags\stream_disabled_open	9,2	-
-parser	6514	fn	lm_p0_stream_disabled_finish	stream_disabled_finish	c.LmP0Document@ document, c.LmP0StreamState@ state, size_t offset, size_t line, c.LmP0IndentStack@ indent_stack, c.LmP0Stack@ stack, c.LmP0PendingDelimiter@ pending, c.LmP0PendingMix@ pending_mix, c.LmP0StreamEvent@ event, int has_last_physical_level, int group_base_set, size_t last_physical_level	int	Parser	G072	document_state_offset_line_indent_stack_stack_pending_pending_mix_event_has_last_physical_level_group_base_set_last_physical_level	Parser\document_state_offset_line_indent_stack_stack_pending_pending_mix_event_has_last_physical_level_group_base_set_last_physical_level\stream_disabled_finish	9,2,3	-
-parser	6549	fn	lm_p0_parse_stream_step	parse_stream_step	c.LmP0Document@ document, c.LmP0StreamState@ state	int	Parser	G069	document_state	Parser\document_state\parse_stream_step	9,2,3	-
-parser	6826	fn	lm_p0_parse_stream_state	parse_stream_state	c.LmP0Document@ document, c.LmP0StreamState@ state	int	Parser	G069	document_state	Parser\document_state\parse_stream_state	9,2,3	-
-parser	6858	fn	lm_p0_parse_stream	parse_stream	c.LmP0Document@ document	int	Parser	G042	document_ref_LmP0Document_to_int	Parser\document_ref_LmP0Document_to_int\parse_stream	9,2,4a,4b,3	-
-parser	6870	sub	lm_p0_structure_recount	structure_recount	c.LmP0Structure@ structure	-	Parser	G221	structure	Parser\structure\structure_recount	9,2,3	-
-parser	6883	fn	lm_p0_postprocess_frame_new	postprocess_frame_new	int phase	c.LmP0PostprocessFrame@	Parser	G164	phase	Parser\phase\postprocess_frame_new	9,2	-
-parser	6893	fn	lm_p0_postprocess_push_frame	postprocess_push_frame	c.LmOwnPtrStack@ stack, c.LmP0PostprocessFrame@ frame	int	Parser	G202	stack_frame_ref_LmP0PostprocessFrame_to_int	Parser\stack_frame_ref_LmP0PostprocessFrame_to_int\postprocess_push_frame	9,2,4a,4b	-
-parser	6904	fn	lm_p0_postprocess_push_node	postprocess_push_node	c.LmOwnPtrStack@ stack, c.LmP0Node@ p0_node	int	Parser	G205	stack_p0_node	Parser\stack_p0_node\postprocess_push_node	9,2,3	-
-parser	6916	fn	lm_p0_postprocess_push_structure	postprocess_push_structure	c.LmOwnPtrStack@ stack, c.LmP0Structure@ structure	int	Parser	G212	stack_structure	Parser\stack_structure\postprocess_push_structure	9,2	-
-parser	6929	fn	lm_p0_postprocess_push_trailer	postprocess_push_trailer	c.LmOwnPtrStack@ stack, c.LmP0Trailer@ trailer	int	Parser	G215	stack_trailer	Parser\stack_trailer\postprocess_push_trailer	9,2	-
-parser	6941	fn	lm_p0_postprocess_push_frame_wrap	postprocess_push_frame_wrap	c.LmOwnPtrStack@ stack, c.LmP0Node@ p0_node	int	Parser	G205	stack_p0_node	Parser\stack_p0_node\postprocess_push_frame_wrap	9,2,3	-
-parser	6953	fn	lm_p0_postprocess_stack_new	postprocess_stack_new	-	c.LmOwnPtrStack@	Parser	G170	ref_LmOwnPtrStack	Parser\ref_LmOwnPtrStack\postprocess_stack_new	9,5,3	-
-parser	6963	sub	lm_p0_postprocess_stack_delete	postprocess_stack_delete	c.LmOwnPtrStack@@ stack	-	Parser	G211	stack_ref_ref_LmOwnPtrStack	Parser\stack_ref_ref_LmOwnPtrStack\postprocess_stack_delete	9,2,4b,3	-
-parser	6972	fn	lm_p0_postprocess_run	postprocess_run	c.LmP0Document@ document, c.LmOwnPtrStack@ stack	int	Parser	G067	document_stack_ref_LmOwnPtrStack_to_int	Parser\document_stack_ref_LmOwnPtrStack_to_int\postprocess_run	9,2,4a,4b	-
-parser	7039	fn	lm_p0_postprocess_node	postprocess_node	c.LmP0Document@ document, c.LmP0Node@ p0_node	int	Parser	G032	document_p0_node	Parser\document_p0_node\postprocess_node	9,2,3	-
-parser	7053	fn	lm_p0_wrap_fields_from_line	wrap_fields_from_line	c.LmP0Document@ document, c.LmP0Structure@ structure, size_t head_line, size_t inline_event_end_offset	int	Parser	G078	document_structure_head_line_inline_event_end_offset	Parser\document_structure_head_line_inline_event_end_offset\wrap_fields_from_line	9,2	-
-parser	7103	fn	lm_p0_colon_frame_empty	colon_frame_empty	const: c.LmP0Frame@ frame	int	Parser	G141	frame_to_int	Parser\frame_to_int\colon_frame_empty	9,2,4a,3	-
-parser	7116	fn	lm_p0_colon_trailer_empty	colon_trailer_empty	const: c.LmP0Trailer@ trailer	int	Parser	G257	trailer_to_int	Parser\trailer_to_int\colon_trailer_empty	9,2,4a	-
-parser	7128	fn	lm_p0_atom_names	atom_names	const: c.LmP0Node@ p0_node, const: c.LmP0Text@ name	int	Parser	G148	p0_node_name_const_ref_LmP0Text_to_int	Parser\p0_node_name_const_ref_LmP0Text_to_int\atom_names	9,2,4a,4b,4q	-
-parser	7146	fn	lm_p0_end_closes_empty_colon	end_closes_empty_colon	const: c.LmP0Frame@ frame	int	Parser	G141	frame_to_int	Parser\frame_to_int\end_closes_empty_colon	9,2,4a,3	-
-parser	7169	sub	lm_p0_close_empty_by_end_in_node	close_empty_by_end_in_node	c.LmP0Node@ p0_node	-	Parser	G146	p0_node	Parser\p0_node\close_empty_by_end_in_node	9,2,3	-
-parser	7194	sub	lm_p0_close_empty_by_end_in_structure	close_empty_by_end_in_structure	c.LmP0Structure@ structure	-	Parser	G221	structure	Parser\structure\close_empty_by_end_in_structure	9,2,3	-
-parser	7207	fn	lm_p0_source_has_question	source_has_question	const: char@ source, size_t source_length	int	Parser	G194	source_source_length	Parser\source_source_length\source_has_question	9,2	-
-parser	7223	fn	lm_p0_check_conditionals_structure	check_conditionals_structure	c.LmP0Document@ document, c.LmP0Structure@ structure	int	Parser	G074	document_structure	Parser\document_structure\check_conditionals_structure	9,2,3	-
-parser	7288	fn	lm_p0_check_conditionals_node	check_conditionals_node	c.LmP0Document@ document, c.LmP0Node@ p0_node	int	Parser	G032	document_p0_node	Parser\document_p0_node\check_conditionals_node	9,2,3	-
-parser	7323	fn	lm_p0_probe_root_offset	probe_root_offset	c.LmP0Document@ document, const: char@ pointer	size_t	Parser	G038	document_pointer	Parser\document_pointer\probe_root_offset	9,2	-
-parser	7333	fn	lm_p0_probe_row	probe_row	c.LmP0Document@ document, int kind, int route, int how, size_t open_at, size_t close_at, size_t token_at	size_t	Parser	G020	document_kind_route_how_open_at_close_at_token_at	Parser\document_kind_route_how_open_at_close_at_token_at\probe_row	9,2	-
-parser	7368	sub	lm_p0_probe_resume	probe_resume	c.LmP0Document@ document, size_t token_at, size_t next_at	-	Parser	G120	document_token_at_next_at	Parser\document_token_at_next_at\probe_resume	9,2	-
-parser	7389	fn	lm_p0_probe_form	probe_form	c.LmP0Document@ document, int kind, int route, const: char@ open_pointer, const: char@ close_pointer, const: char@ token_pointer	size_t	Parser	G021	document_kind_route_open_pointer_close_pointer_token_pointer	Parser\document_kind_route_open_pointer_close_pointer_token_pointer\probe_form	9,2	-
-parser	7396	fn	lm_p0_probe_body	probe_body	c.LmP0Document@ document, int kind, int spans_lines, const: char@ open_pointer, const: char@ close_pointer	size_t	Parser	G022	document_kind_spans_lines_open_pointer_close_pointer	Parser\document_kind_spans_lines_open_pointer_close_pointer\probe_body	9,2	-
-parser	7402	sub	lm_p0_probe_return	probe_return	c.LmP0Document@ document, const: char@ token_pointer, const: char@ next_pointer	-	Parser	G121	document_token_pointer_next_pointer	Parser\document_token_pointer_next_pointer\probe_return	9,2	-
-parser	7410	fn	lm_p0_probe_returned_open	probe_returned_open	c.LmP0Document@ document, int route, const: char@ open_pointer	size_t	Parser	G043	document_route_open_pointer	Parser\document_route_open_pointer\probe_returned_open	9,2	-
-parser	7415	sub	lm_p0_probe_returned	probe_returned	c.LmP0Document@ document, size_t probe_row, const: char@ close_pointer, const: char@ token_pointer, const: char@ next_pointer	-	Parser	G040	document_probe_row_close_pointer_token_pointer_next_pointer	Parser\document_probe_row_close_pointer_token_pointer_next_pointer\probe_returned	9,2	-
-parser	7433	sub	lm_p0_probe_mark	probe_mark	c.LmP0Document@ document, const: char@ open_pointer, const: char@ after_pointer, int route	-	Parser	G031	document_open_pointer_after_pointer_route	Parser\document_open_pointer_after_pointer_route\probe_mark	9,2	-
-parser	7462	sub	lm_p0_probe_anchor	probe_anchor	c.LmP0Document@ document, const: char@ anchor_pointer	-	Parser	G005	document_anchor_pointer	Parser\document_anchor_pointer\probe_anchor	9,2	-
-parser	7485	fn	lm_p0_document_new	document_new	c.LmP0BoundaryProbe@ probe	c.LmP0Document@	Parser	G167	probe	Parser\probe\document_new	9,2	-
-parser	7499	fn	lm_p0_parse_end	parse_end	c.LmP0Document@ document, int read	int	Parser	G041	document_read	Parser\document_read\parse_end	9,2	-
-parser	7526	fn	lm_p0_parse_read	parse_read	c.LmP0Document@ document	int	Parser	G042	document_ref_LmP0Document_to_int	Parser\document_ref_LmP0Document_to_int\parse_read	9,2,4a,4b,3	-
-parser	7532	fn	lm_p0_parse_bytes	parse_bytes	const: char@ source, size_t source_length, c.LmP0Document@@ out_document	int	Parser	G195	source_source_length_out_document	Parser\source_source_length_out_document\parse_bytes	9,2	-
-parser	7539	fn	lm_p0_parse_bytes_observed	parse_bytes_observed	const: char@ source, size_t source_length, c.LmP0BoundaryProbe@ probe, c.LmP0Document@@ out_document	int	Parser	G196	source_source_length_probe_out_document	Parser\source_source_length_probe_out_document\parse_bytes_observed	9,2	-
-parser	7574	fn	lm_p0_parse_begin	parse_begin	c.LmP0BoundaryProbe@ probe, c.LmP0Document@@ out_document	int	Parser	G168	probe_out_document	Parser\probe_out_document\parse_begin	9,2	-
-parser	7606	fn	lm_p0_parse_append	parse_append	c.LmP0Document@ document, const: char@ bytes, size_t count, int complete	int	Parser	G011	document_bytes_count_complete	Parser\document_bytes_count_complete\parse_append	9,2	-
-parser	7644	fn	lm_p0_parse_finish	parse_finish	c.LmP0Document@ document, int status	int	Parser	G073	document_status	Parser\document_status\parse_finish	9,2	-
-parser	7661	fn	lm_p0_parse_continue	parse_continue	c.LmP0Document@ document	int	Parser	G042	document_ref_LmP0Document_to_int	Parser\document_ref_LmP0Document_to_int\parse_continue	9,2,4a,4b,3	-
-parser	7685	fn	lm_p0_stream_wait_place	stream_wait_place	c.LmP0Document@ document, size_t@ offset, size_t@ line, int@ phase	int	Parser	G030	document_offset_line_phase	Parser\document_offset_line_phase\stream_wait_place	9,2	-
-parser	7699	fn	lm_p0_parse_string	parse_string	const: char@ source, c.LmP0Document@@ out_document	int	Parser	G193	source_out_document	Parser\source_out_document\parse_string	9,2	-
-parser	7707	fn	lm_p0_parse_file	parse_file	const: char@ path, c.LmP0Document@@ out_document	int	Parser	G160	path_out_document	Parser\path_out_document\parse_file	9,2	-
-parser	7713	fn	lm_p0_parse_file_observed	parse_file_observed	const: char@ path, c.LmP0BoundaryProbe@ probe, c.LmP0Document@@ out_document	int	Parser	G161	path_probe_out_document	Parser\path_probe_out_document\parse_file_observed	9,2	-
-parser	7751	fn	lm_p0_path_has_extension	path_has_extension	const: char@ path, const: char@ extension	int	Parser	G159	path_extension	Parser\path_extension\path_has_extension	9,2	-
-parser	7782	sub	lm_p0_document_destroy	document_destroy	c.LmP0Document@ document	-	Parser	G004	document	Parser\document\document_destroy	9,2,3	-
-parser	7797	fn	lm_p0_document_root	document_root	const: c.LmP0Document@ document	const: c.LmP0Node@	Parser	G115	document_to_const_ref_LmP0Node	Parser\document_to_const_ref_LmP0Node\document_root	9,2,4a,4q	-
-parser	7804	fn	lm_p0_document_mutable_root	document_mutable_root	c.LmP0Document@ document	c.LmP0Node@	Parser	G117	document_to_ref_LmP0Node	Parser\document_to_ref_LmP0Node\document_mutable_root	9,2,4a	-
-parser	7820	fn	lm_p0_lower_types_live	lower_types_live	const: c.LmP0Node@ p0_node	int	Parser	G147	p0_node_const_ref_LmP0Node_to_int	Parser\p0_node_const_ref_LmP0Node_to_int\lower_types_live	9,2,4a,4b,3,4q	-
-parser	7826	fn	lm_p0_lower_types_field_live	lower_types_field_live	const: c.LmP0Field@ field	int	Parser	G136	field_to_int	Parser\field_to_int\lower_types_field_live	9,2,4a	-
-parser	7834	fn	lm_p0_lower_types_first_live	lower_types_first_live	c.LmP0Field@ field	c.LmP0Field@	Parser	G137	field_to_ref_LmP0Field	Parser\field_to_ref_LmP0Field\lower_types_first_live	9,2,4a	-
-parser	7842	fn	lm_p0_lower_types_head	lower_types_head	const: char@ text, size_t head_size, size_t@ base_end, int@ base_kind	int	Parser	G250	text_head_size_base_end_base_kind	Parser\text_head_size_base_end_base_kind\lower_types_head	9,2	-
-parser	7866	fn	lm_p0_lower_types_part	lower_types_part	const: c.LmP0Node@ p0_node	int	Parser	G147	p0_node_const_ref_LmP0Node_to_int	Parser\p0_node_const_ref_LmP0Node_to_int\lower_types_part	9,2,4a,4b,3,4q	-
-parser	7878	fn	lm_p0_lower_types_atom	lower_types_atom	c.LmP0Document@ document, const: char@ source, size_t count, const: c.LmP0Node@ at	c.LmP0Node@	Parser	G052	document_source_count_at	Parser\document_source_count_at\lower_types_atom	9,2	-
-parser	7899	fn	lm_p0_lower_types_reference	lower_types_reference	c.LmP0Document@ document, const: char@ run, size_t run_size, c.LmP0Node@ operand, const: c.LmP0Node@ at, size_t span_length	c.LmP0Node@	Parser	G044	document_run_run_size_operand_at_span_length	Parser\document_run_run_size_operand_at_span_length\lower_types_reference	9,2	-
-parser	7925	fn	lm_p0_lower_types_insert	lower_types_insert	c.LmP0Document@ document, c.LmP0Structure@ structure, c.LmP0Field@ after, c.LmP0Node@ made	int	Parser	G075	document_structure_after_made	Parser\document_structure_after_made\lower_types_insert	9,2	-
-parser	7944	fn	lm_p0_lower_types_splice	lower_types_splice	c.LmP0Structure@ structure, c.LmP0Field@ after, c.LmP0Structure@ read	int	Parser	G222	structure_after_read	Parser\structure_after_read\lower_types_splice	9,2	-
-parser	7966	fn	lm_p0_lower_types_base	lower_types_base	c.LmP0Document@ document, c.LmP0Structure@ structure, c.LmP0Field@ after, const: char@ text, size_t size, const: c.LmP0Node@ at, size_t base_offset	int	Parser	G076	document_structure_after_text_size_at_base_offset	Parser\document_structure_after_text_size_at_base_offset\lower_types_base	9,2	-
-parser	7994	fn	lm_p0_lower_types_slot	lower_types_slot	const: c.LmP0Node@ p0_node	c.LmP0Field@	Parser	G154	p0_node_to_ref_LmP0Field	Parser\p0_node_to_ref_LmP0Field\lower_types_slot	9,2,4a	-
-parser	8031	fn	lm_p0_lower_types_bare	lower_types_bare	c.LmP0Document@ document, c.LmP0Node@ p0_node	int	Parser	G032	document_p0_node	Parser\document_p0_node\lower_types_bare	9,2,3	-
-parser	8064	fn	lm_p0_lower_cast_pointer	lower_cast_pointer	c.LmP0Document@ document, c.LmP0Structure@ body	int	Parser	G009	document_body	Parser\document_body\lower_cast_pointer	9,2	-
-parser	8120	fn	lm_p0_lower_types_frame	lower_types_frame	c.LmP0Document@ document, c.LmP0Node@ p0_node	int	Parser	G032	document_p0_node	Parser\document_p0_node\lower_types_frame	9,2,3	-
-parser	8215	fn	lm_p0_lower_types_structure	lower_types_structure	c.LmP0Document@ document, c.LmP0Structure@ structure	int	Parser	G074	document_structure	Parser\document_structure\lower_types_structure	9,2,3	-
-parser	8303	fn	lm_p0_lower_types_node	lower_types_node	c.LmP0Document@ document, c.LmP0Node@ p0_node	int	Parser	G032	document_p0_node	Parser\document_p0_node\lower_types_node	9,2,3	-
-parser	8362	fn	lm_p0_lower_types	lower_types	c.LmP0Document@ document	int	Parser	G042	document_ref_LmP0Document_to_int	Parser\document_ref_LmP0Document_to_int\lower_types	9,2,4a,4b,3	-
-parser	8374	fn	lm_p0_document_diagnostic	document_diagnostic	const: c.LmP0Document@ document	const: c.LmP0Diagnostic@	Parser	G114	document_to_const_ref_LmP0Diagnostic	Parser\document_to_const_ref_LmP0Diagnostic\document_diagnostic	9,2,4a,4q	-
-parser	8381	sub	lm_p0_free	free	@ ptr	-	Parser	G169	ptr	Parser\ptr\free	9,2	-
-parser	8386	fn	lm_p0_dump_reserve	dump_reserve	c.LmP0Dump@ dump, size_t extra	int	Parser	G123	dump_extra	Parser\dump_extra\dump_reserve	9,2	-
-parser	8411	sub	lm_p0_dump_append	dump_append	c.LmP0Dump@ dump, const: char@ text, size_t byte_count	-	Parser	G128	dump_text_byte_count	Parser\dump_text_byte_count\dump_append	9,2	-
-parser	8420	sub	lm_p0_dump_append_cstr	dump_append_cstr	c.LmP0Dump@ dump, const: char@ text	-	Parser	G130	dump_text_const_ref_char	Parser\dump_text_const_ref_char\dump_append_cstr	9,2,4b,4q	-
-parser	8425	sub	lm_p0_dump_indent	dump_indent	c.LmP0Dump@ dump, size_t indent	-	Parser	G125	dump_indent_ref_LmP0Dump_size_t	Parser\dump_indent_ref_LmP0Dump_size_t\dump_indent	9,2,8	-
-parser	8435	sub	lm_p0_dump_text	dump_text	c.LmP0Dump@ dump, const: c.LmP0Text@ text	-	Parser	G129	dump_text_const_ref_LmP0Text	Parser\dump_text_const_ref_LmP0Text\dump_text	9,2,4b,4q	-
-parser	8444	fn	lm_p0_dump_frame_new	dump_frame_new	int phase, size_t indent	c.LmP0DumpFrame@	Parser	G165	phase_indent	Parser\phase_indent\dump_frame_new	9,2	-
-parser	8455	fn	lm_p0_dump_push_frame	dump_push_frame	c.LmOwnPtrStack@ stack, c.LmP0DumpFrame@ frame	int	Parser	G201	stack_frame_ref_LmP0DumpFrame_to_int	Parser\stack_frame_ref_LmP0DumpFrame_to_int\dump_push_frame	9,2,4a,4b	-
-parser	8466	fn	lm_p0_dump_push_node	dump_push_node	c.LmOwnPtrStack@ stack, const: c.LmP0Node@ p0_node, size_t indent	int	Parser	G206	stack_p0_node_indent	Parser\stack_p0_node_indent\dump_push_node	9,2	-
-parser	8478	fn	lm_p0_dump_push_structure	dump_push_structure	c.LmOwnPtrStack@ stack, const: c.LmP0Structure@ structure, size_t indent	int	Parser	G213	stack_structure_indent	Parser\stack_structure_indent\dump_push_structure	9,2	-
-parser	8491	fn	lm_p0_dump_push_trailer	dump_push_trailer	c.LmOwnPtrStack@ stack, const: c.LmP0Trailer@ trailer, size_t indent	int	Parser	G216	stack_trailer_indent	Parser\stack_trailer_indent\dump_push_trailer	9,2	-
-parser	8503	fn	lm_p0_dump_stack_new	dump_stack_new	-	c.LmOwnPtrStack@	Parser	G170	ref_LmOwnPtrStack	Parser\ref_LmOwnPtrStack\dump_stack_new	9,5,3	-
-parser	8513	sub	lm_p0_dump_stack_delete	dump_stack_delete	c.LmOwnPtrStack@@ stack	-	Parser	G211	stack_ref_ref_LmOwnPtrStack	Parser\stack_ref_ref_LmOwnPtrStack\dump_stack_delete	9,2,4b,3	-
-parser	8522	sub	lm_p0_dump_run	dump_run	c.LmP0Dump@ dump, c.LmOwnPtrStack@ stack	-	Parser	G127	dump_stack	Parser\dump_stack\dump_run	9,2	-
-parser	8645	sub	lm_p0_dump_node	dump_node	c.LmP0Dump@ dump, const: c.LmP0Node@ p0_node, size_t indent	-	Parser	G126	dump_p0_node_indent	Parser\dump_p0_node_indent\dump_node	9,2	-
-parser	8662	fn	lm_p0_dump_new	dump_new	-	c.LmP0Dump@	Parser	G171	ref_LmP0Dump	Parser\ref_LmP0Dump\dump_new	9,5	-
-parser	8667	fn	lm_p0_dump_take_data	dump_take_data	c.LmP0Dump@ dump	char@	Parser	G131	dump_to_ref_char	Parser\dump_to_ref_char\dump_take_data	9,2,4a	-
-parser	8679	sub	lm_p0_dump_delete	dump_delete	c.LmP0Dump@ dump	-	Parser	G122	dump	Parser\dump\dump_delete	9,2	-
-parser	8687	fn	lm_p0_dump_alloc	dump_alloc	const: c.LmP0Document@ document	char@	Parser	G119	document_to_ref_char	Parser\document_to_ref_char\dump_alloc	9,2,4a	-
-scan	6	fn	lm_p0_scan_registry_compact_atom_piece	scan_registry_compact_atom_piece	const: char@ text, size_t end_index, size_t start	size_t	Scan	G265	text_end_index_start_to_size_t	Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece	9,2,4a,3	-
-scan	52	fn	lm_p0_is_bare_identifier_start	is_bare_identifier_start	char character	int	Scan	G260	character	Scan\character\is_bare_identifier_start	9,2,3	-
-scan	56	fn	lm_p0_is_bare_identifier_rest	is_bare_identifier_rest	char character	int	Scan	G260	character	Scan\character\is_bare_identifier_rest	9,2,3	-
-scan	60	fn	lm_p0_is_hex_digit	is_hex_digit	char character	int	Scan	G260	character	Scan\character\is_hex_digit	9,2,3	-
-scan	64	fn	lm_p0_scan_number_token	scan_number_token	const: char@ text, size_t end_index, size_t start, size_t@ out_end	int	Scan	G263	text_end_index_start_out_end	Scan\text_end_index_start_out_end\scan_number_token	9,2	-
-scan	138	fn	lm_p0_scan_c_quoted_token	scan_c_quoted_token	const: char@ text, size_t end_index, size_t quote_index	size_t	Scan	G261	text_end_index_quote_index	Scan\text_end_index_quote_index\scan_c_quoted_token	9,2	-
-scan	163	fn	lm_p0_starts_c_prefixed_quote	starts_c_prefixed_quote	const: char@ text, size_t end_index, size_t start	int	Scan	G264	text_end_index_start_to_int	Scan\text_end_index_start_to_int\starts_c_prefixed_quote	9,2,4a,3	-
-scan	167	fn	lm_p0_scan_c_char_token	scan_c_char_token	const: char@ text, size_t end_index, size_t start	size_t	Scan	G265	text_end_index_start_to_size_t	Scan\text_end_index_start_to_size_t\scan_c_char_token	9,2,4a,3	-
-scan	173	fn	lm_p0_scan_c_prefixed_quote_token	scan_c_prefixed_quote_token	const: char@ text, size_t end_index, size_t start	size_t	Scan	G265	text_end_index_start_to_size_t	Scan\text_end_index_start_to_size_t\scan_c_prefixed_quote_token	9,2,4a,3	-
-scan	187	fn	lm_p0_surface_prefix_length	surface_prefix_length	const: char@ text, size_t end_index, size_t start	size_t	Scan	G265	text_end_index_start_to_size_t	Scan\text_end_index_start_to_size_t\surface_prefix_length	9,2,4a,3	-
-scan	197	fn	lm_p0_starts_c_surface_atom	starts_c_surface_atom	const: char@ text, size_t end_index, size_t start	int	Scan	G264	text_end_index_start_to_int	Scan\text_end_index_start_to_int\starts_c_surface_atom	9,2,4a,3	-
-scan	205	fn	lm_p0_surface_tail_is_empty	surface_tail_is_empty	const: char@ text, size_t end_index, size_t start	int	Scan	G264	text_end_index_start_to_int	Scan\text_end_index_start_to_int\surface_tail_is_empty	9,2,4a,3	-
-scan	217	fn	lm_p0_is_c_surface_top_boundary	is_c_surface_top_boundary	char value	int	Scan	G266	value	Scan\value\is_c_surface_top_boundary	9,2	-
-scan	221	fn	lm_p0_scan_c_surface_atom	scan_c_surface_atom	const: char@ text, size_t end_index, size_t start	size_t	Scan	G265	text_end_index_start_to_size_t	Scan\text_end_index_start_to_size_t\scan_c_surface_atom	9,2,4a,3	-
-scan	246	fn	lm_p0_scan_c_surface_piece	scan_c_surface_piece	const: char@ text, size_t end_index, size_t start	size_t	Scan	G265	text_end_index_start_to_size_t	Scan\text_end_index_start_to_size_t\scan_c_surface_piece	9,2,4a,3	-
-scan	267	fn	lm_p0_scan_compact_atom_piece	scan_compact_atom_piece	const: char@ text, size_t end_index, size_t start, int allow_signed_number	size_t	Scan	G262	text_end_index_start_allow_signed_number	Scan\text_end_index_start_allow_signed_number\scan_compact_atom_piece	9,2	-
-text	7	fn	lm_p0_text_equals	text_equals	const: c.LmP0Text@ text, const: char@ value	int	Text	G273	text_value	Text\text_value\text_equals	9,2	-
-text	15	fn	lm_p0_identifier_payload	identifier_payload	const: c.LmP0Text@ atom, c.LmP0Text@ out_payload	int	Text	G267	atom_out_payload	Text\atom_out_payload\identifier_payload	9,2	-
-text	26	fn	lm_p0_is_horizontal_space	is_horizontal_space	char value	int	Text	G274	value	Text\value\is_horizontal_space	9,2,3	-
-text	30	fn	lm_p0_is_line_break	is_line_break	char value	int	Text	G274	value	Text\value\is_line_break	9,2,3	-
-text	34	fn	lm_p0_line_break_width_at	line_break_width_at	const: char@ source, size_t byte_count, size_t index	size_t	Text	G269	source_byte_count_index	Text\source_byte_count_index\line_break_width_at	9,2	-
-text	46	fn	lm_p0_is_field_space	is_field_space	char value	int	Text	G274	value	Text\value\is_field_space	9,2,3	-
-text	50	fn	lm_p0_is_field_separator	is_field_separator	char value	int	Text	G274	value	Text\value\is_field_separator	9,2,3	-
-text	54	fn	lm_p0_is_short_form_separator	is_short_form_separator	char value	int	Text	G274	value	Text\value\is_short_form_separator	9,2,3	-
-text	58	fn	lm_p0_is_quoted_token_boundary	is_quoted_token_boundary	char value	int	Text	G274	value	Text\value\is_quoted_token_boundary	9,2,3	-
-text	66	fn	lm_p0_starts_python_string	starts_python_string	const: char@ text, size_t byte_count, size_t index	int	Text	G271	text_byte_count_index	Text\text_byte_count_index\starts_python_string	9,2	-
-text	83	fn	lm_p0_is_decimal_digit	is_decimal_digit	char value	int	Text	G274	value	Text\value\is_decimal_digit	9,2,3	-
-text	87	fn	lm_p0_copy_bytes	copy_bytes	const: char@ source, size_t byte_count	char@	Text	G268	source_byte_count	Text\source_byte_count\copy_bytes	9,2	-
-text	91	fn	lm_p0_text_view_new_cstr	text_view_new_cstr	const: char@ text	c.LmP0Text@	Text	G272	text_to_ref_LmP0Text	Text\text_to_ref_LmP0Text\text_view_new_cstr	9,2,4a,3	-
-text	103	sub	lm_p0_text_view_delete	text_view_delete	c.LmP0Text@ text	-	Text	G270	text	Text\text\text_view_delete	9,2	-
-text	107	fn	lm_p0_text_from_cstr	text_from_cstr	const: char@ text	c.LmP0Text@	Text	G272	text_to_ref_LmP0Text	Text\text_to_ref_LmP0Text\text_from_cstr	9,2,4a,3	-
-own	7	fn	lm_own_should_fail	should_fail	-	int	Memory	G283	int	Memory\int\should_fail	9,5	-
-own	20	fn	lm_own_new_zero	new_zero	size_t size	@	Memory	G288	size	Memory\size\new_zero	9,2	-
-own	26	fn	lm_own_resize	resize	@ object, size_t size	@	Memory	G287	object_size	Memory\object_size\resize	9,2	-
-own	35	fn	lm_own_copy_bytes	copy_bytes	const: char@ source, size_t byte_count	char@	Memory	G289	source_byte_count	Memory\source_byte_count\copy_bytes	9,2	-
-own	48	sub	lm_own_delete	delete	@ object, c.LmOwnDestroyFields destroy_fields	-	Memory	G286	object_destroy_fields	Memory\object_destroy_fields\delete	9,2	-
-own	57	sub	lm_own_delete_plain	delete_plain	@ object	-	Memory	G285	object	Memory\object\delete_plain	9,2	-
-own	61	sub	lm_own_pointer_array_delete	pointer_array_delete	@@ items, size_t count, c.LmOwnDelete delete_item	-	Memory	G284	items_count_delete_item	Memory\items_count_delete_item\pointer_array_delete	9,2	-
-own	77	sub	lm_own_ptr_stack_init	ptr_stack_init	c.LmOwnPtrStack@ stack, c.LmOwnDelete delete_item	-	Memory	G293	stack_delete_item	Memory\stack_delete_item\ptr_stack_init	9,2	-
-own	86	sub	lm_own_ptr_stack_destroy	ptr_stack_destroy	c.LmOwnPtrStack@ stack	-	Memory	G290	stack	Memory\stack\ptr_stack_destroy	9,2,3	-
-own	97	fn	lm_own_ptr_stack_new	ptr_stack_new	c.LmOwnDelete delete_item	c.LmOwnPtrStack@	Memory	G282	delete_item	Memory\delete_item\ptr_stack_new	9,2	-
-own	105	sub	lm_own_ptr_stack_delete	ptr_stack_delete	c.LmOwnPtrStack@ stack	-	Memory	G290	stack	Memory\stack\ptr_stack_delete	9,2,3	-
-own	112	fn	lm_own_ptr_stack_push	ptr_stack_push	c.LmOwnPtrStack@ stack, @ item	int	Memory	G295	stack_item	Memory\stack_item\ptr_stack_push	9,2	-
-own	135	fn	lm_own_ptr_stack_pop	ptr_stack_pop	c.LmOwnPtrStack@ stack	@	Memory	G296	stack_ref_LmOwnPtrStack_to_ref	Memory\stack_ref_LmOwnPtrStack_to_ref\ptr_stack_pop	9,2,4a,4b	-
-own	145	fn	lm_own_ptr_stack_at	ptr_stack_at	const: c.LmOwnPtrStack@ stack, size_t index	@	Memory	G294	stack_index	Memory\stack_index\ptr_stack_at	9,2	-
-own	151	fn	lm_own_ptr_stack_top	ptr_stack_top	const: c.LmOwnPtrStack@ stack	@	Memory	G291	stack_const_ref_LmOwnPtrStack_to_ref	Memory\stack_const_ref_LmOwnPtrStack_to_ref\ptr_stack_top	9,2,4a,4b,4q	-
-own	157	sub	lm_own_ptr_stack_truncate	ptr_stack_truncate	c.LmOwnPtrStack@ stack, size_t count	-	Memory	G292	stack_count	Memory\stack_count\ptr_stack_truncate	9,2	-
-own	170	fn	lm_own_arena_init	arena_init	c.LmOwnArena@ arena	int	Arena	G279	arena_to_int	Arena\arena_to_int\arena_init	9,2,4a,3	-
-own	180	sub	lm_own_arena_destroy	arena_destroy	c.LmOwnArena@ arena	-	Arena	G275	arena	Arena\arena\arena_destroy	9,2,3	-
-own	197	sub	lm_own_arena_freeze	arena_freeze	c.LmOwnArena@ arena	-	Arena	G275	arena	Arena\arena\arena_freeze	9,2,3	-
-own	203	fn	lm_own_arena_new_zero	arena_new_zero	c.LmOwnArena@ arena, size_t size	@	Arena	G277	arena_size	Arena\arena_size\arena_new_zero	9,2	-
-own	216	fn	lm_own_arena_copy_bytes	arena_copy_bytes	c.LmOwnArena@ arena, const: char@ source, size_t byte_count	char@	Arena	G278	arena_source_byte_count	Arena\arena_source_byte_count\arena_copy_bytes	9,2	-
-own	226	fn	lm_own_arena_add_lazy_edge	arena_add_lazy_edge	c.LmOwnArena@ target, c.LmOwnArena@ source, const: @ source_ptr, size_t size, const: @@ patch_slot	int	Arena	G281	target_source_source_ptr_size_patch_slot	Arena\target_source_source_ptr_size_patch_slot\arena_add_lazy_edge	9,2	-
-own	240	fn	lm_own_tree_cut	tree_cut	c.LmOwnArena@ arena	int	Arena	G279	arena_to_int	Arena\arena_to_int\tree_cut	9,2,4a,3	-
-own	246	fn	lm_own_arena_absorb	arena_absorb	c.LmOwnArena@ target, c.LmOwnArena@ source	int	Arena	G280	target_source	Arena\target_source\arena_absorb	9,2	-
-own	298	fn	lm_own_arena_grow_bytes	arena_grow_bytes	c.LmOwnArena@ arena, @ old_block, size_t old_size, size_t new_size	char@	Arena	G276	arena_old_block_old_size_new_size	Arena\arena_old_block_old_size_new_size\arena_grow_bytes	9,2	-
+file	line	end	kind	name	group	step	label	scope_line
+p0_parser	12	40	fn	lm_p0_document_init_owners	3.6. Имена и записи	2	rewritten	159
+p0_parser	43	45	fn	lm_p0_document_owners_belong_to_actor	3.6. Имена и записи	-	deleted	161
+p0_parser	48	66	sub	lm_p0_document_destroy_owners	3.6. Имена и записи	2	rewritten	159
+p0_parser	69	75	sub	lm_p0_document_freeze_tree	3.6. Имена и записи	-	deleted	161
+p0_parser	78	82	fn	lm_p0_trailer_role	3.8. Trailer'ы	3	rewritten	194
+p0_parser	85	95	fn	lm_p0_node_kind_class_name	3.10. Печать	2	rewritten	221
+p0_parser	98	103	sub	lm_p0_indent_stack_free	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	106	110	sub	lm_p0_indent_stack_free_any	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	113	133	fn	lm_p0_indent_stack_push	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	136	139	fn	lm_p0_indent_stack_init	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	142	144	fn	lm_p0_indent_stack_new_empty	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	147	157	fn	lm_p0_indent_stack_new	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	160	162	sub	lm_p0_indent_stack_delete	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	165	184	fn	lm_p0_indent_stack_copy	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	187	197	fn	lm_p0_indent_stack_clone	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	200	202	fn	lm_p0_indent_tab_column	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	205	221	sub	lm_p0_scan_indent_column	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	224	249	fn	lm_p0_visual_column_between	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	252	267	fn	lm_p0_count_line_breaks	3.1. Лексер	3	carried	66
+p0_parser	274	282	fn	lm_p0_single_line_from	3.1. Лексер	3	carried	66
+p0_parser	286	289	fn	lm_p0_single_line_known	3.1. Лексер	3	carried	66
+p0_parser	295	299	fn	lm_p0_body_spans_lines	3.1. Лексер	3	carried	66
+p0_parser	302	325	sub	lm_p0_position_in_slice	3.1. Лексер	3	carried	66
+p0_parser	328	341	sub	lm_p0_advance_layout_line	3.1. Лексер	3	carried	66
+p0_parser	344	348	fn	lm_p0_index_is_line_start	3.1. Лексер	3	carried	66
+p0_parser	351	360	fn	lm_p0_line_rest_is_horizontal_space	3.1. Лексер	3	carried	66
+p0_parser	363	370	fn	lm_p0_find_physical_line_end	3.1. Лексер	3	carried	66
+p0_parser	373	385	fn	lm_p0_text_has_prefix_name	3.8. Trailer'ы	-	deleted	196
+p0_parser	388	396	fn	lm_p0_legacy_trailer_role	3.8. Trailer'ы	-	deleted	196
+p0_parser	399	401	fn	lm_p0_trailer_role_is_tail_cutter	3.8. Trailer'ы	3	rewritten	194
+p0_parser	404	410	fn	lm_p0_node_head_is	3.8. Trailer'ы	-	deleted	196
+p0_parser	422	425	fn	lm_p0_is_word_byte	3.1. Лексер	3	carried	66
+p0_parser	429	430	fn	lm_p0_byte_ends_operand	3.1. Лексер	3	carried	66
+p0_parser	433	444	fn	lm_p0_skip_exact	3.8. Trailer'ы	-	deleted	196
+p0_parser	447	479	fn	lm_p0_skip_bounded	3.8. Trailer'ы	-	deleted	196
+p0_parser	482	499	fn	lm_p0_empty_square_at	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	502	516	fn	lm_p0_scan_suffix_run	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	519	570	fn	lm_p0_split_base	3.8. Trailer'ы	-	deleted	196
+p0_parser	573	579	fn	lm_p0_head_split	3.8. Trailer'ы	-	deleted	196
+p0_parser	583	589	fn	lm_p0_head_is_simple_word	3.8. Trailer'ы	-	deleted	196
+p0_parser	595	603	fn	lm_p0_head_is_call	3.8. Trailer'ы	-	deleted	196
+p0_parser	608	618	fn	lm_p0_return_closes_declaration	3.8. Trailer'ы	-	deleted	196
+p0_parser	621	637	fn	lm_p0_trailer_role_accepts_target	3.8. Trailer'ы	-	deleted	196
+p0_parser	640	644	fn	lm_p0_node_structure	3.6. Имена и записи	-	deleted	161
+p0_parser	647	651	fn	lm_p0_node_frame	3.6. Имена и записи	-	deleted	161
+p0_parser	654	658	fn	lm_p0_node_atom	3.6. Имена и записи	-	deleted	161
+p0_parser	661	665	fn	lm_p0_structure_trailer	3.8. Trailer'ы	-	deleted	196
+p0_parser	668	672	fn	lm_p0_frame_head	3.6. Имена и записи	-	deleted	161
+p0_parser	675	679	fn	lm_p0_frame_body	3.6. Имена и записи	-	deleted	161
+p0_parser	682	686	fn	lm_p0_frame_trailer	3.8. Trailer'ы	-	deleted	196
+p0_parser	689	693	fn	lm_p0_trailer_spelling	3.8. Trailer'ы	-	deleted	196
+p0_parser	696	700	fn	lm_p0_trailer_body	3.8. Trailer'ы	-	deleted	196
+p0_parser	703	705	fn	lm_p0_stream_event_is_tail_cutter	3.8. Trailer'ы	3	rewritten	194
+p0_parser	709	716	fn	lm_p0_quote_run	3.1. Лексер	3	carried	66
+p0_parser	719	747	fn	lm_p0_find_python_string_end	3.1. Лексер	3	carried	66
+p0_parser	750	755	fn	lm_p0_skip_python_string_unchecked	3.1. Лексер	3	carried	66
+p0_parser	759	765	fn	lm_p0_level_dot_at	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	776	830	fn	lm_p0_prefix_scan_step	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	835	844	fn	lm_p0_layout_scan_prefix	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	848	861	sub	lm_p0_scan_layout_prefix	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	865	869	fn	lm_p0_break_provisional	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	872	876	fn	lm_p0_layout_prefix_is_deeper	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	879	911	fn	lm_p0_dash_fence_status	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	914	924	fn	lm_p0_validate_dash_fence_line	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	927	946	fn	lm_p0_match_block_string_fence_line	3.1. Лексер	3	carried	66
+p0_parser	949	962	fn	lm_p0_match_raw_comment_fence_line	3.5. Комментарии, `%` и Mix	3	carried	143
+p0_parser	965	978	sub	lm_p0_dump_append_size	3.10. Печать	2	rewritten	221
+p0_parser	981	985	sub	lm_p0_dump_append_field_count_line	3.10. Печать	2	rewritten	221
+p0_parser	988	990	fn	lm_p0_text_ref_new_empty	3.6. Имена и записи	-	deleted	161
+p0_parser	993	995	sub	lm_p0_text_ref_delete	3.6. Имена и записи	-	deleted	161
+p0_parser	998	1010	fn	lm_p0_document_register_lazy_text	3.6. Имена и записи	-	deleted	161
+p0_parser	1013	1032	fn	lm_p0_new_text	3.6. Имена и записи	2	rewritten	159
+p0_parser	1035	1042	fn	lm_p0_new_structure	3.6. Имена и записи	2	rewritten	159
+p0_parser	1045	1058	fn	lm_p0_new_frame	3.6. Имена и записи	2	rewritten	159
+p0_parser	1061	1074	fn	lm_p0_new_trailer	3.8. Trailer'ы	-	deleted	196
+p0_parser	1077	1087	sub	lm_p0_set_diagnostic	3.9. Вход, поток и диагностика	2	carried	206
+p0_parser	1090	1094	sub	lm_p0_trim_right	3.1. Лексер	3	carried	66
+p0_parser	1097	1160	sub	lm_p0_trim_trailing_line_comment	3.5. Комментарии, `%` и Mix	3	rewritten	147
+p0_parser	1163	1182	fn	lm_p0_indent_level_from_column	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	1185	1236	fn	lm_p0_skip_fence_block_unchecked	3.1. Лексер	3	carried	66
+p0_parser	1239	1241	fn	lm_p0_find_layout_line_end	3.3. Скобки	-	deleted	116
+p0_parser	1251	1276	sub	lm_p0_layout_scan_start	3.3. Скобки	3	carried	106
+p0_parser	1281	1290	sub	lm_p0_layout_c_quoted_ends	3.3. Скобки	3	carried	106
+p0_parser	1312	1717	fn	lm_p0_layout_scan_run	3.3. Скобки	3	rewritten	112
+p0_parser	1725	1732	fn	lm_p0_find_layout_line_end_from	3.3. Скобки	3	carried	106
+p0_parser	1739	1794	fn	lm_p0_mark_skip_protected	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1797	1825	fn	lm_p0_scan_brace_mark_unchecked	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1828	1846	fn	lm_p0_skip_brace_mark_ex	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1849	1851	fn	lm_p0_skip_brace_mark	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1854	1856	fn	lm_p0_consume_brace_mark	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1859	1871	fn	lm_p0_skip_leading_brace_marks_ex	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1874	1876	fn	lm_p0_skip_leading_brace_marks	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1879	1905	fn	lm_p0_line_is_standalone_mix_run	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1908	1947	fn	lm_p0_scan_leading_mix_prefix	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	1950	1957	fn	lm_p0_dash_fence_status_after_comment_trim	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	1969	1978	sub	lm_p0_fence_scan_start	3.5. Комментарии, `%` и Mix	3	rewritten	147
+p0_parser	1980	2095	fn	lm_p0_fence_scan_run	3.5. Комментарии, `%` и Mix	3	rewritten	147
+p0_parser	2104	2114	fn	lm_p0_scan_raw_comment_block	3.5. Комментарии, `%` и Mix	3	rewritten	147
+p0_parser	2121	2131	fn	lm_p0_scan_block_string_event	3.1. Лексер	3	carried	66
+p0_parser	2134	2169	fn	lm_p0_new_node	3.6. Имена и записи	2	rewritten	159
+p0_parser	2171	2179	sub	lm_p0_link_field	3.6. Имена и записи	2	rewritten	159
+p0_parser	2182	2203	fn	lm_p0_append_field	3.6. Имена и записи	2	rewritten	159
+p0_parser	2207	2212	fn	lm_p0_segment_standalone	3.7. Разделители	4	rewritten	172
+p0_parser	2216	2286	fn	lm_p0_group_segments	3.7. Разделители	4	rewritten	172
+p0_parser	2289	2300	fn	lm_p0_pointer_source_offset	3.9. Вход, поток и диагностика	2	carried	206
+p0_parser	2303	2329	fn	lm_p0_offset_from_line_column	3.9. Вход, поток и диагностика	2	carried	206
+p0_parser	2332	2339	sub	lm_p0_copy_payload_diagnostic	3.9. Вход, поток и диагностика	2	carried	206
+p0_parser	2347	2374	sub	lm_p0_adjust_node_span_to_document	3.3. Скобки	-	deleted	116
+p0_parser	2377	2383	sub	lm_p0_adjust_structure_spans_to_document	3.3. Скобки	-	deleted	116
+p0_parser	2389	2398	sub	lm_p0_mark_document_fields	3.3. Скобки	5	rewritten	114
+p0_parser	2402	2427	fn	lm_p0_nested_chain	3.3. Скобки	5	rewritten	114
+p0_parser	2439	2484	fn	lm_p0_parse_nested	3.3. Скобки	5	rewritten	114
+p0_parser	2490	2506	sub	lm_p0_group_open_prefix	3.3. Скобки	4	carried	108
+p0_parser	2514	2522	fn	lm_p0_parse_group	3.3. Скобки	5	carried	110
+p0_parser	2525	2552	fn	lm_p0_record_mix_mark	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	2556	2567	fn	lm_p0_count_characters	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	2576	2605	fn	lm_p0_record_string_mark	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	2608	2625	fn	lm_p0_positions_push	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	2646	2723	fn	lm_p0_scan_string_marks	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	2732	2784	sub	lm_p0_block_atom_body_span	3.1. Лексер	3	carried	66
+p0_parser	2790	2811	fn	lm_p0_scan_quoted_atom_marks	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	2814	2825	fn	lm_p0_scan_c_char	3.1. Лексер	4	carried	68
+p0_parser	2828	2839	fn	lm_p0_scan_c_prefixed_quote	3.1. Лексер	4	carried	68
+p0_parser	2842	2856	fn	lm_p0_append_atom_slice	3.6. Имена и записи	2	rewritten	159
+p0_parser	2859	2872	fn	lm_p0_append_positional_skip	3.7. Разделители	4	rewritten	172
+p0_parser	2878	2884	fn	lm_p0_surface_tail_refused	3.1. Лексер	4	carried	68
+p0_parser	2888	2896	fn	lm_p0_compact_piece	3.1. Лексер	4	carried	68
+p0_parser	2902	2942	fn	lm_p0_index_has_deeper_event	3.4. Квадратные мини-подпарсеры	4	carried	127
+p0_parser	2945	2955	sub	lm_p0_append_field_chain	3.7. Разделители	4	rewritten	172
+p0_parser	2959	3009	fn	lm_p0_finish_segments	3.7. Разделители	4	rewritten	172
+p0_parser	3016	3114	fn	lm_p0_index_content	3.4. Квадратные мини-подпарсеры	4	rewritten	129
+p0_parser	3117	3137	fn	lm_p0_append_prefix_group	3.4. Квадратные мини-подпарсеры	4	rewritten	129
+p0_parser	3140	3148	fn	lm_p0_type_base_follows	3.4. Квадратные мини-подпарсеры	4	carried	127
+p0_parser	3150	3256	fn	lm_p0_append_compact_atom_pieces	3.4. Квадратные мини-подпарсеры	4	rewritten	129
+p0_parser	3263	3278	fn	lm_p0_type_adjacent	3.4. Квадратные мини-подпарсеры	-	deleted	131
+p0_parser	3281	3283	fn	lm_p0_type_group	3.4. Квадратные мини-подпарсеры	-	deleted	131
+p0_parser	3286	3298	fn	lm_p0_type_square_empty	3.4. Квадратные мини-подпарсеры	-	deleted	131
+p0_parser	3306	3369	fn	lm_p0_type_level	3.4. Квадратные мини-подпарсеры	-	deleted	131
+p0_parser	3372	3374	sub	lm_p0_free_node	3.6. Имена и записи	-	deleted	161
+p0_parser	3377	3420	fn	lm_p0_relaxed_level_from_column	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	3423	3459	fn	lm_p0_source_level_after_line_break	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	3462	3497	fn	lm_p0_skip_field_space	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	3500	3518	fn	lm_p0_scan_python_string	3.1. Лексер	4	carried	68
+p0_parser	3521	3570	fn	lm_p0_scan_quoted	3.1. Лексер	4	carried	68
+p0_parser	3573	3581	fn	lm_p0_require_quoted_token_boundary	3.1. Лексер	4	carried	68
+p0_parser	3584	3635	fn	lm_p0_find_matching_paren	3.3. Скобки	4	carried	108
+p0_parser	3638	3698	fn	lm_p0_find_matching_bracket	3.3. Скобки	4	carried	108
+p0_parser	3701	3771	fn	lm_p0_find_colon	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	3775	3781	fn	lm_p0_dot_operator_at	3.1. Лексер	4	carried	68
+p0_parser	3785	3787	fn	lm_p0_is_depth_operator_byte	3.1. Лексер	4	carried	68
+p0_parser	3792	3796	fn	lm_p0_head_ends_operator	3.1. Лексер	4	carried	68
+p0_parser	3804	3818	fn	lm_p0_dot_boundary_at	3.1. Лексер	4	carried	68
+p0_parser	3821	3832	fn	lm_p0_active_node	3.2. Строчные и блочные формы	4	rewritten	94
+p0_parser	3835	3843	fn	lm_p0_node_is_mark	3.2. Строчные и блочные формы	4	rewritten	94
+p0_parser	3848	3870	fn	lm_p0_pending_conditionals	3.2. Строчные и блочные формы	4	rewritten	94
+p0_parser	3873	3875	fn	lm_p0_is_word_start_byte	3.1. Лексер	4	carried	68
+p0_parser	3880	3900	fn	lm_p0_dot_ends_piece	3.1. Лексер	4	carried	68
+p0_parser	3905	3911	fn	lm_p0_depth_stop_at	3.1. Лексер	4	carried	68
+p0_parser	3917	3926	fn	lm_p0_joined_dot_refused	3.1. Лексер	4	carried	68
+p0_parser	3931	3983	fn	lm_p0_depth_designator	3.1. Лексер	4	carried	68
+p0_parser	3993	4027	fn	lm_p0_counter_after	3.4. Квадратные мини-подпарсеры	4	carried	127
+p0_parser	4032	4139	fn	lm_p0_scan_head	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	4141	4162	fn	lm_p0_field_start_looks_explicit_frame	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	4165	4174	sub	lm_p0_field_parse_loop_frame_delete_any	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	4177	4185	fn	lm_p0_field_parse_loop_stack_new	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	4188	4193	sub	lm_p0_field_parse_loop_stack_delete	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	4196	4229	fn	lm_p0_field_parse_loop_push	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	4232	4243	fn	lm_p0_field_parse_fail	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	4246	4257	fn	lm_p0_parse_append_node_and_update	3.7. Разделители	4	rewritten	172
+p0_parser	4261	4265	fn	lm_p0_field_expects_next	3.7. Разделители	4	rewritten	172
+p0_parser	4268	5246	fn	lm_p0_parse_fields_until_with_layout	3.2. Строчные и блочные формы	4	rewritten	94
+p0_parser	5249	5259	fn	lm_p0_parse_fields_until	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	5262	5266	fn	lm_p0_parse_fields_into	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	5271	5277	fn	lm_p0_parse_item_fields_into	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	5282	5291	fn	lm_p0_stream_dot_level	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5297	5313	fn	lm_p0_stream_indent_level	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5316	5361	fn	lm_p0_stack_ensure	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5364	5375	sub	lm_p0_stack_truncate_deeper	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5378	5388	fn	lm_p0_stack_top_level	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5391	5403	fn	lm_p0_stack_level_is_trailer_body	3.8. Trailer'ы	-	deleted	196
+p0_parser	5406	5414	fn	lm_p0_stack_collapse_soft_to_event	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5417	5425	sub	lm_p0_stack_free	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	5428	5430	sub	lm_p0_stack_free_any	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	5433	5435	fn	lm_p0_stack_new	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5438	5440	sub	lm_p0_stack_delete	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	5443	5445	fn	lm_p0_pending_delimiter_new	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5448	5450	fn	lm_p0_stream_event_new	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5453	5462	fn	lm_p0_stream_event_new_copy	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5465	5467	sub	lm_p0_stream_event_delete	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	5470	5476	sub	lm_p0_pending_delimiter_clear	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5479	5501	fn	lm_p0_pending_delimiter_set	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	5504	5509	sub	lm_p0_pending_delimiter_delete	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	5512	5514	fn	lm_p0_pending_mix_new	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	5517	5524	sub	lm_p0_pending_mix_free	3.5. Комментарии, `%` и Mix	-	deleted	151
+p0_parser	5527	5529	sub	lm_p0_pending_mix_free_any	3.5. Комментарии, `%` и Mix	-	deleted	151
+p0_parser	5532	5534	sub	lm_p0_pending_mix_delete	3.5. Комментарии, `%` и Mix	-	deleted	151
+p0_parser	5537	5558	fn	lm_p0_pending_mix_push	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	5561	5571	fn	lm_p0_disabled_state_new	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	5574	5576	sub	lm_p0_disabled_state_delete	3.5. Комментарии, `%` и Mix	-	deleted	151
+p0_parser	5579	5583	fn	lm_p0_node_keeps_source_child_level	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5586	5592	fn	lm_p0_node_child_structure	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5595	5603	fn	lm_p0_structure_last_colon_frame	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5606	5640	fn	lm_p0_stack_install_node_lineage	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5643	5652	fn	lm_p0_stack_ensure_root_level_alias	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5655	5679	fn	lm_p0_stack_open_implicit_anonymous	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5682	5688	fn	lm_p0_node_trailer_slot	3.8. Trailer'ы	-	deleted	196
+p0_parser	5691	5707	fn	lm_p0_attach_trailer	3.8. Trailer'ы	-	deleted	196
+p0_parser	5710	5771	fn	lm_p0_parse_trailer_item	3.8. Trailer'ы	-	deleted	196
+p0_parser	5774	5849	fn	lm_p0_stream_resolve_pending_delimiter	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5852	5980	fn	lm_p0_stream_apply_item_event	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	5983	6026	fn	lm_p0_stream_apply_mix_event	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6029	6044	fn	lm_p0_stream_apply_event	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	6047	6073	fn	lm_p0_pending_mix_flush	3.5. Комментарии, `%` и Mix	5	carried	145
+p0_parser	6076	6087	fn	lm_p0_stream_block_string_level	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	6090	6173	fn	lm_p0_validate_disabled_item_text	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6183	6352	fn	lm_p0_disabled_scan_next	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6355	6359	fn	lm_p0_disabled_event_is_tail_cutter	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6362	6425	fn	lm_p0_disabled_state_accept_event	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6432	6479	fn	lm_p0_disabled_scan_run	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6487	6527	fn	lm_p0_disabled_scan_open	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6531	6545	sub	lm_p0_disabled_scan_close	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6551	6562	fn	lm_p0_stream_apply_blank	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	6566	6597	sub	lm_p0_blank_after_open_pair	3.2. Строчные и блочные формы	3	carried	88
+p0_parser	6605	6616	sub	lm_p0_parse_stream_load	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	6619	6631	fn	lm_p0_parse_stream_leave	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	6633	6723	fn	lm_p0_stream_state_new	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	6725	6749	sub	lm_p0_stream_state_delete	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	6754	6780	fn	lm_p0_stream_fence_finish	3.5. Комментарии, `%` и Mix	3	rewritten	147
+p0_parser	6784	6797	fn	lm_p0_stream_disabled_open	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6805	6834	fn	lm_p0_stream_disabled_finish	3.5. Комментарии, `%` и Mix	5	rewritten	149
+p0_parser	6840	7115	fn	lm_p0_parse_stream_step	3.9. Вход, поток и диагностика	3	rewritten	210
+p0_parser	7121	7146	fn	lm_p0_parse_stream_state	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	7153	7162	fn	lm_p0_parse_stream	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	7165	7175	sub	lm_p0_structure_recount	3.6. Имена и записи	-	deleted	161
+p0_parser	7178	7185	fn	lm_p0_postprocess_frame_new	3.7. Разделители	4	rewritten	172
+p0_parser	7188	7196	fn	lm_p0_postprocess_push_frame	3.7. Разделители	4	rewritten	172
+p0_parser	7199	7208	fn	lm_p0_postprocess_push_node	3.7. Разделители	4	rewritten	172
+p0_parser	7211	7221	fn	lm_p0_postprocess_push_structure	3.7. Разделители	4	rewritten	172
+p0_parser	7224	7233	fn	lm_p0_postprocess_push_trailer	3.7. Разделители	-	deleted	174
+p0_parser	7236	7245	fn	lm_p0_postprocess_push_frame_wrap	3.7. Разделители	4	rewritten	172
+p0_parser	7248	7255	fn	lm_p0_postprocess_stack_new	3.7. Разделители	4	rewritten	172
+p0_parser	7258	7264	sub	lm_p0_postprocess_stack_delete	3.7. Разделители	-	deleted	174
+p0_parser	7267	7333	fn	lm_p0_postprocess_run	3.7. Разделители	4	rewritten	172
+p0_parser	7336	7347	fn	lm_p0_postprocess_node	3.7. Разделители	4	rewritten	172
+p0_parser	7350	7397	fn	lm_p0_wrap_fields_from_line	3.2. Строчные и блочные формы	3	rewritten	92
+p0_parser	7400	7410	fn	lm_p0_colon_frame_empty	3.2. Строчные и блочные формы	-	deleted	96
+p0_parser	7413	7421	fn	lm_p0_colon_trailer_empty	3.8. Trailer'ы	-	deleted	196
+p0_parser	7425	7440	fn	lm_p0_atom_names	3.8. Trailer'ы	-	deleted	196
+p0_parser	7443	7463	fn	lm_p0_end_closes_empty_colon	3.8. Trailer'ы	-	deleted	196
+p0_parser	7466	7488	sub	lm_p0_close_empty_by_end_in_node	3.8. Trailer'ы	-	deleted	196
+p0_parser	7491	7500	sub	lm_p0_close_empty_by_end_in_structure	3.8. Trailer'ы	-	deleted	196
+p0_parser	7504	7514	fn	lm_p0_source_has_question	3.2. Строчные и блочные формы	4	carried	90
+p0_parser	7520	7582	fn	lm_p0_check_conditionals_structure	3.2. Строчные и блочные формы	4	rewritten	94
+p0_parser	7585	7607	fn	lm_p0_check_conditionals_node	3.2. Строчные и блочные формы	4	rewritten	94
+p0_parser	7620	7625	fn	lm_p0_probe_root_offset	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7630	7662	fn	lm_p0_probe_row	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7665	7682	sub	lm_p0_probe_resume	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7686	7688	fn	lm_p0_probe_form	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7693	7696	fn	lm_p0_probe_body	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7699	7701	sub	lm_p0_probe_return	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7707	7708	fn	lm_p0_probe_returned_open	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7712	7725	sub	lm_p0_probe_returned	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7730	7755	sub	lm_p0_probe_mark	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7759	7778	sub	lm_p0_probe_anchor	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7782	7792	fn	lm_p0_document_new	3.9. Вход, поток и диагностика	3	rewritten	210
+p0_parser	7796	7819	fn	lm_p0_parse_end	3.9. Вход, поток и диагностика	3	rewritten	210
+p0_parser	7823	7827	fn	lm_p0_parse_read	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	7829	7831	fn	lm_p0_parse_bytes	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	7836	7859	fn	lm_p0_parse_bytes_observed	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	7864	7904	fn	lm_p0_type_head	3.4. Квадратные мини-подпарсеры	-	deleted	131
+p0_parser	7916	7941	fn	lm_p0_parse_begin	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	7948	7982	fn	lm_p0_parse_append	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	7986	7996	fn	lm_p0_parse_finish	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	8003	8019	fn	lm_p0_parse_continue	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	8027	8038	fn	lm_p0_stream_wait_place	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	8041	8046	fn	lm_p0_parse_string	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	8049	8051	fn	lm_p0_parse_file	3.9. Вход, поток и диагностика	3	rewritten	210
+p0_parser	8055	8090	fn	lm_p0_parse_file_observed	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	8093	8120	fn	lm_p0_path_has_extension	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	8124	8136	sub	lm_p0_document_destroy	3.9. Вход, поток и диагностика	3	rewritten	210
+p0_parser	8139	8143	fn	lm_p0_document_root	3.9. Вход, поток и диагностика	3	rewritten	210
+p0_parser	8146	8150	fn	lm_p0_document_mutable_root	3.9. Вход, поток и диагностика	3	rewritten	210
+p0_parser	8162	8165	fn	lm_p0_lower_types_live	3.11. Понижение типов	-	deleted	229
+p0_parser	8168	8173	fn	lm_p0_lower_types_field_live	3.11. Понижение типов	-	deleted	229
+p0_parser	8176	8180	fn	lm_p0_lower_types_first_live	3.11. Понижение типов	-	deleted	229
+p0_parser	8184	8203	fn	lm_p0_lower_types_head	3.11. Понижение типов	-	deleted	229
+p0_parser	8206	8215	fn	lm_p0_lower_types_part	3.11. Понижение типов	-	deleted	229
+p0_parser	8218	8236	fn	lm_p0_lower_types_atom	3.11. Понижение типов	-	deleted	229
+p0_parser	8239	8262	fn	lm_p0_lower_types_reference	3.11. Понижение типов	-	deleted	229
+p0_parser	8265	8281	fn	lm_p0_lower_types_insert	3.11. Понижение типов	-	deleted	229
+p0_parser	8284	8302	fn	lm_p0_lower_types_splice	3.11. Понижение типов	-	deleted	229
+p0_parser	8306	8330	fn	lm_p0_lower_types_base	3.11. Понижение типов	-	deleted	229
+p0_parser	8335	8403	fn	lm_p0_lower_types_frame	3.11. Понижение типов	-	deleted	229
+p0_parser	8407	8492	fn	lm_p0_lower_types_structure	3.11. Понижение типов	-	deleted	229
+p0_parser	8495	8544	fn	lm_p0_lower_types_node	3.11. Понижение типов	-	deleted	229
+p0_parser	8547	8556	fn	lm_p0_lower_types	3.11. Понижение типов	-	deleted	229
+p0_parser	8559	8563	fn	lm_p0_document_diagnostic	3.9. Вход, поток и диагностика	3	carried	208
+p0_parser	8566	8568	sub	lm_p0_free	3.9. Вход, поток и диагностика	-	deleted	212
+p0_parser	8571	8593	fn	lm_p0_dump_reserve	3.10. Печать	2	carried	219
+p0_parser	8596	8602	sub	lm_p0_dump_append	3.10. Печать	2	carried	219
+p0_parser	8605	8607	sub	lm_p0_dump_append_cstr	3.10. Печать	2	carried	219
+p0_parser	8610	8617	sub	lm_p0_dump_indent	3.10. Печать	2	carried	219
+p0_parser	8620	8626	sub	lm_p0_dump_text	3.10. Печать	2	rewritten	221
+p0_parser	8629	8637	fn	lm_p0_dump_frame_new	3.10. Печать	2	rewritten	221
+p0_parser	8640	8648	fn	lm_p0_dump_push_frame	3.10. Печать	2	rewritten	221
+p0_parser	8651	8660	fn	lm_p0_dump_push_node	3.10. Печать	2	rewritten	221
+p0_parser	8663	8673	fn	lm_p0_dump_push_structure	3.10. Печать	2	rewritten	221
+p0_parser	8676	8685	fn	lm_p0_dump_push_trailer	3.10. Печать	-	deleted	223
+p0_parser	8688	8695	fn	lm_p0_dump_stack_new	3.10. Печать	2	rewritten	221
+p0_parser	8698	8704	sub	lm_p0_dump_stack_delete	3.10. Печать	-	deleted	223
+p0_parser	8707	8827	sub	lm_p0_dump_run	3.10. Печать	2	rewritten	221
+p0_parser	8830	8844	sub	lm_p0_dump_node	3.10. Печать	2	rewritten	221
+p0_parser	8847	8849	fn	lm_p0_dump_new	3.10. Печать	2	carried	219
+p0_parser	8852	8861	fn	lm_p0_dump_take_data	3.10. Печать	2	carried	219
+p0_parser	8864	8869	sub	lm_p0_dump_delete	3.10. Печать	-	deleted	223
+p0_parser	8872	8890	fn	lm_p0_dump_alloc	3.10. Печать	2	rewritten	221
+p0_parser	8895	8908	fn	lm_p0_dump_alloc_struct	3.10. Печать	2	rewritten	221
+p0_parser	8911	8913	sub	lm_p0_dump_free_struct	3.10. Печать	2	rewritten	221
+p0_scan	6	57	fn	lm_p0_scan_registry_compact_atom_piece	3.1. Лексер	1	rewritten	70
+p0_scan	59	61	fn	lm_p0_is_bare_identifier_start	3.1. Лексер	1	carried	64
+p0_scan	63	65	fn	lm_p0_is_bare_identifier_rest	3.1. Лексер	1	carried	64
+p0_scan	67	69	fn	lm_p0_is_hex_digit	3.1. Лексер	1	carried	64
+p0_scan	71	136	fn	lm_p0_scan_number_token	3.1. Лексер	1	carried	64
+p0_scan	138	161	fn	lm_p0_scan_c_quoted_token	3.1. Лексер	1	carried	64
+p0_scan	163	165	fn	lm_p0_starts_c_prefixed_quote	3.1. Лексер	1	carried	64
+p0_scan	167	171	fn	lm_p0_scan_c_char_token	3.1. Лексер	1	carried	64
+p0_scan	173	181	fn	lm_p0_scan_c_prefixed_quote_token	3.1. Лексер	1	carried	64
+p0_scan	187	195	fn	lm_p0_surface_prefix_length	3.1. Лексер	1	carried	64
+p0_scan	197	199	fn	lm_p0_starts_c_surface_atom	3.1. Лексер	1	carried	64
+p0_scan	205	215	fn	lm_p0_surface_tail_is_empty	3.1. Лексер	1	carried	64
+p0_scan	217	219	fn	lm_p0_is_c_surface_top_boundary	3.1. Лексер	1	carried	64
+p0_scan	221	242	fn	lm_p0_scan_c_surface_atom	3.1. Лексер	1	carried	64
+p0_scan	246	265	fn	lm_p0_scan_c_surface_piece	3.1. Лексер	1	carried	64
+p0_scan	267	306	fn	lm_p0_scan_compact_atom_piece	3.1. Лексер	1	carried	64
+p0_text	7	13	fn	lm_p0_text_equals	3.1. Лексер	-	deleted	72
+p0_text	15	24	fn	lm_p0_identifier_payload	3.1. Лексер	-	deleted	72
+p0_text	26	28	fn	lm_p0_is_horizontal_space	3.1. Лексер	1	carried	64
+p0_text	30	32	fn	lm_p0_is_line_break	3.1. Лексер	1	carried	64
+p0_text	34	44	fn	lm_p0_line_break_width_at	3.1. Лексер	1	carried	64
+p0_text	46	48	fn	lm_p0_is_field_space	3.1. Лексер	1	carried	64
+p0_text	50	52	fn	lm_p0_is_field_separator	3.1. Лексер	1	carried	64
+p0_text	54	56	fn	lm_p0_is_short_form_separator	3.1. Лексер	-	deleted	72
+p0_text	58	60	fn	lm_p0_is_quoted_token_boundary	3.1. Лексер	1	carried	64
+p0_text	66	81	fn	lm_p0_starts_python_string	3.1. Лексер	1	carried	64
+p0_text	83	85	fn	lm_p0_is_decimal_digit	3.1. Лексер	1	carried	64
+p0_text	87	89	fn	lm_p0_copy_bytes	3.1. Лексер	-	deleted	72
+p0_text	91	101	fn	lm_p0_text_view_new_cstr	3.1. Лексер	-	deleted	72
+p0_text	103	105	sub	lm_p0_text_view_delete	3.1. Лексер	-	deleted	72
+p0_text	107	109	fn	lm_p0_text_from_cstr	3.1. Лексер	-	deleted	72
+p0_own	7	18	fn	lm_own_should_fail	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	20	24	fn	lm_own_new_zero	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	26	33	fn	lm_own_resize	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	35	46	fn	lm_own_copy_bytes	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	48	55	sub	lm_own_delete	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	57	59	sub	lm_own_delete_plain	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	61	75	sub	lm_own_pointer_array_delete	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	77	84	sub	lm_own_ptr_stack_init	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	86	95	sub	lm_own_ptr_stack_destroy	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	97	103	fn	lm_own_ptr_stack_new	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	105	110	sub	lm_own_ptr_stack_delete	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	112	133	fn	lm_own_ptr_stack_push	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	135	143	fn	lm_own_ptr_stack_pop	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	145	149	fn	lm_own_ptr_stack_at	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	151	155	fn	lm_own_ptr_stack_top	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	157	168	sub	lm_own_ptr_stack_truncate	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	170	178	fn	lm_own_arena_init	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	180	195	sub	lm_own_arena_destroy	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	197	201	sub	lm_own_arena_freeze	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	203	214	fn	lm_own_arena_new_zero	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	216	224	fn	lm_own_arena_copy_bytes	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	226	238	fn	lm_own_arena_add_lazy_edge	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	240	244	fn	lm_own_tree_cut	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	246	291	fn	lm_own_arena_absorb	3.12. Память (`p0_own`)	-	deleted	237
+p0_own	298	321	fn	lm_own_arena_grow_bytes	3.12. Память (`p0_own`)	-	deleted	237

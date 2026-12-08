@@ -409,3 +409,13 @@ structure fields=1
     Square structure fields=1
       atom "*"
     atom "z"
+== a[x; y:z]
+structure fields=5
+  atom "a"
+  atom "["
+  structure fields=1
+    atom "x"
+  structure fields=1
+    frame head="y" body=structure fields=1
+      atom "z"
+  atom "]"

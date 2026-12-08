@@ -32,7 +32,12 @@ Builder:
         resolve:
             if: square\place = Builder\place\step || Builder\document_to_int\disabled(document) != 0
                 return: Builder\outcome\kept
-            @P0Body: inner square\body
+            # the square as it closes, its conditionals checked and the segments of its ; grouped (grammar 2.3)
+            Fields\document_body\conditionals(document square\body)
+            @P0Body: inner Fields\document_body_to_ref_P0Body\segmented(document square\body)
+            if: inner = 0
+                return: Builder\outcome\failed
+            square\body := inner
             size_t: first Builder\body_from_to_size_t\active(inner 0U)
             if: first = inner\count
                 return: Builder\outcome\kept
@@ -61,7 +66,6 @@ Builder:
                 i := i + 1U
             if: separators = 0U || separators > 2U
                 return: Builder\outcome\kept
-            Fields\document_body\conditionals(document square\body)
             @P0Body: whole Parser\document_to_ref_P0Body\body(document)
             @P0Body: part Parser\document_to_ref_P0Body\body(document)
             if: whole = 0 || part = 0
@@ -132,7 +136,6 @@ Builder:
                     ---
                 if: square\place = Builder\place\extent || square\place = Builder\place\head_suffix
                     return: refused()
-                Fields\document_body\conditionals(document inner)
                 @lmx: name Builder\document_sign_to_ref_lmx\operator(document sign)
                 if: name = 0
                     return: Builder\outcome\failed

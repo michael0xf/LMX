@@ -1,6 +1,6 @@
 # Этап 3: опись прежнего ядра для переводчика
 
-**Статус.** Опись без кода, 8 декабря 2026, по поручению Opus («подготовить этап 3», [work_plan.md](../../work_plan.md#stage-3)). База сверки: `0b5939bec`. Документ ничего не переносит и не меняет исходников. Он фиксирует: какие файлы прежнего ядра относятся к компонентам этапа 3 и что каждый делает; какие механизмы новое ядро не содержит и чем они заменяются; что уже есть в черновике `lmx-dev/kernel-draft/`; в каком порядке переносить по зависимостям. Субагенты не использовались.
+**Статус.** Опись без кода, 8 декабря 2026, по поручению Opus («подготовить этап 3», [work_plan.md](../../work_plan.md#stage-3)). База: `4a6d73777` (первая опись); раунд 2 по замечаниям Opus: вызовы интерпретатора из прежнего фронтенда и графового инструмента; тела семи файлов прочитаны и классифицированы; кандидаты M11 подтверждены или отвергнуты по строкам. Документ ничего не переносит и не меняет исходников. Он фиксирует: какие файлы прежнего ядра относятся к компонентам этапа 3 и что каждый делает; какие механизмы новое ядро не содержит и чем они заменяются; что уже есть в черновике `lmx-dev/kernel-draft/`; в каком порядке переносить по зависимостям. Связь переводчика с интерпретатором этапа 4 разорвана: переводчик не включает `lmx_graph_run`. Субагенты не использовались.
 
 ## 0. Что проверено и как
 
@@ -37,7 +37,8 @@
 | `l2_frontend_helpers.lm2` | 151331 | 267 / 3 | 1021 | 691 | 125 | Вспомогательные функции фронтенда; декларации берутся из рецепта L3. | predef: l2_application, p0 | Заголовок: декларации из существующего рецепта L3. Контракт `translator` (CORE §8). | P5 · переписать |
 | `l2_frontend_alloc.lm2` | 19508 | 23 / 0 | 130 | 32 | 16 | Выделение памяти компилятора и вспомогательные тексты. | predef: l2_application, l2_frontend_helpers | Заголовок: без новых состояний и владения. Контракт `translator`, вспомогательная часть. | P5 · переписать |
 | `l2_frontend_types.lm2` | 121838 | 87 / 0 | 1139 | 396 | 30 | Типы, контракты и проекции predef и снимка для перевода. | predef: l2_application, l2_frontend_alloc, l2_frontend_context, l2_frontend_helpers, l2_frontend_values, l2_frontend_views | Заголовок: проекции predef/snapshot. Граница с компонентом `types` (CORE §0.4). | P5 · переписать; таблицы типов — P1 |
-| `l2_graph_build.lm2` | 79393 | 58 / 0 | 519 | 164 | 0 | Построитель чистого графа из P0-дерева: второй вход переводчика. | predef: libc_abi, lmx_arena, lmx_array_owned, lmx_graph, lmx_graph_copy_owned, lmx_graph_run … (+4); по именам: lmx_graph ×1, lmx_graph_run ×1 | Заголовок: §1a, §3, срез 338, §3.5. Заменяется разбором `parser.lm2` черновика (P0 строит граф по мере чтения, `PORTING.md`). | не переносить · заменён черновиком |
+| `l2_graph_tool.lm2` | 269163 | 111 / 30 | 2046 | 331 | 0 | Инструмент графа. Эмиттер программы над чистым графом (`lm_graph_emit_*`, строки 35–2720) — семя L1-эмиссии переводчика. Не переносятся: дампы P0-дерева (`lm_graph_p0_*`, `lm_graph_nodes_*`, `lm_graph_bounds_*`), проверка кодов (`lm_graph_intern_check`, 4877), путь запуска (`lm_graph_run_file`, 2914). | predef: l2_graph_build, l2_graph_retype, libc_abi, lmx_arena, lmx_graph, lmx_graph_copy_owned … (+5); по именам: lmx_graph_run ×81, lmx_graph ×75, lmx_arena ×6 | Заголовок: срез 309, §11 пункт 0, §6, §7. Тело: 139 функций; 36 вызовов интерпретатора в коде по 23 именам (раздел 1.10); 82 упоминания внутри печатаемого текста (76 строк). | разделить: эмиттер → P5; дампы P0, проверка кодов, запуск — не переносить (M2, M8, M1, M5) |
+| `l2_graph_build.lm2` | 79393 | 58 / 0 | 519 | 164 | 0 | Построитель чистого графа из P0-дерева: второй вход переводчика. | predef: libc_abi, lmx_arena, lmx_array_owned, lmx_graph, lmx_graph_copy_owned, lmx_graph_run … (+4); по именам: lmx_graph ×1, lmx_graph_run ×1 | Заголовок: §1a, §3, срез 338, §3.5. Заменяется разбором `parser.lm2` черновика (P0 строит граф по мере чтения, `PORTING.md`). | не переносить · четыре вызова интерпретатора (раздел 1.10): типы массивов, литерал, конструкторы и проверка графа (`graph`) |
 | `l2_graph_retype.lm2` | 25115 | 17 / 5 | 147 | 60 | 0 | Перевод исторической записи ссылок в текущий префиксный вид. | predef: libc_abi, p0, parser | Заголовок: шаг 23.7 плана, пункт 3, шаг 23.6. Текущие формы — префиксные: инструкция по кодированию §0.8, строка «конструктор типа после базы». | не переносить |
 
 ### 1.2 Связывание (`binding`)
@@ -53,7 +54,9 @@
 | `l2_frontend_intern.lm2` | 35893 | 19 / 0 | 380 | 60 | 0 | Интернирование сигнатур и журналы директив источника. | predef: l2_frontend_alloc, l2_frontend_helpers, l2_frontend_resolve, l2_frontend_types, l2_frontend_values, l2_frontend_views … (+1) | Заголовок: интернирование сигнатур. Контракт `binding` (допуск по сигнатурам) и `types`. | P3 · переписать |
 | `l2_receiving_source.lm2` | 7729 | 6 / 0 | 67 | 38 | 2 | Приёмные объявления с деревом приёмника и аргументов; фильтр подготовленного источника. | predef: l2_application, l2_receiving_source_abi | Заголовок: приёмные объявления. Контракт `binding`. Кандидат M11 (расширение приёмников DATA в поля). | P3 · проверить M11 |
 | `l2_copy_uses.lm2` | 7434 | 4 / 0 | 19 | 0 | 0 | Инвентарь использованных копий компилятора: роль 1 — исполняемое лексическое чтение; роль 2 — приёмный договор. | predef: — | Заголовок: «не рантайм-связывание». Контракт `binding` (логические места). | P3 · переписать |
-| `l2_consumer_uses.lm2` | 22256 | 11 / 0 | 173 | 1 | 96 | Наблюдения записанных вызовов с исходным окружением компилятора; реестр связывания не строится. | predef: l2_application, l2_consumer_uses_abi; по именам: lmx_arena_refs ×6, lmx_walk_values ×4, lmx_range ×1 | Заголовок: реестр связывания здесь не строится. Контракт `binding`. | P3 · решить: инвентарь или не переносить |
+| `l2_consumer_uses.lm2` | 22256 | 11 / 0 | 173 | 1 | 96 | Наблюдения записанных вызовов: модель вызовов компилятора (`L2SourceSite`, `L2ConsumerCallUse`) и два эмиттера текста приёмников (строки 223 и 341). | predef: l2_application, l2_consumer_uses_abi; по именам: lmx_arena_refs ×6, lmx_walk_values ×4, lmx_range ×1 | Заголовок: «реестр связывания имён здесь не строится». Тело: 11 функций; 97 обращений к P0 и к модели `c.L2*`; 170 обращений `c.`; 22 печати текста. Раздел 1.9. | не переносить · M2, M5, M1, M10 → связывание над графом (P3; kernel-impl §9, строка 1260) |
+| `l2_frontend_useplan.lm2` | 239187 | 164 / 0 | 1866 | 152 | 377 | Учёт использования: анализ приёма и владения по плану использования (`lm_compiler_use_*`, `lm_compiler_receiving_scope`); каталоги `d105` и эмиттеры текста защит. | predef: l2_application, l2_copy_uses, l2_frontend_alloc, l2_frontend_context, l2_frontend_coords, l2_frontend_helpers … (+5); по именам: lmx_arena_refs ×20, lmx_walk_values ×18, lmx_call ×15 | Заголовок: конечные каталоги и выпуск плана использования. Тело: 164 функции; постоянные каталоги в C-ячейках `c.l2_d105_*` (1802–1806, 2115–2141): кандидат M11a подтверждён; эмиттеры текста (2351, 590, 622–656). | разделить: анализ приёма → P3; каталоги и эмиттеры — не переносить (M11a, M10); владение — арена (CORE §7) |
+| `lmx_implements.lm2` | 355806 | 159 / 1 | 3479 | 0 | 0 | Физическое соответствие приёма и допуск использованного интерфейса (план S8.3): совпадение по виду и типу, которые решаются по адресу в индексе арены. | predef: libc_abi, lmx_arena_refs, lmx_ids, lmx_implements, lmx_implements_resolve, lmx_pool … (+5) | Заголовок: план S8.3; записи ABI печатаются как L1 рецептом L3. Тело: 160 функций; `lmx_implements` (77–96) сравнивает вид и тип через `c.lmx_range_classify`/`c.lmx_range_type_of` (84–93); `lmx_callable_entry` (1964) — вид через домен. | разделить: допуск приёма → P3; домен по адресу — не переносить (M3); записи ABI → `cdoor` (P1) |
 
 ### 1.3 Выражения (`expression`)
 
@@ -63,7 +66,6 @@
 |---|---:|---:|---:|---:|---:|---|---|---|---|
 | `l2_frontend_lower.lm2` | 1269265 | 621 / 0 | 11350 | 1826 | 1917 | Понижение выражений, вызовов и инструкций фронтенда; крупнейший файл фронтенда. | predef: l2_application, l2_copy_uses, l2_frontend_alloc, l2_frontend_context, l2_frontend_coords, l2_frontend_helpers … (+6); по именам: lmx_walk_values ×118, lmx_call ×114, lmx_value_owned ×54 | Заголовок: выражения, вызовы, инструкции. Контракт `expression` (CORE §5); `EXPRESSION_ALGORITHM.md`. | P4 · переписать; M2 и M5 обязательно |
 | `l2_frontend_values.lm2` | 172632 | 204 / 0 | 1536 | 308 | 260 | Значения, владение и вспомогательные функции представления. | predef: l2_application, l2_frontend_alloc, l2_frontend_helpers; по именам: lmx_value_owned ×15, lmx_arena_refs ×14, lmx_range ×5 | Заголовок: значения, владение, представление. Контракт `expression` и `records`. | P4 · переписать |
-| `l2_frontend_useplan.lm2` | 239187 | 164 / 0 | 1866 | 152 | 377 | Владение, конечные каталоги и выпуск плана использования. | predef: l2_application, l2_copy_uses, l2_frontend_alloc, l2_frontend_context, l2_frontend_coords, l2_frontend_helpers … (+5); по именам: lmx_arena_refs ×20, lmx_walk_values ×18, lmx_call ×15 | Заголовок: конечные каталоги и план использования. Кандидат M11 (постоянные каталоги): проверить при переносе. | P4 · проверить M11 |
 
 ### 1.4 Типы: таблица преобразований и примитивы (`types`, пробел черновика)
 
@@ -71,8 +73,8 @@
 
 | Файл | Байт | fn / sub | c. | P0 | c.L2 | Назначение | Вызывает | Нормы и пункты плана | Судьба |
 |---|---:|---:|---:|---:|---:|---|---|---|---|
-| `convert.lm2` | 11467 | 0 / 0 | 0 | 0 | 0 | Преобразования между типами (заголовка нет). | predef: — | Журнал предлагает `types`, `expression` (не проверено). Таблица преобразований — компонент `types` (CORE §0.4); в черновике её нет. | P1 · пробел черновика `types` |
-| `primitive.lm2` | 5512 | 0 / 0 | 0 | 0 | 0 | Таблица примитивов переводчика (§GATE «все настройки в таблицах», срез 2). | predef: — | Заголовок: §GATE, срез 2, Q36, Q41, Q46. Компонент `types` (примитивные профили, CORE §0.4). | P1 · пробел черновика `types` |
+| `convert.lm2` | 11467 | 0 / 0 | 0 | 0 | 0 | Таблица преобразований примитивов `primitive.convert`: 120 строк «источник → приёмник → вид (тождество, расширение, сужение, знак, плавающая, усечение, флаг, текст, адрес, непрозрачный, библиотека) → имя приёмника C». | predef: — | Заголовка нет. Таблица — данные. Компонент `types` (CORE §0.4: «the conversion table»). Приёмники — имена C `lm_stg_convert_*`; реализация: `l2src/convert_impl.lm2` (1 463 байта) и оверлей `dev/pointer_forms/sonnet/s5/src/l2src/convert_impl.lm2` (11 376 байт). | P1 · портировать как данные `types`; имена приёмников C переписать в методы LMX |
+| `primitive.lm2` | 5512 | 0 / 0 | 0 | 0 | 0 | Таблица примитивов `primitive.description`: классы, ячейка, числовой и целый вид, плавающий, ссылочный, непрозрачный, профиль, имя C99; место таблиц переводчика открыто (Q46). | predef: — | Заголовок: §GATE «все настройки в таблицах», срез 2, Q36, Q41, Q46. Классы и профили — `types` (CORE §0.4); имена C99 — факты C-интерфейса, `cdoor` (CORE §0.5). | P1 · классы и профили — `types`; имена C99 — `cdoor` |
 
 ### 1.5 L1 → C (`l1`)
 
@@ -101,8 +103,7 @@
 
 | Файл | Байт | fn / sub | c. | P0 | c.L2 | Назначение | Вызывает | Нормы и пункты плана | Судьба |
 |---|---:|---:|---:|---:|---:|---|---|---|---|
-| `l2_graph_tool.lm2` | 269163 | 111 / 30 | 2046 | 331 | 0 | Инструмент графа: выпускает программу поверх чистого графа (срез 309); читает P0-дерево. | predef: l2_graph_build, l2_graph_retype, libc_abi, lmx_arena, lmx_graph, lmx_graph_copy_owned … (+5); по именам: lmx_graph_run ×81, lmx_graph ×75, lmx_arena ×6 | Заголовок: срез 309; `kernel-implementation.ru.md` §11 пункт 0, §6, §7. Место: инструмент сборки. | P6 · переписать как инструмент |
-| `l2_driver.lm2` | 176611 | 54 / 9 | 1876 | 0 | 0 | Полный драйвер запуска и наблюдения на обычном L2 (ячейки тестового процесса — явное C-хранилище). | predef: l2_driver_state_decl, lmx, lmx_arena, lmx_arena_refs, lmx_array_ref_owned, lmx_call … (+8) | Заголовок: драйвер запуска и наблюдения. CORE §0.7 (ворота первой сборки). | P6 · переписать как драйвер сборки |
+| `l2_driver.lm2` | 176611 | 54 / 9 | 1876 | 0 | 0 | Драйвер наблюдений старого ядра: проверка форм графа, зонды диспетчеризации и остановки, проверка имён по кодам (`ids_check`), запуск корня через `driver_launch_full`. | predef: l2_driver_state_decl, lmx, lmx_arena, lmx_arena_refs, lmx_array_ref_owned, lmx_call … (+8) | Заголовок: драйвер запуска и наблюдения; ячейки тестового процесса — явное C-хранилище. Тело: `main` (3275) и `driver_program` (2801) читают глобальные ячейки `c.*`; `ids_check` (692–700) — `c.lmx_ids_code`; `shape_*` — 121 обращение к `lmx_domain_*` (раздел 1.9). | не переносить · зонд старого ядра (M1, M5, M3, M8, M10); запуск корня — новый код P6 |
 | `selfbuild/tools/build.lm2` | 802512 | 117 / 1 | 933 | 410 | 0 | Рецепт программ, которые строит и запускает lmxtool: трансляция L2, трансляция L1, строгая сборка C, связывание. | predef: —; по именам: lmx_walk_values ×112, lmx_implements ×71, lmx_thread ×44 | Заголовок: рецепт lmxtool. [work_plan.md](../../work_plan.md#stage-3), строки 504–505: инструмент зовёт `sys\compile` для входа программы. | P6 · переписать; печать деклараций — M10 |
 | `selfbuild/tools/lmxtool_methods.lm2` | 83794 | 60 / 0 | 655 | 0 | 0 | Нативный модуль методов прежнего инструмента: сборка и проверки. | predef: — | Заголовок: инструмент LMX, проверки и сборки. Инструмент сборки. | P6 · переписать |
 | `selfbuild/tools/lmxtool.lm2` | 774 | 0 / 0 | 3 | 0 | 0 | Корень сообщения: вызывает нативный модуль методов. | predef: lmxtool_methods | Заголовок: вызов нативных методов. Инструмент сборки. | P6 · заменить корнем сообщения |
@@ -115,12 +116,11 @@
 
 | Файл | Байт | Назначение | Состояние в описи (передача / отображение) | Нужен компонентам этапа 3 |
 |---|---:|---|---|---|
-| `lmx_ids.lm2` | 12127 | Коды идентификаторов процесса (IDENTIFIER-CODES, решение автора 7 ноября). | OPEN / MAPPED | l2_driver |
-| `lmx_source_names.lm2` | 16000 | Связывание вхождений графа с кодами написаний (IDENTIFIER-CODES). | PARTIAL / MAPPED | l2_graph_tool, l2_graph_build, l2_driver |
+| `lmx_ids.lm2` | 12127 | Коды идентификаторов процесса (IDENTIFIER-CODES, решение автора 7 ноября). | OPEN / MAPPED | l2_driver, lmx_implements |
+| `lmx_source_names.lm2` | 16000 | Связывание вхождений графа с кодами написаний (IDENTIFIER-CODES). | PARTIAL / MAPPED | l2_graph_tool, l2_graph_build, l2_driver, lmx_implements |
 | `lmx_language_words.lm2` | 3472 | Слова языка, которые P0 читает как вызов, и приёмники; одно множество, один предикат. | OPEN / NEEDS_MAP | — |
-| `lmx_range.lm2` | 34019 | Индекс массивов арены по адресным интервалам (владение). | PARTIAL / MAPPED | l2_frontend_emit, l2_consumer_uses, l2_frontend_values |
+| `lmx_range.lm2` | 34019 | Индекс массивов арены по адресным интервалам (владение). | PARTIAL / MAPPED | l2_frontend_emit, l2_consumer_uses, l2_frontend_values, lmx_implements |
 | `lmx_walk_values.lm2` | 546650 | Операции над значениями обходчика, общие для двух движков (этап 4). | OPEN / NEEDS_MAP | l2_frontend_core, l2_frontend_emit, l2_frontend_coords, l2_consumer_uses, l2_frontend_lower |
-| `lmx_implements.lm2` | 355806 | Физическое соответствие приёма и допуск использованного интерфейса (план S8.3). | OPEN / NEEDS_MAP | l2_driver, build |
 | `lmx_types.lm2` | 41328 | Контекст типов процесса (коды типов, дескрипторы). | PARTIAL / MAPPED | l2_graph_tool, l2_graph_build |
 | `lmx_graph.lm2` | 190665 | Чистый граф спецификации ядра: низкоуровневый слой. | PARTIAL / MAPPED | l2_frontend_graph, l2_graph_tool, l2_graph_build, l2_driver |
 | `lmx_graph_run.lm2` | 571205 | Интерпретатор чистого графа (§6, срез 309): этап 4. | OPEN / NEEDS_MAP | l2_frontend_graph, l2_graph_tool, l2_graph_build |
@@ -130,9 +130,9 @@
 | `lmx_arena_blocks.lm2` | 5813 | Блоки списков арены (владение у вызывающего). | PARTIAL / MAPPED | — |
 | `lmx_array_owned.lm2` | 10462 | Запись массива скаляров (владение). | PARTIAL / MAPPED | l2_graph_build |
 | `lmx_array_ref_owned.lm2` | 4183 | Заголовок графа ARRAY_OF_LMX с элементами-указателями. | OPEN / MAPPED | l2_driver |
-| `lmx_value_owned.lm2` | 29477 | Записи значений в хранилище Message; чтение и запись ячейки. | OPEN / NEEDS_MAP | l2_frontend_core, l2_frontend_lower, l2_frontend_values, l2_driver |
+| `lmx_value_owned.lm2` | 29477 | Записи значений в хранилище Message; чтение и запись ячейки. | OPEN / NEEDS_MAP | l2_frontend_core, l2_frontend_lower, l2_frontend_values, l2_driver, lmx_implements |
 | `lmx_call.lm2` | 28125 | Общий вызов и публикация, прямые машинные входы (L2, раздел 20). | PARTIAL / MAPPED | l2_frontend_resolve, l2_frontend_coords, l2_frontend_lower, l2_frontend_useplan, l2_driver |
-| `lmx_pool.lm2` | 34195 | Типизированные служебные массивы. | PARTIAL / MAPPED | l2_driver |
+| `lmx_pool.lm2` | 34195 | Типизированные служебные массивы. | PARTIAL / MAPPED | l2_driver, lmx_implements |
 | `lmx_checks.lm2` | 5368 | Модуль проверок и типов L3. | OPEN / NEEDS_MAP | — |
 | `lmx_chars.lm2` | 5142 | Таблица символов для неизменяемых литералов. | OPEN / NEEDS_MAP | — |
 | `lmx_platform.lm2` | 9217 | Нативная дверь ОС: часы и сторожевой таймер (мьютекс `w\mu`). | PARTIAL / MAPPED | — |
@@ -143,13 +143,93 @@
 | `p0_text.lm2` | 3911 | Текстовый порт P0. | PARTIAL / MAPPED | — |
 | `p0_own.lm2` | 10336 | Владение P0 (только источник, не входит в бутстрап). | OPEN / NEEDS_MAP | — |
 
+### 1.9 Проверка тел: семь файлов, прочитанных по строкам (раунд 2)
+
+Тела прочитаны: заголовки, указатели функций, ключевые функции и места, где сходятся механизмы. Счёт — по строкам кода; строки внутри литералов не учтены, кроме M8 и M6, где учтён весь текст. M1 — определения, M5 — обращения `c.`, M2 — P0-дерево и `c.L2*`, M3 — домен и диапазон по адресу, M4 — мьютекс, M8 — коды, M10 — печать текста, M6 — квадратный подпарсер.
+
+| Файл | M1 | M5 | M2 | M3 | M4 | M8 | M10 | M6 | Вердикт |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `convert.lm2` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | P1 · данные `types` |
+| `primitive.lm2` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | P1 · `types` и `cdoor` |
+| `l2_consumer_uses.lm2` | 11 | 170 | 97 | 0 | 0 | 0 | 22 | 0 | не переносить |
+| `l2_driver.lm2` | 63 | 1876 | 0 | 166 | 0 | 37 | 21 | 0 | не переносить; запуск — P6 заново |
+| `l2_graph_tool.lm2` | 141 | 2028 | 321 | 5 | 0 | 1 | 429 | 3 | эмиттер → P5; остальное не переносить |
+| `l2_frontend_useplan.lm2` | 164 | 1815 | 529 | 0 | 0 | 0 | 91 | 0 | анализ приёма → P3; остальное не переносить |
+| `lmx_implements.lm2` | 160 | 3479 | 0 | 71 | 0 | 3 | 0 | 0 | допуск → P3; домен, fn/sub — не переносить; ABI → `cdoor` |
+
+**`convert.lm2` и `primitive.lm2`.** Таблицы данных без функций. `convert.lm2` — таблица `primitive.convert` (120 строк); приёмники — имена C `lm_stg_convert_*`, реализация в `convert_impl.lm2`. `primitive.lm2` — таблица `primitive.description` (35 строк); колонка C99 — факты интерфейса. Механизмов в телах нет. Вопрос о каноническом `convert_impl.lm2` — в разделе 5.
+
+**`l2_consumer_uses.lm2`.** Функции `consumer_site_same`, `lm_compiler_consumer_call_note` и `consumer_*` ведут учёт мест вызова в собственной модели (`c.L2SourceSite`, `c.L2ConsumerCallUse`). Эмиттеры `lm_compiler_formal_receiving_emit` (223) и `lm_compiler_consumer_calls_emit` (341) печатают текст приёмников через `c.fprintf`. Вердикт: не переносить; учёт заменяет связывание над графом (P3), текст — эмиссия переводчика из графа (P5).
+
+**`l2_driver.lm2`.** `main` (3275–3300) и `driver_program` (2801) работают с глобальными ячейками C (`c.gargc`, `c.merge_facts_expected`, `c.builds`, `c.phase`). `ids_check` (692–700) вызывает `c.lmx_ids_code` (M8). `shape_mutate` (28 обращений), `shape_paths_check` (22), `shape_take` (13) — проверки домена по адресу (M3). `driver_root_launch` (3216–3217) — обёртка над `driver_launch_full`. Вердикт: не переносить; запуск корня пишется заново в инструменте сборки (P6), с `sys\compile`.
+
+**`l2_graph_tool.lm2`.** Эмиттер программы (`lm_graph_emit_program` 2528, `lm_graph_emit_entry` 2486, контекст 1337–1713) — семя эмиссии переводчика (P5). Дампы P0 (`lm_graph_p0_*`, `lm_graph_nodes_*`, `lm_graph_bounds_*`, `lm_graph_p0_command` 4376) опираются на P0-дерево (M2, 321 обращение) и заменяются тестом `tests/graph_dump.lm2` черновика, который печатает чистый граф в форме прежнего дерева. Проверка кодов (`lm_graph_intern_check`, 4877) — M8. Путь запуска (`lm_graph_run_file`, 2914; ветка `run` в `lm_graph_main`, 4954) — интерпретатор этапа 4. Вызовы интерпретатора — раздел 1.10.
+
+**`l2_frontend_useplan.lm2`.** Анализ приёма (`lm_compiler_uses_*`, `lm_compiler_use_plan_*`, `lm_compiler_receiving_scope` 3315, `lm_compiler_d105_receiving_flow` 3480) переносится в связывание (P3) без постоянного состояния (CORE §0.4; kernel-impl §9, строка 1254). Каталоги `d105` (1801–2300) держат состояние в C-ячейках — M11a. Эмиттеры защит (`lm_compiler_emit_*`, 2351, 590, 622–656) печатают текст через `c.fprintf` — M10. Владение (`lm_compiler_own_*`, `lm_compiler_model_*`) — арена (CORE §7); в черновике это `ownership.lm2`, проверить перед переносом.
+
+**`lmx_implements.lm2`.** Заголовок: «The whole mechanism is the arena's index (`lmx_range_classify`, `lmx_range_type_of`)». Допуск приёма (`lmx_implements_admit_receiving` 5814, `..._admit_operation` 6021, `..._require_receiving` 6611, `..._resolve_receiving` 6547, `..._contract_*` 1612–1886, шаблоны 5998–6019) переносится в связывание (P3) на `TypeRef` и пространство имён. Домен по адресу (`lmx_domain_*` 31–50; `lmx_implements` 77–96, сравнение вида и типа по `c.lmx_range_classify` и `c.lmx_range_type_of` в строках 84–93; `lmx_implements_scalar_abi` 68–75) не переносится: тип записи — её `TypeRef` (CORE §0.1, пункт 2; kernel-impl §9, строка 1252). Допуск fn/sub и `c.lmx_code_callable` (`lmx_implements_unary_admission`, 4853–4858; комментарий: «A fn and a sub have no such interface») — не переносятся.
+
+
+### 1.10 Прямые вызовы интерпретатора из прежнего кода (раунд 2)
+
+**Фронтенд (`l2_frontend_*`).** Из четырнадцати файлов фронтенда функции, определённые в `lmx_graph_run.lm2`, вызывает только `l2_frontend_graph.lm2`. Вызовов три, все в функциях `lm_compiler_graph_*`; строка 38 — только заголовок. Состояние `c.lmx_graph_state()` (строки 150, 168, 269) и операции чтения графа (`lmx_graph_count`, `get_in`, `kind`, `method`, `has_result`) определены в `lmx_graph.lm2`: это клеточный граф этапа 2, он сохраняется.
+
+| Строка | Функция | Вызов | Где определён | Замена |
+|---:|---|---|---|---|
+| 38 | (заголовок) | `predef: "l2src/lmx_graph_run.h.lm1"` | — | не переносится: предикат отбрасывается вместе с вызовами |
+| 1308 | `lm_compiler_graph_module` (1273) | `c.lmx_graph_fn_decl_name(g, decl)` | `lmx_graph_run.lm2`, 11105 | fn/sub: отбросить (M1, CORE §0.1 пункт 3) |
+| 1312 | `lm_compiler_graph_module` | `c.lmx_graph_fn_written`, `c.lmx_graph_method`, `c.lmx_graph_has_result` | `lmx_graph_run.lm2`, 11150 (`fn_written`); `lmx_graph.lm2` (`method`, `has_result`) | fn/sub: отбросить (M1); клеточный API `lmx_graph.lm2` — сохранить (этап 2) |
+| 1429 | `lm_compiler_graph_translate` | `c.lmx_graph_space_open(g, root, @ opened)` | `lmx_graph_run.lm2`, 11362 | обход пространства имён: `binding` (P3; CORE §0.4) |
+
+**Статические значения.** Выражение в скобках читается как его единственное поле через клеточный API (`l2_frontend_graph.lm2`, строки 969–975). Комментарий на строке 971 называет `lmx_graph_eval_value`, но вызова там нет. В новой линии статические значения (размеры, свёртка констант) даёт один семантический анализ выражения (`expression`, CORE §5; фаза P4).
+
+**Построитель (`l2_graph_build.lm2`).** Четыре вызова; предикат — строка 25.
+
+| Строка | Функция | Вызов | Замена |
+|---:|---|---|---|
+| 1146 | `lm_graph_make_type` | `lmx_graph_normalize_array_type` | типы массивов: `types` (ARRAY_STORAGE) |
+| 1272 | `lm_graph_build_typed_composition` | `lmx_graph_array_literal` | литерал: `records` и `literal` (черновик) |
+| 1634 | `lm_graph_build_root` | `lmx_graph_construct` | конструкторы чистого графа: `graph` (CORE §0.4) |
+| 1636 | `lm_graph_build_root` | `lmx_graph_preflight` | проверка сборки: `graph` — только грамматика, имён не разрешает (CORE §0.4) |
+
+**Инструмент графа (`l2_graph_tool.lm2`).** 36 вызовов в коде по 23 именам; внутри печатаемого текста упоминания: 82 (в 76 строках). Категории: E — исполнение и вызов; B — связывание; P — выражения; W — записи; F — рабочие строки кадра; X — fn/sub; M — слияние и почта. Таблица — по числу вызовов.
+
+| Вызовов | Имя | Первый вызов | Категория | Замена |
+|---:|---|---|---|---|
+| 4 | `lmx_graph_language_word` | 490, `lm_graph_emit_record` | связывание | связывание `binding` (CORE §0.4): обход пространства имён, цель, логические места, допуск по `satisfies`/`required`; фаза P3 |
+| 4 | `lmx_graph_written_group` | 432, `lm_graph_emit_call_selected` | выражения | группировщик выражений `expression` (CORE §0.4, §5); фаза P4 |
+| 3 | `lmx_graph_code_body` | 1235, `lm_graph_emit_finally` | связывание | связывание `binding` (CORE §0.4): обход пространства имён, цель, логические места, допуск по `satisfies`/`required`; фаза P3 |
+| 3 | `lmx_graph_resolve` | 633, `lm_graph_emit_operand` | связывание | связывание `binding` (CORE §0.4): обход пространства имён, цель, логические места, допуск по `satisfies`/`required`; фаза P3 |
+| 2 | `lmx_graph_group_expression` | 483, `lm_graph_emit_record` | выражения | группировщик выражений `expression` (CORE §0.4, §5); фаза P4 |
+| 2 | `lmx_graph_launch_formals` | 1007, `lm_graph_literal_call_target` | исполнение и вызов | интерпретатор этапа 4 (`interpreter`, CORE §0.4) и `sys\compile` (CORE §8); в переводчике — нативный вызов из графа; статические значения — один семантический анализ выражения (`expression`, P4) |
+| 2 | `lmx_graph_space_open` | 2553, `lm_graph_emit_program` | связывание | связывание `binding` (CORE §0.4): обход пространства имён, цель, логические места, допуск по `satisfies`/`required`; фаза P3 |
+| 1 | `lmx_graph_application_head` | 2891, `lm_graph_call_entry` | исполнение и вызов | интерпретатор этапа 4 (`interpreter`, CORE §0.4) и `sys\compile` (CORE §8); в переводчике — нативный вызов из графа; статические значения — один семантический анализ выражения (`expression`, P4) |
+| 1 | `lmx_graph_call` | 2937, `lm_graph_run_file` | исполнение и вызов | интерпретатор этапа 4 (`interpreter`, CORE §0.4) и `sys\compile` (CORE §8); в переводчике — нативный вызов из графа; статические значения — один семантический анализ выражения (`expression`, P4) |
+| 1 | `lmx_graph_call_data` | 2908, `lm_graph_call_entry` | исполнение и вызов | интерпретатор этапа 4 (`interpreter`, CORE §0.4) и `sys\compile` (CORE §8); в переводчике — нативный вызов из графа; статические значения — один семантический анализ выражения (`expression`, P4) |
+| 1 | `lmx_graph_call_diagnosis` | 947, `lm_graph_emit_call_diagnosis` | исполнение и вызов | интерпретатор этапа 4 (`interpreter`, CORE §0.4) и `sys\compile` (CORE §8); в переводчике — нативный вызов из графа; статические значения — один семантический анализ выражения (`expression`, P4) |
+| 1 | `lmx_graph_call_selects` | 5180, `lm_graph_emit_application` | исполнение и вызов | интерпретатор этапа 4 (`interpreter`, CORE §0.4) и `sys\compile` (CORE §8); в переводчике — нативный вызов из графа; статические значения — один семантический анализ выражения (`expression`, P4) |
+| 1 | `lmx_graph_description_value` | 1122, `lm_graph_emit_fncall` | связывание | связывание `binding` (CORE §0.4): обход пространства имён, цель, логические места, допуск по `satisfies`/`required`; фаза P3 |
+| 1 | `lmx_graph_fn_decl_name` | 2369, `lm_graph_collect_methods` | fn/sub (M1) | отбросить: fn/sub не переносятся (CORE §0.1, пункт 3; инструкция §0.8); вызов — структурный |
+| 1 | `lmx_graph_fn_written` | 2112, `lm_graph_emit_block` | fn/sub (M1) | отбросить: fn/sub не переносятся (CORE §0.1, пункт 3; инструкция §0.8); вызов — структурный |
+| 1 | `lmx_graph_marked_count` | 2054, `lm_graph_emit_block` | связывание | связывание `binding` (CORE §0.4): обход пространства имён, цель, логические места, допуск по `satisfies`/`required`; фаза P3 |
+| 1 | `lmx_graph_merge_description` | 5063, `lm_graph_emit_merge` | слияние и почта | этапы 4–5: слияние (`interpreter`; kernel-impl §6.4) и почта (`thread`; CORE §0.4, §7); в переводчике не нужны |
+| 1 | `lmx_graph_merge_literal` | 5024, `lm_graph_emit_merge` | слияние и почта | этапы 4–5: слияние (`interpreter`; kernel-impl §6.4) и почта (`thread`; CORE §0.4, §7); в переводчике не нужны |
+| 1 | `lmx_graph_own_kind` | 1652, `lm_graph_path_context` | связывание | связывание `binding` (CORE §0.4): обход пространства имён, цель, логические места, допуск по `satisfies`/`required`; фаза P3 |
+| 1 | `lmx_graph_required_names` | 2043, `lm_graph_emit_block` | связывание | связывание `binding` (CORE §0.4): обход пространства имён, цель, логические места, допуск по `satisfies`/`required`; фаза P3 |
+| 1 | `lmx_graph_space_declarations` | 2367, `lm_graph_collect_methods` | связывание | связывание `binding` (CORE §0.4): обход пространства имён, цель, логические места, допуск по `satisfies`/`required`; фаза P3 |
+| 1 | `lmx_graph_step_place` | 1546, `lm_graph_context_step` | связывание | связывание `binding` (CORE §0.4): обход пространства имён, цель, логические места, допуск по `satisfies`/`required`; фаза P3 |
+| 1 | `lmx_graph_structural_diagnosis` | 972, `lm_graph_emit_structural_diagnosis` | исполнение и вызов | интерпретатор этапа 4 (`interpreter`, CORE §0.4) и `sys\compile` (CORE §8); в переводчике — нативный вызов из графа; статические значения — один семантический анализ выражения (`expression`, P4) |
+
+**Текст, напечатанный в программу.** Эмиттер `lm_graph_emit_program` (строки 2618 и 2626 и другие строки печати; счёт — в абзаце выше) печатает в генерируемую программу строку `if: lmx_graph_run(l2_g, lmx_call_code) != 0` — для режима «интерпретатор в двоичном файле» и для режима обходчика. Это код порождённой программы, а не вызов инструмента. В новой линии R0 нативен (CORE §0.7; [work_plan.md](../../work_plan.md#stage-3), строки 505–507). Режим с интерпретатором внутри двоичного файла относится к этапу 4 и в первую сборку не входит — вопрос к лиду (раздел 5).
+
+
 ## 2. Части, опирающиеся на механизмы, которых новое ядро не содержит (пункт 2)
 
 Для каждого механизма ниже: где он найден в прежнем коде (файл, строка или счёт), какое правило его заменяет (документ и раздел) и какие файлы этапа 3 его несут. Счёт `fn:` ненулевой почти во всех файлах базы (без функций — `convert.lm2` и `primitive.lm2`), поэтому M1 записан как общий факт базы, а в таблицах раздела 1 — с числом.
 
 ### M1. Функции и процедуры: `fn:` и `sub:`
 
-**Факт.** В описанных файлах 3291 определений `fn:` и 56 определений `sub:`. Крупнейшие по `fn:`: `l2_frontend_lower.lm2` — 621, `l2_frontend_core.lm2` — 512, `l2_frontend_emit.lm2` — 412, `l2_frontend_helpers.lm2` — 267, `l2_frontend_values.lm2` — 204, `l2_frontend_useplan.lm2` — 164 (колонка «fn / sub» таблиц раздела 1).
+**Факт.** В описанных файлах 3450 определений `fn:` и 57 определений `sub:`. Крупнейшие по `fn:`: `l2_frontend_lower.lm2` — 621, `l2_frontend_core.lm2` — 512, `l2_frontend_emit.lm2` — 412, `l2_frontend_helpers.lm2` — 267, `l2_frontend_values.lm2` — 204, `l2_frontend_useplan.lm2` — 164 (колонка «fn / sub» таблиц раздела 1).
 
 **Заменяет.** `CORE.md` §0 (вводный абзац: «no definitions of functions or procedures»); §0.1, пункт 3 (`base-contracts`, строка 57); §0.2 (`never-in-kernel`, строка 86). Инструкция по кодированию §0.8 (`form-gate`): определение с `fn` или `sub` в `src/` не принимается. Рядом: `kernel-implementation.en.md` §3.4 («There is no physical executable-fn/sub category», строка 274) и строка 1257 таблицы §9: «Ordinary selected Structure, actual parent DATA».
 
@@ -163,7 +243,7 @@
 
 ### M3. Тип по адресному диапазону
 
-**Факт.** Вызовы индекса интервалов `lmx_range` в описанных файлах: `l2_frontend_emit.lm2` — 66, `l2_frontend_core.lm2` — 11, `l2_driver.lm2` — 11, `l2_frontend_lower.lm2` — 5. Сам `lmx_range.lm2` — индекс массивов арены по интервалам («The arena's index of its arrays»). В заголовке `lmx_graph_run.lm2` записано «a place by the region of the address a slot holds (§2.2)» — классификация места по адресу. Слов «address range» и «region of the address» в описанных файлах нет; классификация по интервалу, если она есть в `l2_frontend_emit`, требует чтения при переносе.
+**Факт.** Вызовы индекса интервалов `lmx_range` в описанных файлах: `l2_frontend_emit.lm2` — 66, `lmx_implements.lm2` — 21, `l2_frontend_core.lm2` — 11, `l2_driver.lm2` — 11. Сам `lmx_range.lm2` — индекс массивов арены по интервалам («The arena's index of its arrays»). В заголовке `lmx_graph_run.lm2` записано «a place by the region of the address a slot holds (§2.2)» — классификация места по адресу. Слов «address range» и «region of the address» в описанных файлах нет; классификация по интервалу, если она есть в `l2_frontend_emit`, требует чтения при переносе.
 
 **Заменяет.** `CORE.md` §0.1, пункт 2 («an address never tells a type», строка 56); §0.2, строка 81 («A type told by an address range, typed pools, chunks per type»); `kernel-implementation.en.md` §1, строка 81 («Address ranges establish ownership, not type»); §9, строка 1252 («Type from the record's direct TypeRef; intervals only for ownership»); инструкция §0.7, строка «тип по адресу записи или её пулу → TypeRef перед значением»; `CORE.md` §0.4, строка `arena` («the interval index that tells ownership only»).
 
@@ -175,7 +255,7 @@
 
 ### M5. `c.*` вне повторно используемых методов LMX
 
-**Факт.** Обращения `c.`: всего 51249 в описанных файлах; крупнейшие: `l2_frontend_lower.lm2` — 11350, `l2_frontend_emit.lm2` — 10487, `l2_frontend_core.lm2` — 8824, `l1_backend_emit.lm2` — 2775, `l2_frontend_resolve.lm2` — 2420, `l2_graph_tool.lm2` — 2046, `l2_driver.lm2` — 1876, `l2_frontend_useplan.lm2` — 1866. Почти весь фронтенд и L1 живёт в этих обращениях (колонка «c.» таблиц раздела 1).
+**Факт.** Обращения `c.`: всего 54728 в описанных файлах; крупнейшие: `l2_frontend_lower.lm2` — 11350, `l2_frontend_emit.lm2` — 10487, `l2_frontend_core.lm2` — 8824, `lmx_implements.lm2` — 3479, `l1_backend_emit.lm2` — 2775, `l2_frontend_resolve.lm2` — 2420, `l2_graph_tool.lm2` — 2046, `l2_driver.lm2` — 1876. Почти весь фронтенд и L1 живёт в этих обращениях (колонка «c.» таблиц раздела 1).
 
 **Заменяет.** `CORE.md` §0.5 (строки 212–216: декларации печатают приёмники из записей LMX; «Nobody writes a C declaration by hand»); §0.1, пункт 8 (строка 62). Журнал `2026-12-07-lmx-types-without-c-door.md`: типы, объявленные в LMX, пишутся без двери `c.`; автор: «уберите пожалуста все эти «@c.*» отовсюду, где в них нет крайней необходимости». Образец в черновике: `kernel/memory.lm2`, «The C door stands only in these bodies: the same methods are the ones L3 provides without it».
 
@@ -209,17 +289,13 @@
 
 **Заменяет.** Инструкция §0.7 («декларация, напечатанная инструментом сборки → запись C-интерфейса и приёмник `sys\c…`»); инструкция §0.8 (строки «`predef:` ручного заголовка» и «файл `.lm1`, `.c` или `.h`»); `CORE.md` §0.5, строки 212–216.
 
-### M11. Кандидаты, не проверенные чтением
+### M11. Кандидаты: проверены чтением (раунд 2)
 
-Не найдено по словам, но механизм перечислен в таблице `kernel-implementation.en.md` §9; проверить при переносе каждой фазы:
-
-- `l2_frontend_useplan.lm2` («finite catalogs») и `l2_frontend_resolve.lm2`: постоянные карты допуска полей и разрешения имён (§9, строка 1254).
-
-- `l2_receiving_source.lm2`: расширение приёмников DATA источника в поля (§9, строка 1260).
-
-- `l2_frontend_emit.lm2`: генерированные числовые операции и селекторы как вторая программа (§9, строка 1251).
-
-- `LmxCodeLink`, сброс `lmx_code_*`, `reset_gen` (§9, строка 1255) — в описанных файлах по словам не найдены.
+- **M11a. Конечные каталоги (`useplan`): подтверждено.** Каталог — постоянная таблица планов в C-ячейках `c.l2_d105_n`, `c.l2_d105_cap`, `c.l2_d105_mi`, `c.l2_d105_k` (`l2_frontend_useplan.lm2`, 1802–1806). Предела нет: ёмкость растёт (`lm_compiler_cap_next`, 1810). Строки каталога связаны списком (2115–2137); добавление — 2141. Заменяет: `kernel-implementation.en.md` §9, строка 1254: соответствие остаётся локальным для приёма и обхода.
+- **M11b. Постоянные карты разрешения (`resolve`): подтверждено частично.** Одна постоянная кэш-ячейка `c.l2_void_name_cache` (`l2_frontend_resolve.lm2`, 589–594). Таблицы допуска полей в файле не найдено. Заменяет: там же, строка 1254.
+- **M11c. Расширение приёмников DATA в поля (`receiving_source`): отвергнуто.** Заголовок (строки 1–6): дерево приёмника сохраняется; имена и значения по умолчанию копируются как синтаксис и не выполняются. Слов «expand» и «stored» в файле нет. Файл опирается на M2: узлы `c.LmP0Node@` (строки 108–129). Заменяет: M2 (раздел 2).
+- **M11d. Порождённые числовые селекторы (`emit`): подтверждено.** Кадры порождённой программы `LMX_WALK_OP_PRIM`, `LMX_WALK_OP_NODE`, `LMX_WALK_OP_LIT`, `LMX_WALK_OP_ELEMPUT` (`l2_frontend_emit.lm2`, 4558, 4562, 4572, 6934); строк с такими словами в файле 184 (вхождений 191). Заменяет: `kernel-implementation.en.md` §9, строка 1251: порождённые операции как вторая программа заменяются обходом общего графа.
+- **M11e. Коды связи и сброс (`lmx_code_*`): частично.** Единственный вызов — `c.lmx_code_callable(arena, code)` в `lmx_implements.lm2`, строка 4856 (`lmx_implements_unary_admission`, где сказано, что у fn и sub такого интерфейса нет). В остальных тринадцати файлах фронтенда, в инструменте графа, драйвере, учёте использования, копиях и приёмниках — 0. Заменяет: `kernel-implementation.en.md` §9, строка 1255 (явная компиляция и конец хода, §6.5).
 
 
 ## 3. Что уже есть в черновике (пункт 3)
@@ -251,7 +327,7 @@
 
 ## 4. Порядок переноса по зависимостям (пункт 4)
 
-Фазы идут по зависимостям: фаза начинается, когда её зависимости перенесены и записаны в `PORTING-RECONCILIATION.md`. Каждый прежний файл назначен одной фазе; вторичные связи указаны в колонке «Нормы» раздела 1. Базовые модули черновика (арена, типы, записи, имена, граф, P0, допуск, двери C в `memory.lm2`) в фазы не входят: их перенос уже сделан.
+Фазы идут по зависимостям: фаза начинается, когда её зависимости перенесены и записаны в `PORTING-RECONCILIATION.md`. Каждый прежний файл назначен одной фазе; вторичные связи — в колонке «Нормы» раздела 1 и в разделе 1.9. Базовые модули черновика (арена, типы, записи, имена, граф, P0, допуск, двери C в `memory.lm2`) в фазы не входят: их перенос уже сделан.
 
 ### P1. Типы (пробел черновика) и двери C
 
@@ -259,12 +335,12 @@
 
 **Файлы.**
 
-- `convert.lm2` — P1 · пробел черновика `types`
-- `primitive.lm2` — P1 · пробел черновика `types`
+- `convert.lm2` — P1 · портировать как данные `types`; имена приёмников C переписать в методы LMX
+- `primitive.lm2` — P1 · классы и профили — `types`; имена C99 — `cdoor`
 - `l2_libc.lm2` — P1 · переписать как записи C-интерфейса
 - `l2_machine_types.lm2` — P1 · переписать
 
-**Проверка выхода.** Записи C-интерфейса и приёмники `sys\c…` (`CORE.md` §0.5). Проверка: проба `tests/l2/current/cdoor/c_call_one_actual.lm2` возвращает 7 (`design/stage-0/PLAN.md`, строка 79).
+**Проверка выхода.** Записи C-интерфейса и приёмники `sys\c…` (CORE §0.5); записи ABI из `lmx_implements.lm2`, которые печатались рецептом L3. Проверка: проба `tests/l2/current/cdoor/c_call_one_actual.lm2` возвращает 7 (`design/stage-0/PLAN.md`, строка 79).
 
 ### P2. L1 → C
 
@@ -282,7 +358,7 @@
 
 ### P3. Связывание
 
-**Зависимости.** Опирается на имена, записи, типы и допуск черновика (`names.lm2`, `records.lm2`, `types.lm2`, `admission.lm2`). Коды имён не переносятся (M8).
+**Зависимости.** Опирается на имена, записи, типы и допуск черновика (`names.lm2`, `records.lm2`, `types.lm2`, `admission.lm2`). Коды имён не переносятся (M8). Вход — граф, не P0-дерево и не постоянные каталоги (M2, M11a).
 
 **Файлы.**
 
@@ -293,27 +369,27 @@
 - `l2_frontend_intern.lm2` — P3 · переписать
 - `l2_receiving_source.lm2` — P3 · проверить M11
 - `l2_copy_uses.lm2` — P3 · переписать
-- `l2_consumer_uses.lm2` — P3 · решить: инвентарь или не переносить
+- `l2_frontend_useplan.lm2` — разделить: анализ приёма → P3; каталоги и эмиттеры — не переносить (M11a, M10); владение — арена (CORE §7)
+- `lmx_implements.lm2` — разделить: допуск приёма → P3; домен по адресу — не переносить (M3); записи ABI → `cdoor` (P1)
 - `lmx_source_names.lm2`
 - `lmx_language_words.lm2`
 
-**Проверка выхода.** Ожидания — из правил `kernel-implementation.en.md` §3.4–§3.5, не из прогона (`CORE.md` §0.7, пункт 5).
+**Проверка выхода.** Ожидания — из правил `kernel-implementation.en.md` §3.4–§3.5, не из прогона (CORE §0.7, пункт 5). Для `useplan` и `lmx_implements` переносится только анализ приёма и допуск; каталоги, эмиттеры и домен по адресу — не переносятся.
 
 ### P4. Выражения
 
-**Зависимости.** Опирается на P3 (связывание) и типы.
+**Зависимости.** Опирается на P3 (связывание) и типы. Статические значения — один семантический анализ выражения (CORE §5).
 
 **Файлы.**
 
 - `l2_frontend_lower.lm2` — P4 · переписать; M2 и M5 обязательно
 - `l2_frontend_values.lm2` — P4 · переписать
-- `l2_frontend_useplan.lm2` — P4 · проверить M11
 
-**Проверка выхода.** Ожидания — из `EXPRESSION_ALGORITHM.md` и §5; проверка M11 для `useplan`.
+**Проверка выхода.** Ожидания — из `EXPRESSION_ALGORITHM.md` и §5.
 
 ### P5. Переводчик (граф → L1)
 
-**Зависимости.** Опирается на P1, P2, P3, P4. Связь `l2_frontend_graph.lm2` с интерпретатором (`lmx_graph_run`, этап 4) разрывается: переводчик читает граф через связывание (`CORE.md` §0.1, пункт 1). `l2_graph_build.lm2` и `l2_graph_retype.lm2` не переносить.
+**Зависимости.** Опирается на P1, P2, P3, P4. Связь с интерпретатором разорвана: три функции фронтенда (раздел 1.10) заменяются, предикат `predef: lmx_graph_run.h.lm1` (строка 38) не переносится. `l2_graph_build.lm2` и `l2_graph_retype.lm2` не переносить.
 
 **Файлы.**
 
@@ -323,41 +399,42 @@
 - `l2_frontend_helpers.lm2` — P5 · переписать
 - `l2_frontend_alloc.lm2` — P5 · переписать
 - `l2_frontend_types.lm2` — P5 · переписать; таблицы типов — P1
+- `l2_graph_tool.lm2` — разделить: эмиттер → P5; дампы P0, проверка кодов, запуск — не переносить (M2, M8, M1, M5)
 
 **Проверка выхода.** Первая программа: R0 под заглушкой, один Thread и одно Message ([work_plan.md](../../work_plan.md#stage-3), строки 505–507).
 
 ### P6. Инструмент сборки и `sys\compile`
 
-**Зависимости.** Опирается на P1, P2, P5. Вызов `sys\fromLmx` и `sys\compile` заменяет маршрут 331 (`tools/l2trans.lm2`).
+**Зависимости.** Опирается на P1, P2, P5. Вызов `sys\fromLmx` и `sys\compile` заменяет маршрут 331 (`tools/l2trans.lm2`). Запуск корня в `l2_driver.lm2` переписывается заново, не переносится.
 
 **Файлы.**
 
-- `l2_driver.lm2` — P6 · переписать как драйвер сборки
 - `tools/build.lm2` — P6 · переписать; печать деклараций — M10
 - `tools/lmxtool_methods.lm2` — P6 · переписать
 - `tools/lmxtool.lm2` — P6 · заменить корнем сообщения
 - `tools/l2trans.lm2` — P6 · заменить командой `sys\compile`
 - `tools/graph_trans.lm2` — P6 · переписать или не переносить
-- `l2_graph_tool.lm2` — P6 · переписать как инструмент
 
 **Проверка выхода.** Ворота первой сборки: [CORE.md §0.7](../../docs/spec/CORE.md#first-build), пункты 1–5; поколения 2 и 3 равны на WSL ([work_plan.md](../../work_plan.md#stage-3), строки 514–526).
 
-**Не переносить:** `l2_graph_build.lm2` (второй вход переводчика; граф строит черновой `parser.lm2`), `l2_graph_retype.lm2` (историческая запись ссылок). Модули интерпретатора (`lmx_graph_run`, `lmx_walk_values`) — этап 4; переводчик их не вызывает (`CORE.md` §0.1, пункт 1). Если при переносе окажется, что они нужны, это вопрос лиду.
+**Не переносить:** `l2_graph_build.lm2` (второй вход переводчика; четыре вызова интерпретатора, раздел 1.10); `l2_graph_retype.lm2` (историческая запись ссылок); `l2_consumer_uses.lm2` (M2, M5, M10: связывание P3 заменяет); `l2_driver.lm2` (зонд старого ядра; запуск корня — новый код P6); части `l2_frontend_useplan.lm2` (каталоги `d105`, эмиттеры текста) и `lmx_implements.lm2` (домен по адресу, M3); части `l2_graph_tool.lm2` (дампы P0, проверка кодов, путь запуска). Модули интерпретатора (`lmx_graph_run`, `lmx_walk_values`) — этап 4; переводчик их не вызывает (CORE §0.1, пункт 1).
 
 
 ## 5. Расхождения и открытые вопросы
 
-1. **Путь в поручении.** Поручение называло оверлей `dev/pointer_forms/helper/s5/src/l2src/` (2 файла). Полная опись построена по базе `selfbuild/src/l2src/` (76 файлов) с учётом оверлея. Если поручение имело в виду именно оверлей, опись нужно пересобрать от другой базы.
-2. **Журнал против чтения тел.** Журнал предлагает компоненты по именам (42 строки `NEEDS_MAP`). Здесь назначение проверено по заголовку и телу. Спорные назначения: `l2_driver` (инструмент сборки или переводчик), `l2_graph_tool` (инструмент сборки), `convert` и `primitive` (`types` или `expression`), `l2_frontend_useplan` (`expression` или `binding`), `lmx_implements` (допуск `binding` и записи `cdoor`), `l2_consumer_uses` (инвентарь или ничего).
-3. **Кандидаты M11 (не проверены чтением).** Постоянные каталоги допуска и разрешения: `l2_frontend_useplan` («finite catalogs»), `l2_frontend_resolve`. Расширение приёмников DATA в поля: `l2_receiving_source`. Генерированные селекторы операций: вероятно в `l2_frontend_emit`. Перед переносом каждый надо прочитать и решить.
-4. **Знак `%`.** Журнал от 8 декабря (`2026-12-08-percent-disables-structure.md`) описывает `%`, приклеенный к структуре, как знак отключения. В тот же день автор заменил знак на `#` (коммит `2c3a040b9`: «давай заменим на "#"»). В текущей грамматике знака `%` нет. В прежнем P0 остался след: `text[0] = '%'` в `lm_p0_parse_stream_step` (`selfbuild/src/l2src/p0_parser.lm2`, строка 6740). Он относится к этапу 2, не к этапу 3.
-5. **Учёт переноса стадии 3 ещё не начат.** `PORTING-RECONCILIATION.md` не содержит строк для модулей этапа 3. Перенос по фазам из раздела 4 должен завести эти строки; иначе требование «ничего не переносить дважды» не проверяется.
-6. **Каталог устарел.** `lmx-dev` помечает черновик устаревшим (71 путь). Опись на каталог не опирается; при переносе стоит пересобрать каталог (`catalogue_build`) — это действие сервиса, не этой описи.
-7. **Окно компилятора закрыто** (`service_status`, `compilerWindow: closed`). Опись кода не требует компилятора; проверки переноса понадобятся, когда лид откроет окно.
+1. **Путь в поручении.** Поручение называло оверлей `dev/pointer_forms/helper/s5/src/l2src/` (2 файла). Полная опись построена по базе `selfbuild/src/l2src/` (76 файлов) с учётом оверлея.
+2. **Спорные назначения решены чтением.** `convert` и `primitive` — `types`, а колонка C99 — `cdoor`; `l2_driver` — не переносится, запуск корня пишется заново (P6); `l2_graph_tool` — эмиттер в P5, остальное не переносится; `useplan` — анализ приёма в P3, каталоги и эмиттеры не переносятся; `lmx_implements` — допуск приёма в P3, домен по адресу не переносится, записи ABI в `cdoor`; `l2_consumer_uses` — не переносится (связывание P3 заменяет). Журнал `module-ledger.json` был предположением по именам; при чтении тел часть его назначений не подтвердилась (например, `l2_consumer_uses` и `l2_driver` не переносятся).
+3. **Кандидаты M11 решены** (раздел 2): подтверждены M11a, M11d; частично M11b и M11e; отвергнут M11c.
+4. **Открыто: режим «интерпретатор внутри двоичного файла».** Эмиттер печатает его в программу (строки 2618 и 2626 `l2_graph_tool.lm2`). Вопрос лиду: входит ли он в первую сборку (CORE §0.7 задаёт R0 нативным) или относится к этапу 4.
+5. **Открыто: канонический `convert_impl.lm2`.** Корневой `l2src/convert_impl.lm2` — 1 463 байта, оверлей `dev/pointer_forms/sonnet/s5/src/l2src/convert_impl.lm2` — 11 376 байт. Какой из них реализует таблицу, нужно подтвердить до переноса `convert.lm2`.
+6. **Открыто: владение.** Ветви владения из `l2_frontend_useplan.lm2` (`lm_compiler_own_*`, `lm_compiler_model_*`) могут перекрываться с черновиком `kernel/ownership.lm2` (не сверено); до переноса сверить, чтобы не переносить дважды.
+7. **Открыто: учёт переноса стадии 3 ещё не начат.** `PORTING-RECONCILIATION.md` не содержит строк для модулей этапа 3. Перенос по фазам из раздела 4 должен завести эти строки.
+8. **Каталог устарел.** `lmx-dev` помечает черновик устаревшим (71 путь). Опись на каталог не опирается.
+9. **Окно компилятора закрыто** (`service_status`). Опись кода не требует компилятора; проверки переноса понадобятся, когда лид откроет окно.
 
 ## 6. Проверки
 
-- Числа в таблицах получены скриптом по файлам: строк описи — 35 (из них 5 — инструмент сборки вне `src/l2src`); байт в описанных файлах базы — 5663463 из 8742499 (вся база `selfbuild/src/l2src`); определений `fn:` в описанных базовых файлах — 3291; обращений `c.` — 51249.
+- Числа в таблицах получены скриптом по файлам: строк описи — 36 (из них 5 — инструмент сборки вне `src/l2src`); байт в описанных файлах базы — 6019269 из 8742499 (вся база `selfbuild/src/l2src`); определений `fn:` в описанных базовых файлах — 3450; обращений `c.` — 54728.
 - Прочитано чтением: заголовки всех описанных файлов (раздел 1); механизмы M1–M10 — по строкам раздела 2; правила — `docs/spec/CORE.md` §0.1, §0.2, §0.4, §0.5, §0.7; `docs/spec/L2_L3_CODING_INSTRUCTION.md` §0.7, §0.8; `docs/spec/kernel-implementation.en.md` §1, §1a, §3.4, §6.6, §9; `html/LMX_grammar.en.md` §2.7, §5.1, §5.7; журналы 6–8 декабря из раздела 2.
 - Черновик проверен поиском по `kernel/*.lm2` и чтением `README.md`, `HANDOFF.md`, `PORTING.md`, `PORTING-RECONCILIATION.md`.
 - Изменения в репозитории: только этот файл. Ни одного исходника не изменено, перенос не начат.

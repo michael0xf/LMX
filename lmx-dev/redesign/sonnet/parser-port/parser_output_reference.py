@@ -77,6 +77,16 @@ def normal(text):
     return "".join(listed_tail(line).rstrip() + "\n" for line in text.splitlines())
 
 
+CONTROL = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
+
+
+def escaped(text):
+    """The text as reference.txt holds it: each control byte other than TAB and LF is written as \\xNN. tools/check_docs.py
+    forbids the byte itself in a tracked text file (one NUL from a string of quotes_nul.lmx made git read the file as binary).
+    The comparison keeps the raw text, and every hash here is of the raw tree."""
+    return CONTROL.sub(lambda match: "\\x%02x" % ord(match.group(0)), text)
+
+
 def drop_spans(line):
     head, sep, tail = line.partition(" ##")
     if not sep:
@@ -261,7 +271,7 @@ def main(exe, root, out_dir):
             dump = dumps[name]
             status = "refused" if dump["rc"] else "tree"
             handle.write(f"=== {name} | {status} | rc={dump['rc']} | selftest_ok={dump['selftest_ok']}\n")
-            handle.write(dump["tree"] if dump["tree"] else dump["diagnostic"] + "\n")
+            handle.write(escaped(dump["tree"]) if dump["tree"] else escaped(dump["diagnostic"]) + "\n")
     with open(out / "sources.tsv", "w", encoding="utf-8", newline="\n") as handle:
         handle.write("path\tsource_sha256\trc\tselftest_ok\ttree_sha256\trecords\n")
         for name in names:

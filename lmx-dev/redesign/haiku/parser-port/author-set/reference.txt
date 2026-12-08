@@ -10517,7 +10517,7 @@ structure fields=2
 === tests/parser/current/quotes_nul.lmx | tree | rc=0 | selftest_ok=True
 structure fields=1
   frame head="x" body=structure fields=1
-    atom """"a b""""
+    atom """"a\x00b""""
 === tests/parser/current/quotes_raw_n3.lmx | tree | rc=0 | selftest_ok=True
 structure fields=2
   frame head="a" body=structure fields=1

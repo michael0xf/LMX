@@ -58,6 +58,8 @@ image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
+**Реализация C:** [qrcodegen.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-832)
+
 Источник: [qrcodegen.c:831](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L831) · [qrcodegen.h:321](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L321) · [qrcodegen.h:332](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L332) · [qrcodegen-demo.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L144) · [qrcodegen.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L332)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_calcSegmentBufferSize](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L332)
@@ -119,6 +121,8 @@ image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen inpu
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+**Реализация C:** [qrcodegen.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-167)
 
 Источник: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L166) · [qrcodegen.h:191](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L191) · [qrcodegen.h:226](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L226) · [qrcodegen.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L226)
 
@@ -197,6 +201,8 @@ image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl inp
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
+**Реализация C:** [qrcodegen.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-196)
+
 Источник: [qrcodegen.c:195](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L195) · [qrcodegen.h:232](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L232) · [qrcodegen.h:263](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L263) · [qrcodegen-demo.c:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L154) · [qrcodegen.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L263)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_encodeSegments](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L263)
@@ -259,6 +265,8 @@ image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+**Реализация C:** [qrcodegen.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-204)
 
 Источник: [qrcodegen.c:203](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L203) · [qrcodegen.h:267](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L267) · [qrcodegen.h:302](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L302) · [qrcodegen.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L302)
 
@@ -343,6 +351,8 @@ image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrco
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
+**Реализация C:** [qrcodegen.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-129)
+
 Источник: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L128) · [qrcodegen.h:150](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L150) · [qrcodegen.h:187](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187) · [qrcodegen-demo.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L64) · [qrcodegen.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L187)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_encodeText](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187)
@@ -396,6 +406,8 @@ image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+**Реализация C:** [qrcodegen.c:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-762)
 
 Источник: [qrcodegen.c:761](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L761) · [qrcodegen.h:375](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L375) · [qrcodegen.h:380](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L380) · [qrcodegen-demo.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L330) · [qrcodegen.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L380)
 
@@ -451,6 +463,8 @@ image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
+**Реализация C:** [qrcodegen.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-752)
+
 Источник: [qrcodegen.c:751](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L751) · [qrcodegen.h:366](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L366) · [qrcodegen.h:372](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L372) · [qrcodegen-demo.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L326) · [qrcodegen.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L372)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_getSize](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L372)
@@ -485,6 +499,8 @@ image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
+**Реализация C:** [qrcodegen.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-821)
+
 Источник: [qrcodegen.c:820](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L820) · [qrcodegen.h:313](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L313) · [qrcodegen.h:318](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L318)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_isAlphanumeric](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L318)
@@ -518,6 +534,8 @@ image\code\qrcodegen\qrcodegen_isNumeric(input_text)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+**Реализация C:** [qrcodegen.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-810)
 
 Источник: [qrcodegen.c:809](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L809) · [qrcodegen.h:306](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L306) · [qrcodegen.h:310](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L310)
 
@@ -573,6 +591,8 @@ image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+**Реализация C:** [qrcodegen.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-925)
 
 Источник: [qrcodegen.c:924](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L924) · [qrcodegen.h:349](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L349) · [qrcodegen.h:354](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L354) · [qrcodegen-demo.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L151) · [qrcodegen.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L354)
 
@@ -630,6 +650,8 @@ image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
+**Реализация C:** [qrcodegen.c:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-876)
+
 Источник: [qrcodegen.c:875](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L875) · [qrcodegen.h:335](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L335) · [qrcodegen.h:340](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L340) · [qrcodegen-demo.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L200) · [qrcodegen.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L340)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_makeBytes](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L340)
@@ -664,6 +686,8 @@ image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+**Реализация C:** [qrcodegen.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-959)
 
 Источник: [qrcodegen.c:958](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L958) · [qrcodegen.h:357](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L357) · [qrcodegen.h:361](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L361) · [qrcodegen.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L361)
 
@@ -719,6 +743,8 @@ image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)
 ```
 
 Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
+
+**Реализация C:** [qrcodegen.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-891)
 
 Источник: [qrcodegen.c:890](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L890) · [qrcodegen.h:343](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L343) · [qrcodegen.h:346](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L346) · [qrcodegen-demo.c:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L152) · [qrcodegen.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L346)
 

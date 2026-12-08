@@ -83,3 +83,12 @@ C99Help_graphics_sokol:
         upstream001:
             []char: url "https://github.com/floooh/sokol"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sokol/sokol_args.h"
+            int: line 786
+            []char: kind "header_implementation"
+            []char: symbol "sargs_num_args"
+            []char: sha256 "a16687264a61e8bd252c7ff09d9a9c5271d1a090117a54aebf1f33f5e8658486"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-786"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-786"

@@ -51,6 +51,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5DS.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=en#line-133)
+
   Source: [H5DS.c:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L115) · [H5DSpublic.h:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L811)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1c28e43967f3e2c0).
@@ -83,6 +85,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5DS.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=en#line-747)
+
   Source: [H5DS.c:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L726) · [H5DSpublic.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L842)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9a1814225ac4680f).
@@ -107,6 +111,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5DS.c:1992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=en#line-1992)
 
   Source: [H5DS.c:1978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L1978) · [H5DSpublic.h:952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L952)
 
@@ -135,6 +141,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5DS.c:2375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=en#line-2375)
+
   Source: [H5DS.c:2363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L2363) · [H5DSpublic.h:908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L908)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7c70ae63a6457ee4).
@@ -159,6 +167,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5DS.c:2136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=en#line-2136)
 
   Source: [H5DS.c:2122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L2122) · [H5DSpublic.h:982](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L982)
 
@@ -190,6 +200,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5DS.c:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=en#line-1242)
+
   Source: [H5DS.c:1223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L1223) · [H5DSpublic.h:1089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L1089)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7d411276bdc6ba6c).
@@ -214,6 +226,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5DS.c:2248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=en#line-2248)
+
   Source: [H5DS.c:2238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L2238) · [H5DSpublic.h:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L1016)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_83b26a7b8da7a3c7).
@@ -234,6 +248,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5DS.c:1608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=en#line-1608)
 
   Source: [H5DS.c:1572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L1572) · [H5DSpublic.h:1032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L1032)
 
@@ -259,6 +275,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5DS.c:1793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=en#line-1793)
+
   Source: [H5DS.c:1783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L1783) · [H5DSpublic.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L929)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_69d38e326bd7d584).
@@ -282,6 +300,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5DS.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=en#line-72)
 
   Source: [H5DS.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L58) · [H5DSpublic.h:873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L873)
 
@@ -307,6 +327,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5DS.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=en#line-38)
+
   Source: [H5DS.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L21) · [H5DSpublic.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L789)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9f6ea9808700f8a0).
@@ -326,6 +348,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1547)
 
   Source: [H5Dpublic.h:1620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1620) · [H5Dpublic.h:1656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1656)
 
@@ -351,6 +375,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:1991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1991)
+
   Source: [H5D.c:1980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L1980) · [H5Dpublic.h:1496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1496)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_137ce6b1ee518e4b).
@@ -372,6 +398,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:2015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-2015)
 
   Source: [H5D.c:2005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L2005) · [H5Dpublic.h:1565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1565)
 
@@ -409,6 +437,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5DO.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DO.c&lang=en#line-86)
+
   Source: [H5DO.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DO.c#L71) · [H5DOpublic.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DOpublic.h#L283)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cd74acb08dbccf5b).
@@ -432,6 +462,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5DO.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DO.c&lang=en#line-60)
 
   Source: [H5DO.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DO.c#L46) · [H5DOpublic.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DOpublic.h#L413)
 
@@ -457,6 +489,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5DO.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DO.c&lang=en#line-35)
+
   Source: [H5DO.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DO.c#L21) · [H5DOpublic.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DOpublic.h#L336)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c9990ad43b017f51).
@@ -481,6 +515,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:2437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-2437)
+
   Source: [H5D.c:2421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L2421) · [H5Dpublic.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L726)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_66864263f89ba23f).
@@ -496,6 +532,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:2177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-2177)
 
   Source: [H5Dpublic.h:1759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1759)
 
@@ -517,6 +555,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-2317)
+
   Source: [H5Dpublic.h:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L759) · [H5Dpublic.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L808)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f69e274a69adfa74).
@@ -536,6 +576,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:2386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-2386)
 
   Source: [H5Dpublic.h:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L691) · [H5Dpublic.h:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L723)
 
@@ -557,6 +599,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:2218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-2218)
+
   Source: [H5Dpublic.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L632) · [H5Dpublic.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L655)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f91c20a53d63a804).
@@ -576,6 +620,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:2268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-2268)
 
   Source: [H5Dpublic.h:657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L657) · [H5Dpublic.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L689)
 
@@ -604,6 +650,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5Ddeprec.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ddeprec.c&lang=en#line-167)
+
   Source: [H5Ddeprec.c:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ddeprec.c#L152) · [H5Dpublic.h:1891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1891)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f5b154323dc826cd).
@@ -630,6 +678,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-393)
+
   Source: [H5D.c:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L377) · [H5Dpublic.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L397)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ab8b0176e0528d47).
@@ -653,6 +703,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-418)
+
   Source: [H5D.c:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L407) · [H5Dpublic.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L431)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_da7fba976bad53f7).
@@ -675,6 +727,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5Ddeprec.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ddeprec.c&lang=en#line-352)
+
   Source: [H5Dpublic.h:1998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1998) · [H5Dpublic.h:2065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L2065)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8ac616c4cfeaa621).
@@ -694,6 +748,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:1181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1181)
 
   Source: [H5Dpublic.h:1328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1328) · [H5Dpublic.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1391)
 
@@ -719,6 +775,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1491)
+
   Source: [H5D.c:1481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L1481) · [H5Dpublic.h:1251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1251)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_99a557f42e75a702).
@@ -743,6 +801,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  **C implementation:** [H5.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-529)
 
   Source: [H5.c:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5.c#L508) · [H5public.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L582)
 
@@ -775,6 +835,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:1758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1758)
+
   Source: [H5D.c:1734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L1734) · [H5Dpublic.h:1457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_103bd66a352cb855).
@@ -805,6 +867,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:1842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1842)
+
   Source: [H5D.c:1785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L1785) · [H5Dpublic.h:1394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1394)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0bc5f03784190de8).
@@ -825,6 +889,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1041)
+
   Source: [H5Dpublic.h:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L831) · [H5Dpublic.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L948)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c8fc3c00ee71a347).
@@ -840,6 +906,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1067)
 
   Source: [H5Dpublic.h:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1003) · [H5Dpublic.h:1770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1770)
 
@@ -861,6 +929,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1109)
+
   Source: [H5Dpublic.h:951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L951) · [H5Dpublic.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L994)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_57f0eec12f5f8042).
@@ -876,6 +946,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:1139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1139)
 
   Source: [H5Dpublic.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1017) · [H5Dpublic.h:1771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1771)
 
@@ -896,6 +968,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:1889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1889)
 
   Source: [H5Dpublic.h:1430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1430) · [H5Dpublic.h:1455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1455)
 
@@ -923,6 +997,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5Ddeprec.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ddeprec.c&lang=en#line-306)
+
   Source: [H5Ddeprec.c:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ddeprec.c#L293) · [H5Dpublic.h:1961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_311b16c29a2c052b).
@@ -947,6 +1023,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:1350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1350)
+
   Source: [H5D.c:1317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L1317) · [H5Dpublic.h:1025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1025)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_90def09158f4d107).
@@ -968,6 +1046,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:1376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1376)
 
   Source: [H5D.c:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L1366) · [H5Dpublic.h:1229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1229)
 
@@ -993,6 +1073,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1419)
+
   Source: [H5D.c:1408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L1408) · [H5Dpublic.h:1176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1176)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_966b54bc358fdcf2).
@@ -1014,6 +1096,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1449)
 
   Source: [H5D.c:1438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L1438) · [H5Dpublic.h:1243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1243)
 
@@ -1049,6 +1133,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-463)
+
   Source: [H5D.c:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L451) · [H5Dpublic.h:1742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1742)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6febc02ca9f8a542).
@@ -1070,6 +1156,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-493)
 
   Source: [H5D.c:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L483) · [H5Dpublic.h:1750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1750)
 
@@ -1104,6 +1192,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5Ddeprec.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ddeprec.c&lang=en#line-98)
+
   Source: [H5Ddeprec.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ddeprec.c#L71) · [H5Dpublic.h:1822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1822)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a91500c86416c558).
@@ -1134,6 +1224,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-179)
 
   Source: [H5D.c:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L152) · [H5Dpublic.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L281)
 
@@ -1167,6 +1259,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-273)
+
   Source: [H5D.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L240) · [H5Dpublic.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L356)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_01dcc2738ca9c1cb).
@@ -1190,6 +1284,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-206)
+
   Source: [H5D.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L195) · [H5Dpublic.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L348)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_92fb554fc0933dda).
@@ -1211,6 +1307,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5Ddbg.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ddbg.c&lang=en#line-63)
 
   Source: [H5Ddbg.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ddbg.c#L52) · [H5Dpublic.h:1756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1756)
 
@@ -1238,6 +1336,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5Ddeprec.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ddeprec.c&lang=en#line-222)
+
   Source: [H5Ddeprec.c:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ddeprec.c#L208) · [H5Dpublic.h:1921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1921)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_08f60e28328ff5f7).
@@ -1259,6 +1359,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:2055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-2055)
 
   Source: [H5D.c:2045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L2045) · [H5Dpublic.h:1594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1594)
 
@@ -1282,6 +1384,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:2139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-2139)
+
   Source: [H5D.c:2124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L2124) · [H5Dpublic.h:1758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6871b91b1aa51b75).
@@ -1301,6 +1405,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1645)
 
   Source: [H5Dpublic.h:1659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1659) · [H5Dpublic.h:1718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1718)
 
@@ -1328,6 +1434,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-805)
+
   Source: [H5D.c:774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L774) · [H5Dpublic.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L588)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_daab6f9dd632aff6).
@@ -1354,6 +1462,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-747)
+
   Source: [H5D.c:733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L733) · [H5Dpublic.h:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L553)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ab20eed975c4a66d).
@@ -1377,6 +1487,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-888)
 
   Source: [H5D.c:876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L876) · [H5Dpublic.h:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L829)
 
@@ -1404,6 +1516,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-597)
+
   Source: [H5D.c:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L583) · [H5Dpublic.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_70fa8944cb0cd9da).
@@ -1430,6 +1544,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-625)
+
   Source: [H5D.c:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L611) · [H5Dpublic.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L471)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_95d39270edf32678).
@@ -1449,6 +1565,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-668)
 
   Source: [H5Dpublic.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L477) · [H5Dpublic.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L508)
 
@@ -1476,6 +1594,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-848)
+
   Source: [H5D.c:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L832) · [H5Dpublic.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L590)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_08a1add6458fb598).
@@ -1502,6 +1622,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [H5D.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-706)
+
   Source: [H5D.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L692) · [H5Dpublic.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L530)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_172feab45dbe0796).
@@ -1523,6 +1645,8 @@ A dataset associates values with an element type and dataspace. Reads and writes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [H5D.c:2096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-2096)
 
   Source: [H5D.c:2086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L2086) · [H5Dpublic.h:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1618)
 

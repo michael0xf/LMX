@@ -121,3 +121,12 @@ C99Help_netsurf_extra_libnsbmp:
         upstream000:
             []char: url "https://github.com/netsurf-browser/libnsbmp/tree/3406e7e0bfb5a8edc73af1cd4ae39553907514fb"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libnsbmp/src/libnsbmp.c"
+            int: line 1352
+            []char: kind "c_source"
+            []char: symbol "ico_find"
+            []char: sha256 "9ca745b40b54355403506bd4e14355cce528761124d6c6f708fb47ba71e9b850"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1352"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=ru#line-1352"

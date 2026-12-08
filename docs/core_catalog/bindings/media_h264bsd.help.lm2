@@ -85,3 +85,12 @@ C99Help_media_h264bsd:
         upstream001:
             []char: url "https://github.com/oneam/h264bsd"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/h264bsd/src/h264bsd_util.c"
+            int: line 81
+            []char: kind "c_source"
+            []char: symbol "h264bsdCountLeadingZeros"
+            []char: sha256 "578a80cee954b2ebf03a315034051986455ebe25633671284e1e2a32f0950878"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-81"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-81"

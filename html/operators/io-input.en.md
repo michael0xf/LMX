@@ -49,6 +49,8 @@ Window selects the window whose unfinished IME composition is cleared.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_video.c:5913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5913)
+
   Source: [SDL_keyboard.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L520) · [SDL_keyboard.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L534)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6dbbc8528d27c9c3).
@@ -76,6 +78,8 @@ Name is the textual key name for GetKeyFromName; key is an SDL_Keycode for the r
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_keymap.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1163)
+
   Source: [SDL_keyboard.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L342) · [SDL_keyboard.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L357)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eb789bddde65498a).
@@ -95,6 +99,8 @@ Name is the textual key name for GetKeyFromName; key is an SDL_Keycode for the r
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_keymap.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1105)
 
   Source: [SDL_keyboard.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L322) · [SDL_keyboard.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L340)
 
@@ -128,6 +134,8 @@ Key codes and text input have separate representations; use the form matching th
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_keyboard.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-491)
+
   Source: [SDL_keyboard.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L216) · [SDL_keyboard.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ac0a8507096d5ca).
@@ -147,6 +155,8 @@ Key codes and text input have separate representations; use the form matching th
   ```
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  **C implementation:** [SDL_keyboard.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-327)
 
   Source: [SDL_keyboard.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L117) · [SDL_keyboard.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L126)
 
@@ -169,6 +179,8 @@ Key codes and text input have separate representations; use the form matching th
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_keyboard.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-201)
+
   Source: [SDL_keyboard.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L100) · [SDL_keyboard.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_360fe4cc7c93bdcc).
@@ -188,6 +200,8 @@ Key codes and text input have separate representations; use the form matching th
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_keyboard.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-935)
 
   Source: [SDL_keyboard.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L128) · [SDL_keyboard.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L166)
 
@@ -211,6 +225,8 @@ Key codes and text input have separate representations; use the form matching th
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_keyboard.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-177)
+
   Source: [SDL_keyboard.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L77) · [SDL_keyboard.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L98)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_df4ba46500c736ab).
@@ -230,6 +246,8 @@ Key codes and text input have separate representations; use the form matching th
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_keyboard.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-521)
 
   Source: [SDL_keyboard.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L240) · [SDL_keyboard.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L259)
 
@@ -252,6 +270,8 @@ Key codes and text input have separate representations; use the form matching th
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_keymap.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1083)
+
   Source: [SDL_keyboard.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L305) · [SDL_keyboard.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6431c9f46da24435).
@@ -272,6 +292,8 @@ Key codes and text input have separate representations; use the form matching th
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_keymap.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1066)
 
   Source: [SDL_keyboard.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L279) · [SDL_keyboard.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L303)
 
@@ -294,6 +316,8 @@ Key codes and text input have separate representations; use the form matching th
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_video.c:5900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5900)
+
   Source: [SDL_keyboard.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L559) · [SDL_keyboard.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L578)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_840d8d2c71697fc3).
@@ -313,6 +337,8 @@ Key codes and text input have separate representations; use the form matching th
   ```
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  **C implementation:** [SDL_keyboard.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-172)
 
   Source: [SDL_keyboard.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L64) · [SDL_keyboard.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L75)
 
@@ -335,6 +361,8 @@ Key codes and text input have separate representations; use the form matching th
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
+  **C implementation:** [SDL_video.c:5923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5923)
+
   Source: [SDL_keyboard.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L580) · [SDL_keyboard.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L593)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7072fcd51df93aaa).
@@ -352,6 +380,8 @@ Key codes and text input have separate representations; use the form matching th
   ```
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  **C implementation:** [SDL_keyboard.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-224)
 
   Source: [SDL_keyboard.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L168) · [SDL_keyboard.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L179)
 
@@ -372,6 +402,8 @@ Key codes and text input have separate representations; use the form matching th
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_video.c:5931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5931)
 
   Source: [SDL_keyboard.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L595) · [SDL_keyboard.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L607)
 
@@ -394,6 +426,8 @@ Key codes and text input have separate representations; use the form matching th
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_keymap.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1056)
+
   Source: [SDL_keyboard.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L261) · [SDL_keyboard.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a09aeab3a81af3c).
@@ -414,6 +448,8 @@ Key codes and text input have separate representations; use the form matching th
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_video.c:5880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5880)
 
   Source: [SDL_keyboard.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L536) · [SDL_keyboard.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L557)
 
@@ -436,6 +472,8 @@ Key codes and text input have separate representations; use the form matching th
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_video.c:5805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5805)
+
   Source: [SDL_keyboard.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L359) · [SDL_keyboard.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L385)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bf5495e7317546e).
@@ -456,6 +494,8 @@ Key codes and text input have separate representations; use the form matching th
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_video.c:5810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5810)
 
   Source: [SDL_keyboard.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L430) · [SDL_keyboard.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L480)
 
@@ -478,6 +518,8 @@ Key codes and text input have separate representations; use the form matching th
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_video.c:5859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5859)
+
   Source: [SDL_keyboard.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L502) · [SDL_keyboard.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L518)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff9db53d69aa1e94).
@@ -497,6 +539,8 @@ Key codes and text input have separate representations; use the form matching th
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_video.c:5852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5852)
 
   Source: [SDL_keyboard.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L488) · [SDL_keyboard.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L500)
 
@@ -524,6 +568,8 @@ No arguments. Returns the current SDL_Keymod keyboard-modifier mask.
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
+  **C implementation:** [SDL_keyboard.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-945)
+
   Source: [SDL_keyboard.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L181) · [SDL_keyboard.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L193)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4dd0821b877ea31).
@@ -547,6 +593,8 @@ Modstate is the new SDL_Keymod mask to store as current modifier state.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_keyboard.c:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-952)
 
   Source: [SDL_keyboard.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L195) · [SDL_keyboard.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L214)
 
@@ -585,6 +633,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_mouse.c:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1482)
+
   Source: [SDL_mouse.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L492) · [SDL_mouse.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L538)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5b64df7b2c0c91f).
@@ -606,6 +656,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
+  **C implementation:** [SDL_mouse.c:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1951)
+
   Source: [SDL_mouse.h:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L792) · [SDL_mouse.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L805)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97116dbd30d7627b).
@@ -625,6 +677,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   ```
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  **C implementation:** [SDL_mouse.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-393)
 
   Source: [SDL_mouse.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L215) · [SDL_mouse.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L226)
 
@@ -647,6 +701,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
+  **C implementation:** [SDL_mouse.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1940)
+
   Source: [SDL_mouse.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L777) · [SDL_mouse.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L790)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_51f0ab7c36d43939).
@@ -667,6 +723,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   ```
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  **C implementation:** [SDL_mouse.c:1924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1924)
 
   Source: [SDL_mouse.h:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L762) · [SDL_mouse.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L775)
 
@@ -689,6 +747,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_mouse.c:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1347)
+
   Source: [SDL_mouse.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L408) · [SDL_mouse.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8ed05408431e634).
@@ -706,6 +766,8 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_mouse.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1339)
 
   Source: [SDL_mouse.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L384) · [SDL_mouse.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L405)
 
@@ -739,6 +801,8 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_mouse.c:1631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1631)
+
   Source: [SDL_mouse.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L626) · [SDL_mouse.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L672)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cbc68503925a1364).
@@ -759,6 +823,8 @@ Creation and initialization prepare working state; reset returns it to the start
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_mouse.c:1735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1735)
 
   Source: [SDL_mouse.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L590) · [SDL_mouse.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L622)
 
@@ -781,6 +847,8 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_mouse.c:1509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1509)
+
   Source: [SDL_mouse.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L540) · [SDL_mouse.h:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L585)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9745ec2ea8f15b9a).
@@ -801,6 +869,8 @@ Creation and initialization prepare working state; reset returns it to the start
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_mouse.c:1781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1781)
 
   Source: [SDL_mouse.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L677) · [SDL_mouse.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L690)
 
@@ -825,6 +895,8 @@ Cursor is the created SDL cursor to release.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_mouse.c:1885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1885)
 
   Source: [SDL_mouse.h:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L743) · [SDL_mouse.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L760)
 
@@ -858,6 +930,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
+  **C implementation:** [SDL_mouse.c:1865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1865)
+
   Source: [SDL_mouse.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L712) · [SDL_mouse.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L726)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f524abb6fc123315).
@@ -879,6 +953,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
+  **C implementation:** [SDL_mouse.c:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1875)
+
   Source: [SDL_mouse.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L728) · [SDL_mouse.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L741)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_541dcd8c2b6b9899).
@@ -899,6 +975,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_mouse.c:1228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1228)
 
   Source: [SDL_mouse.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L312) · [SDL_mouse.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L347)
 
@@ -922,6 +1000,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_mouse.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-398)
+
   Source: [SDL_mouse.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L228) · [SDL_mouse.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L249)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9af0af1e71b0efb3).
@@ -941,6 +1021,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   ```
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  **C implementation:** [SDL_mouse.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-543)
 
   Source: [SDL_mouse.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L268) · [SDL_mouse.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L277)
 
@@ -963,6 +1045,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_mouse.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1200)
+
   Source: [SDL_mouse.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L279) · [SDL_mouse.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L310)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5860432ed39cff35).
@@ -984,6 +1068,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_mouse.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1213)
+
   Source: [SDL_mouse.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L349) · [SDL_mouse.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L382)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4287e808bf873bf0).
@@ -1003,6 +1089,8 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_video.c:4165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4165)
 
   Source: [SDL_mouse.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L478) · [SDL_mouse.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L490)
 
@@ -1031,6 +1119,8 @@ Instance_id is the SDL_MouseID of the mouse whose name is requested.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_mouse.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-422)
+
   Source: [SDL_mouse.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L251) · [SDL_mouse.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L266)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f79a00a7a5e2320).
@@ -1057,6 +1147,8 @@ No arguments. IsMouseHaptic checks haptic support; OpenHapticFromMouse opens the
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
+  **C implementation:** [SDL_haptic.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-281)
+
   Source: [SDL_haptic.h:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1056) · [SDL_haptic.h:1065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1065)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cdba7ce382addab6).
@@ -1077,6 +1169,8 @@ No arguments. IsMouseHaptic checks haptic support; OpenHapticFromMouse opens the
   ```
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  **C implementation:** [SDL_haptic.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-289)
 
   Source: [SDL_haptic.h:1067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1067) · [SDL_haptic.h:1078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1078)
 
@@ -1109,6 +1203,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_mouse.c:1829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1829)
+
   Source: [SDL_mouse.c:1825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/events/SDL_mouse.c#L1825) · [SDL_mouse.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L692)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b18f37ac420274a8).
@@ -1130,6 +1226,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_mouse.c:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1189)
+
   Source: [SDL_mouse.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L432) · [SDL_mouse.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L448)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5958eb8d683252e0).
@@ -1150,6 +1248,8 @@ Settings control subsequent work; a callback connects an event to an application
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_video.c:4134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4134)
 
   Source: [SDL_mouse.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L450) · [SDL_mouse.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L476)
 
@@ -1187,6 +1287,8 @@ Mappings associate controls on a particular device with standard gamepad control
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:2727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2727)
+
   Source: [SDL_gamepad.c:2724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2724) · [SDL_gamepad.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L306)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_83bde5aa130dcfb5).
@@ -1208,6 +1310,8 @@ Mappings associate controls on a particular device with standard gamepad control
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2461)
+
   Source: [SDL_gamepad.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L389) · [SDL_gamepad.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L421)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a79610f93b8f855).
@@ -1228,6 +1332,8 @@ Mappings associate controls on a particular device with standard gamepad control
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2409)
 
   Source: [SDL_gamepad.c:2406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2406) · [SDL_gamepad.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L349)
 
@@ -1252,6 +1358,8 @@ Mappings associate controls on a particular device with standard gamepad control
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4229)
+
   Source: [SDL_gamepad.c:4226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4226) · [SDL_gamepad.h:1125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1125)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b797b0b7f493e5a).
@@ -1273,6 +1381,8 @@ Mappings associate controls on a particular device with standard gamepad control
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:2896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2896)
 
   Source: [SDL_gamepad.c:2893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2893) · [SDL_gamepad.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L470)
 
@@ -1296,6 +1406,8 @@ Mappings associate controls on a particular device with standard gamepad control
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:2874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2874)
+
   Source: [SDL_gamepad.c:2871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2871) · [SDL_gamepad.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a3b5e18172586a3f).
@@ -1316,6 +1428,8 @@ Mappings associate controls on a particular device with standard gamepad control
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:3186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3186)
 
   Source: [SDL_gamepad.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L722) · [SDL_gamepad.h:738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L738)
 
@@ -1340,6 +1454,8 @@ Mappings associate controls on a particular device with standard gamepad control
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:2795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2795)
+
   Source: [SDL_gamepad.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L437) · [SDL_gamepad.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L451)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0fa49ee585e253f0).
@@ -1361,6 +1477,8 @@ Mappings associate controls on a particular device with standard gamepad control
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
+  **C implementation:** [SDL_gamepad.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2470)
+
   Source: [SDL_gamepad.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L423) · [SDL_gamepad.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L435)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f229890880a27a80).
@@ -1381,6 +1499,8 @@ Mappings associate controls on a particular device with standard gamepad control
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:2914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2914)
 
   Source: [SDL_gamepad.c:2911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2911) · [SDL_gamepad.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L491)
 
@@ -1415,6 +1535,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1478)
+
   Source: [SDL_joystick.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L508) · [SDL_joystick.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_63e363e39d75d35a).
@@ -1435,6 +1557,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1493)
 
   Source: [SDL_joystick.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L541) · [SDL_joystick.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L555)
 
@@ -1459,6 +1583,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4159)
+
   Source: [SDL_gamepad.c:4155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4155) · [SDL_gamepad.h:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1056)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90fa50de0a477687).
@@ -1478,6 +1604,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   ```
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  **C implementation:** [SDL_gamepad.c:4485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4485)
 
   Source: [SDL_gamepad.h:1109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1109) · [SDL_gamepad.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1123)
 
@@ -1499,6 +1627,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
+  **C implementation:** [SDL_gamepad.c:3055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3055)
+
   Source: [SDL_gamepad.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L511) · [SDL_gamepad.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L522)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22a16fe1820bb5ff).
@@ -1518,6 +1648,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   ```
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  **C implementation:** [SDL_joystick.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-923)
 
   Source: [SDL_joystick.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L201) · [SDL_joystick.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L212)
 
@@ -1540,6 +1672,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3228)
+
   Source: [SDL_gamepad.c:3225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3225) · [SDL_gamepad.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L542)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32605296ba0162c8).
@@ -1559,6 +1693,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1507)
 
   Source: [SDL_joystick.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L557) · [SDL_joystick.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L567)
 
@@ -1583,6 +1719,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:1872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1872)
+
   Source: [SDL_joystick.c:1868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1868) · [SDL_joystick.h:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L974)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fc91aa5308943b50).
@@ -1603,6 +1741,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
+  **C implementation:** [SDL_joystick.c:2846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2846)
+
   Source: [SDL_joystick.h:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1099) · [SDL_joystick.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_14d75c7fa35f8b75).
@@ -1620,6 +1760,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   ```
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  **C implementation:** [SDL_joystick.c:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-657)
 
   Source: [SDL_joystick.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L178) · [SDL_joystick.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L189)
 
@@ -1639,6 +1781,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
+  **C implementation:** [SDL_joystick.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-666)
+
   Source: [SDL_joystick.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L191) · [SDL_joystick.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_feaa4c7e0fdb9850).
@@ -1657,6 +1801,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
 
+  **C implementation:** [SDL_gamepad.c:3408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3408)
+
   Source: [SDL_gamepad.c:3405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3405) · [SDL_gamepad.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1141)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8685352cb8a52d0a).
@@ -1674,6 +1820,8 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   ```
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  **C implementation:** [SDL_joystick.c:2741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2741)
 
   Source: [SDL_joystick.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1116) · [SDL_joystick.h:1126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1126)
 
@@ -1699,6 +1847,8 @@ Gamepad or joystick is the open device closed by the corresponding function.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4303)
+
   Source: [SDL_gamepad.h:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1605) · [SDL_gamepad.h:1617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1617)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b6588c4d04638ee).
@@ -1716,6 +1866,8 @@ Gamepad or joystick is the open device closed by the corresponding function.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:2178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2178)
 
   Source: [SDL_joystick.c:2175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L2175) · [SDL_joystick.h:1329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1329)
 
@@ -1748,6 +1900,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3417)
+
   Source: [SDL_gamepad.c:3414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3414) · [SDL_gamepad.h:1230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9702b01ab60dcc28).
@@ -1767,6 +1921,8 @@ An axis, ball or hat value describes the current position of that input control.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:4535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4535)
 
   Source: [SDL_gamepad.h:1635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1635) · [SDL_gamepad.h:1648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1648)
 
@@ -1788,6 +1944,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3443)
+
   Source: [SDL_gamepad.c:3440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3440) · [SDL_gamepad.h:1249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1249)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f3602766e462e9b).
@@ -1808,6 +1966,8 @@ An axis, ball or hat value describes the current position of that input control.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:1546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1546)
 
   Source: [SDL_gamepad.c:1543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1543) · [SDL_gamepad.h:1190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1190)
 
@@ -1831,6 +1991,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1569)
+
   Source: [SDL_gamepad.c:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1566) · [SDL_gamepad.h:1214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1214)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d1af9e218a67b68).
@@ -1852,6 +2014,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:1747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1747)
+
   Source: [SDL_joystick.c:1744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1744) · [SDL_joystick.h:1128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1128)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3647f0463996ebc).
@@ -1871,6 +2035,8 @@ An axis, ball or hat value describes the current position of that input control.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1770)
 
   Source: [SDL_joystick.c:1767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1767) · [SDL_joystick.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1154)
 
@@ -1893,6 +2059,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1819)
+
   Source: [SDL_joystick.c:1816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1816) · [SDL_joystick.h:1172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1172)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f06f14dbf961ea09).
@@ -1912,6 +2080,8 @@ An axis, ball or hat value describes the current position of that input control.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1796)
 
   Source: [SDL_joystick.c:1793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1793) · [SDL_joystick.h:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1195)
 
@@ -1934,6 +2104,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:1711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1711)
+
   Source: [SDL_joystick.c:1708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1708) · [SDL_joystick.h:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_efafd8df971ddeb3).
@@ -1954,6 +2126,8 @@ An axis, ball or hat value describes the current position of that input control.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1693)
 
   Source: [SDL_joystick.c:1690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1690) · [SDL_joystick.h:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1045)
 
@@ -1976,6 +2150,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1528)
+
   Source: [SDL_joystick.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L569) · [SDL_joystick.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L598)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae029f542c4c782c).
@@ -1997,6 +2173,8 @@ An axis, ball or hat value describes the current position of that input control.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1548)
+
   Source: [SDL_joystick.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L600) · [SDL_joystick.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L626)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42603187bc387f01).
@@ -2017,6 +2195,8 @@ An axis, ball or hat value describes the current position of that input control.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1588)
 
   Source: [SDL_joystick.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L655) · [SDL_joystick.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L680)
 
@@ -2048,6 +2228,8 @@ Functions read button states and associate identifiers with labels.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3512)
+
   Source: [SDL_gamepad.c:3509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3509) · [SDL_gamepad.h:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aaa8c3d807ac9930).
@@ -2068,6 +2250,8 @@ Functions read button states and associate identifiers with labels.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4518)
+
   Source: [SDL_gamepad.h:1619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1619) · [SDL_gamepad.h:1633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1633)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c031962e4f6a149).
@@ -2087,6 +2271,8 @@ Functions read button states and associate identifiers with labels.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3538)
 
   Source: [SDL_gamepad.c:3535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3535) · [SDL_gamepad.h:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1331)
 
@@ -2109,6 +2295,8 @@ Functions read button states and associate identifiers with labels.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1650)
+
   Source: [SDL_gamepad.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1277) · [SDL_gamepad.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1295)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ce9846cf21edd37c).
@@ -2129,6 +2317,8 @@ Functions read button states and associate identifiers with labels.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3678)
+
   Source: [SDL_gamepad.h:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1362) · [SDL_gamepad.h:1375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1375)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76d6664bd3d1b885).
@@ -2148,6 +2338,8 @@ Functions read button states and associate identifiers with labels.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:3670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3670)
 
   Source: [SDL_gamepad.h:1347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1347) · [SDL_gamepad.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1360)
 
@@ -2171,6 +2363,8 @@ Functions read button states and associate identifiers with labels.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:1658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1658)
+
   Source: [SDL_gamepad.c:1655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1655) · [SDL_gamepad.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1297)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2e6add0efb903fd0).
@@ -2190,6 +2384,8 @@ Functions read button states and associate identifiers with labels.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1849)
 
   Source: [SDL_joystick.c:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1846) · [SDL_joystick.h:1222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1222)
 
@@ -2212,6 +2408,8 @@ Functions read button states and associate identifiers with labels.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1729)
+
   Source: [SDL_joystick.c:1726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1726) · [SDL_joystick.h:1063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1063)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_59a1399cbfa248a7).
@@ -2232,6 +2430,8 @@ Functions read button states and associate identifiers with labels.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1568)
 
   Source: [SDL_joystick.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L628) · [SDL_joystick.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L653)
 
@@ -2266,6 +2466,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3778)
+
   Source: [SDL_gamepad.h:1432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1432) · [SDL_gamepad.h:1447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28e4de42b1d165a9).
@@ -2285,6 +2487,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:3880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3880)
 
   Source: [SDL_gamepad.c:3877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3877) · [SDL_gamepad.h:1467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1467)
 
@@ -2307,6 +2511,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3932)
+
   Source: [SDL_gamepad.c:3929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3929) · [SDL_gamepad.h:1495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1495)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_054e581a0c38a1e2).
@@ -2326,6 +2532,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:3905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3905)
 
   Source: [SDL_gamepad.c:3902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3902) · [SDL_gamepad.h:1482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1482)
 
@@ -2348,6 +2556,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3736)
+
   Source: [SDL_gamepad.h:1408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1408) · [SDL_gamepad.h:1430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_244404d7a8e73e94).
@@ -2368,6 +2578,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3715)
+
   Source: [SDL_gamepad.c:3712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3712) · [SDL_gamepad.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_242532cbb9cd3955).
@@ -2387,6 +2599,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:3696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3696)
 
   Source: [SDL_gamepad.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1377) · [SDL_gamepad.h:1389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1389)
 
@@ -2409,6 +2623,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1628)
+
   Source: [SDL_joystick.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L716) · [SDL_joystick.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L744)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9c14e2897ae4777e).
@@ -2430,6 +2646,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3803)
+
   Source: [SDL_gamepad.c:3800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3800) · [SDL_gamepad.h:1449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1449)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_788329deab311638).
@@ -2450,6 +2668,8 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1608)
 
   Source: [SDL_joystick.h:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L682) · [SDL_joystick.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L714)
 
@@ -2483,6 +2703,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4132)
+
   Source: [SDL_gamepad.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1020) · [SDL_gamepad.h:1032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1032)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_930abfdf179803f0).
@@ -2504,6 +2726,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4172)
+
   Source: [SDL_gamepad.c:4169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4169) · [SDL_gamepad.h:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1070)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_475c1973e937d7d2).
@@ -2524,6 +2748,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4142)
+
   Source: [SDL_gamepad.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1034) · [SDL_gamepad.h:1054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1054)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_765b74291461a701).
@@ -2543,6 +2769,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:4117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4117)
 
   Source: [SDL_gamepad.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1005) · [SDL_gamepad.h:1018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1018)
 
@@ -2566,6 +2794,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3075)
+
   Source: [SDL_gamepad.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L524) · [SDL_gamepad.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L540)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2b4e49e184404af6).
@@ -2588,6 +2818,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:3708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3708)
+
   Source: [SDL_joystick.h:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1342) · [SDL_joystick.h:1354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1354)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5fec44b4bdd5310).
@@ -2608,6 +2840,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:3723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3723)
 
   Source: [SDL_joystick.h:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1356) · [SDL_joystick.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1377)
 
@@ -2630,6 +2864,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-942)
 
   Source: [SDL_joystick.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L214) · [SDL_joystick.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L230)
 
@@ -2662,6 +2898,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4096)
+
   Source: [SDL_gamepad.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L977) · [SDL_gamepad.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L989)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b4e813c561acc155).
@@ -2683,6 +2921,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4190)
+
   Source: [SDL_gamepad.c:4187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4187) · [SDL_gamepad.h:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L756)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2edb10f1eb187275).
@@ -2702,6 +2942,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:4210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4210)
 
   Source: [SDL_gamepad.c:4207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4207) · [SDL_gamepad.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L770)
 
@@ -2724,6 +2966,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3117)
+
   Source: [SDL_gamepad.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L611) · [SDL_gamepad.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L627)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_151518aeb9006597).
@@ -2744,6 +2988,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3956)
 
   Source: [SDL_gamepad.h:820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L820) · [SDL_gamepad.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L832)
 
@@ -2766,6 +3012,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3981)
+
   Source: [SDL_gamepad.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L834) · [SDL_gamepad.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L848)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9513800b4c9ed4ad).
@@ -2786,6 +3034,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:3096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3096)
 
   Source: [SDL_gamepad.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L558) · [SDL_gamepad.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L574)
 
@@ -2808,6 +3058,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4001)
+
   Source: [SDL_gamepad.h:850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L850) · [SDL_gamepad.h:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L864)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_41292a49dd4520c1).
@@ -2829,6 +3081,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3107)
+
   Source: [SDL_gamepad.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L576) · [SDL_gamepad.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L592)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1408e538a5e2ca87).
@@ -2848,6 +3102,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:4042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4042)
 
   Source: [SDL_gamepad.h:896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L896) · [SDL_gamepad.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L910)
 
@@ -2869,6 +3125,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3112)
+
   Source: [SDL_gamepad.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L594) · [SDL_gamepad.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L609)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_028c2d1ce4f9c813).
@@ -2888,6 +3146,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:4076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4076)
 
   Source: [SDL_gamepad.h:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L945) · [SDL_gamepad.h:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L959)
 
@@ -2910,6 +3170,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3127)
+
   Source: [SDL_gamepad.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L648) · [SDL_gamepad.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L665)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aeb77d18af120d70).
@@ -2929,6 +3191,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:4086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4086)
 
   Source: [SDL_gamepad.h:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L961) · [SDL_gamepad.h:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L975)
 
@@ -2951,6 +3215,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3132)
+
   Source: [SDL_gamepad.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L667) · [SDL_gamepad.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L684)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0e0c3d330834a544).
@@ -2972,6 +3238,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3966)
+
   Source: [SDL_gamepad.h:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L785) · [SDL_gamepad.h:812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L812)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9146e86fd1084567).
@@ -2991,6 +3259,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4106)
 
   Source: [SDL_gamepad.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L991) · [SDL_gamepad.h:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1003)
 
@@ -3014,6 +3284,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1525)
+
   Source: [SDL_gamepad.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1522) · [SDL_gamepad.h:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db1c4cdf04365c9c).
@@ -3035,6 +3307,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4011)
+
   Source: [SDL_gamepad.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L866) · [SDL_gamepad.h:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L879)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f36e161bed262fad).
@@ -3054,6 +3328,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3137)
 
   Source: [SDL_gamepad.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L686) · [SDL_gamepad.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L702)
 
@@ -3076,6 +3352,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1502)
+
   Source: [SDL_gamepad.c:1499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1499) · [SDL_gamepad.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f4ca1aa973d80ea).
@@ -3095,6 +3373,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:4066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4066)
 
   Source: [SDL_gamepad.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L929) · [SDL_gamepad.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L943)
 
@@ -3117,6 +3397,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3122)
+
   Source: [SDL_gamepad.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L629) · [SDL_gamepad.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L646)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cd38e97f01577cad).
@@ -3137,6 +3419,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3638)
 
   Source: [SDL_joystick.h:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L909) · [SDL_joystick.h:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L922)
 
@@ -3159,6 +3443,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1908)
+
   Source: [SDL_joystick.c:1905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1905) · [SDL_joystick.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L397)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0919ad7206e2ddb).
@@ -3179,6 +3465,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1925)
 
   Source: [SDL_joystick.c:1922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1922) · [SDL_joystick.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L410)
 
@@ -3202,6 +3490,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:3566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3566)
+
   Source: [SDL_joystick.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L842) · [SDL_joystick.h:859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L859)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88b29367da767372).
@@ -3223,6 +3513,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:3488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3488)
+
   Source: [SDL_joystick.c:3487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L3487) · [SDL_joystick.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L285)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_36809819eab90aea).
@@ -3240,6 +3532,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:2860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2860)
 
   Source: [SDL_joystick.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L953) · [SDL_joystick.h:972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L972)
 
@@ -3262,6 +3556,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:1890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1890)
+
   Source: [SDL_joystick.c:1887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1887) · [SDL_joystick.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2daaea183ea944ec).
@@ -3282,6 +3578,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1965)
 
   Source: [SDL_joystick.c:1962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1962) · [SDL_joystick.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L778)
 
@@ -3304,6 +3602,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:1040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1040)
+
   Source: [SDL_joystick.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L232) · [SDL_joystick.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e20500eb80cdd01).
@@ -3324,6 +3624,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1989)
 
   Source: [SDL_joystick.c:1986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1986) · [SDL_joystick.h:793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L793)
 
@@ -3346,6 +3648,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1054)
+
   Source: [SDL_joystick.c:1051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1051) · [SDL_joystick.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L250)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16340c53e5703ec5).
@@ -3365,6 +3669,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:2012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2012)
 
   Source: [SDL_joystick.c:2009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L2009) · [SDL_joystick.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L808)
 
@@ -3386,6 +3692,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1075)
+
   Source: [SDL_joystick.c:1072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1072) · [SDL_joystick.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_212293911eb1dec0).
@@ -3405,6 +3713,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:3606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3606)
 
   Source: [SDL_joystick.h:877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L877) · [SDL_joystick.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L891)
 
@@ -3427,6 +3737,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:3524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3524)
+
   Source: [SDL_joystick.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L322) · [SDL_joystick.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L339)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29982f6cafcfc69d).
@@ -3446,6 +3758,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:3629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3629)
 
   Source: [SDL_joystick.h:893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L893) · [SDL_joystick.h:907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L907)
 
@@ -3468,6 +3782,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3543)
+
   Source: [SDL_joystick.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L341) · [SDL_joystick.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L358)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2876610c4ca4894e).
@@ -3488,6 +3804,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1944)
 
   Source: [SDL_joystick.c:1941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1941) · [SDL_joystick.h:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L746)
 
@@ -3510,6 +3828,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:3653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3653)
+
   Source: [SDL_joystick.h:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L924) · [SDL_joystick.h:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L937)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03a0efe22766d595).
@@ -3529,6 +3849,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:3668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3668)
 
   Source: [SDL_joystick.h:939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L939) · [SDL_joystick.h:951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L951)
 
@@ -3552,6 +3874,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3552)
+
   Source: [SDL_joystick.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L360) · [SDL_joystick.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e4220d07413e7df9).
@@ -3571,6 +3895,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:3583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3583)
 
   Source: [SDL_joystick.h:861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L861) · [SDL_joystick.h:875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L875)
 
@@ -3593,6 +3919,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:3505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3505)
+
   Source: [SDL_joystick.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L303) · [SDL_joystick.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5b761b66e8ffee13).
@@ -3613,6 +3941,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1675)
 
   Source: [SDL_joystick.c:1672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1672) · [SDL_joystick.h:1000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1000)
 
@@ -3635,6 +3965,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4032)
+
   Source: [SDL_gamepad.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L881) · [SDL_gamepad.h:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L894)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0edb0043a8111fc).
@@ -3654,6 +3986,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:3167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3167)
 
   Source: [SDL_gamepad.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L704) · [SDL_gamepad.h:720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L720)
 
@@ -3676,6 +4010,8 @@ Names, identifiers and properties help select a device and inspect its character
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4055)
+
   Source: [SDL_gamepad.c:4052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4052) · [SDL_gamepad.h:912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L912)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3780d3a1e7ef9100).
@@ -3696,6 +4032,8 @@ Names, identifiers and properties help select a device and inspect its character
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2030)
 
   Source: [SDL_joystick.c:2027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L2027) · [SDL_joystick.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L825)
 
@@ -3728,6 +4066,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-303)
+
   Source: [SDL_haptic.h:1080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1080) · [SDL_haptic.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38c0711c98c8cdf9).
@@ -3748,6 +4088,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_haptic.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-324)
 
   Source: [SDL_haptic.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1092) · [SDL_haptic.h:1112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1112)
 
@@ -3770,6 +4112,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4263)
+
   Source: [SDL_gamepad.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1514) · [SDL_gamepad.h:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_133c339339da6643).
@@ -3791,6 +4135,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4273)
+
   Source: [SDL_gamepad.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1538) · [SDL_gamepad.h:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff5f82670245eaa3).
@@ -3810,6 +4156,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2045)
 
   Source: [SDL_joystick.h:1238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1238) · [SDL_joystick.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1259)
 
@@ -3832,6 +4180,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2089)
+
   Source: [SDL_joystick.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1261) · [SDL_joystick.h:1290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1290)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_13974f2aa8917344).
@@ -3852,6 +4202,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_gamepad.c:4293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4293)
 
   Source: [SDL_gamepad.h:1590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1590) · [SDL_gamepad.h:1603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1603)
 
@@ -3874,6 +4226,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_joystick.c:2160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2160)
+
   Source: [SDL_joystick.h:1314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1314) · [SDL_joystick.h:1327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1327)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5c220499288a176).
@@ -3895,6 +4249,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4283)
+
   Source: [SDL_gamepad.h:1568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1568) · [SDL_gamepad.h:1588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1588)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bc03635a40680af).
@@ -3915,6 +4271,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:2129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2129)
 
   Source: [SDL_joystick.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1292) · [SDL_joystick.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1312)
 
@@ -3943,6 +4301,8 @@ Instance_id is the device SDL_JoystickID; Open returns an open gamepad or joysti
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3326)
+
   Source: [SDL_gamepad.c:3321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3321) · [SDL_gamepad.h:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L740)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af464113b3c0a0a6).
@@ -3963,6 +4323,8 @@ Instance_id is the device SDL_JoystickID; Open returns an open gamepad or joysti
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1330)
 
   Source: [SDL_joystick.c:1323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1323) · [SDL_joystick.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L379)
 
@@ -3988,6 +4350,8 @@ Enabled switches gamepad or joystick events on or off.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_gamepad.c:4476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4476)
+
   Source: [SDL_gamepad.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1092) · [SDL_gamepad.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c671e049c82e9ff).
@@ -4005,6 +4369,8 @@ Enabled switches gamepad or joystick events on or off.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_joystick.c:2837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2837)
 
   Source: [SDL_joystick.h:1081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1081) · [SDL_joystick.h:1097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1097)
 
@@ -4038,6 +4404,8 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_pen.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_pen.c&lang=en#line-231)
+
   Source: [SDL_pen.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h#L175) · [SDL_pen.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h#L189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f884441ba237fe30).
@@ -4059,6 +4427,8 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_touch.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=en#line-148)
+
   Source: [SDL_touch.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L142) · [SDL_touch.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c1a71271f71b8bf9).
@@ -4078,6 +4448,8 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_touch.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=en#line-164)
 
   Source: [SDL_touch.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L153) · [SDL_touch.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L161)
 
@@ -4100,6 +4472,8 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_touch.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=en#line-86)
 
   Source: [SDL_touch.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L125) · [SDL_touch.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L140)
 
@@ -4124,6 +4498,8 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_touch.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=en#line-204)
+
   Source: [SDL_touch.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L163) · [SDL_touch.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L176)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dea12a31209940d8).
@@ -4144,6 +4520,8 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_haptic.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-190)
 
   Source: [SDL_haptic.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L994) · [SDL_haptic.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1017)
 
@@ -4178,6 +4556,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-419)
+
   Source: [SDL_haptic.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1114) · [SDL_haptic.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_285392b2b96301fc).
@@ -4199,6 +4579,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-525)
+
   Source: [SDL_haptic.h:1201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1201) · [SDL_haptic.h:1216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1216)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a75d9d2771bfaf47).
@@ -4216,6 +4598,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_haptic.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-653)
 
   Source: [SDL_haptic.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1279) · [SDL_haptic.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1292)
 
@@ -4238,6 +4622,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-676)
+
   Source: [SDL_haptic.h:1294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1294) · [SDL_haptic.h:1308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1308)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7d2ea2a93ab7a06).
@@ -4258,6 +4644,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_haptic.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-497)
 
   Source: [SDL_haptic.h:1159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1159) · [SDL_haptic.h:1171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1171)
 
@@ -4280,6 +4668,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-255)
+
   Source: [SDL_haptic.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1020) · [SDL_haptic.h:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1029)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_48c2248d54691fbb).
@@ -4300,6 +4690,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_haptic.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-267)
 
   Source: [SDL_haptic.h:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1031) · [SDL_haptic.h:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1040)
 
@@ -4323,6 +4715,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-274)
+
   Source: [SDL_haptic.h:1042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1042) · [SDL_haptic.h:1054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1054)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65b5745b1b38b5cb).
@@ -4344,6 +4738,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_haptic.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-179)
 
   Source: [SDL_haptic.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L977) · [SDL_haptic.h:992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L992)
 
@@ -4367,6 +4763,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-150)
+
   Source: [SDL_haptic.h:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L962) · [SDL_haptic.h:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L975)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9931ee5c750dd881).
@@ -4387,6 +4785,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_haptic.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-483)
 
   Source: [SDL_haptic.h:1125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1125) · [SDL_haptic.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1141)
 
@@ -4409,6 +4809,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-490)
+
   Source: [SDL_haptic.h:1143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1143) · [SDL_haptic.h:1157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6cb1713200dacae8).
@@ -4430,6 +4832,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-504)
+
   Source: [SDL_haptic.h:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1173) · [SDL_haptic.h:1185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_593e02531011d9ea).
@@ -4450,6 +4854,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-511)
+
   Source: [SDL_haptic.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1187) · [SDL_haptic.h:1199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f23f865b408f231).
@@ -4469,6 +4875,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_haptic.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-809)
 
   Source: [SDL_haptic.h:1399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1399) · [SDL_haptic.h:1409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1409)
 
@@ -4491,6 +4899,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-817)
+
   Source: [SDL_haptic.h:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1411) · [SDL_haptic.h:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1424)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_580111508b3dddfb).
@@ -4511,6 +4921,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_haptic.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-762)
 
   Source: [SDL_haptic.h:1351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1351) · [SDL_haptic.h:1368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1368)
 
@@ -4533,6 +4945,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-853)
+
   Source: [SDL_haptic.h:1426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1426) · [SDL_haptic.h:1440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1440)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_10761a15d4011f6a).
@@ -4553,6 +4967,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_haptic.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-779)
 
   Source: [SDL_haptic.h:1370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1370) · [SDL_haptic.h:1383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1383)
 
@@ -4575,6 +4991,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-609)
+
   Source: [SDL_haptic.h:1240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1240) · [SDL_haptic.h:1262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8da82d7fdebffd84).
@@ -4595,6 +5013,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_haptic.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-741)
 
   Source: [SDL_haptic.h:1332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1332) · [SDL_haptic.h:1349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1349)
 
@@ -4617,6 +5037,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-699)
+
   Source: [SDL_haptic.h:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1310) · [SDL_haptic.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c68448b042a02dca).
@@ -4637,6 +5059,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_haptic.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-631)
 
   Source: [SDL_haptic.h:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1264) · [SDL_haptic.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1277)
 
@@ -4659,6 +5083,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-796)
+
   Source: [SDL_haptic.h:1385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1385) · [SDL_haptic.h:1397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1397)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e2897dcbc1a784f1).
@@ -4680,6 +5106,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_haptic.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-890)
+
   Source: [SDL_haptic.h:1442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1442) · [SDL_haptic.h:1453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1453)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca6b3636c66a6d00).
@@ -4700,6 +5128,8 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_haptic.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-576)
 
   Source: [SDL_haptic.h:1218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1218) · [SDL_haptic.h:1238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1238)
 
@@ -4739,6 +5169,8 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_events.c:1868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1868)
+
   Source: [SDL_events.h:1484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1484) · [SDL_events.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1514)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ae8a6736044ea35).
@@ -4759,6 +5191,8 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_events.c:1953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1953)
+
   Source: [SDL_events.h:1567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1567) · [SDL_events.h:1579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1579)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_babbe865a77727f4).
@@ -4776,6 +5210,8 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_events.c:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1878)
 
   Source: [SDL_events.h:1533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1533) · [SDL_events.h:1551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1551)
 
@@ -4795,6 +5231,8 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_events.c:1250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1250)
+
   Source: [SDL_events.h:1206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1206) · [SDL_events.h:1232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1232)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ea0394de74c562e).
@@ -4812,6 +5250,8 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_events.c:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1255)
 
   Source: [SDL_events.h:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1234) · [SDL_events.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1259)
 
@@ -4834,6 +5274,8 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_events.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1224)
+
   Source: [SDL_events.h:1167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1167) · [SDL_events.h:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_065ff86cf84b71c3).
@@ -4854,6 +5296,8 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_events.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1229)
 
   Source: [SDL_events.h:1186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1186) · [SDL_events.h:1204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1204)
 
@@ -4876,6 +5320,8 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_events.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1218)
+
   Source: [SDL_events.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1122) · [SDL_events.h:1164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1164)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e16c1015b65b7daa).
@@ -4896,6 +5342,8 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_events.c:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1550)
+
   Source: [SDL_events.c:1548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/events/SDL_events.c#L1548) · [SDL_events.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1261)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5292c08aae2ce79).
@@ -4913,6 +5361,8 @@ The following methods operate on the selected family’s state and data.
   ```
 
   This operation takes no arguments. Its native build profile and documented prerequisites still apply.
+
+  **C implementation:** [SDL_events.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1543)
 
   Source: [SDL_events.h:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1086) · [SDL_events.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1106)
 
@@ -4936,6 +5386,8 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_events.c:1806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1806)
+
   Source: [SDL_events.h:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1366) · [SDL_events.h:1398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ea876a78131ed96).
@@ -4957,6 +5409,8 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_events.c:1966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1966)
+
   Source: [SDL_events.h:1581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1581) · [SDL_events.h:1595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5dab8dfc6cadd020).
@@ -4974,6 +5428,8 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_events.c:1873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1873)
 
   Source: [SDL_events.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1516) · [SDL_events.h:1531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1531)
 
@@ -4996,6 +5452,8 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_events.c:1663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1663)
+
   Source: [SDL_events.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1312) · [SDL_events.h:1334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b53ce09f63b4cb45).
@@ -5016,6 +5474,8 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_events.c:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1668)
 
   Source: [SDL_events.h:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1336) · [SDL_events.h:1364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1364)
 
@@ -5047,6 +5507,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_events.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-447)
+
   Source: [SDL_events.h:1613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1613) · [SDL_events.h:1643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1643)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81d73f4e47f0f154).
@@ -5067,6 +5529,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_events.c:1849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1849)
+
   Source: [SDL_events.h:1465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1465) · [SDL_events.h:1482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1482)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c9c003237eaa239).
@@ -5086,6 +5550,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_categories.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_categories.c&lang=en#line-192)
 
   Source: [SDL_events.h:1597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1597) · [SDL_events.h:1611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1611)
 
@@ -5114,6 +5580,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [SDL_events.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1893)
+
   Source: [SDL_events.h:1553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1553) · [SDL_events.h:1565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1565)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7996478c1d2a781).
@@ -5131,6 +5599,8 @@ Settings control subsequent work; a callback connects an event to an application
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [SDL_events.c:1824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1824)
 
   Source: [SDL_events.h:1421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1421) · [SDL_events.h:1463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1463)
 

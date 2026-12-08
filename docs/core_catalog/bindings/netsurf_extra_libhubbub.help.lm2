@@ -120,3 +120,12 @@ C99Help_netsurf_extra_libhubbub:
         upstream000:
             []char: url "https://github.com/netsurf-browser/libhubbub/tree/68989e60c786f1ee490db95c44769c368d135262"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libhubbub/src/parser.c"
+            int: line 279
+            []char: kind "c_source"
+            []char: symbol "hubbub_parser_completed"
+            []char: sha256 "11fb1c95b642143a5cdefc0d06dda2790ca8f4f5220c1718d7565a7f922abca3"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-279"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-279"

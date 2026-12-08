@@ -77,3 +77,12 @@ C99Help_base_stc:
         upstream001:
             []char: url "https://github.com/stclib/STC/releases/tag/v5.0"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/stc/include/stc/priv/cregex_prv.c"
+            int: line 1283
+            []char: kind "c_source"
+            []char: symbol "cregex_captures"
+            []char: sha256 "ebbe3553c8c829e76b8be1307781e4680dc524245b48ad67d227fa9d18d1afea"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1283"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=ru#line-1283"

@@ -94,3 +94,12 @@ C99Help_control_extra_nanomodbus:
         upstream002:
             []char: url "https://codeload.github.com/debevv/nanoMODBUS/tar.gz/91d6782930ee263bc760f27b0cbc5b82773c5f0d"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/nanomodbus/nanomodbus.c"
+            int: line 281
+            []char: kind "c_source"
+            []char: symbol "nmbs_crc_calc"
+            []char: sha256 "5037b93817a787136472e551e3e5fd749bd5249d76da42bfa3725a3fce03bceb"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=en#line-281"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-281"

@@ -94,3 +94,12 @@ C99Help_archives_zstd:
         upstream002:
             []char: url "https://github.com/meta/zstd/releases/tag/v1.6.0"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/archives/generated/zstd.c"
+            int: line 16041
+            []char: kind "c_source"
+            []char: symbol "ZSTD_versionNumber"
+            []char: sha256 "7a7232509e724d04489f4ff38ea502cbb86968ad5da6c494b6c4b6b7cb2c3624"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16041"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-16041"

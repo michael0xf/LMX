@@ -87,3 +87,12 @@ C99Help_knowledge_extra_libxls:
         upstream000:
             []char: url "https://codeload.github.com/libxls/libxls/tar.gz/refs/tags/v1.6.4"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libxls/src/xlstool.c"
+            int: line 465
+            []char: kind "c_source"
+            []char: symbol "xls_getColor"
+            []char: sha256 "cf9b4e0b8f7b3817ec78017bcee15a88c8bfb1018ae13252ec727b506b90b2b4"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-465"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-465"

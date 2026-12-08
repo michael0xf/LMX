@@ -98,3 +98,12 @@ C99Help_kann_kann:
         upstream001:
             []char: url "https://codeload.github.com/attractivechaos/kann/tar.gz/e260712e414e1fae5f57a2da6178b7a8af6bf0af"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/kann/kautodiff.h"
+            int: line 239
+            []char: kind "header_inline"
+            []char: symbol "kad_len"
+            []char: sha256 "5d4c353a46df71bf7c4f1b20308c81419fbc88fcf25e2006fe034795f22321ad"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=en#line-239"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-239"

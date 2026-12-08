@@ -80,3 +80,12 @@ C99Help_documents_libyaml:
         upstream002:
             []char: url "https://github.com/yaml/libyaml/releases/tag/0.2.7"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libyaml/src/parser.c"
+            int: line 172
+            []char: kind "c_source"
+            []char: symbol "yaml_get_max_nest_level"
+            []char: sha256 "07166f896195b6244eacc11b582dd0eeae9ae0eba5e077b794f830c2f5a5729a"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fparser.c&lang=en#line-172"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fparser.c&lang=ru#line-172"

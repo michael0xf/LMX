@@ -90,3 +90,12 @@ C99Help_platform_extra_apr:
         upstream001:
             []char: url "https://apr.apache.org/"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/apr/tables/apr_hash.c"
+            int: line 402
+            []char: kind "c_source"
+            []char: symbol "apr_hash_count"
+            []char: sha256 "8055fa10c5b95eb143b9b887b076e34960aa78ab3ddd6803fd5cac82206ac52f"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-402"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-402"

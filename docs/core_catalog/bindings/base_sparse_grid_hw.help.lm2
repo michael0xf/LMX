@@ -81,3 +81,12 @@ C99Help_base_sparse_grid_hw:
         upstream003:
             []char: url "https://people.sc.fsu.edu/~jburkardt/c_src/sparse_grid_hw/sparse_grid_hw.sh"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sparse_grid_hw/sparse_grid_hw.c"
+            int: line 10
+            []char: kind "c_source"
+            []char: symbol "cce_order"
+            []char: sha256 "3df031662b9f661fb45c06e6a04729b29740926d325acc9d148aa568e06bc7ac"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=en#line-10"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-10"

@@ -155,3 +155,12 @@ C99Help_control_extra_fixkalman:
         upstream002:
             []char: url "https://codeload.github.com/sunsided/libfixkalman/tar.gz/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/fixkalman/fixkalman.h"
+            int: line 278
+            []char: kind "header_inline"
+            []char: symbol "kalman_get_state_vector"
+            []char: sha256 "74340a90523c4fdb172c6b5dab1078bab672c88642b21259e8cfec9a255da348"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-278"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-278"

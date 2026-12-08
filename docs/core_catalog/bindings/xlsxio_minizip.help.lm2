@@ -99,3 +99,12 @@ C99Help_xlsxio_minizip:
         upstream002:
             []char: url "https://zlib.net/fossils/zlib-1.4.tar.gz"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c"
+            int: line 301
+            []char: kind "c_source"
+            []char: symbol "unzStringFileNameCompare"
+            []char: sha256 "4c08bcdba1d40c58c9be3c03e238daaff68d95502fc57d4e5f7a6b503bec9418"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-301"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-301"

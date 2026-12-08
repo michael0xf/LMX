@@ -127,3 +127,12 @@ C99Help_systems_libvterm:
         upstream000:
             []char: url "https://www.leonerd.org.uk/code/libvterm/libvterm-0.3.3.tar.gz"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libvterm/src/parser.c"
+            int: line 111
+            []char: kind "c_source"
+            []char: symbol "vterm_input_write"
+            []char: sha256 "237220e912ab95795f78c013d6734b88080b00595010dab87d11980c24d025af"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=en#line-111"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-111"

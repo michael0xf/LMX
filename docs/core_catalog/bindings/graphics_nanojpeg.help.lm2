@@ -77,3 +77,12 @@ C99Help_graphics_nanojpeg:
         upstream001:
             []char: url "https://svn.emphy.de/nanojpeg/!svn/bc/21/trunk/nanojpeg/"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/nanojpeg/nanojpeg.c"
+            int: line 911
+            []char: kind "c_source"
+            []char: symbol "njGetWidth"
+            []char: sha256 "14a425b2ace2e81cc1ee290fb9d710fb08f6278e0b0561fc92eb7f3edd4b7cb4"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-911"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-911"

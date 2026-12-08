@@ -81,3 +81,12 @@ C99Help_base_sobol:
         upstream003:
             []char: url "https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.sh"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/src/quadrature/sobol_c99.c"
+            int: line 36
+            []char: kind "c_source"
+            []char: symbol "lmx_sobol_i4_bit_hi1"
+            []char: sha256 "92c78ea4816e0b56e418dc65d413053a59dafff1ec8405017229612defa521c6"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-36"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-36"

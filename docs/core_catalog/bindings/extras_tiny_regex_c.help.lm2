@@ -111,3 +111,12 @@ C99Help_extras_tiny_regex_c:
         upstream001:
             []char: url "https://github.com/kokke/tiny-regex-c"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c"
+            int: line 73
+            []char: kind "c_source"
+            []char: symbol "re_match"
+            []char: sha256 "846f87cd2527d7e1cdacddbcfed973cf953e50ba5d3ef50b69f592ed8622a34e"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-73"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-73"

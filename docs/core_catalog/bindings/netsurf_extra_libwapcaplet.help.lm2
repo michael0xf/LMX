@@ -133,3 +133,12 @@ C99Help_netsurf_extra_libwapcaplet:
         upstream000:
             []char: url "https://github.com/netsurf-browser/libwapcaplet/tree/74e49210e9c56381c1e60aea309dc80074a54ede"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libwapcaplet/src/libwapcaplet.c"
+            int: line 143
+            []char: kind "c_source"
+            []char: symbol "lwc_intern_string"
+            []char: sha256 "396a8f14ca4f0f038bea55bed2c5cedd2b63835cad2bf486a1976e13c364b9c5"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=en#line-143"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-143"

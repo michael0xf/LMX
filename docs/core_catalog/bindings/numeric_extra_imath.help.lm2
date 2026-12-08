@@ -80,3 +80,12 @@ C99Help_numeric_extra_imath:
         upstream000:
             []char: url "https://codeload.github.com/creachadair/imath/tar.gz/b7271d04621449a07355b9b7272335fd5030b0ae"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/imath/imath.c"
+            int: line 966
+            []char: kind "c_source"
+            []char: symbol "mp_int_compare_zero"
+            []char: sha256 "40be5ae117dfc90b6a901e157b1236fa2d64cdcbb9164fd167078f96790de5b3"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-966"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-966"

@@ -41,6 +41,8 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [lbfgs.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-249)
+
   Source: [lbfgs.h:440](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L440) · [lbfgs.h:477](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L477)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_3269b6dba5e31cab).
@@ -58,6 +60,8 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [lbfgs.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-239)
 
   Source: [lbfgs.h:510](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L510) · [lbfgs.h:516](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L516)
 
@@ -77,6 +81,8 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [lbfgs.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-227)
+
   Source: [lbfgs.h:497](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L497) · [lbfgs.h:508](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L508)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_8e3faacc08ad183c).
@@ -95,6 +101,8 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
+  **C implementation:** [lbfgs.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-244)
+
   Source: [lbfgs.h:487](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L487) · [lbfgs.h:495](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L495)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_e3835af35a545eca).
@@ -112,6 +120,8 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
   ```
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
+
+  **C implementation:** [lbfgs.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-647)
 
   Source: [lbfgs.h:518](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L518) · [lbfgs.h:523](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L523)
 

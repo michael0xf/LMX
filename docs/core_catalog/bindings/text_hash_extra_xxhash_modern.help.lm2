@@ -103,3 +103,12 @@ C99Help_text_hash_extra_xxhash_modern:
         upstream001:
             []char: url "https://codeload.github.com/Cyan4973/xxHash/tar.gz/refs/tags/v0.8.4"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/xxhash/xxhash.h"
+            int: line 3207
+            []char: kind "header_implementation"
+            []char: symbol "XXH32"
+            []char: sha256 "3dc8d161e867a62d3417f7885b55fdaded8b7b497e2f165d05c94f4fe24f2ca4"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3207"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3207"

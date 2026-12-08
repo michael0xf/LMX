@@ -93,3 +93,12 @@ C99Help_xlsxio_expat:
         upstream002:
             []char: url "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/expat/lib/xmlparse.c"
+            int: line 3032
+            []char: kind "c_source"
+            []char: symbol "XML_GetCurrentLineNumber64"
+            []char: sha256 "9fb20afd85f627248e637f150f5f1031bdaaed2ec3b96fd1c99d56a02fda74d9"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=en#line-3032"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3032"

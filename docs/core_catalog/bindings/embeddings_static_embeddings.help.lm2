@@ -137,3 +137,12 @@ C99Help_embeddings_static_embeddings:
             []char: role "Source of this example and its expected behavior; not the LMX test entry."
             []char: note "The selected row values are summed per dimension and divided by token_count."
             []char: sha256 "edff9060c3fe1ae53ca786539e1cd3a253f23590179980f3ed05cbd764a80b63"
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/embeddings/src/lmx_static_embeddings.c"
+            int: line 7
+            []char: kind "c_source"
+            []char: symbol "lmx_static_embeddings_encode_ids"
+            []char: sha256 "edff9060c3fe1ae53ca786539e1cd3a253f23590179980f3ed05cbd764a80b63"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=en#line-7"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=ru#line-7"

@@ -176,7 +176,7 @@ def observations(topic, *, table=None):
     return result
 
 
-def source_section(topic):
+def source_section(topic, implementations=None):
     lines = ['    Sources:']
     for index, evidence in enumerate(topic['evidence']):
         lines.append(f'        local{index:03}:')
@@ -189,6 +189,27 @@ def source_section(topic):
         lines.append(f'        upstream{index:03}:')
         text_field(lines, 3, 'url', reference['url'])
         text_field(lines, 3, 'review', reference.get('review', 'Recorded source URL; not independently retrieved for this topic.'))
+    if implementations is not None:
+        from implementation_help import macro_bodies, source_viewer_url, viewer_url
+        for index, location in enumerate(implementations):
+            lines.append(f'        nativeImplementation{index:03}:')
+            text_field(lines, 3, 'file', relative(location['path']))
+            lines.append(f'            int: line {location["line"]}')
+            text_field(lines, 3, 'kind', location['implementation_kind'])
+            text_field(lines, 3, 'symbol', location['symbol'])
+            text_field(lines, 3, 'sha256', location['sha256'])
+            text_field(lines, 3, 'role', 'Native implementation source; source variants do not select a build profile.')
+            for language in ('en', 'ru'):
+                text_field(lines, 3, 'viewer' + language.title(), viewer_url(
+                    location, 'docs/core_catalog/bindings/example.help.lm2', language))
+            for body_index, proof in enumerate(macro_bodies(location)):
+                lines.append(f'            macroBody{body_index:03}:')
+                text_field(lines, 4, 'file', relative(proof['path']))
+                lines.append(f'                int: line {proof["line"]}')
+                text_field(lines, 4, 'sha256', proof['sha256'])
+                for language in ('en', 'ru'):
+                    text_field(lines, 4, 'viewer' + language.title(), source_viewer_url(
+                        proof['path'], proof['line'], 'docs/core_catalog/bindings/example.help.lm2', language))
     return lines
 
 
@@ -208,7 +229,7 @@ def observer_formals(formals, result):
     return fields
 
 
-def help_source(topic, language='en', *, binding, table=None):
+def help_source(topic, language='en', *, binding, table=None, implementations=None):
     """A native example uses the adapter's actual DATA and native result."""
     component, selected = topic['component'], topic['selected_candidate']
     key, root = slug(component), 'C99Help_' + slug(component)
@@ -356,11 +377,11 @@ def help_source(topic, language='en', *, binding, table=None):
             if result == 'void' and not observer_entries:
                 raise ValueError('Void native example needs a concrete output observation: ' + component)
         lines.append('                return: 1')
-    lines += ['    ---'] + source_section(topic)
+    lines += ['    ---'] + source_section(topic, implementations)
     text = lines_text(lines)
     outputs = {key + '.help.lm2': text}
     if len(text.encode()) > MAX_HELP_BYTES:
-        section = source_section(topic)
+        section = source_section(topic, implementations)
         source_root = 'C99HelpSources_' + key
         outputs[key + '.help.sources.lmx'] = lines_text([source_root + ':'] + [line[4:] for line in section[1:]])
         body = lines[:lines.index('    Sources:')] + ['    SourcesLink:']
@@ -547,6 +568,7 @@ def refresh_binding_sources(catalog_root):
 
 def expected_files(catalog_root):
     from build_adapter_drafts import binding_index
+    from implementation_help import load_index, locations_for
 
     input_path = catalog_root / 'help/library_topics.json'
     document = json.loads(input_path.read_text(encoding='utf-8'))
@@ -555,6 +577,7 @@ def expected_files(catalog_root):
     native_index = binding_index(catalog_root)
     table = load_table(catalog_root / 'types/type_table.lmx')
     bindings = {**native_index['entries'], **native_index.get('unavailable', {})}
+    implementations = load_index(catalog_root, required=True)
     project = catalog_root.parents[1]
     sources = json.loads((project / 'third_party/lmx_c99_compact/SOURCES.json').read_text())
     expected_components = sorted(c['id'] for c in sources['components'])
@@ -575,7 +598,8 @@ def expected_files(catalog_root):
         binding = project / selected['binding_source']['path']
         if sha(binding.read_bytes()) != selected['binding_source']['sha256']:
             raise ValueError(f'Adapter changed; review help call before regeneration: {binding}')
-        for name, text in help_source(topic, document['language'], binding=record, table=table).items():
+        for name, text in help_source(topic, document['language'], binding=record, table=table,
+                                     implementations=locations_for(implementations, record)).items():
             outputs[catalog_root / 'bindings' / name] = text
     outputs[catalog_root / 'bindings/_help_index.lmx'] = index_source(topics, document['language'])
     return outputs, topics

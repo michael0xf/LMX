@@ -76,3 +76,12 @@ C99Help_extras_tinyfiledialogs:
         upstream001:
             []char: url "https://sourceforge.net/projects/tinyfiledialogs/"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c"
+            int: line 498
+            []char: kind "c_source"
+            []char: symbol "tinyfd_getGlobalInt"
+            []char: sha256 "9a2113a00527333c2b4ad94d38c2b14f46e4180d982647b52c8ce0d89f608771"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-498"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-498"

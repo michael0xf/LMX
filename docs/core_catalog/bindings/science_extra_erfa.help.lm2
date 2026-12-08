@@ -79,3 +79,12 @@ C99Help_science_extra_erfa:
         upstream001:
             []char: url "https://codeload.github.com/liberfa/erfa/tar.gz/refs/tags/v2.0.1"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/erfa/src/anp.c"
+            int: line 4
+            []char: kind "c_source"
+            []char: symbol "eraAnp"
+            []char: sha256 "41f132914547ce4137edf024bc809fd7dfed3e0f5ff5b38f22313c884e8978e3"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fanp.c&lang=en#line-4"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Fanp.c&lang=ru#line-4"

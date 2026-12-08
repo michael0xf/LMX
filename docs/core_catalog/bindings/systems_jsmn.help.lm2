@@ -222,3 +222,12 @@ C99Help_systems_jsmn:
         upstream000:
             []char: url "https://codeload.github.com/zserge/jsmn/tar.gz/v1.1.0"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/jsmn/jsmn.h"
+            int: line 265
+            []char: kind "header_implementation"
+            []char: symbol "jsmn_parse"
+            []char: sha256 "1ed6154dedf009212a08a397e9c4ed50a0ce31d5a8301bb294e137ae3188c13b"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=en#line-265"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-265"

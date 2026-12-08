@@ -83,3 +83,12 @@ C99Help_graphics_gifdec:
         upstream001:
             []char: url "https://github.com/lecram/gifdec"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/gifdec/gifdec.c"
+            int: line 513
+            []char: kind "c_source"
+            []char: symbol "gd_is_bgcolor"
+            []char: sha256 "6627c43704c48766c3a01d8b0fdaccd6fd187361247955646186c3c6257b9cfc"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=en#line-513"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-513"

@@ -80,3 +80,12 @@ C99Help_documents_pdfgen:
         upstream002:
             []char: url "https://github.com/AndreRenaud/PDFGen/releases/tag/0.1.0"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pdfgen/pdfgen.c"
+            int: line 753
+            []char: kind "c_source"
+            []char: symbol "pdf_width"
+            []char: sha256 "5805efade0ff6124d039464c4513337aefa84852222649f08e4e192fcf0cdf0c"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-753"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=ru#line-753"

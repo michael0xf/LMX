@@ -144,3 +144,12 @@ C99Help_network_extra_cares:
         upstream001:
             []char: url "https://github.com/c-ares/c-ares/releases/download/v1.34.9/c-ares-1.34.9.tar.gz"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cares/src/lib/inet_net_pton.c"
+            int: line 443
+            []char: kind "c_source"
+            []char: symbol "ares_inet_pton"
+            []char: sha256 "6ca38e3f4c1dd7446c23c72344181697dcce54300a2b5b752eb7856b0a8e0b8c"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=en#line-443"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=ru#line-443"

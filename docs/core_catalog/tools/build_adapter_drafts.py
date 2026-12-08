@@ -36,6 +36,9 @@ INPUT_PATHS = (Path(__file__).resolve(), Path(catalog.__file__).resolve(),
                Path(native_type_resolution.__file__).resolve(),
                Path(__file__).resolve().with_name("method_help.py"),
                Path(__file__).resolve().with_name("argument_help.py"),
+               Path(__file__).resolve().with_name("implementation_help.py"),
+               Path(__file__).resolve().with_name("source_implementations.py"),
+               Path(__file__).resolve().with_name("source_implementation_namespaces.py"),
                Path(__file__).resolve().parents[1] / "bindings/method_help.ru.json")
 ARGUMENT_HELP_SOURCE = Path(__file__).resolve().parents[1] / "bindings/argument_help_sources.json.gz"
 if ARGUMENT_HELP_SOURCE.is_file():

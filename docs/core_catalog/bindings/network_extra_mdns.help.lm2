@@ -83,3 +83,12 @@ C99Help_network_extra_mdns:
         upstream001:
             []char: url "https://codeload.github.com/mjansson/mdns/tar.gz/a569c4759bd47e0f2a7bfc4d4c19620445782806"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/mdns/mdns.h"
+            int: line 359
+            []char: kind "header_inline"
+            []char: symbol "mdns_ntohs"
+            []char: sha256 "e4ea21d627178f6b5501a608aceccd0cd6ac4e9f20922d42c0de140468479405"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-359"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-359"

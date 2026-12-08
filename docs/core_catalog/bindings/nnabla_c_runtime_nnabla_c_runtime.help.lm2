@@ -112,3 +112,21 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime:
         upstream003:
             []char: url "https://codeload.github.com/sony/nnabla-c-runtime/tar.gz/8ca090d0ca3e1bf36beec897bde83872ff8f438d"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/nnabla_c_runtime/compat/src/runtime/runtime.c"
+            int: line 238
+            []char: kind "c_source"
+            []char: symbol "rt_nnb_version"
+            []char: sha256 "33af6535b19a2baa6c5e8a756d07f7d1a20b60d12e149fcf73661c88f61532b9"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-238"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-238"
+        nativeImplementation001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/nnabla_c_runtime/src/runtime/runtime.c"
+            int: line 401
+            []char: kind "c_source"
+            []char: symbol "rt_nnb_version"
+            []char: sha256 "fe480d1959a1c27b3e8ebb7b9dbe6dac66585ec7cab3d735e17f1a89f3080d33"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-401"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-401"

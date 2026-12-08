@@ -100,3 +100,21 @@ C99Help_systems_miniz:
         upstream000:
             []char: url "https://codeload.github.com/richgel999/miniz/tar.gz/3.1.2"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/miniz/miniz.c"
+            int: line 70
+            []char: kind "c_source"
+            []char: symbol "mz_crc32"
+            []char: sha256 "f23204efee2bfaffb72a974d2e28c64c3c1d9787144b5c5890f129c465e467bd"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-70"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-70"
+        nativeImplementation001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/miniz/miniz.c"
+            int: line 95
+            []char: kind "c_source"
+            []char: symbol "mz_crc32"
+            []char: sha256 "f23204efee2bfaffb72a974d2e28c64c3c1d9787144b5c5890f129c465e467bd"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-95"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-95"

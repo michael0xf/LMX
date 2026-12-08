@@ -107,3 +107,12 @@ C99Help_base_curl:
         upstream001:
             []char: url "https://curl.se/download/curl-8.23.0.tar.xz"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/curl/lib/strequal.c"
+            int: line 76
+            []char: kind "c_source"
+            []char: symbol "curl_strequal"
+            []char: sha256 "d0f52ffd191d7cd7118980a1f479fdc63501d583b1a4e4317a3aed19a757ec32"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-76"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-76"

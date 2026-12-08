@@ -96,3 +96,12 @@ C99Help_control_extra_coremqtt:
         upstream002:
             []char: url "https://codeload.github.com/FreeRTOS/coreMQTT/tar.gz/1d2a3eac563466663454ccabd15facb2ec29ebb8"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/coremqtt/source/core_mqtt.c"
+            int: line 5193
+            []char: kind "c_source"
+            []char: symbol "MQTT_GetPacketId"
+            []char: sha256 "77f01fc00f3e1adf49191a0019e446258dab214785c193337c4e43c847a574f6"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5193"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-5193"

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Render bilingual method references from the retained help index.
 
-This command never scans C headers or regenerates adapter/native sources. It
+This command never re-extracts native contracts or regenerates adapter sources. It
 updates help Markdown, their coverage and hashes in the binding index, and its
-translation report. The original native-generation report remains untouched.
+translation report. A separate source-body index supplies implementation links.
+The original native-generation report remains untouched.
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ import tempfile
 import method_help
 import argument_help
 import external_references
+import implementation_help
 
 
 REPORT = "bindings/verification/help_translations.json"
@@ -58,6 +60,10 @@ def prepared_outputs(root):
         "tools/build_adapter_drafts.py": Path(__file__).with_name("build_adapter_drafts.py").resolve(),
         "tools/argument_help.py": Path(argument_help.__file__).resolve(),
         "tools/external_references.py": Path(external_references.__file__).resolve(),
+        "tools/implementation_help.py": Path(implementation_help.__file__).resolve(),
+        "tools/source_implementations.py": Path(__file__).with_name("source_implementations.py"),
+        "tools/source_implementation_namespaces.py": Path(__file__).with_name("source_implementation_namespaces.py"),
+        "tools/extract_inventory.py": Path(__file__).with_name("extract_inventory.py"),
     }
     if (root / external_references.CONFIG_PATH).is_file():
         paths.update({name.as_posix(): root / name for name in external_references.INPUT_PATHS})
@@ -76,6 +82,13 @@ def prepared_outputs(root):
     records = argument_help.enrich_argument_meanings(records, supplement)
     records = external_references.enrich_external_references(
         records, components, external_references.load_external_references(root))
+    retained_coverage = help_index.get("coverage", {})
+    implementations, source_snapshots = implementation_help.prepare_index(
+        project, records, components, retained_coverage.get("source_revision", ""))
+    for path, content in source_snapshots.items():
+        name = "project:" + path.relative_to(project).as_posix()
+        paths[name], inputs[name] = path, content
+    records = implementation_help.enrich_records(records, implementations)
     previous_files = binding["generated_files"]
     locations = {}
     for record in records.values():
@@ -109,18 +122,21 @@ def prepared_outputs(root):
              method_help.render_help_pages(records, components, translations=translations).items()}
     hashes = {name: digest(content) for name, content in pages.items()}
     english = {name: value for name, value in hashes.items() if not name.endswith(".ru.md")}
-    retained_coverage = help_index.get("coverage", {})
     coverage = method_help.help_coverage(records, retained_coverage.get("source_revision", ""),
                                          retained_coverage.get("evidence_issues", []))
     coverage["external_references"] = method_help.external_reference_coverage(records)
+    coverage["implementations"] = implementations["coverage"]
     coverage_bytes = json_bytes(coverage, pretty=True)
+    implementation_bytes = gzip.compress(json_bytes(implementations), mtime=0)
     generated_hashes = dict(hashes, **{
         "bindings/help/index.json.gz": digest(inputs["bindings/help/index.json.gz"]),
         "bindings/help/coverage.json": digest(coverage_bytes),
+        implementation_help.INDEX.as_posix(): digest(implementation_bytes),
     })
     projected = dict(binding, generated_files=dict(previous_files, **generated_hashes))
     index_bytes = gzip.compress(json_bytes(projected), mtime=0)
-    outputs = dict(pages, **{INDEX: index_bytes, "bindings/help/coverage.json": coverage_bytes})
+    outputs = dict(pages, **{INDEX: index_bytes, "bindings/help/coverage.json": coverage_bytes,
+                            implementation_help.INDEX.as_posix(): implementation_bytes})
     preserved_index = {key: value for key, value in binding.items() if key != "generated_files"}
     preserved_files = {name: value for name, value in previous_files.items() if name not in generated_hashes}
     native_report = root / "bindings/verification/generation.json"
@@ -143,12 +159,14 @@ def prepared_outputs(root):
             "arguments_with_inferred_meaning": coverage["counts"]["arguments_with_inferred_meaning"],
             "arguments_without_meaning": coverage["counts"]["arguments_without_meaning"],
             "external_references": coverage["external_references"],
+            "implementations": implementations["coverage"]["counts"],
         },
         "bilingual_generation": {
             "status": "RENDERED_FROM_RETAINED_HELP_AND_BINDING_CONTRACTS",
             "pages": len(pages),
             "argument_types": "EXACT_NATIVE_ADAPTER_DATA",
             "adapter_links": "FIRST_BODY_DECLARATION",
+            "implementation_links": "SOURCE_BODY_LINE_IN_VIEWER",
         },
         "preserved": {
             "bindings_index_except_generated_files_sha256": semantic_digest(preserved_index),
@@ -157,6 +175,7 @@ def prepared_outputs(root):
         },
         "scope": {
             "header_extraction": "NOT_RUN", "adapter_sources": "UNCHANGED",
+            "implementation_lookup": "RETAINED_SOURCE_BODY_SCAN",
             "retained_help_index": "UNCHANGED_INPUT",
             "native_generation_report": "UNCHANGED", "native_compilation": "NOT_RUN",
             "runtime": "NOT_RUN",
@@ -220,7 +239,7 @@ def main():
     print(f"PASS: {coverage['methods']} methods, {coverage['components']} components, "
           f"{sum(coverage['pages'].values())} English/Russian pages; exact adapter DATA and body links")
     if args.generate:
-        print(f"Updated {changed} help/index/report files; no header scan, adapter regeneration or native execution")
+        print(f"Updated {changed} help/index/report files; no native contract extraction, adapter regeneration or native execution")
 
 
 if __name__ == "__main__":

@@ -85,3 +85,12 @@ C99Help_documents_gumbo:
         upstream002:
             []char: url "https://github.com/google/gumbo-parser/releases/tag/v0.10.1"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/gumbo/src/string_piece.c"
+            int: line 30
+            []char: kind "c_source"
+            []char: symbol "gumbo_string_equals"
+            []char: sha256 "08a92fb76160f82e5b6a0a2229892057903ec4b76dbce08c8723b6479de1b0e9"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=en#line-30"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-30"

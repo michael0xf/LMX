@@ -87,3 +87,12 @@ C99Help_text_paths_utf8:
         upstream002:
             []char: url "https://github.com/sheredom/utf8.h/releases/tag/pre-ai"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/utf8/utf8.h"
+            int: line 1253
+            []char: kind "header_implementation"
+            []char: symbol "utf8codepointsize"
+            []char: sha256 "d48332d203ce61770c561593d4d63aa0054bf1bc79982ddbecd7cde56d66f51a"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1253"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-1253"

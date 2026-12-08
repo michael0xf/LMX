@@ -77,3 +77,12 @@ C99Help_http_parser_llhttp:
         upstream001:
             []char: url "https://github.com/nodejs/llhttp/releases/tag/release/v9.4.4"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/llhttp/src/api.c"
+            int: line 89
+            []char: kind "c_source"
+            []char: symbol "llhttp_get_http_major"
+            []char: sha256 "0f8590206fe2f264db2825401b5fb856b979ee1363dc88b06f36dc9577afb941"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-89"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-89"

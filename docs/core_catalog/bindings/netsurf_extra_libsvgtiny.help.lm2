@@ -163,3 +163,12 @@ C99Help_netsurf_extra_libsvgtiny:
         upstream000:
             []char: url "https://github.com/netsurf-browser/libsvgtiny/tree/848424e7328eb5bf1c96783250d322bc3edf1d57"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libsvgtiny/src/svgtiny.c"
+            int: line 1313
+            []char: kind "c_source"
+            []char: symbol "svgtiny_parse"
+            []char: sha256 "33ec13885f7ac934e64742a753026e8ca60fdc0834cb695ca9167e8674e09174"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1313"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1313"

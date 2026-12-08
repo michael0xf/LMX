@@ -69,3 +69,12 @@ C99Help_acoustic_liquid_dsp:
         upstream001:
             []char: url "https://codeload.github.com/jgaeddert/liquid-dsp/tar.gz/10041f70cebbe3b97887e75bb41e48b73dda1b23"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/liquid_dsp/src/libliquid.c"
+            int: line 42
+            []char: kind "c_source"
+            []char: symbol "liquid_libversion_number"
+            []char: sha256 "5882114297c4c54f3cf53b9d764afbf90b5103acaef97910375c94f873b9b74b"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Flibliquid.c&lang=en#line-42"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Flibliquid.c&lang=ru#line-42"

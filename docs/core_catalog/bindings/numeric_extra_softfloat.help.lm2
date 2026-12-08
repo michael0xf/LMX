@@ -86,3 +86,12 @@ C99Help_numeric_extra_softfloat:
         upstream000:
             []char: url "https://www.jhauser.us/arithmetic/SoftFloat-3e.zip"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/softfloat/source/f32_eq.c"
+            int: line 44
+            []char: kind "c_source"
+            []char: symbol "f32_eq"
+            []char: sha256 "2bb5a867872c4489c9d1363efeccc1d09af4f8c74914c4821b38171a3ad7acb2"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_eq.c&lang=en#line-44"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsoftfloat%2Fsource%2Ff32_eq.c&lang=ru#line-44"

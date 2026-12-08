@@ -92,3 +92,12 @@ C99Help_archives_lzma_sdk:
         upstream001:
             []char: url "https://www.7-zip.org/sdk.html"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zCrc.c"
+            int: line 298
+            []char: kind "c_source"
+            []char: symbol "CrcCalc"
+            []char: sha256 "6c826585a824f991488d16fc4fa236ab6abe317b8f853fea77282e31d5160c54"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.c&lang=en#line-298"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zCrc.c&lang=ru#line-298"

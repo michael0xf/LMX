@@ -91,3 +91,12 @@ C99Help_base_mpdecimal:
         upstream003:
             []char: url "https://www.bytereef.org/mpdecimal/"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c"
+            int: line 398
+            []char: kind "c_source"
+            []char: symbol "mpd_radix"
+            []char: sha256 "04f7291a2f132e6faa562f67ed7d59625584ec10e23bcad79c5f7412ac1eab39"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-398"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-398"

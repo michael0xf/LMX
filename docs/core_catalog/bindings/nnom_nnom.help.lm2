@@ -84,3 +84,12 @@ C99Help_nnom_nnom:
         upstream001:
             []char: url "https://codeload.github.com/majianjia/nnom/tar.gz/4d1d8fc05999e239ca2f3c482fc028362a52e3af"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/nnom/src/core/nnom_layers.c"
+            int: line 21
+            []char: kind "c_source"
+            []char: symbol "shape_size"
+            []char: sha256 "e41aa59c81e538062fe75ce307980a22982a9ff2244d2821bdfd761b91f83201"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-21"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-21"

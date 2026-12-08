@@ -84,3 +84,12 @@ C99Help_platform_extra_apr_util:
         upstream001:
             []char: url "https://apr.apache.org/"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/apr-util/encoding/apr_base64.c"
+            int: line 209
+            []char: kind "c_source"
+            []char: symbol "apr_base64_encode_len"
+            []char: sha256 "61484e81a6d8dd06a9d61fb2589d484ec543ebd29e0a70ed75e3009ad3027c3a"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=en#line-209"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=ru#line-209"

@@ -94,3 +94,12 @@ C99Help_acoustic_jansson:
         upstream002:
             []char: url "https://codeload.github.com/akheron/jansson/tar.gz/dbb5fb3636e155fccfce4cd215de752779bd6971"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/jansson/src/version.c"
+            int: line 16
+            []char: kind "c_source"
+            []char: symbol "jansson_version_cmp"
+            []char: sha256 "d7b8a2d504bc00fe354e4d4ac83cbcbe0b08f8c32583f837b6f39f9f25eb40b7"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=en#line-16"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=ru#line-16"

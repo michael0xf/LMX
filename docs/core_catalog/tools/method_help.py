@@ -683,6 +683,9 @@ def render_markdown(record, language="en", compact=False, translations=None):
             displayed = "\n".join(line if line.rstrip(" \t").endswith("\\") else line.rstrip(" \t")
                                   for line in example["code"].split("\n"))
             lines += ["**" + title + ":**", "", "```" + example["language"], displayed, "```", "", translate(example["note"]), ""]
+    from implementation_help import render_links
+    if implementation_links := render_links(record, language, compact):
+        lines += [implementation_links, ""]
     if record.get("sources"):
         # One location can support several evidence roles. Keep every role in
         # the retained record while showing its clickable location only once.
@@ -1024,14 +1027,20 @@ class MethodHelp:
     def output_files(self, languages=("en", "ru"), translations=None):
         from argument_help import enrich_argument_meanings, load_argument_help
         from external_references import enrich_external_references, load_external_references
+        from implementation_help import INDEX, prepare_index, enrich_records
         self.records = enrich_argument_meanings(self.records, load_argument_help(self.root))
         displayed = enrich_external_references(self.records, self.components,
                                                load_external_references(self.root))
+        implementations, _ = prepare_index(self.project, displayed, self.components, self.revision)
+        displayed = enrich_records(displayed, implementations)
         coverage = help_coverage(self.records, self.revision, self.evidence_issues)
         coverage["external_references"] = external_reference_coverage(displayed)
+        coverage["implementations"] = implementations["coverage"]
         if any(language.lower().startswith("ru") for language in languages) and translations is None:
             translations = load_translations(self.root / "bindings/method_help.ru.json")
         outputs = render_help_pages(displayed, self.components, languages, translations)
+        outputs[INDEX.as_posix()] = gzip.compress(json.dumps(implementations, ensure_ascii=False,
+            sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0)
         document = {"format": FORMAT, "entries": dict(sorted(self.records.items())), "coverage": coverage,
                     "web_sources": self.web_sources}
         outputs["bindings/help/index.json.gz"] = gzip.compress(json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode(), mtime=0)

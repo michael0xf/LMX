@@ -87,3 +87,12 @@ C99Help_systems_enet:
         upstream000:
             []char: url "https://codeload.github.com/lsalzman/enet/tar.gz/v1.3.18"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/enet/list.c"
+            int: line 62
+            []char: kind "c_source"
+            []char: symbol "enet_list_size"
+            []char: sha256 "c5350bfa7b7d3cc49fa4b2ebab92e359995e4b1ca47c2c17b0fa338dad87e5a4"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-62"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=ru#line-62"

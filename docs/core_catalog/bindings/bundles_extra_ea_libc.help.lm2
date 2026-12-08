@@ -71,3 +71,12 @@ C99Help_bundles_extra_ea_libc:
         upstream001:
             []char: url "https://codeload.github.com/embeddedartistry/libc/tar.gz/6f23cc0848d10d93b35c4ecafeff4d10f0b81795"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/ea_libc/src/stdlib/abs.c"
+            int: line 32
+            []char: kind "c_source"
+            []char: symbol "abs"
+            []char: sha256 "47556bf90c0f5e24bc58f15284b66a1049faad7792a448a53f6c09fd5afc9bbb"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=en#line-32"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=ru#line-32"

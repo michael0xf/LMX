@@ -88,3 +88,12 @@ C99Help_systems_tinycthread:
         upstream000:
             []char: url "https://codeload.github.com/tinycthread/tinycthread/tar.gz/v1.1"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.c"
+            int: line 403
+            []char: kind "c_source"
+            []char: symbol "thrd_equal"
+            []char: sha256 "352aeb764b67d30bc705a8643cdc47f39de4066f61f0e20dbb6da1351b1e52ac"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-403"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-403"

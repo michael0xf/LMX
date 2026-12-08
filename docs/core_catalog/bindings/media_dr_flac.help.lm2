@@ -100,3 +100,12 @@ C99Help_media_dr_flac:
         upstream001:
             []char: url "https://github.com/mackron/dr_libs"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/dr_libs/dr_flac.h"
+            int: line 12578
+            []char: kind "header_implementation"
+            []char: symbol "drflac_seek_to_pcm_frame"
+            []char: sha256 "bd569c910a7c465e481fd50af84e2871e81e2154e30ac510d98f953cc0d5a546"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12578"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-12578"

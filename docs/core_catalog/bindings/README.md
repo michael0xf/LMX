@@ -19,6 +19,7 @@
 | `external_references.json` | Связанные темы, локализация Википедии и настоящие источники библиотек |
 | `external_reference_indexes.json.gz` | Сохранённые маршруты DevDocs, официальной документации и доказательства ссылок на исходники |
 | `method_help.ru.json` | Переводы остального текста справки по точному исходному тексту |
+| `help/implementations.json.gz` | Найденные тела C-функций, реализации в заголовках, точные строки и хеши файлов |
 
 Например, `math\sqrt(81.0)`, `math\sdl_sqrt(81.0)`, `math\sdl\sqrt(81.0)` и
 `math\sdl\double\x\sqrt(81.0)` выбирают одно тело SDL. Его вызов возвращает
@@ -122,9 +123,52 @@ python docs/core_catalog/tools/build_method_help.py --catalog-root docs/core_cat
 Сам сохранённый индекс справки он не переписывает. Отчёт
 `bindings/verification/help_translations.json` фиксирует входы, двуязычное
 покрытие, точные типы DATA и ссылки на тела. `--check` сопоставляет все ожидаемые
-выходы с файлами и ничего не пишет. Команды не извлекают C-заголовки, не
+выходы с файлами и ничего не пишет. Команды не повторяют извлечение C-контрактов, не
 перегенерируют адаптеры и не запускают нативную сборку; отчёт прежней нативной
 генерации сохраняет свой исходный смысл.
+
+## Реализация функции
+
+В полных страницах обеих языковых версий и в коротких карточках сайта ссылка
+«Реализация C» открывает найденное тело функции в просмотрщике исходников.
+Номер после имени файла — физическая строка этого файла: `#line-N` указывает
+на строку `N`, без прибавления строк интерфейса или заголовка страницы.
+Просмотрщик сохраняет весь файл, его комментарии и уведомления об авторстве.
+
+Если библиотека определяет функцию непосредственно в заголовке, ссылка
+подписывается «Реализация в заголовке»; макрос отмечается отдельно. Сам по себе
+прототип такой ссылкой не считается. Для lodepng сохранён исходный `.cpp`,
+который рецепт сборки копирует в `.c`; подпись прямо называет исходный формат.
+При нескольких исходных вариантах показаны все найденные тела. Это не выбор
+платформы, определения препроцессора или проверка исполняемой сборки.
+
+[Поиск реализаций](../tools/source_implementations.py) читает сохранённые
+исходники соответствующего компонента. Отдельная карта
+`help/implementations.json.gz` содержит координаты, способ сопоставления,
+условия и хеши прочитанных файлов. Она не заменяет сохранённые объявления или
+назначения аргументов. Не найденные реализации учитываются в
+[отчёте покрытия](help/coverage.json); предположительные адреса не создаются.
+Сценарии `*.help.lm2` используют ту же карту в разделе `Sources`.
+
+После обновления исходников или правил поиска:
+
+```sh
+python docs/core_catalog/tools/build_method_help.py --catalog-root docs/core_catalog --generate
+python docs/core_catalog/tools/build_library_help.py --catalog-root docs/core_catalog
+python tools/build_site_index.py --refresh-implementation-publication
+python tools/build_site_index.py --refresh-adapter-help
+python docs/core_catalog/tools/build_method_help.py --catalog-root docs/core_catalog --check
+python docs/core_catalog/tools/build_library_help.py --catalog-root docs/core_catalog --check
+python tools/build_site_index.py --check
+```
+
+`--publish-to DIR` копирует найденные исходники и указанные библиотеками лицензии
+по их путям в репозитории. Для GitHub Pages команда
+`--refresh-implementation-publication` обновляет выделенный блок `_config.yml`.
+Фильтры Jekyll сопоставляют имена каждого уровня пути, поэтому могут разрешить
+и соседние файлы. `--implementation-report FILE` сохраняет проверенные хеши,
+числа файлов и объём как целевых исходников, так и фактически разрешённого
+дерева `third_party`.
 
 ## Материалы рядом с функцией
 
@@ -198,6 +242,7 @@ python docs/core_catalog/tools/refresh_binding_aliases.py --catalog-root docs/co
 После его обновления и сборки полных страниц:
 
 ```sh
+python tools/build_site_index.py --refresh-implementation-publication
 python tools/build_site_index.py --refresh-adapter-help
 python tools/build_site_index.py --check-method-help
 python tools/build_site_index.py

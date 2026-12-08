@@ -97,3 +97,12 @@ C99Help_postgresql_postgresql_libpq:
         upstream001:
             []char: url "https://www.postgresql.org/docs/18/release-18-7.html"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c"
+            int: line 1399
+            []char: kind "c_source"
+            []char: symbol "PQmblen"
+            []char: sha256 "349309d69a08b33a51e6864fad83e1a4abda917bb1658fa8e4b0fb9a0d50cb79"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1399"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1399"

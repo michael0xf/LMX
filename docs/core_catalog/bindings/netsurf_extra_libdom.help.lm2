@@ -74,3 +74,12 @@ C99Help_netsurf_extra_libdom:
         upstream000:
             []char: url "https://github.com/netsurf-browser/libdom/tree/e4150b65e4e77d6e028912c5cdae084b3a564c93"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libdom/src/core/string.c"
+            int: line 910
+            []char: kind "c_source"
+            []char: symbol "dom_string_byte_length"
+            []char: sha256 "ab1913bc6f3a26878c460b18e24818ff301d9e1ad40ea8e760a0ec300a024ea6"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-910"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-910"

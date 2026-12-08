@@ -141,3 +141,12 @@ C99Help_storage_extra_spiffs:
         upstream002:
             []char: url "https://codeload.github.com/pellepl/spiffs/tar.gz/3a4cf8ba5ed241867fdaeb6291bef17d2960d689"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/spiffs/src/spiffs_hydrogen.c"
+            int: line 424
+            []char: kind "c_source"
+            []char: symbol "SPIFFS_read"
+            []char: sha256 "27c7dc13024332b0711e13553a3a99171f2e6d99c159ac5f3eab2c7d4cdd77dd"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-424"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-424"

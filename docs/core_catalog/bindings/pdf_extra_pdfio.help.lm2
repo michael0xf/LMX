@@ -90,3 +90,12 @@ C99Help_pdf_extra_pdfio:
         upstream003:
             []char: url "https://codeload.github.com/michaelrsweet/pdfio/tar.gz/fb05e16bb2ae8cf1b1101669b236401dcb36c906"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pdfio/pdfio-array.c"
+            int: line 545
+            []char: kind "c_source"
+            []char: symbol "pdfioArrayGetSize"
+            []char: sha256 "2c340ba287a28b3605031daf6031c9866d799a67bedf8dfa59ed340a95d60478"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=en#line-545"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-array.c&lang=ru#line-545"

@@ -83,3 +83,12 @@ C99Help_media_pl_mpeg:
         upstream001:
             []char: url "https://github.com/phoboslab/pl_mpeg"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pl_mpeg/pl_mpeg.h"
+            int: line 1531
+            []char: kind "header_implementation"
+            []char: symbol "plm_buffer_get_remaining"
+            []char: sha256 "3a8cb30c83c2a1147719c30fe0c8b93da2987aa43140077c575b39aaa75fc2c9"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1531"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1531"

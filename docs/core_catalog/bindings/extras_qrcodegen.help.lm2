@@ -76,3 +76,12 @@ C99Help_extras_qrcodegen:
         upstream001:
             []char: url "https://github.com/nayuki/QR-Code-generator"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.c"
+            int: line 810
+            []char: kind "c_source"
+            []char: symbol "qrcodegen_isNumeric"
+            []char: sha256 "300eff07ee25baaa7578f20284411638154716379437391e7e689c0e6ce81403"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-810"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-810"

@@ -79,3 +79,12 @@ C99Help_graphics_nuklear:
         upstream002:
             []char: url "https://github.com/Immediate-Mode-UI/Nuklear/releases/tag/v4.13.4"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/nuklear/nuklear.h"
+            int: line 7001
+            []char: kind "header_implementation"
+            []char: symbol "nk_strlen"
+            []char: sha256 "96f1383bebb3c0a7eb167a79d3b614c1550dc280f6ba810d3a99f6f9f87409c1"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-7001"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7001"

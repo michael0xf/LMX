@@ -80,3 +80,12 @@ C99Help_numeric_extra_pcg_c:
         upstream000:
             []char: url "https://codeload.github.com/imneme/pcg-c/tar.gz/83252d9c23df9c82ecb42210afed61a7b42402d7"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pcg-c/include/pcg_variants.h"
+            int: line 182
+            []char: kind "header_inline"
+            []char: symbol "pcg_output_rxs_m_xs_32_32"
+            []char: sha256 "d0fad6e1818868e565299859da9539073d63ea0c18101974f863b2abffdd546d"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=en#line-182"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-182"

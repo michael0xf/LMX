@@ -80,3 +80,12 @@ C99Help_orbits_sgp4:
         upstream001:
             []char: url "https://codeload.github.com/aholinch/sgp4/tar.gz/552cb1489a52c3023ae70cb6c7e239e84c5950fe"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sgp4/src/c/SGP4.c"
+            int: line 1928
+            []char: kind "c_source"
+            []char: symbol "gstime"
+            []char: sha256 "461c5c70e16c1de6b2e7850c0a45745288cdb3ab5c42b74bf24dbed3c2b4d027"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1928"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1928"

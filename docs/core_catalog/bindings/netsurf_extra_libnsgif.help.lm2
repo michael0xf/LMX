@@ -109,3 +109,12 @@ C99Help_netsurf_extra_libnsgif:
         upstream000:
             []char: url "https://github.com/netsurf-browser/libnsgif/tree/b9e3b0aadce374cce45c34feb55ad73a3381ff98"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libnsgif/src/gif.c"
+            int: line 2018
+            []char: kind "c_source"
+            []char: symbol "nsgif_local_palette"
+            []char: sha256 "5ae6a3afdf4c977e6ce6cde08673fb9d55e5789deb778dba65d36d6e3d05a374"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2018"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2018"

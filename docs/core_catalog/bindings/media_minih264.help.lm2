@@ -127,3 +127,12 @@ C99Help_media_minih264:
         upstream001:
             []char: url "https://github.com/lieff/minih264"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/minih264/minih264e.h"
+            int: line 11678
+            []char: kind "header_implementation"
+            []char: symbol "H264E_sizeof"
+            []char: sha256 "04c9d720101945c2949224892a0fabee17e150c470f262936192e792d7d2fdf5"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11678"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11678"

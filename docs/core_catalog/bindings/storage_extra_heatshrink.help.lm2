@@ -123,3 +123,12 @@ C99Help_storage_extra_heatshrink:
         upstream002:
             []char: url "https://codeload.github.com/atomicobject/heatshrink/tar.gz/7d419e1fa4830d0b919b9b6a91fe2fb786cf3280"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/heatshrink/heatshrink_decoder.c"
+            int: line 337
+            []char: kind "c_source"
+            []char: symbol "heatshrink_decoder_finish"
+            []char: sha256 "5ced6bb057741a5772edaf46f7c8466b5da1751d7e704ffdb79eedd5aadf7821"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=en#line-337"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-337"

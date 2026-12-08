@@ -87,3 +87,12 @@ C99Help_tensors_mint:
         upstream001:
             []char: url "https://codeload.github.com/ariaghora/mint/tar.gz/8002e1adf8cfbe3b1886b8b69b924a768e3a9705"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/mint/mint.h"
+            int: line 748
+            []char: kind "header_implementation"
+            []char: symbol "mt_tensor_count_element"
+            []char: sha256 "ce0fdf95e53673fd42cc62bdb85b4b0b232f1eb5df254857a87bd3bd0f09a3b2"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-748"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-748"

@@ -103,3 +103,12 @@ C99Help_text_hash_extra_libccd:
         upstream001:
             []char: url "https://codeload.github.com/danfis/libccd/tar.gz/7931e764a19ef6b21b443376c699bbc9c6d4fba8"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libccd/src/ccd.c"
+            int: line 91
+            []char: kind "c_source"
+            []char: symbol "ccdGJKIntersect"
+            []char: sha256 "92a55f1f807082f144f9b5b2f45ee8797a1d2b40ce75aa5a082714dd798b6780"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=en#line-91"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=ru#line-91"

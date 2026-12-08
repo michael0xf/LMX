@@ -91,3 +91,12 @@ C99Help_base_stb:
         upstream002:
             []char: url "https://github.com/nothings/stb"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/stb/stb_divide.h"
+            int: line 115
+            []char: kind "header_implementation"
+            []char: symbol "stb_div_eucl"
+            []char: sha256 "360215aa247252faa3886defc593a7c2564f40963e5b01e5792c4d8a1af04e37"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-115"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-115"

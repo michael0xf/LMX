@@ -100,3 +100,12 @@ C99Help_storage_extra_flashdb:
         upstream002:
             []char: url "https://codeload.github.com/armink/FlashDB/tar.gz/6c722f169f27f99f96670ee00c27b2f59b1505e2"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/flashdb/src/fdb_utils.c"
+            int: line 77
+            []char: kind "c_source"
+            []char: symbol "fdb_calc_crc32"
+            []char: sha256 "9932b0da91487d744718796164724f1bbe865a7be8e7d5458ca956364eaa3a00"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-77"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=ru#line-77"

@@ -75,3 +75,12 @@ C99Help_channel_codes_libcorrect:
         upstream001:
             []char: url "https://codeload.github.com/quiet/libcorrect/tar.gz/ee82e6673a806dfdf0a969b975ab36596ecc5401"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libcorrect/include/fec_shim.h"
+            int: line 65
+            []char: kind "header_inline"
+            []char: symbol "parity"
+            []char: sha256 "8d403dbd0f5316e7bdc9c4d5409a0ae91bfc77909f483e51b247dccb644ccebb"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-65"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=ru#line-65"

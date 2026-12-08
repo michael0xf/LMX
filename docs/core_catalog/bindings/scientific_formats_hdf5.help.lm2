@@ -83,3 +83,12 @@ C99Help_scientific_formats_hdf5:
         upstream001:
             []char: url "https://github.com/HDFGroup/hdf5/releases/tag/2.3.0"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c"
+            int: line 755
+            []char: kind "c_source"
+            []char: symbol "H5Sget_simple_extent_npoints"
+            []char: sha256 "905615a8d76386bd1264964d02e2f8a4e0956a85df3e81e9dfe808a3a1525a58"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-755"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=ru#line-755"

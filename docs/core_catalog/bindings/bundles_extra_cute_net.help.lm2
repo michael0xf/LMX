@@ -82,3 +82,12 @@ C99Help_bundles_extra_cute_net:
         upstream001:
             []char: url "https://codeload.github.com/RandyGaul/cute_headers/tar.gz/476d688d8cdcaf1c3890a106a6421849a29ed988"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h"
+            int: line 4898
+            []char: kind "header_implementation"
+            []char: symbol "cn_endpoint_equals"
+            []char: sha256 "2c38ff7b0474f92ff65c05e11df1cfc672b4bbe07f18e119e1ee9ac0b3e6ef5a"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-4898"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4898"

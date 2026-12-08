@@ -73,3 +73,12 @@ C99Help_knowledge_extra_libtiff:
         upstream000:
             []char: url "https://download.osgeo.org/libtiff/tiff-4.7.2.tar.gz"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_luv.c"
+            int: line 878
+            []char: kind "c_source"
+            []char: symbol "LogL10toY"
+            []char: sha256 "21144d655c24e7ef0aea38db8852ec90130b55a003a2f2a0ab54c7f5c5787fa6"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-878"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-878"

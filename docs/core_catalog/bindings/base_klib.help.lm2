@@ -70,3 +70,12 @@ C99Help_base_klib:
         upstream000:
             []char: url "https://codeload.github.com/attractivechaos/klib/tar.gz/97a0fcb790b43b9e5da8994f4671021fec036f19"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/klib/kmath.c"
+            int: line 287
+            []char: kind "c_source"
+            []char: symbol "kf_erfc"
+            []char: sha256 "892b488162ac38c0140ba7652f7cd0965b8483a526ceccf6a8d066d5237c96d3"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-287"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-287"

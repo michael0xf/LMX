@@ -88,3 +88,12 @@ C99Help_graphics_microui:
         upstream001:
             []char: url "https://github.com/rxi/microui"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/microui/src/microui.c"
+            int: line 266
+            []char: kind "c_source"
+            []char: symbol "mu_check_clip"
+            []char: sha256 "880ce7e017fe307553586c9ba8291e9d9f56cdb20bc4188df072f1e8bd9af6dd"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-266"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-266"

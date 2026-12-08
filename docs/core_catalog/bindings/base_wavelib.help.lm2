@@ -71,3 +71,12 @@ C99Help_base_wavelib:
         upstream001:
             []char: url "https://github.com/rafat/wavelib"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/wavelib/src/wavelib.c"
+            int: line 1506
+            []char: kind "c_source"
+            []char: symbol "getCWTScaleLength"
+            []char: sha256 "abedbddca76a6cd2a74a0b14eab2ce49fce13d482d4003b75f83bf7442a88e40"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=en#line-1506"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fwavelib.c&lang=ru#line-1506"

@@ -103,3 +103,12 @@ C99Help_scientific_formats_pnetcdf:
         upstream001:
             []char: url "https://parallel-netcdf.github.io/"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pnetcdf/src/dispatchers/variable.c"
+            int: line 289
+            []char: kind "c_source"
+            []char: symbol "ncmpi_inq_varid"
+            []char: sha256 "1a7e80d241e6b7b2f9649d439481ca883cb7fd5339da4409ffa36b83c4b53cc1"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=en#line-289"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fvariable.c&lang=ru#line-289"

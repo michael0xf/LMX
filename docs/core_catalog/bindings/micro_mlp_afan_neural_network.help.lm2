@@ -86,3 +86,12 @@ C99Help_micro_mlp_afan_neural_network:
         upstream001:
             []char: url "https://codeload.github.com/afan0918/Neural-Network/tar.gz/739c9f472c672ca15efc10ad5f472b2a42e7a4f0"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/afan_neural_network/neural_network.c"
+            int: line 141
+            []char: kind "c_source"
+            []char: symbol "compute_error"
+            []char: sha256 "d7d7ca7dad51978e293d9da2e03674f44e254649e087eaf768ac74d40072f314"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=en#line-141"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-141"

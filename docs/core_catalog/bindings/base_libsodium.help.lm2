@@ -82,3 +82,12 @@ C99Help_base_libsodium:
         upstream002:
             []char: url "https://libsodium.org/"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c"
+            int: line 43
+            []char: kind "c_source"
+            []char: symbol "crypto_aead_aegis128l_abytes"
+            []char: sha256 "96b73322fa01edd4c0eb8eb6105a49bf1603154f998745c49a4b9aa2e56ea092"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=en#line-43"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-43"

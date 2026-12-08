@@ -87,3 +87,12 @@ C99Help_numeric_extra_libfixmath:
         upstream000:
             []char: url "https://codeload.github.com/PetteriAimonen/libfixmath/tar.gz/aa19cbf9142cc41344608bd2dec07fa12e35b55a"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libfixmath/libfixmath/fix16.h"
+            int: line 58
+            []char: kind "header_inline"
+            []char: symbol "fix16_to_float"
+            []char: sha256 "748f34b1a2c690d39dbb607d44a67ef1be5280af0363504c9cac59b067d35ec1"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-58"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-58"

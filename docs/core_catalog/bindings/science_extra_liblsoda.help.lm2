@@ -139,3 +139,12 @@ C99Help_science_extra_liblsoda:
         upstream001:
             []char: url "https://codeload.github.com/sdwfrost/liblsoda/tar.gz/refs/heads/master"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c"
+            int: line 493
+            []char: kind "c_source"
+            []char: symbol "lsoda"
+            []char: sha256 "be6a6d9a72c69ba62ccb7387976e41263b43afc71e71fc08712fa6dba39fc707"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-493"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-493"

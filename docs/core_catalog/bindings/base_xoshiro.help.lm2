@@ -83,3 +83,12 @@ C99Help_base_xoshiro:
         upstream003:
             []char: url "https://prng.di.unimi.it/f2x.c"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/src/scientific_rng.c"
+            int: line 38
+            []char: kind "c_source"
+            []char: symbol "lmx_rng_next"
+            []char: sha256 "6b3513332564d062b67c9376406fc237f77558a5e4c4dfb36ea2085fc285b2dd"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-38"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-38"

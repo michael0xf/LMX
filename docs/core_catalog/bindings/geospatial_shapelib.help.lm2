@@ -77,3 +77,12 @@ C99Help_geospatial_shapelib:
         upstream001:
             []char: url "https://codeload.github.com/OSGeo/shapelib/tar.gz/d9052c867616295d1bdf1b8a413fedd03a8a9ee0"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/shapelib/dbfopen.c"
+            int: line 1304
+            []char: kind "c_source"
+            []char: symbol "DBFGetFieldCount"
+            []char: sha256 "2a6563a6019570e76b834ff5067d74c2edbb06896b047bc8f43a83970e73a8f2"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=en#line-1304"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1304"

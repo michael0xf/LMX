@@ -80,3 +80,12 @@ C99Help_control_extra_lwip:
         upstream002:
             []char: url "https://codeload.github.com/lwip-tcpip/lwip/tar.gz/3aa95579e578b97b42d7871fe480f2601313066e"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/lwip/src/core/ipv4/ip4_addr.c"
+            int: line 93
+            []char: kind "c_source"
+            []char: symbol "ip4_addr_netmask_valid"
+            []char: sha256 "b440b85c9e49e60510cfa61d40e24b0e2ad480e23a821a94017e42df09dcf8be"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-93"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-93"

@@ -1,0 +1,306 @@
+#!/usr/bin/env node
+/** Actual-reader browser checks. Playwright is a test-only environment dependency. */
+import assert from "node:assert/strict";
+import { readFile, mkdir, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { createRequire } from "node:module";
+import { createHash } from "node:crypto";
+import { resolve, extname, join, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { performance } from "node:perf_hooks";
+
+const project = fileURLToPath(new URL("../../", import.meta.url));
+const require = createRequire(import.meta.url);
+let playwright;
+try { playwright = require("playwright"); }
+catch (error) {
+  if (!process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES) throw error;
+  playwright = require(join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES, "playwright"));
+}
+const outputIndex = process.argv.indexOf("--output-dir");
+const output = outputIndex < 0 ? null : resolve(process.argv[outputIndex + 1]);
+if (output) await mkdir(output, { recursive: true });
+const source = [
+  "#include <stdint.h>",
+  "#define SCALE(x) ((x) * 2) \\",
+  "    /* macro continuation */ + 1",
+  "/* Multiline C comment:",
+  " * int return 42 <script> never becomes markup. */",
+  "static int helper(int value) { return value; }",
+  "int main(void) {",
+  "    const char *restrict message = \"escaped \\\"text\\\" 😀 <script>window.pwned=1</script>\";",
+  "    double fraction = 0x1.fp+2;",
+  "    char character = '\\n';",
+  "    wchar_t *wide = L\"wide string\";",
+  "    return helper(SCALE(3));",
+  "}",
+  "",
+].join("\r\n");
+const lmx = 'root:\n    int: x 42\n    run:\n        return: c.f(x) # note\n';
+const other = 'return: c.f(42) # still literal\n';
+const markdown = "# Viewer regression\n\n```C99\n" + source.replaceAll("\r\n", "\n")
+  + "```\n\n```lm2\n" + lmx + "```\n\n```python\n" + other
+  + "```\n\n```js\n" + other + "```\n\n```cpp\n" + other + "```\n";
+const fixtures = new Map([["html/prism-test.md", markdown], ["html/foreign.py", other]]);
+const chunkComment = '/* ' + 'x'.repeat(1000) + ' */\r\n';
+const chunkFunction = 'int needleFunction(void) { return 42; }\r\n';
+const chunkedSource = chunkComment.repeat(1000) + chunkFunction + '// final\r\n';
+fixtures.set('third_party/prism-reader-test/chunks.c', chunkedSource);
+for (const suffix of ["C", "H", "h.in", "h.generic", "inc", "inl"]) {
+  fixtures.set("third_party/prism-reader-test/palette." + suffix, source);
+}
+const mime = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css",
+  ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png" };
+const server = createServer(async (request, response) => {
+  try {
+    const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
+    if (!pathname.startsWith("/LMX/")) { response.writeHead(404).end(); return; }
+    const relative = pathname.slice("/LMX/".length);
+    const path = resolve(project, relative);
+    if (!path.startsWith(project.endsWith(sep) ? project : project + sep)) { response.writeHead(403).end(); return; }
+    const body = fixtures.has(relative) ? Buffer.from(fixtures.get(relative)) : await readFile(path);
+    response.writeHead(200, { "Content-Type": (mime[extname(path)] || "text/plain") + "; charset=utf-8", "Cache-Control": "no-store" });
+    response.end(body);
+  } catch { response.writeHead(404).end(); }
+});
+await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+const origin = "http://127.0.0.1:" + server.address().port;
+const reader = (doc, hash = "") => origin + "/LMX/html/read.html?" + new URLSearchParams({ doc, lang: "en" }) + hash;
+const checks = [];
+let browser;
+
+async function loaded(page, doc, hash = "") {
+  await page.goto(reader(doc, hash));
+  await page.locator('.doc-page[aria-busy="false"]').waitFor();
+  await page.locator(".doc-page pre").first().waitFor();
+}
+
+async function exactText(page, expected, selector = ".doc-page pre") {
+  assert.equal(await page.locator(selector).first().textContent(), expected);
+  assert.equal(await page.locator(selector + " .line-number").first().textContent(), "");
+  assert.equal(await page.locator(selector + " script").count(), 0);
+  assert.equal(await page.evaluate(() => window.pwned), undefined);
+}
+
+try {
+  const launch = { headless: true, args: ["--no-sandbox", "--enable-precise-memory-info"] };
+  if (process.env.CHROMIUM_EXECUTABLE) launch.executablePath = process.env.CHROMIUM_EXECUTABLE;
+  browser = await playwright.chromium.launch(launch);
+  const context = await browser.newContext({ viewport: { width: 1280, height: 1080 }, permissions: ["clipboard-read", "clipboard-write"] });
+  const page = await context.newPage();
+  const errors = [];
+  const requests = [];
+  page.on("pageerror", error => errors.push(error.message));
+  page.on("request", request => requests.push(request.url()));
+
+  await loaded(page, "html/foreign.py");
+  await exactText(page, other);
+  assert.equal(await page.locator("pre.terminal-source").count(), 1);
+  assert.equal(requests.some(url => /c-highlight|prism-1\.30\.0/.test(url)), false);
+  checks.push("Prism stays unloaded for a non-C source file");
+
+  await loaded(page, "third_party/prism-reader-test/palette.C", "#line-12");
+  await exactText(page, source);
+  assert.equal(await page.locator("pre.c-highlight").count(), 1);
+  assert.equal(await page.locator("pre.terminal-source,pre.lmx-highlight").count(), 0);
+  assert.equal(await page.locator("#line-12 .line-content").textContent(), "    return helper(SCALE(3));\r\n");
+  assert.equal(await page.evaluate(() => Object.hasOwn(window, "Prism")), false);
+  const colours = {
+    ".line-content": "rgb(86, 156, 214)", ".c-token-punctuation": "rgb(86, 156, 214)",
+    ".c-token-number": "rgb(197, 134, 192)", ".c-token-function": "rgb(181, 206, 168)",
+    ".c-token-keyword": "rgb(220, 220, 170)", ".c-token-type": "rgb(78, 201, 176)",
+    ".c-token-comment": "rgb(206, 145, 120)", ".c-token-preprocessor": "rgb(106, 153, 85)",
+    ".c-token-string": "rgb(212, 212, 212)",
+  };
+  for (const [selector, expected] of Object.entries(colours)) {
+    assert.equal(await page.locator("pre.c-highlight " + selector).first().evaluate(node => getComputedStyle(node).color), expected, selector);
+  }
+  checks.push("C source, line anchor, exact CRLF/final newline, safe DOM and all eight palette colours");
+
+  await page.evaluate(() => {
+    const range = document.createRange(); range.selectNodeContents(document.querySelector("pre"));
+    const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
+  });
+  await page.keyboard.press("Control+C");
+  const clipboard = await page.evaluate(() => navigator.clipboard.readText());
+  assert.equal(clipboard, source);
+  checks.push("Browser copy keeps exact CRLF and final newline without gutters");
+  await page.locator("[data-find-input]").fill("return helper");
+  await page.locator("[data-find-input]").press("Enter");
+  await page.waitForFunction(() => getSelection()?.toString() === "return helper");
+  await page.keyboard.press("Control+C");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "return helper");
+  checks.push("Reader search selects across keyword, whitespace and function spans");
+  await page.locator("[data-find-input]").fill("input-only");
+  await page.locator("[data-find-input]").press("Control+A");
+  await page.keyboard.press("Control+C");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), "input-only");
+  checks.push("Partial source copying is exact; a focused search input keeps native copying");
+  await page.emulateMedia({ media: "print" });
+  for (const selector of Object.keys(colours)) {
+    assert.equal(await page.locator("pre.c-highlight " + selector).first().evaluate(node => getComputedStyle(node).color), "rgb(0, 0, 0)");
+  }
+  await page.emulateMedia({ media: "screen" });
+  checks.push("Printing renders C tokens in black");
+
+  for (const suffix of ["H", "h.in", "h.generic", "inc", "inl"]) {
+    await loaded(page, "third_party/prism-reader-test/palette." + suffix);
+    await exactText(page, source);
+    assert.equal(await page.locator("pre.c-highlight").count(), 1);
+  }
+  checks.push("Uppercase header, header templates and C inline fragments use C highlighting");
+
+  await loaded(page, "html/prism-test.md");
+  const blocks = page.locator(".doc-page pre");
+  assert.equal(await blocks.count(), 5);
+  assert.equal(await blocks.nth(0).textContent(), source.replaceAll("\r\n", "\n"));
+  assert.equal(await blocks.nth(1).textContent(), lmx);
+  assert.equal(await blocks.nth(1).getAttribute("class"), "lmx-highlight");
+  assert.equal(await blocks.nth(1).locator(".lmx-token-head").first().evaluate(node => getComputedStyle(node).color), "rgb(175, 224, 255)");
+  for (let i = 2; i < 5; i++) {
+    assert.equal(await blocks.nth(i).textContent(), other);
+    assert.equal(await blocks.nth(i).getAttribute("class"), "terminal-source");
+    assert.equal(await blocks.nth(i).locator(".line-content").first().evaluate(node => getComputedStyle(node).color), "rgb(80, 255, 102)");
+  }
+  await blocks.nth(1).evaluate(pre => {
+    document.activeElement.blur();
+    const range = document.createRange(); range.selectNodeContents(pre);
+    const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
+  });
+  await page.keyboard.press("Control+C");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), lmx);
+  const ignoredSelections = await page.evaluate(() => {
+    const results = [];
+    const selection = getSelection();
+    function probe(range) {
+      selection.removeAllRanges(); selection.addRange(range);
+      const event = new ClipboardEvent("copy", { bubbles: true, cancelable: true, clipboardData: new DataTransfer() });
+      document.body.dispatchEvent(event);
+      return event.defaultPrevented;
+    }
+    document.activeElement.blur();
+    let range = document.createRange(); range.selectNodeContents(document.querySelector(".doc-page h1"));
+    results.push(probe(range));
+    const pre = document.querySelectorAll(".doc-page pre");
+    range = document.createRange(); range.setStart(pre[0], 0); range.setEnd(pre[1], pre[1].childNodes.length);
+    results.push(probe(range));
+    for (const kind of ["textarea", "editable"]) {
+      const control = document.createElement(kind === "textarea" ? "textarea" : "div");
+      if (kind === "editable") control.contentEditable = "true";
+      control.textContent = "native control"; document.body.append(control); control.focus();
+      range = document.createRange(); range.selectNodeContents(pre[0]);
+      results.push(probe(range)); control.remove();
+    }
+    selection.removeAllRanges();
+    return results;
+  });
+  assert.deepEqual(ignoredSelections, [false, false, false, false]);
+  checks.push("Markdown C99 fences, unchanged LMX palette, and Python/JS/C++ terminal green");
+  checks.push("LMX source copy stays exact; prose, multiple blocks, textarea and contenteditable retain native copy handling");
+
+  for (const name of ["local.C", "local.H"]) {
+    await page.goto(origin + "/LMX/html/read.html?lang=en");
+    await page.locator('input[type="file"]').setInputFiles({ name, mimeType: "text/plain", buffer: Buffer.from(source) });
+    await page.locator("pre.c-highlight .c-token-number").first().waitFor();
+    await exactText(page, source);
+  }
+  checks.push("Local file picker detects .C/.H and preserves source text");
+
+  await loaded(page, 'third_party/prism-reader-test/chunks.c', '#line-1001');
+  await exactText(page, chunkedSource);
+  assert.equal(await page.locator('pre .source-chunk').count(), 2);
+  const target = await page.locator('#line-1001').boundingBox();
+  assert.ok(target.y >= 0 && target.y < 1080, 'A line after a deferred chunk must be visible');
+  await page.evaluate(() => {
+    document.activeElement.blur();
+    const range = document.createRange();
+    range.setStartBefore(document.getElementById('line-1000'));
+    range.setEndAfter(document.getElementById('line-1001'));
+    const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
+  });
+  await page.keyboard.press('Control+C');
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), chunkComment + chunkFunction);
+  await page.evaluate(() => {
+    const range = document.createRange(); range.selectNodeContents(document.querySelector('pre'));
+    const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
+  });
+  await page.keyboard.press('Control+C');
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), chunkedSource);
+  await page.locator('[data-find-input]').fill('return 42');
+  await page.locator('[data-find-input]').press('Enter');
+  await page.waitForFunction(() => getSelection()?.toString() === 'return 42');
+  await page.waitForFunction(() => {
+    const box = document.getElementById('line-1001').getBoundingClientRect();
+    return box.top >= 0 && box.top < innerHeight;
+  });
+  await page.emulateMedia({media:'print'});
+  assert.equal(await page.locator('.source-chunk').first().evaluate(node => getComputedStyle(node).contentVisibility), 'visible');
+  await page.emulateMedia({media:'screen'});
+  checks.push('Large C chunks retain exact full and cross-chunk copying, search, physical anchors and complete print layout');
+
+  for (const failure of ["load", "tokenize"]) {
+    const failed = await browser.newContext();
+    await failed.route("**/c-highlight.mjs", route => failure === "load" ? route.abort() : route.fulfill({
+      contentType: "text/javascript", body: 'export function highlightSource() { throw new Error("test tokenizer failure"); }',
+    }));
+    const fallback = await failed.newPage();
+    await loaded(fallback, "third_party/prism-reader-test/palette.C");
+    await exactText(fallback, source);
+    assert.equal(await fallback.locator(".c-token").count(), 0);
+    await failed.close();
+  }
+  checks.push("A failed lazy module load or tokenizer preserves all visible source text");
+
+  const largePath = "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h";
+  const large = await readFile(join(project, largePath), "utf8");
+  const largePage = await context.newPage();
+  await largePage.addInitScript(() => {
+    window.readerPerformance = { ticks: 0, longestGapMs: 0, longTasks: [] };
+    let previous = performance.now();
+    setInterval(() => {
+      const now = performance.now();
+      readerPerformance.longestGapMs = Math.max(readerPerformance.longestGapMs, now - previous);
+      readerPerformance.ticks++; previous = now;
+    }, 16);
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) readerPerformance.longTasks.push(entry.duration);
+    }).observe({ type: "longtask", buffered: true });
+  });
+  const started = performance.now();
+  await loaded(largePage, largePath);
+  const elapsed = performance.now() - started;
+  await exactText(largePage, large);
+  const measurement = await largePage.evaluate(() => ({ ...readerPerformance,
+    lines: document.querySelectorAll("pre .line-row").length,
+    tokens: document.querySelectorAll("pre .c-token").length,
+    heapUsedBytes: performance.memory?.usedJSHeapSize ?? null,
+  }));
+  assert.ok(measurement.ticks > 1, "Large-source rendering must yield to the browser");
+  assert.ok(measurement.longestGapMs < 5000, "Large-source rendering blocked the browser for five seconds");
+  const cdp = await context.newCDPSession(largePage);
+  const dom = await cdp.send("Memory.getDOMCounters");
+  await cdp.detach();
+  const perf = { path: largePath, bytes: Buffer.byteLength(large), sha256: createHash("sha256").update(large).digest("hex"),
+    elapsedMs: Math.round(elapsed), ...measurement, dom };
+  await largePage.close();
+  checks.push("Actual 695 KB SQLite header: full source retained, responsive batches and measured memory");
+
+  const screenshotSource = "third_party/lmx_c99_compact/examples/upstream/genann/example1.c";
+  await loaded(page, screenshotSource);
+  await exactText(page, await readFile(join(project, screenshotSource), "utf8"));
+  await page.evaluate(() => { getSelection().removeAllRanges(); scrollTo(0, 0); });
+  const screenshot = output ? join(output, "prism-c-reader.png") : null;
+  if (screenshot) await page.screenshot({ path: screenshot });
+  checks.push("Actual upstream Genann C example renders all requested token categories");
+  assert.deepEqual(errors, []);
+  assert.equal(requests.some(url => !url.startsWith(origin + "/")), false, "Reader must not fetch a CDN");
+  const report = { result: "PASS", browser: await browser.version(), checks, palette: colours,
+    performance: perf, screenshot, screenshotSource, sourceExecution: "NOT_RUN",
+    clipboard: { rawDOMExact: true, sourceCopyIncludingCRLFAndFinalNewlineExact: true },
+    network: "Local HTTP only; no CDN", pageErrors: errors };
+  if (output) await writeFile(join(output, "browser-verification.json"), JSON.stringify(report, null, 2) + "\n");
+  console.log(JSON.stringify(report, null, 2));
+} finally {
+  if (browser) await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}

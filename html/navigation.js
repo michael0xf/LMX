@@ -49,11 +49,25 @@ function startNavigation(root) {
     return element?.closest(".line-row[data-line]") || null;
   };
 
+  const rawSourceRows = new WeakMap();
   const lineRowsForPage = (page) => {
-    return page ? Array.from(page.querySelectorAll(".line-row[data-line]")) : [];
+    if (!page) return [];
+    if (page.dataset.rawSource === "true") {
+      const pre = page.firstElementChild;
+      const cached = rawSourceRows.get(pre);
+      if (cached) return cached;
+      const rows = Array.from(page.querySelectorAll(".line-row[data-line]"));
+      rawSourceRows.set(pre, rows);
+      return rows;
+    }
+    return Array.from(page.querySelectorAll(".line-row[data-line]"));
   };
 
   const closestLineRow = (page, requestedLine) => {
+    if (page?.dataset.rawSource === "true" && Number.isInteger(requestedLine)) {
+      const exact = document.getElementById("line-" + requestedLine);
+      if (exact && page.contains(exact)) return exact;
+    }
     const rows = lineRowsForPage(page);
     if (!rows.length) return null;
     if (!Number.isInteger(requestedLine) || requestedLine < 1) return rows[0];
@@ -340,6 +354,18 @@ function startNavigation(root) {
     const rows = lineRowsForPage(page);
     if (!rows.length) return null;
     const marker = window.scrollY + toolbarOffset() + 6;
+    if (page.dataset.rawSource === "true") {
+      // A raw source is one ordered sequence of rows. Markdown can contain
+      // nested tables, so its existing document-order traversal stays separate.
+      let low = 0;
+      let high = rows.length;
+      while (low < high) {
+        const middle = Math.floor((low + high) / 2);
+        if (window.scrollY + rows[middle].getBoundingClientRect().top <= marker) low = middle + 1;
+        else high = middle;
+      }
+      return Number(rows[Math.max(0, low - 1)].dataset.line);
+    }
     let currentRow = rows[0];
 
     for (const row of rows) {
@@ -429,7 +455,9 @@ function startNavigation(root) {
       return;
     }
     if (target.lineNumber) {
-      const lineRow = root.querySelector(`.line-row[data-line="${target.lineNumber}"]`);
+      const exact = document.getElementById("line-" + target.lineNumber);
+      const lineRow = exact?.classList.contains("line-row") && root.contains(exact)
+        ? exact : root.querySelector(`.line-row[data-line="${target.lineNumber}"]`);
       const linePage = lineRow?.closest(".doc-page");
       const linePageIndex = linePage ? pages.indexOf(linePage) : -1;
       if (linePageIndex >= 0) {

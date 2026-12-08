@@ -87,3 +87,12 @@ C99Help_systems_dyad:
         upstream000:
             []char: url "https://codeload.github.com/rxi/dyad/tar.gz/915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/dyad/src/dyad.c"
+            int: line 1144
+            []char: kind "c_source"
+            []char: symbol "dyad_getBytesSent"
+            []char: sha256 "e18636c8c35016049137f8985edcea287daa67d151cb1c5b2771ad4086b06a24"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1144"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1144"

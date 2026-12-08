@@ -77,3 +77,12 @@ C99Help_base_tinyspline:
         upstream001:
             []char: url "https://github.com/msteinbeck/tinyspline"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.c"
+            int: line 165
+            []char: kind "c_source"
+            []char: symbol "ts_bspline_degree"
+            []char: sha256 "39d5e8ee19e378dab0c5b17c4d67e3c7eb8948c1b1354f8bd5e52fee9532617e"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-165"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-165"

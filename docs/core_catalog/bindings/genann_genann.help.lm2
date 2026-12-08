@@ -96,3 +96,12 @@ C99Help_genann_genann:
         upstream002:
             []char: url "https://github.com/codeplea/genann/releases/tag/v1.1.1"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/genann/genann.c"
+            int: line 88
+            []char: kind "c_source"
+            []char: symbol "genann_act_linear"
+            []char: sha256 "82b7da1dbc0bebd8bb22a08f1e794904aa5de9d9df355a679cd24c60a1266027"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-88"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-88"

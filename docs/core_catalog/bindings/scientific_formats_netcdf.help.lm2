@@ -109,3 +109,12 @@ C99Help_scientific_formats_netcdf:
         upstream002:
             []char: url "https://docs.unidata.ucar.edu/netcdf-c/current/"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c"
+            int: line 60
+            []char: kind "c_source"
+            []char: symbol "nc_inq_varid"
+            []char: sha256 "b198dde08160b7a4bed3152435f00fd6b6d7facafbe1ce8e33ef9e07d1187d8d"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-60"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-60"

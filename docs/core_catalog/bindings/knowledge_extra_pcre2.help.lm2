@@ -80,3 +80,12 @@ C99Help_knowledge_extra_pcre2:
         upstream000:
             []char: url "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pcre2/src/pcre2_match_data.c"
+            int: line 142
+            []char: kind "c_source"
+            []char: symbol "pcre2_get_ovector_count"
+            []char: sha256 "c9b6b970ed1e8a6d52635f6476274ff28682c55614b100799e482ecbcb1f1857"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-142"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=ru#line-142"

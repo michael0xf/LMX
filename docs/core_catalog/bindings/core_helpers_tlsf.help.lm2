@@ -76,3 +76,12 @@ C99Help_core_helpers_tlsf:
         upstream001:
             []char: url "https://codeload.github.com/mattconte/tlsf/tar.gz/deff9ab509341f264addbd3c8ada533678591905"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tlsf/tlsf.c"
+            int: line 950
+            []char: kind "c_source"
+            []char: symbol "tlsf_align_size"
+            []char: sha256 "1fced456e605054cacf1ec073d3b656d434efce3e6f9205de64f6d3453fd06b9"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-950"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-950"

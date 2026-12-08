@@ -96,3 +96,12 @@ C99Help_control_extra_pid:
         upstream002:
             []char: url "https://codeload.github.com/pms67/PID/tar.gz/b871f94ebbeba8879304af916bfd63b07630f270"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pid/PID.c"
+            int: line 16
+            []char: kind "c_source"
+            []char: symbol "PIDController_Update"
+            []char: sha256 "19a7b4c1f721489fc3cc8718c2487633ac75e9c3dbaec30400cec43e568b3f85"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-16"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=ru#line-16"

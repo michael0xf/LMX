@@ -77,3 +77,12 @@ C99Help_archives_kuba_zip:
         upstream001:
             []char: url "https://github.com/kuba--/zip/releases/tag/v0.3.15+miniz.3.1.2"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/kuba_zip/src/zip.c"
+            int: line 2381
+            []char: kind "c_source"
+            []char: symbol "zip_entry_size"
+            []char: sha256 "510b20d9bca1c201f6feecc8714b0388ff902f5286f88759c63659193ef0173d"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2381"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2381"

@@ -83,3 +83,12 @@ C99Help_scientific_formats_libxml2:
         upstream001:
             []char: url "https://download.gnome.org/sources/libxml2/2.15/"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libxml2/xmlstring.c"
+            int: line 405
+            []char: kind "c_source"
+            []char: symbol "xmlStrlen"
+            []char: sha256 "ce4ad70f28c61c61dc64a513ff909e2d614368f552dc285f256a3fc05d5be135"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-405"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-405"

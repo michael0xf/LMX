@@ -77,3 +77,12 @@ C99Help_acoustic_quiet:
         upstream001:
             []char: url "https://codeload.github.com/quiet/quiet/tar.gz/b64a058ed40a49a8ff777bfb526f2989480eb1ec"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/quiet/src/encoder.c"
+            int: line 139
+            []char: kind "c_source"
+            []char: symbol "quiet_encoder_get_frame_len"
+            []char: sha256 "114486c9b7ebc2591e458047fe9785c833f809a2888ca79cfc5adc12331b9b74"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-139"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=ru#line-139"

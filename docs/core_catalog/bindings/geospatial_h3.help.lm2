@@ -77,3 +77,12 @@ C99Help_geospatial_h3:
         upstream001:
             []char: url "https://codeload.github.com/uber/h3/tar.gz/33ec62807261311a26eb59f8a1c95163c988efff"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/h3/src/h3lib/lib/latLng.c"
+            int: line 101
+            []char: kind "c_source"
+            []char: symbol "degsToRads"
+            []char: sha256 "5cf54a17dc33552cef84af4f8e40ccd861d53d361f782e924a93960caf6d0d03"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=en#line-101"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-101"

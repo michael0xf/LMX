@@ -80,3 +80,12 @@ C99Help_documents_ezxml:
         upstream000:
             []char: url "https://downloads.sourceforge.net/project/ezxml/ezXML/ezXML%200.8.6/ezxml-0.8.6.tar.gz"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/ezxml/ezxml.c"
+            int: line 76
+            []char: kind "c_source"
+            []char: symbol "ezxml_attr"
+            []char: sha256 "8f60356fd37b5128e6a9bdfb15cbd83fe33cc8f32b12b4f6815fa18168e4b221"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-76"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-76"

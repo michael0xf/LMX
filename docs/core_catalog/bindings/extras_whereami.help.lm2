@@ -96,3 +96,57 @@ C99Help_extras_whereami:
         upstream001:
             []char: url "https://github.com/gpakosz/whereami"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/whereami/src/whereami.c"
+            int: line 152
+            []char: kind "c_source"
+            []char: symbol "wai_getExecutablePath"
+            []char: sha256 "0df134049ecc9861490dd82bcb15cf9e473dfc1e6204371f4d8b1a64260bb9d2"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-152"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=ru#line-152"
+        nativeImplementation001:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/whereami/src/whereami.c"
+            int: line 203
+            []char: kind "c_source"
+            []char: symbol "wai_getExecutablePath"
+            []char: sha256 "0df134049ecc9861490dd82bcb15cf9e473dfc1e6204371f4d8b1a64260bb9d2"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-203"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=ru#line-203"
+        nativeImplementation002:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/whereami/src/whereami.c"
+            int: line 391
+            []char: kind "c_source"
+            []char: symbol "wai_getExecutablePath"
+            []char: sha256 "0df134049ecc9861490dd82bcb15cf9e473dfc1e6204371f4d8b1a64260bb9d2"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-391"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=ru#line-391"
+        nativeImplementation003:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/whereami/src/whereami.c"
+            int: line 499
+            []char: kind "c_source"
+            []char: symbol "wai_getExecutablePath"
+            []char: sha256 "0df134049ecc9861490dd82bcb15cf9e473dfc1e6204371f4d8b1a64260bb9d2"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-499"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=ru#line-499"
+        nativeImplementation004:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/whereami/src/whereami.c"
+            int: line 607
+            []char: kind "c_source"
+            []char: symbol "wai_getExecutablePath"
+            []char: sha256 "0df134049ecc9861490dd82bcb15cf9e473dfc1e6204371f4d8b1a64260bb9d2"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-607"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=ru#line-607"
+        nativeImplementation005:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/whereami/src/whereami.c"
+            int: line 712
+            []char: kind "c_source"
+            []char: symbol "wai_getExecutablePath"
+            []char: sha256 "0df134049ecc9861490dd82bcb15cf9e473dfc1e6204371f4d8b1a64260bb9d2"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-712"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=ru#line-712"

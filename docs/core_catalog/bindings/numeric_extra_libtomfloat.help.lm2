@@ -93,3 +93,12 @@ C99Help_numeric_extra_libtomfloat:
         upstream000:
             []char: url "https://codeload.github.com/libtom/libtomfloat/tar.gz/e7812b59bbe10030f27e721c295535278dd09335"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libtomfloat/mpf_cmp.c"
+            int: line 15
+            []char: kind "c_source"
+            []char: symbol "mpf_cmp"
+            []char: sha256 "d822a2191dbbabbc2161bef8e046659458331bbf7e8c65199c1414da8b26e3cb"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp.c&lang=en#line-15"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp.c&lang=ru#line-15"

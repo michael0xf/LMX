@@ -94,3 +94,12 @@ C99Help_documents_fast_obj:
         upstream002:
             []char: url "https://github.com/thisistherk/fast_obj/releases/tag/v1.3"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/fast_obj/fast_obj.h"
+            int: line 1423
+            []char: kind "header_implementation"
+            []char: symbol "fast_obj_read_with_callbacks"
+            []char: sha256 "9b3380a6d17ae901081f76f7d86de037d63631db815b5a8936b56210426f14f0"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=en#line-1423"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1423"

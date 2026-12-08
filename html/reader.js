@@ -8,7 +8,7 @@
   const methodHelpDir = new URL("docs/core_catalog/bindings/help/", site);
   const operatorsDir = new URL("operators/", htmlDir);
   const sourceExtensions = new Set([
-    "lmx", "lm2", "lm3", "lm1", "c", "h", "cc", "cpp", "cxx", "hh", "hpp", "hxx",
+    "lmx", "lm2", "lm3", "lm1", "c", "h", "inc", "inl", "cc", "cpp", "cxx", "hh", "hpp", "hxx",
     "cs", "erl", "hrl", "go", "hs", "lhs", "java", "js", "mjs", "cjs", "jsx", "json",
     "jl", "lisp", "cl", "lsp", "pl", "pm", "py", "py3", "rs", "scala", "sc",
     "sh", "bash", "zsh", "ts", "mts", "cts", "tsx", "ebnf", "bnf"
@@ -190,7 +190,7 @@
 
   function documentUrl(doc) {
     if (!doc) return null;
-    if (doc.startsWith("docs/") || doc.startsWith("html/")) return new URL(doc, site);
+    if (/^(?:docs|html|third_party|lmx-dev)\//.test(doc)) return new URL(doc, site);
     // Legacy share URLs kept html-relative values such as ../docs/...
     return new URL(doc, htmlDir);
   }
@@ -232,8 +232,13 @@
     return url;
   }
 
+  function sourceLanguage(name) {
+    if (/\.h\.(?:in|generic)$/i.test(name)) return "h";
+    return /\.([a-z0-9]+)$/i.exec(name)?.[1].toLowerCase() || "";
+  }
+
   function projectText(url) {
-    const extension = /\.([a-z0-9]+)$/i.exec(url.pathname)?.[1].toLowerCase();
+    const extension = sourceLanguage(url.pathname);
     return url.origin === site.origin && url.pathname.startsWith(site.pathname)
       && (extension === "md" || extension === "txt" || sourceExtensions.has(extension));
   }
@@ -364,6 +369,19 @@
     return highlighting;
   }
 
+  let cHighlighting;
+  function loadCHighlighting() {
+    if (!cHighlighting) {
+      cHighlighting = import(new URL("c-highlight.mjs", htmlDir).href).catch(error => {
+        console.warn("C highlighting could not be loaded", error);
+        return null;
+      });
+    }
+    return cHighlighting;
+  }
+
+  document.addEventListener("copy", copySourceSelection);
+
   function codeLanguage(pre) {
     if (pre.dataset.language) return pre.dataset.language.trim().toLowerCase().replace(/^\./, "");
     const code = pre.querySelector("code");
@@ -371,7 +389,7 @@
     return language ? language.slice("language-".length).toLowerCase().replace(/^\./, "") : "";
   }
 
-  function sourceLine(text, start, end, spans, cursor) {
+  function sourceLine(text, start, end, spans, cursor, language = "lmx") {
     const fragment = document.createDocumentFragment();
     let position = start;
     let plain = "";
@@ -387,7 +405,7 @@
           plain = "";
         }
         const token = document.createElement("span");
-        token.className = "lmx-token lmx-token-" + span.kind;
+        token.className = language + "-token " + language + "-token-" + span.kind;
         token.textContent = piece;
         fragment.append(token);
       }
@@ -395,6 +413,24 @@
     }
     if (plain) fragment.append(plain);
     return fragment;
+  }
+
+  function copySourceSelection(event) {
+    if (event.defaultPrevented || !event.clipboardData) return;
+    const active = document.activeElement;
+    if (active?.matches("input,textarea") || active?.isContentEditable) return;
+    const selection = window.getSelection();
+    if (!selection || selection.rangeCount !== 1 || selection.isCollapsed) return;
+    const range = selection.getRangeAt(0);
+    const ancestor = range.commonAncestorContainer;
+    const element = ancestor.nodeType === Node.ELEMENT_NODE ? ancestor : ancestor.parentElement;
+    const pre = element?.closest("pre");
+    if (!pre || !section.contains(pre)) return;
+    // Browser-rendered selection text can discard a final LF or normalize CRLF.
+    // Range's stringifier reads the exact text without cloning a large source
+    // tree. Unlike rendered Selection text, it keeps the original separators.
+    event.clipboardData.setData("text/plain", range.toString());
+    event.preventDefault();
   }
 
   async function numberRows() {
@@ -425,33 +461,55 @@
     for (const el of blocks) {
       if (el.tagName === "PRE") {
         const language = codeLanguage(el);
-        const syntax = /^(lmx|lm2|lm3)$/.test(language);
+        const lmxSyntax = /^(lmx|lm2|lm3)$/.test(language);
+        const cSyntax = /^(c|h|c99|inc|inl)$/.test(language);
+        const syntax = lmxSyntax || cSyntax;
         const terminal = !!language && !syntax && !/^(text|txt|plain|plaintext|text\/plain|unparsed)$/.test(language);
         const text = el.textContent;
-        const highlighter = syntax ? await loadHighlighting() : null;
-        const spans = highlighter ? highlighter.highlightSource(text) : [];
-        el.classList.toggle("lmx-highlight", syntax);
+        const highlighter = lmxSyntax ? await loadHighlighting() : cSyntax ? await loadCHighlighting() : null;
+        let spans = [];
+        if (highlighter) {
+          try { spans = highlighter.highlightSource(text); }
+          catch (error) { console.warn("Source highlighting failed; showing original text", error); }
+        }
+        el.classList.toggle("lmx-highlight", lmxSyntax);
+        el.classList.toggle("c-highlight", cSyntax);
         el.classList.toggle("terminal-source", terminal);
         if (language) el.dataset.language = language;
         // Keep the actual separators, including blank lines and a final LF.
         // Grid rows alone do not supply reliable plain-text clipboard breaks.
         const lines = text.matchAll(/[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+$/g);
-        let rows = document.createDocumentFragment();
+        const rows = document.createDocumentFragment();
+        const chunked = cSyntax && text.length > 1000000;
+        let chunkRows = document.createDocumentFragment();
+        let chunkLines = 0;
+        function finishChunk() {
+          if (!chunked || !chunkLines) return;
+          const chunk = document.createElement("span");
+          chunk.className = "source-chunk";
+          chunk.setAttribute("style", "--source-chunk-lines: " + chunkLines);
+          chunk.append(chunkRows);
+          rows.append(chunk);
+          chunkRows = document.createDocumentFragment();
+          chunkLines = 0;
+        }
         const cursor = { index: 0 };
         let lineCount = 0;
-        el.replaceChildren();
         for (const line of lines) {
-          const content = syntax ? sourceLine(text, line.index, line.index + line[0].length, spans, cursor) : line[0];
-          rows.append(row([content], syntax || terminal));
+          const content = syntax ? sourceLine(text, line.index, line.index + line[0].length, spans, cursor, cSyntax ? "c" : "lmx") : line[0];
+          (chunked ? chunkRows : rows).append(row([content], syntax || terminal));
           lineCount++;
+          chunkLines++;
           if (lineCount % 1000 === 0) {
-            el.append(rows);
-            rows = document.createDocumentFragment();
+            finishChunk();
+            // Keep the growing tree detached: laying out every intermediate
+            // prefix makes large C amalgamations progressively slower.
             await new Promise(resolve => window.requestAnimationFrame(resolve));
           }
         }
         if (!lineCount) rows.append(row([""], syntax || terminal));
-        el.append(rows);
+        finishChunk();
+        el.replaceChildren(rows);
       } else if (el.tagName === "TABLE") {
         const wrap = document.createElement("div");
         wrap.className = "table-scroll";
@@ -491,6 +549,7 @@
   }
 
   async function show(text, source, modified, markdown = true, pattern = null, operator = null, sourceName = source.pathname) {
+    section.dataset.rawSource = String(!markdown);
     if (markdown) {
       section.innerHTML = md.render(text);
       for (const link of section.querySelectorAll("a[href]")) link.href = linkUrl(link.getAttribute("href"), source);
@@ -504,7 +563,7 @@
     } else {
       const pre = document.createElement("pre");
       pre.textContent = text;
-      pre.dataset.language = /\.([a-z0-9]+)$/i.exec(sourceName)?.[1].toLowerCase() || "";
+      pre.dataset.language = sourceLanguage(sourceName);
       section.replaceChildren(pre);
     }
     updateSearchMetadata(pattern, operator);
@@ -527,10 +586,10 @@
     section.setAttribute("aria-busy", "false");
     const label = document.createElement("label");
     label.className = "file-load";
-    label.textContent = message || t("Open a document or LMX source file", "Открыть документ или исходный файл LMX");
+    label.textContent = message || t("Open a document or source file", "Открыть документ или исходный файл");
     const input = document.createElement("input");
     input.type = "file";
-    input.accept = [".md", ".txt", ...[...sourceExtensions].map(extension => "." + extension)].join(",");
+    input.accept = [".md", ".txt", ".h.in", ".h.generic", ...[...sourceExtensions].map(extension => "." + extension)].join(",");
     input.addEventListener("change", async () => {
       const file = input.files[0];
       if (!file) return;

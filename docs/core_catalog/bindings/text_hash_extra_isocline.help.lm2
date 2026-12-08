@@ -91,3 +91,12 @@ C99Help_text_hash_extra_isocline:
         upstream001:
             []char: url "https://codeload.github.com/daanx/isocline/tar.gz/refs/tags/v1.1.0"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/isocline/src/stringbuf.c"
+            int: line 977
+            []char: kind "c_source"
+            []char: symbol "ic_char_is_digit"
+            []char: sha256 "1efd0a6dce348317d3e6266caa28f48359efdaacc0e63e5401e3ccd5fd789b0c"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-977"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-977"

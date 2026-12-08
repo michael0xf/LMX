@@ -99,3 +99,12 @@ C99Help_tensors_utensil:
         upstream001:
             []char: url "https://codeload.github.com/zserge/utensil/tar.gz/e6e77dd4eef2c5e9df336c2aa629096dc3ffa143"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/utensil/utensil.h"
+            int: line 2808
+            []char: kind "header_implementation"
+            []char: symbol "ut_mse"
+            []char: sha256 "d0bdb947da401033d0861839332c22831ffab142cc5ab5caf0e887b8af9ea742"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2808"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2808"

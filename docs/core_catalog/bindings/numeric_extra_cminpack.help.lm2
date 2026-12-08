@@ -94,3 +94,12 @@ C99Help_numeric_extra_cminpack:
         upstream000:
             []char: url "https://codeload.github.com/devernay/cminpack/tar.gz/49a7ea4e6edf5c7cd4850a163d8530c3f7d8638c"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cminpack/src/enorm.c"
+            int: line 98
+            []char: kind "c_source"
+            []char: symbol "enorm"
+            []char: sha256 "cdb2b6e13201225fc315bf6274e7fb69355cb45a319d4cc65988a241cc59c3ae"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fenorm.c&lang=en#line-98"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fenorm.c&lang=ru#line-98"

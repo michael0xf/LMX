@@ -86,3 +86,12 @@ C99Help_numeric_extra_fp16:
         upstream000:
             []char: url "https://codeload.github.com/Maratyszcza/FP16/tar.gz/782eea126dc5c755827be751a099eb01826175cf"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/extensions/numeric_extra/src/lmx_fp16.c"
+            int: line 3
+            []char: kind "c_source"
+            []char: symbol "lmx_fp16_ieee_to_float"
+            []char: sha256 "083cd6ccdabd763baf9c99242b814d00a243bccb8752f3876f4e435e9626f8a6"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=en#line-3"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=ru#line-3"

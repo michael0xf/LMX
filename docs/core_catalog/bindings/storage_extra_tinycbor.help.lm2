@@ -113,3 +113,12 @@ C99Help_storage_extra_tinycbor:
         upstream002:
             []char: url "https://codeload.github.com/intel/tinycbor/tar.gz/56d325f6ed8f40d2ef136afcdf9183510a524549"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinycbor/src/cbor.h"
+            int: line 280
+            []char: kind "header_inline"
+            []char: symbol "cbor_encoder_get_buffer_size"
+            []char: sha256 "4de3076ed4c09c81388a9e70387cc551c16b8312b2a4cae3014fcafb2cb37cff"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=en#line-280"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-280"

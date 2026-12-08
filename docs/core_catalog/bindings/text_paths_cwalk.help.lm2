@@ -158,3 +158,12 @@ C99Help_text_paths_cwalk:
         upstream003:
             []char: url "https://github.com/likle/cwalk/releases/tag/v1.2.9"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cwalk/src/cwalk.c"
+            int: line 1146
+            []char: kind "c_source"
+            []char: symbol "cwk_path_normalize"
+            []char: sha256 "d7cff795c2e0828e2c0bbe5a71b281239d780919f3dd4c7ac3cddf1d8c17856f"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1146"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1146"

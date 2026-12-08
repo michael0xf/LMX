@@ -82,3 +82,12 @@ C99Help_control_extra_fusion:
         upstream002:
             []char: url "https://codeload.github.com/xioTechnologies/Fusion/tar.gz/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            int: line 123
+            []char: kind "header_inline"
+            []char: symbol "FusionDegreesToRadians"
+            []char: sha256 "c7f8a14111418ccc2e8c81ab7718baa7c2b3a6f87756954a2922579405d056a0"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-123"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-123"

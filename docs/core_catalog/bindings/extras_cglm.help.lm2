@@ -89,3 +89,12 @@ C99Help_extras_cglm:
         upstream001:
             []char: url "https://github.com/recp/cglm"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cglm/src/ease.c"
+            int: line 37
+            []char: kind "c_source"
+            []char: symbol "glmc_ease_quad_in"
+            []char: sha256 "3c90f54a5043b2b84c816aa8583bdad46e9cd34e27458a5d6dedc149641da948"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=en#line-37"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fease.c&lang=ru#line-37"

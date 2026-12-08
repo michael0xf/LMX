@@ -107,3 +107,12 @@ C99Help_storage_extra_qcbor:
         upstream002:
             []char: url "https://codeload.github.com/laurencelundblade/QCBOR/tar.gz/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/qcbor/src/qcbor_decode.c"
+            int: line 2902
+            []char: kind "c_source"
+            []char: symbol "QCBORDecode_GetNthTag"
+            []char: sha256 "f54855ad369f5d062008931698586850121651dd612b578248ab094f7cb114e6"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2902"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-2902"

@@ -117,3 +117,12 @@ C99Help_media_dr_mp3:
         upstream001:
             []char: url "https://github.com/mackron/dr_libs"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/dr_libs/dr_mp3.h"
+            int: line 2342
+            []char: kind "header_implementation"
+            []char: symbol "drmp3dec_decode_frame"
+            []char: sha256 "bd539c0cafee96a73b6075607aa3caae375ca1eda7eeb8479b87b33b16212570"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-2342"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-2342"

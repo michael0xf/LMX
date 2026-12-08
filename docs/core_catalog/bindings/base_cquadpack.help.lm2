@@ -81,3 +81,12 @@ C99Help_base_cquadpack:
         upstream001:
             []char: url "https://github.com/ESSS/cquadpack"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cquadpack/src/dqwgt.c"
+            int: line 5
+            []char: kind "c_source"
+            []char: symbol "dqwgtc"
+            []char: sha256 "04357d07a854fa778524bc3ec05dcd8c38f0b69ee802a3859fbe08ec779dccc6"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqwgt.c&lang=en#line-5"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqwgt.c&lang=ru#line-5"

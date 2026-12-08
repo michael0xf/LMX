@@ -111,3 +111,12 @@ C99Help_graphics_tjpgdec:
         upstream000:
             []char: url "https://elm-chan.org/fsw/tjpgd/arc/tjpgd3.zip"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tjpgdec/src/tjpgd.c"
+            int: line 962
+            []char: kind "c_source"
+            []char: symbol "jd_prepare"
+            []char: sha256 "2e639069ff0e473996476c3cc4f23f6c00d29d68ccb511df8b4fdeb2001ae680"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=en#line-962"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=ru#line-962"

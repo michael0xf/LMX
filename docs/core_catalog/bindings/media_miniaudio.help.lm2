@@ -93,3 +93,12 @@ C99Help_media_miniaudio:
         upstream003:
             []char: url "https://github.com/mackron/miniaudio/releases/tag/0.11.26"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h"
+            int: line 45240
+            []char: kind "header_implementation"
+            []char: symbol "ma_volume_db_to_linear"
+            []char: sha256 "6b376c7fbb1352ba1e0e432ab66069b335ea9405e45cb6c30b97ef0f3c9c3e0e"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45240"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45240"

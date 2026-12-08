@@ -145,3 +145,12 @@ C99Help_text_hash_extra_libdivsufsort:
         upstream001:
             []char: url "https://codeload.github.com/y-256/libdivsufsort/tar.gz/5f60d6f026c30fb4ac296f696b3c8b0eb71bd428"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libdivsufsort/lib/utils.c"
+            int: line 259
+            []char: kind "c_source"
+            []char: symbol "sa_search"
+            []char: sha256 "70d0814b04794934534d5b0cce63c35eaedf74f3f90f92fbe24186ca8fcf2ca0"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-259"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-259"

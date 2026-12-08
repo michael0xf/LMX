@@ -78,3 +78,18 @@ C99Help_base_linmath:
         upstream001:
             []char: url "https://github.com/datenwolf/linmath.h"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+            int: line 70
+            []char: kind "header_macro"
+            []char: symbol "vec2_len"
+            []char: sha256 "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-70"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-70"
+            macroBody000:
+                []char: file "../../../third_party/lmx_c99_compact/vendor/linmath/linmath.h"
+                int: line 14
+                []char: sha256 "e5ea6c6da3d78d4afa40d987770331837b98247ed5799b11a5e09e9abe84f311"
+                []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=en#line-14"
+                []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flinmath%2Flinmath.h&lang=ru#line-14"

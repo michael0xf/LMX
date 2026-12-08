@@ -93,3 +93,12 @@ C99Help_numeric_extra_libbf:
         upstream000:
             []char: url "https://bellard.org/libbf/libbf-2025-06-03.tar.gz"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libbf/libbf.c"
+            int: line 806
+            []char: kind "c_source"
+            []char: symbol "bf_cmp"
+            []char: sha256 "8abc36c9feaeaeb04729e3494c6b693611a518442d11c6546c86bc08b30a1228"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-806"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-806"

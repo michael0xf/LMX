@@ -73,3 +73,12 @@ C99Help_knowledge_extra_libdmtx:
         upstream000:
             []char: url "https://codeload.github.com/dmtx/libdmtx/tar.gz/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libdmtx/dmtxvector2.c"
+            int: line 136
+            []char: kind "c_source"
+            []char: symbol "dmtxVector2Mag"
+            []char: sha256 "743417e3b200786606a9c9609fa06ff98b5b276e097905c818273e8448098fc8"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-136"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-136"

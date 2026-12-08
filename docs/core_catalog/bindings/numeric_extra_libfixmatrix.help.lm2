@@ -92,3 +92,12 @@ C99Help_numeric_extra_libfixmatrix:
         upstream000:
             []char: url "https://codeload.github.com/PetteriAimonen/libfixmatrix/tar.gz/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libfixmatrix/fixvector2d.c"
+            int: line 41
+            []char: kind "c_source"
+            []char: symbol "v2d_dot"
+            []char: sha256 "11528ece1384e4843365a327a1bbf96be46cd9b3fbcbbad69050152f3fb550f6"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=en#line-41"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixvector2d.c&lang=ru#line-41"

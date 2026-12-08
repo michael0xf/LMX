@@ -82,3 +82,12 @@ C99Help_base_mbedtls:
         upstream002:
             []char: url "https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.7"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/mbedtls/library/version.c"
+            int: line 15
+            []char: kind "c_source"
+            []char: symbol "mbedtls_version_get_number"
+            []char: sha256 "8a76e2b4647b9d26eaa49a9f297f245c99b2a2f05a29e30227cfa9fc6a95cadc"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=en#line-15"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion.c&lang=ru#line-15"

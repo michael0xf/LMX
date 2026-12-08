@@ -133,3 +133,12 @@ C99Help_base_cmpfit:
         upstream001:
             []char: url "https://pages.physics.wisc.edu/~craigm/idl/cmpfit.html"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cmpfit/mpfit.c"
+            int: line 272
+            []char: kind "c_source"
+            []char: symbol "mpfit"
+            []char: sha256 "77e9b3e8381991d7bb7d1c5d56d59fd6e34baf6795ef2523b8db97495944d43a"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=en#line-272"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=ru#line-272"

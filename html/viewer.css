@@ -91,6 +91,13 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 /* Keep source-file line breaks available to both the screen and copy-paste. */
 .doc-page .line-content { white-space: pre-line; overflow-wrap: anywhere; }
 .doc-page pre .line-content { white-space: pre-wrap; tab-size: 4; }
+/* Keep every source line in the DOM for anchors, search and exact copying;
+   defer the expensive layout of offscreen chunks in large C amalgamations. */
+.doc-page pre .source-chunk {
+  display: block;
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto calc(var(--source-chunk-lines) * 1lh);
+}
 /* Source tokens use the reader's existing palette, independently of row numbers. */
 .doc-page pre.lmx-highlight .line-content { color: lightyellow; }
 .doc-page pre.terminal-source .line-content { color: var(--terminal-green); }
@@ -103,6 +110,18 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 .lmx-token-comment { color: #ffcc99; }
 .lmx-token-operator { color: #ffee99; }
 .lmx-token-punctuation { color: cyan; }
+/* C source uses its own palette; unwrapped names inherit the base colour. */
+.doc-page pre.c-highlight .line-content,
+.c-token-name,
+.c-token-operator,
+.c-token-punctuation { color: #569CD6; }
+.c-token-number { color: #C586C0; }
+.c-token-function { color: #B5CEA8; }
+.c-token-keyword { color: #DCDCAA; }
+.c-token-type { color: #4EC9B0; }
+.c-token-comment { color: #CE9178; }
+.c-token-preprocessor { color: #6A9955; }
+.c-token-string { color: #D4D4D4; }
 .doc-page img { max-width: 100%; height: auto; }
 .doc-page ul, .doc-page ol { padding-inline-start: 2ch; }
 .doc-page li > :is(ul,ol) { margin-bottom: 0; }
@@ -141,8 +160,11 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 .doc-page .comparison-minimum { color: #8ce09c; text-decoration: underline; }
 .document-modified[hidden] { display: none; }
 @media print {
+  .doc-page pre .source-chunk { content-visibility: visible; contain-intrinsic-block-size: none; }
   .doc-page pre.lmx-highlight .line-content,
   .doc-page pre.lmx-highlight .lmx-token,
+  .doc-page pre.c-highlight .line-content,
+  .doc-page pre.c-highlight .c-token,
   .doc-page pre.terminal-source .line-content { color: #000; }
 }
 @media (max-width: 400px) {

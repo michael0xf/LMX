@@ -81,3 +81,12 @@ C99Help_base_sljit:
         upstream000:
             []char: url "https://codeload.github.com/zherczeg/sljit/tar.gz/23d64b71b8f5fa51d774a01459770f7e1b68d371"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sljit/sljit_src/sljitLir.h"
+            int: line 680
+            []char: kind "header_inline"
+            []char: symbol "sljit_get_compiler_error"
+            []char: sha256 "98212a59477a413034e51e77d31153cb478771528b22048e548355b9fbf5056e"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-680"

@@ -145,3 +145,12 @@ C99Help_knowledge_extra_liblbfgs:
         upstream000:
             []char: url "https://codeload.github.com/chokkan/liblbfgs/tar.gz/5ad02fbefefdeff339ab03635e673571055a0644"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/liblbfgs/lib/lbfgs.c"
+            int: line 249
+            []char: kind "c_source"
+            []char: symbol "lbfgs"
+            []char: sha256 "3404fda667f6786f7f0b3dc5508e68b828e0b4e715fe1192136a5dd1de5b7e7d"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-249"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-249"

@@ -100,3 +100,12 @@ C99Help_systems_cjson:
         upstream001:
             []char: url "https://codeload.github.com/DaveGamble/cJSON/tar.gz/v1.7.19"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cjson/cJSON.c"
+            int: line 1884
+            []char: kind "c_source"
+            []char: symbol "cJSON_GetArraySize"
+            []char: sha256 "298581a04a36c0165da4b0aade235c23088cb2faa58651d720ea2f3706ed0b0d"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1884"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=ru#line-1884"

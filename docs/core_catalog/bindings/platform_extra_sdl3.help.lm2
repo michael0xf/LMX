@@ -85,3 +85,12 @@ C99Help_platform_extra_sdl3:
         upstream002:
             []char: url "https://www.libsdl.org/"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_stdlib.c"
+            int: line 466
+            []char: kind "c_source"
+            []char: symbol "SDL_sqrt"
+            []char: sha256 "3347bc2be1fc0f07807a02a12286fd04419166b3ae447749a3acf00dbd7d2a91"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-466"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-466"

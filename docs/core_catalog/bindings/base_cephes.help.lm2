@@ -83,3 +83,12 @@ C99Help_base_cephes:
         upstream005:
             []char: url "https://netlib.org/cephes/misc.tgz"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/cephes/cprob/ndtr.c"
+            int: line 513
+            []char: kind "c_source"
+            []char: symbol "erf"
+            []char: sha256 "19f69c9bb809941b3b781e649380d87a658ecde895483e88dabc86f9369a834e"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=en#line-513"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=ru#line-513"

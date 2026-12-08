@@ -122,3 +122,12 @@ C99Help_sqlite_vec_sqlite_vec:
         upstream002:
             []char: url "https://github.com/asg017/sqlite-vec/releases/download/v0.1.9/sqlite-vec-0.1.9-amalgamation.tar.gz"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sqlite_vec_amalgamation/sqlite-vec.c"
+            int: line 10064
+            []char: kind "c_source"
+            []char: symbol "sqlite3_vec_init"
+            []char: sha256 "ba081a47fa02eadc3cf6b16c314b695b84081269349aac722b4efa338fe8fd85"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10064"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=ru#line-10064"

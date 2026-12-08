@@ -92,3 +92,12 @@ C99Help_control_extra_libcanard:
         upstream002:
             []char: url "https://codeload.github.com/OpenCyphal/libcanard/tar.gz/f82291298ef19cf2ae1abee75007a5d8fae83801"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.c"
+            int: line 2097
+            []char: kind "c_source"
+            []char: symbol "canard_v0_crc_seed_from_data_type_signature"
+            []char: sha256 "8d877424a4f9477b3c3b9d97e59e09c2e996d42303b3a7c854ebffc87b00bfa7"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-2097"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-2097"

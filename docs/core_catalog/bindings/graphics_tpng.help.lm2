@@ -125,3 +125,12 @@ C99Help_graphics_tpng:
         upstream002:
             []char: url "https://github.com/jcorks/tPNG/releases/tag/v1.0"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tpng/tpng.c"
+            int: line 262
+            []char: kind "c_source"
+            []char: symbol "tpng_get_rgba"
+            []char: sha256 "602c2cd58d8fd14d3bb27d9650da0064318203ee77c59792cf9b5b16157dcc6f"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.c&lang=en#line-262"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.c&lang=ru#line-262"

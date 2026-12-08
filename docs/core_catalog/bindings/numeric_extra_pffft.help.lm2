@@ -87,3 +87,12 @@ C99Help_numeric_extra_pffft:
         upstream000:
             []char: url "https://codeload.github.com/marton78/pffft/tar.gz/bffd965c3b07acff8c222ce17f573a2343fd4aad"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/pffft/src/pffft_common.c"
+            int: line 49
+            []char: kind "c_source"
+            []char: symbol "pffft_next_power_of_two"
+            []char: sha256 "3e89b8c5d345227f5e8f3a35ba04c6713b119687c752834784cdf48823ed0467"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=en#line-49"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-49"

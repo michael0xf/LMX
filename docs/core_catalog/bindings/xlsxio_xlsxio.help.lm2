@@ -94,3 +94,12 @@ C99Help_xlsxio_xlsxio:
         upstream002:
             []char: url "https://github.com/brechtsanders/xlsxio/releases/tag/0.2.37"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_read.c"
+            int: line 1311
+            []char: kind "c_source"
+            []char: symbol "xlsxioread_sheet_last_column_index"
+            []char: sha256 "bfb823f12babaed559629fe6aef439c31963d35d7a9d370f8925b4383f2d2a4d"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1311"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1311"

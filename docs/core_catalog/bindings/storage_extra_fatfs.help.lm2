@@ -155,3 +155,12 @@ C99Help_storage_extra_fatfs:
         upstream005:
             []char: url "https://elm-chan.org/fsw/ff/patch/ffunicode.zip"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/fatfs/source/ff.c"
+            int: line 4001
+            []char: kind "c_source"
+            []char: symbol "f_read"
+            []char: sha256 "3c30280ffe2d0fb19a5241d9ed9f20a2c3911c2861652ebf6ad57f74fb369250"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4001"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4001"

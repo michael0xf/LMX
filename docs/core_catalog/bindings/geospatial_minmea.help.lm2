@@ -76,3 +76,12 @@ C99Help_geospatial_minmea:
         upstream001:
             []char: url "https://codeload.github.com/kosma/minmea/tar.gz/a8745af0462870c1297fa4b8ee1ce13192485c3c"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/minmea/minmea.h"
+            int: line 282
+            []char: kind "header_inline"
+            []char: symbol "minmea_tofloat"
+            []char: sha256 "dbfec3f7a1b168bd2729b7d4edef7722850823dc2b69f25eb26ae8c5a7171eac"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-282"

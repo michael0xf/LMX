@@ -88,3 +88,12 @@ C99Help_base_sqlite3:
         upstream002:
             []char: url "https://www.sqlite.org/copyright.html"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c"
+            int: line 188462
+            []char: kind "c_source"
+            []char: symbol "sqlite3_libversion_number"
+            []char: sha256 "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188462"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188462"

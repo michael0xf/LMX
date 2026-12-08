@@ -78,3 +78,12 @@ C99Help_bundles_extra_gb:
         upstream001:
             []char: url "https://codeload.github.com/gingerBill/gb/tar.gz/52a3a542ef6d398d541d5083aa878598189425ef"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/gb/gb.h"
+            int: line 6003
+            []char: kind "header_inline"
+            []char: symbol "gb_char_to_lower"
+            []char: sha256 "dd69c3d4a726349f36a0273087eabf22be0e36ea5a427f53de1d82346465513c"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6003"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6003"

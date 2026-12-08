@@ -151,3 +151,12 @@ C99Help_graphics_msf_gif:
         upstream002:
             []char: url "https://github.com/notnullnotvoid/msf_gif/releases/tag/v2.4"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/msf_gif/msf_gif.h"
+            int: line 560
+            []char: kind "header_implementation"
+            []char: symbol "msf_gif_begin"
+            []char: sha256 "bbe057075f7455fa6c80e4ba489c2289385d3214c2e704c4f4546ae75ad136cf"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-560"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-560"

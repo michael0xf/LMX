@@ -168,3 +168,12 @@ C99Help_geospatial_geodesic:
         upstream001:
             []char: url "https://codeload.github.com/geographiclib/geographiclib-c/tar.gz/321c9a61359661fc2afa650dc888f5b1f5652443"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.c"
+            int: line 1054
+            []char: kind "c_source"
+            []char: symbol "geod_geninverse"
+            []char: sha256 "87a91e0e30e7db839cbd1ef5aafea77487524958070565ff9155e50e9bead550"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1054"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1054"

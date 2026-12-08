@@ -92,3 +92,12 @@ C99Help_knowledge_extra_matio:
         upstream000:
             []char: url "https://codeload.github.com/tbeu/matio/tar.gz/refs/tags/v1.6.0"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/matio/src/mat.c"
+            int: line 2180
+            []char: kind "c_source"
+            []char: symbol "Mat_CalcSingleSubscript"
+            []char: sha256 "eb298c086c05ad637081e154f5e9e52715440473b634c56709d4afb1a65924e4"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2180"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2180"

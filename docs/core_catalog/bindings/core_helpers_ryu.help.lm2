@@ -105,3 +105,12 @@ C99Help_core_helpers_ryu:
         upstream001:
             []char: url "https://codeload.github.com/ulfjack/ryu/tar.gz/4c0618b0e44f7ef027ebae05d2cc7812048f7c8f"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/ryu/ryu/d2s.c"
+            int: line 454
+            []char: kind "c_source"
+            []char: symbol "d2s_buffered_n"
+            []char: sha256 "d24323c7eb77d63f1e52c415212b50060b776f0883525d907d04954fcd48cf64"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=en#line-454"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=ru#line-454"

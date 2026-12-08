@@ -88,12 +88,13 @@ class MethodHelpBuildTests(unittest.TestCase):
     def test_generation_changes_both_help_editions_and_preserves_native_sources(self):
         before = self.snapshot()
         report, changed = build.run(self.root, generate=True)
-        self.assertEqual(changed, 5)
+        self.assertEqual(changed, 6)
         after = self.snapshot()
         for name, content in before.items():
             if name not in (build.INDEX, "bindings/help/test_lib.md"):
                 self.assertEqual(after[name], content, name)
-        self.assertEqual(set(after) - set(before), {"bindings/help/test_lib.ru.md", "bindings/help/coverage.json", build.REPORT})
+        self.assertEqual(set(after) - set(before), {"bindings/help/test_lib.ru.md", "bindings/help/coverage.json",
+                                                   "bindings/help/implementations.json.gz", build.REPORT})
         current = json.loads(gzip.decompress(after[build.INDEX]))
         self.assertEqual({key: value for key, value in current.items() if key != "generated_files"},
                          {key: value for key, value in self.binding.items() if key != "generated_files"})
@@ -116,6 +117,36 @@ class MethodHelpBuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "need regeneration"):
             build.run(self.root)
         self.assertEqual(self.snapshot(), before)
+
+    def test_real_implementation_line_is_shared_by_full_and_compact_editions(self):
+        vendor = self.project / "third_party/lmx_c99_compact/vendor/demo-lib"
+        vendor.mkdir(parents=True)
+        (vendor / "api.h").write_text("int read_bytes(char *buffer);\n")
+        (vendor / "api.c").write_text("/* retained notice */\n\nint read_bytes(char *buffer)\n{ return *buffer; }\n")
+        self.components["test:lib"]["paths"] = ["vendor/demo-lib"]
+        (self.project / "third_party/lmx_c99_compact/SOURCES.json").write_bytes(
+            build.json_bytes({"components": list(self.components.values())}))
+        retained = (self.root / "bindings/help/index.json.gz").read_bytes()
+        native = (self.root / "bindings/test.lm2").read_bytes()
+        report, _ = build.run(self.root, generate=True)
+        projected = site.current_method_help(self.root, self.binding, self.help_index)["capi_test"]
+        self.assertEqual(projected["implementation_locations"][0]["line"], 3)
+        for language, suffix in (("en", ""), ("ru", ".ru")):
+            full = (self.root / ("bindings/help/test_lib" + suffix + ".md")).read_text()
+            compact = method_help.render_markdown(projected, language, compact=True,
+                translations=method_help.HelpTranslations(self.translation_document["translations"]))
+            self.assertIn("api.c:3", full)
+            self.assertIn("api.c:3", compact)
+            self.assertIn("#line-3", full)
+            self.assertIn("#line-3", compact)
+            self.assertIn("Output buffer." if language == "en" else "Буфер вывода.", full)
+        self.assertEqual((self.root / "bindings/help/index.json.gz").read_bytes(), retained)
+        self.assertEqual((self.root / "bindings/test.lm2").read_bytes(), native)
+        self.assertEqual(report["coverage"]["implementations"]["methods_with_c_source"], 1)
+        self.assertEqual(build.run(self.root)[1], 0)
+        (vendor / "api.c").write_text("/* source drift */\n")
+        with self.assertRaisesRegex(ValueError, "source differs from its manifest"):
+            site.current_method_help(self.root, self.binding, self.help_index)
 
     def test_type_refresh_does_not_invalidate_help_report_when_keys_are_reordered(self):
         build.run(self.root, generate=True)
@@ -205,6 +236,7 @@ class MethodHelpBuildTests(unittest.TestCase):
         self.assertEqual(build.run(self.root)[1], 0)
 
     def test_compact_help_refreshes_stale_projection_and_rejects_missing_body(self):
+        build.run(self.root, generate=True)
         self.record["adapter_source"] = {"path": "bindings/old.lm2", "line": 999, "body_path": "Old\\read"}
         self.record["arguments"][0]["type"] = "char *"
         before = self.snapshot()

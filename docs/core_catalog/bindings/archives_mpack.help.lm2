@@ -77,3 +77,12 @@ C99Help_archives_mpack:
         upstream001:
             []char: url "https://github.com/ludocode/mpack/releases/tag/v1.1.1"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-common.h"
+            int: line 536
+            []char: kind "header_inline"
+            []char: symbol "mpack_tag_array_count"
+            []char: sha256 "f0854ffb018fcd5148afaaeda1207d8c744af8b200ebf97ec01a3c44724e5b3c"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-536"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-536"

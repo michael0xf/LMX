@@ -77,3 +77,12 @@ C99Help_documents_tomlc99:
         upstream001:
             []char: url "https://github.com/cktan/tomlc99"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tomlc99/toml.c"
+            int: line 1940
+            []char: kind "c_source"
+            []char: symbol "toml_array_nelem"
+            []char: sha256 "1ed386df52a6d7a9ee8341c35af6689e15ecc78e053e246ede1a2eb937171e26"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=en#line-1940"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1940"

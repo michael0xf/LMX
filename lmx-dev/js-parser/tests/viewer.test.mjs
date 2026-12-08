@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import * as highlighting from '../highlight.mjs';
+import * as cHighlighting from '../../../html/c-highlight.mjs';
 
 // DOM-adapter regression: exercise the actual viewer functions without browser
 // dependencies. Layout, native clipboard and browser selection remain separate
@@ -237,6 +238,7 @@ function readerFixture() {
   let navigationCalls = 0;
   const api = runInNewContext(
     between(readerSource, '  const sourceExtensions =', '  let patternDocuments =')
+      + between(readerSource, '  function sourceLanguage(', '  function projectText(')
       + between(readerSource, '  function codeLanguage(', '  async function load(')
       + '\n({ codeLanguage, sourceLine, numberRows, show, filePicker });',
     {
@@ -246,6 +248,7 @@ function readerFixture() {
       updateSearchMetadata() {},
       startNavigation(root) { assert.equal(root, main); navigationCalls++; },
       loadHighlighting: () => Promise.resolve(highlighting),
+      loadCHighlighting: () => Promise.resolve(cHighlighting),
       window: { requestAnimationFrame(callback) { frames++; queueMicrotask(callback); } },
     },
   );
@@ -364,10 +367,10 @@ test('DOM adapter: source and fenced LMX language tags survive row rendering cas
   }
 });
 
-test('DOM adapter: explicit foreign languages use one terminal class without LMX tokens or row colors', async () => {
+test('DOM adapter: explicit other languages use one terminal class without LMX tokens or row colors', async () => {
   const text = 'return: c.f(42)\r\n\t<script>literal</script>\r\n';
   for (const [language, normalized] of [
-    ['c', 'c'], ['py', 'py'], ['Python', 'python'], ['.py', 'py'], ['CPP', 'cpp'],
+    ['py', 'py'], ['Python', 'python'], ['.py', 'py'], ['CPP', 'cpp'],
     ['js', 'js'], ['javascript', 'javascript'], ['unknownLanguage', 'unknownlanguage'], ['lm1', 'lm1'],
   ]) {
     for (const fenced of [false, true]) {
@@ -386,6 +389,23 @@ test('DOM adapter: explicit foreign languages use one terminal class without LMX
         assert.equal(row.querySelector('.line-number').textContent, '');
       }
     }
+  }
+});
+
+test('DOM adapter: C and C99 source uses separate tokens and retains exact text', async () => {
+  for (const language of ['c', '.C', 'h', '.H', 'C99', 'inc', 'inl']) {
+    const fixture = readerFixture();
+    const text = 'int f(char *restrict s) { return 42; } // 😀\r\n';
+    const pre = fixture.pre(text, language, true);
+    await fixture.numberRows();
+    assert.equal(pre.textContent, text);
+    assert.ok(pre.classList.contains('c-highlight'));
+    assert.equal(pre.classList.contains('terminal-source'), false);
+    assert.equal(pre.classList.contains('lmx-highlight'), false);
+    for (const kind of ['type', 'function', 'keyword', 'number', 'comment']) {
+      assert.ok(pre.querySelector('.c-token-' + kind), kind);
+    }
+    assert.equal(pre.querySelector('.line-number').textContent, '');
   }
 });
 
@@ -578,7 +598,9 @@ test('DOM adapter: source blocks inside table cells retain highlighting, source 
   assert.ok(lmx.querySelector('.lmx-token-head'));
   assert.ok(lmx.querySelector('.lmx-token-number'));
   assert.ok(lmx.querySelector('.lmx-token-comment'));
-  assert.ok(c.classList.contains('terminal-source'));
+  assert.ok(c.classList.contains('c-highlight'));
+  assert.ok(c.querySelector('.c-token-type'));
+  assert.ok(c.querySelector('.c-token-string'));
   assert.equal(c.querySelector('.lmx-token'), null);
   assert.equal(section.querySelector('script'), null);
   const sourceRows = [...lmx.querySelectorAll('.line-row'), ...c.querySelectorAll('.line-row')];
@@ -597,6 +619,9 @@ test('DOM adapter: source blocks inside table cells retain highlighting, source 
 test('DOM adapter: local file selection determines the source language from file.name', async () => {
   for (const [name, language, mode] of [
     ['example.PY', 'py', 'terminal-source'], ['example.cpp', 'cpp', 'terminal-source'],
+    ['example.C', 'c', 'c-highlight'], ['example.H', 'h', 'c-highlight'],
+    ['example.h.in', 'h', 'c-highlight'], ['example.h.generic', 'h', 'c-highlight'],
+    ['example.inc', 'inc', 'c-highlight'], ['example.inl', 'inl', 'c-highlight'],
     ['example.LM2', 'lm2', 'lmx-highlight'], ['example.txt', 'txt', null], ['README', '', null],
   ]) {
     const fixture = readerFixture();
@@ -611,6 +636,7 @@ test('DOM adapter: local file selection determines the source language from file
     assert.equal(pre.dataset.language, language);
     assert.equal(pre.classList.contains('terminal-source'), mode === 'terminal-source');
     assert.equal(pre.classList.contains('lmx-highlight'), mode === 'lmx-highlight');
+    assert.equal(pre.classList.contains('c-highlight'), mode === 'c-highlight');
     assert.equal(fixture.document.title, `${name} · LMX`);
     assert.equal(fixture.navigationCalls(), 1);
   }
@@ -622,7 +648,7 @@ test('reader URLs preserve project source paths and line anchors through the rea
   const api = runInNewContext(
     between(readerSource, '  const sourceExtensions =', '  let patternDocuments =')
       + between(readerSource, '  function documentUrl(', '  function operatorPath(')
-      + between(readerSource, '  function projectText(', '  const searchDescriptions =')
+      + between(readerSource, '  function sourceLanguage(', '  const searchDescriptions =')
       + '\n({ documentUrl, projectText, textReaderUrl });',
     { site, htmlDir, URL },
   );
@@ -648,6 +674,11 @@ test('reader URLs preserve project source paths and line anchors through the rea
   assert.equal(markdown.hash, '#section');
   assert.equal(api.documentUrl('../docs/example.py').href, new URL('docs/example.py', site).href);
   assert.equal(api.documentUrl(''), null);
+  for (const path of ['third_party/example.c', 'third_party/example.h.in', 'third_party/example.h.generic', 'third_party/example.inc']) {
+    assert.equal(api.documentUrl(path).href, new URL(path, site).href);
+    assert.equal(api.projectText(new URL(path, site)), true);
+  }
+  assert.equal(api.projectText(new URL('third_party/arbitrary.in', site)), false);
   for (const source of [
     new URL('https://outside.test/LMX/example.py'),
     new URL('https://example.test/elsewhere/example.py'),
@@ -757,11 +788,28 @@ test('DOM adapter: a large source keeps its text and line sequence across asynch
   const fixture = readerFixture();
   const text = 'int: value 42\n'.repeat(1001);
   const pre = fixture.pre(text, 'lm3');
+  let sourceReplacements = 0;
+  const replaceChildren = pre.replaceChildren.bind(pre);
+  pre.replaceChildren = (...children) => { sourceReplacements++; replaceChildren(...children); };
   await fixture.numberRows();
   assert.equal(pre.textContent, text);
   assert.equal(pre.querySelectorAll('.line-row').length, 1001);
   assert.equal(pre.querySelectorAll('.line-row').at(-1).id, 'line-1001');
   assert.equal(fixture.frames(), 1);
+  assert.equal(sourceReplacements, 1, 'Source rows are committed once after detached batches');
+});
+
+test('DOM adapter: large C chunks preserve all source text and physical anchors', async () => {
+  const fixture = readerFixture();
+  const text = ('// ' + 'x'.repeat(1020) + '\r\n').repeat(1002);
+  const pre = fixture.pre(text, 'c');
+  await fixture.numberRows();
+  assert.equal(pre.textContent, text);
+  assert.equal(pre.querySelectorAll('.source-chunk').length, 2);
+  const rows = pre.querySelectorAll('.line-row');
+  assert.equal(rows.length, 1002);
+  assert.equal(rows[1000].id, 'line-1001');
+  assert.equal(rows[1001].querySelector('.line-content').textContent, '// ' + 'x'.repeat(1020) + '\r\n');
 });
 
 function searchFixture() {

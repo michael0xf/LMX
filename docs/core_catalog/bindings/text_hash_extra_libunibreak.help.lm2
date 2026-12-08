@@ -103,3 +103,12 @@ C99Help_text_hash_extra_libunibreak:
         upstream001:
             []char: url "https://codeload.github.com/adah1972/libunibreak/tar.gz/refs/tags/libunibreak_8_0"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libunibreak/src/linebreak.c"
+            int: line 1656
+            []char: kind "c_source"
+            []char: symbol "is_line_breakable"
+            []char: sha256 "35fa884d87b37105cc541b4cfd085935f0262b8c472532edfb659fe37b9cc51e"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1656"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1656"

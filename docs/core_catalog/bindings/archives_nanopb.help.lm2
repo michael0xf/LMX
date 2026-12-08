@@ -121,3 +121,12 @@ C99Help_archives_nanopb:
         upstream001:
             []char: url "https://github.com/nanopb/nanopb/releases/tag/nanopb-0.4.9.3"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/nanopb/pb_encode.c"
+            int: line 616
+            []char: kind "c_source"
+            []char: symbol "pb_encode_varint"
+            []char: sha256 "debb0714dff8d1515b9724eae45531cad912f12028a0311fc3e2c694689e1fed"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-616"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-616"

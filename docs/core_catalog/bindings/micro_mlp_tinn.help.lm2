@@ -131,3 +131,12 @@ C99Help_micro_mlp_tinn:
         upstream001:
             []char: url "https://codeload.github.com/glouw/tinn/tar.gz/815225a8f11c7aff2f3d008cb19980f40dc60de6"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/tinn/Tinn.c"
+            int: line 104
+            []char: kind "c_source"
+            []char: symbol "xttrain"
+            []char: sha256 "6e7e4f59407b3958221cc6ab4db6ee7d71f2720ebfffb9f3ffa4b1a9e1912a50"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=en#line-104"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-104"

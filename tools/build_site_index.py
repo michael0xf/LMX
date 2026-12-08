@@ -25,7 +25,7 @@ SOURCE_SUFFIXES = LMX_SUFFIXES | {
     ".erl", ".hrl", ".go", ".hs", ".lhs", ".java", ".js", ".mjs", ".cjs",
     ".jsx", ".json", ".jl", ".lisp", ".cl", ".lsp", ".pl", ".pm", ".py",
     ".py3", ".rs", ".scala", ".sc", ".sh", ".bash", ".zsh", ".ts", ".mts",
-    ".cts", ".tsx", ".ebnf", ".bnf",
+    ".cts", ".tsx", ".ebnf", ".bnf", ".inc", ".inl",
 }
 DOCUMENT_SUFFIXES = {".md", ".txt"} | SOURCE_SUFFIXES
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".avif"}
@@ -36,7 +36,31 @@ BINDING_SUFFIXES = {".md", ".txt"} | LMX_SUFFIXES | IMAGE_SUFFIXES | DOWNLOAD_SU
 BOOKS = {"grammar": "grammar", "semantics": "semantics", "guide": "semantics_guide"}
 READER_MODULES = tuple(Path("lmx-dev/js-parser") / name
                        for name in ("highlight.mjs", "lexer.mjs", "model.mjs"))
+C_READER_ASSETS = tuple(Path("html") / name for name in (
+    "c-highlight.mjs", "vendor/prism-1.30.0/prism-c.mjs", "vendor/prism-1.30.0/LICENSE",
+    "vendor/prism-1.30.0/README.md", "vendor/prism-1.30.0/UPSTREAM.json"))
 METHOD_HELP_DIR = Path("docs/core_catalog/bindings/help")
+IMPLEMENTATION_INCLUDE_START = "  # BEGIN native implementation publication (generated)"
+IMPLEMENTATION_INCLUDE_END = "  # END native implementation publication (generated)"
+# GitHub Pages' published dependency table selects Jekyll 3.10.0. Its Reader
+# filters Dir.entries at each directory; EntryFilter checks included basenames
+# before excluded paths, using File.fnmatch? or a literal prefix match.
+JEKYLL_POLICY_PROVENANCE = {
+    "validation": "OFFICIAL_TAGGED_SOURCE_REVIEW_AND_SITE_PATTERN_FIXTURES",
+    "runtime_build": "NOT_RUN",
+    "version": "3.10.0",
+    "pages_versions": "https://pages.github.com/versions/",
+    "commit": "715f33b874445a8e5d0adf36e0ffa67f7d7627d3",
+    "entry_filter": {
+        "url": "https://github.com/jekyll/jekyll/blob/v3.10.0/lib/jekyll/entry_filter.rb",
+        "blob_sha1": "91d7961c94b63f913c0bce0ce8eff99795956794",
+    },
+    "reader": {
+        "url": "https://github.com/jekyll/jekyll/blob/v3.10.0/lib/jekyll/reader.rb",
+        "blob_sha1": "fed76a163031085e331f93d4f7301a562b4b5198",
+    },
+    "scope": "REPOSITORY_STRING_PATTERNS_AND_REGULAR_FILES",
+}
 
 
 def markdown_targets(text):
@@ -73,7 +97,7 @@ def reader_document(doc, base, lang="en"):
     """Map read.html?doc= to a repository path; site docs avoid html-relative ../."""
     if doc in BOOKS:
         return f"docs/spec/LMX_{BOOKS[doc]}.{lang}.md"
-    if not doc.startswith(("docs/", "html/")):
+    if not doc.startswith(("docs/", "html/", "third_party/", "lmx-dev/")):
         # Legacy html-relative values such as ../docs/... or operators/....md.
         doc = urlsplit(urljoin(base + "html/", doc)).path[len(urlsplit(base).path):]
     return method_help_document(doc, lang).as_posix()
@@ -105,17 +129,21 @@ def local_document(href, source, base, reader=False):
         return None
     relative = Path(unquote(url.path[len(site.path):]))
     resolved = (ROOT / relative).resolve()
-    if not resolved.is_relative_to(ROOT) or relative.suffix.lower() not in PUBLISHED_SUFFIXES:
+    if (not resolved.is_relative_to(ROOT) or
+            (relative.suffix.lower() not in PUBLISHED_SUFFIXES
+             and not str(relative).lower().endswith((".h.in", ".h.generic")))):
         return None
     relative = resolved.relative_to(ROOT)
     return method_help_document(relative, language) if reader else relative
 
 
-def jekyll_filters():
+def jekyll_filters(text=None):
     """Read this site's plain YAML block lists without adding a YAML dependency."""
     result = {"include": [], "exclude": []}
     current = None
-    for line in (ROOT / "_config.yml").read_text(encoding="utf-8").splitlines():
+    if text is None:
+        text = (ROOT / "_config.yml").read_text(encoding="utf-8")
+    for line in text.splitlines():
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         if not line[0].isspace():
@@ -179,7 +207,7 @@ def check_reader_modules():
     """Check the reader's canonical JS dependencies outside html/."""
     filters = jekyll_filters()
     errors = {}
-    for relative in READER_MODULES:
+    for relative in (*READER_MODULES, *C_READER_ASSETS):
         if not (ROOT / relative).is_file():
             errors[relative] = "module does not exist"
         elif blocked := jekyll_blocked_at(relative, filters):
@@ -187,7 +215,119 @@ def check_reader_modules():
     if errors:
         details = "\n".join(f"  {name}: {reason}" for name, reason in sorted(errors.items()))
         raise ValueError("GitHub Pages cannot publish the reader modules:\n" + details)
-    return len(READER_MODULES)
+    return len(READER_MODULES) + len(C_READER_ASSETS)
+
+
+def implementation_publication():
+    """Read the generated body index and preserve its libraries' notices."""
+    catalogue = ROOT / "docs/core_catalog"
+    sys.path.insert(0, str(catalogue / "tools"))
+    from implementation_help import load_index, published_locations, repository_path
+
+    document = load_index(catalogue, required=True)
+    sources = {Path(location["path"]) for location in published_locations(document)}
+    used_components = {document["methods"][eid]["component"]
+                       for eid, locations in document["entries"].items() if locations}
+    compact = ROOT / "third_party/lmx_c99_compact"
+    components = json.loads((compact / "SOURCES.json").read_bytes())["components"]
+    licenses = set()
+    for component in components:
+        if component["id"] not in used_components:
+            continue
+        for name in [*component.get("licenses_notices", []), *component.get("embedded_notices", [])]:
+            repository_path(name)
+            path = compact / name
+            candidates = sorted(path.rglob("*")) if path.is_dir() else [path]
+            for candidate in candidates:
+                if candidate.is_dir():
+                    continue
+                if not candidate.is_file() or not candidate.resolve().is_relative_to(ROOT):
+                    raise ValueError("Missing implementation license or notice: " + str(candidate))
+                licenses.add(candidate.relative_to(ROOT))
+    lines = {}
+    for location in published_locations(document):
+        name = Path(location["path"])
+        if name not in lines:
+            lines[name] = len((ROOT / name).read_bytes().splitlines())
+        if not 1 <= location["line"] <= location.get("end_line", location["line"]) <= lines[name]:
+            raise ValueError("Implementation viewer line outside source: " + str(name))
+    return document, sources, licenses
+
+
+def implementation_include_text(original, paths):
+    """Jekyll 3 filters every basename; override only required ancestors/files."""
+    pattern = (r"(?m)^" + re.escape(IMPLEMENTATION_INCLUDE_START) + r"\n.*?^"
+               + re.escape(IMPLEMENTATION_INCLUDE_END) + r"\n?")
+    base = re.sub(pattern, "", original, flags=re.S)
+    filters = jekyll_filters(base)
+    additions = set()
+    for path in sorted(paths):
+        while blocked := jekyll_blocked_at(path, filters):
+            name = blocked.name
+            escaped = "".join({"[": "[[]", "]": "[]]", "*": "[*]", "?": "[?]"}.get(c, c)
+                              for c in name)
+            # A bracketed first character prevents the filter's prefix shortcut
+            # from including every basename that merely begins with this name.
+            exact = ("[" + name[0] + "]" + escaped[1:]
+                     if name[0] not in "[]*?" else escaped)
+            additions.add(exact)
+            filters["include"].append(exact)
+    block = [IMPLEMENTATION_INCLUDE_START,
+             "  # Source bodies and their license notices; regenerated from the implementation index."]
+    block += ["  - '" + value.replace("'", "''") + "'" for value in sorted(additions)]
+    block.append(IMPLEMENTATION_INCLUDE_END)
+    if "\nexclude:" not in base:
+        raise ValueError("_config.yml has no exclude block for implementation publication")
+    return base.replace("\nexclude:", "\n" + "\n".join(block) + "\nexclude:", 1)
+
+
+def check_implementation_publication(document, sources, licenses):
+    """Check exact targets and measure extra files reachable through Jekyll."""
+    filters = jekyll_filters()
+    for name in sorted(sources | licenses):
+        if blocked := jekyll_blocked_at(name, filters):
+            raise ValueError("Native implementation publication excludes " + str(blocked)
+                             + "; run --refresh-implementation-publication")
+    reachable = set()
+    # The existing basename rules can also admit sibling sources. Report that
+    # actual Pages surface rather than claiming its set equals the manifest.
+    pending = [ROOT / "third_party"]
+    while pending:
+        parent = pending.pop()
+        if not parent.is_dir():
+            continue
+        for path in parent.iterdir():
+            relative = path.relative_to(ROOT)
+            if path.is_symlink() or jekyll_blocked_at(relative, filters) is not None:
+                continue
+            if path.is_dir():
+                pending.append(path)
+            elif path.is_file():
+                reachable.add(relative)
+    def size(paths):
+        return sum((ROOT / name).stat().st_size for name in paths)
+    intended = sources | licenses
+    return {"status": "PASS", "coverage": document["coverage"]["counts"],
+            "jekyll_policy": JEKYLL_POLICY_PROVENANCE,
+            "manifest_sources": len(sources), "manifest_source_bytes": size(sources),
+            "license_notices": len(licenses), "license_notice_bytes": size(licenses),
+            "staged_manifest_files": len(intended),
+            "github_pages_reachable_third_party_files": len(reachable),
+            "github_pages_reachable_third_party_bytes": size(reachable),
+            "github_pages_additional_files": len(reachable - intended),
+            "github_pages_additional_bytes": size(reachable - intended),
+            "line_anchors": "PHYSICAL_SOURCE_LINES_NO_HEADER_OFFSET",
+            "sources_sha256": {str(name): hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+                               for name in sorted(intended)}}
+
+
+def publish_implementation_files(target, sources, licenses):
+    """Stage actual source bytes and notices at their repository-relative URLs."""
+    for name in sorted(sources | licenses):
+        dest = Path(target) / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / name, dest)
+    return len(sources | licenses)
 
 
 def method_help_sources():
@@ -673,6 +813,7 @@ def current_method_help(catalogue, index, help_index):
     from argument_help import enrich_argument_meanings, load_argument_help
     from external_references import enrich_external_references, load_external_references
     from build_adapter_drafts import source_locations
+    from implementation_help import enrich_records, load_index
 
     records = enrich_binding_contracts(help_index["entries"], index)
     records = enrich_argument_meanings(records, load_argument_help(catalogue))
@@ -698,7 +839,7 @@ def current_method_help(catalogue, index, help_index):
             locations[name] = source_locations(content.decode("utf-8"))
         if locations[name].get(source["body_path"]) != source["line"]:
             raise ValueError("Binding index does not locate the first adapter body: " + record["id"])
-    return records
+    return enrich_records(records, load_index(catalogue, records, required=True))
 
 
 def refresh_adapter_help(base):
@@ -798,6 +939,10 @@ def main():
     mode.add_argument("--check-method-help", action="store_true", help="check English/Russian method references, anchors and Pages publication")
     mode.add_argument("--refresh-adapter-links", action="store_true", help="refresh method and library source anchors from the current grouped adapter index")
     mode.add_argument("--refresh-adapter-help", action="store_true", help="refresh sourced method help after argument blocks and source links")
+    mode.add_argument("--refresh-implementation-publication", action="store_true",
+                      help="refresh the exact Jekyll ancestor allowlist for recorded source implementations and notices")
+    parser.add_argument("--implementation-report", type=Path,
+                        help="write source coverage, physical-line and publication checks as JSON")
     args = parser.parse_args()
     output = args.publish_to
     sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
@@ -810,6 +955,23 @@ def main():
     example_count = check_examples_index(base)
     if args.check_examples:
         print(f"PASS: both source-example indexes are complete; {example_count} linked files exist and are allowed by _config.yml")
+        return
+    implementations, implementation_sources, implementation_licenses = implementation_publication()
+    if args.refresh_implementation_publication:
+        config = ROOT / "_config.yml"
+        previous = config.read_text(encoding="utf-8")
+        updated = implementation_include_text(previous, implementation_sources | implementation_licenses)
+        if updated != previous:
+            config.write_text(updated, encoding="utf-8")
+    implementation_report = check_implementation_publication(
+        implementations, implementation_sources, implementation_licenses)
+    if args.implementation_report:
+        args.implementation_report.parent.mkdir(parents=True, exist_ok=True)
+        args.implementation_report.write_text(json.dumps(implementation_report, ensure_ascii=False,
+                                                        sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    if args.refresh_implementation_publication:
+        print(json.dumps({key: value for key, value in implementation_report.items()
+                          if key != "sources_sha256"}, ensure_ascii=False))
         return
     module_count = check_reader_modules()
     help_count = check_method_help_pages()
@@ -825,6 +987,8 @@ def main():
         print(json.dumps(adapter_links, ensure_ascii=False))
         if adapter_help is not None:
             print(json.dumps(adapter_help, ensure_ascii=False))
+        print(json.dumps({key: value for key, value in implementation_report.items()
+                          if key != "sources_sha256"}, ensure_ascii=False))
         return
     target = output or ROOT
     target.mkdir(parents=True, exist_ok=True)
@@ -883,9 +1047,8 @@ def main():
         if not source.is_file():
             raise FileNotFoundError(source)
     if output:
-        # Site tree only: docs/, html/, linked files under those roots, bindings,
-        # and the explicit reader modules (lmx-dev/js-parser). Transitive links
-        # into tests/ or other project trees stay out of Pages.
+        # Keep the normal site tree and explicitly add recorded native source
+        # bodies with their license notices. Other project trees stay outside.
         site_roots = {"docs", "html"}
         seeds = [*docs, *(p.relative_to(ROOT) for p in (ROOT / "html").rglob("*.md"))]
         filters = jekyll_filters()
@@ -912,6 +1075,7 @@ def main():
             dest = target / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, dest)
+        publish_implementation_files(target, implementation_sources, implementation_licenses)
         for name in ("index.html", "404.html", "robots.txt"):
             shutil.copy2(ROOT / name, target / name)
         shutil.copytree(ROOT / "html", target / "html", dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))

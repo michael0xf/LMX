@@ -80,3 +80,12 @@ C99Help_netsurf_extra_libcss:
         upstream000:
             []char: url "https://github.com/netsurf-browser/libcss/tree/0c4f51901a152ae551987aabdb7881c4f55cdc08"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+        nativeImplementation000:
+            []char: file "../../../third_party/lmx_c99_compact/vendor/libcss/include/libcss/fpmath.h"
+            int: line 81
+            []char: kind "header_inline"
+            []char: symbol "css_int_to_fixed"
+            []char: sha256 "1c9ea4105579586484943a6f38e79d3878b5c40ea218aebe0b8ca53956ea8fb0"
+            []char: role "Native implementation source; source variants do not select a build profile."
+            []char: viewerEn "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81"
+            []char: viewerRu "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-81"

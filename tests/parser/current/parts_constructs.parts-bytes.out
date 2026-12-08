@@ -1,4 +1,4 @@
-structure fields=10
+structure fields=9
   frame head="top" body=structure fields=4
     frame head="call" body=structure fields=1
       frame head="f" body=structure fields=2
@@ -13,8 +13,8 @@ structure fields=10
         atom "1"
     frame head="item" body=structure fields=1
       atom "`a.b`"
-  frame head="doc" body=structure fields=0
-  atom "===
+  frame head="doc" body=structure fields=1
+    atom "===
 alpha {m: 1} beta
 {) {z}
 ==="

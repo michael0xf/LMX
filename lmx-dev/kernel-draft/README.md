@@ -224,6 +224,7 @@ closure. Переводы идут один за другим, никогда п
 | `base` / `DraftChecks\run` | Writer, прямой TypeRef и каноническое имя. |
 | `physical` / `PhysicalCheck\run` | Смешанный поток, alignment, uninit, стабильные адреса и raw backing. |
 | `names` / `NamesCheck\run` | Канонизация, slot names, declaration-slot и parent. |
+| `primitives` / `PrimitivesCheck\run` | Данные P1: описания примитивов и строки преобразований через `Primitives` (активность по импорту концов, запрет, identity, отказ без приёмника). |
 | `graph_tables` / `GraphTablesCheck\run` | Перекрывающиеся slots и внешние native associations. |
 | `arrays` / `ArrayCheck\run` | Оси TYPE, fixed/dynamic, zero extent, reserve/resize и assignment. |
 | `places` / `PlacesCheck\run` | Общий DATA, lexical uninit, повторный вход и CODE locals. |

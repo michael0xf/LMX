@@ -44,6 +44,7 @@ CASES = {
     "base": "DraftChecks\\run",
     "physical": "PhysicalCheck\\run",
     "names": "NamesCheck\\run",
+    "primitives": "PrimitivesCheck\\run",
     "lexer": "LexerCheck\\run",
     "parser_output": "ParserOutputCheck\\run",
     "parser_stream": "ParserStreamCheck\\run",

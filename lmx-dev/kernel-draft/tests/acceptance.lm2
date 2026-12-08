@@ -13,6 +13,8 @@ DraftAcceptance:
             return: PhysicalCheck\run()
         if: Memory\left_right\compare(selected "names") = 0
             return: NamesCheck\run()
+        if: Memory\left_right\compare(selected "primitives") = 0
+            return: PrimitivesCheck\run()
         if: Memory\left_right\compare(selected "lexer") = 0
             return: LexerCheck\run()
         if: Memory\left_right\compare(selected "parser_output") = 0

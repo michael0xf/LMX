@@ -1,0 +1,509 @@
+include: "<stddef.h>"
+include: "<stdint.h>"
+
+# The literals of a source as records of the graph: a number {decimal T}, {hex T} or {octal T} with T by its suffix and
+# magnitude, a character constant {quoted char} or {quoted wchar_t}, and the Array of a string (grammar 5-8; kernel 2.0,
+# kind 2: the type of a number in an expression tells how it is written). 0 where the word is no such literal.
+Literal:
+    arena_text_count:
+        @KernelArena: arena
+        const: @char: text
+        size_t: count
+        return: @byte
+        # the value is the C99 value, T the first TYPE of the suffix and base that holds it
+        number:
+            if: count = 0U || Text\value\is_decimal_digit(text[0]) = 0
+                return: 0
+            int: hex count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')
+            size_t: i 0U
+            while: i < count
+                if: text[i] = '.' || (hex != 0 && (text[i] = 'p' || text[i] = 'P')) || (hex = 0 && (text[i] = 'e' || text[i] = 'E'))
+                    return: base\floating(hex)
+                i := i + 1U
+            return: base\integer(hex)
+        base:
+            int: hex
+            return: @byte
+            integer:
+                uint: radix 10U
+                size_t: i 0U
+                if: hex != 0
+                    radix := 16U
+                    i := 2U
+                else:
+                    if: count > 1U && text[0] = '0' && Text\value\is_decimal_digit(text[1])
+                        radix := 8U
+                    ---
+                ulonglong: value 0
+                size_t: digits 0U
+                while: i < count
+                    int: digit Literal\character_to_int\digit(text[i])
+                    if: digit < 0 || (cast: (ulonglong) digit) >= radix
+                        break
+                    if: value > ((cast: (ulonglong) -1) - (cast: (ulonglong) digit)) / radix
+                        return: 0
+                    value := value * radix + (cast: (ulonglong) digit)
+                    digits := digits + 1U
+                    i := i + 1U
+                if: digits = 0U
+                    return: 0
+                # the suffix: u, and l or ll of one case, in either order
+                int: unsigned_suffix 0
+                size_t: longs 0U
+                if: i < count && (text[i] = 'u' || text[i] = 'U')
+                    unsigned_suffix := 1
+                    i := i + 1U
+                if: i < count && (text[i] = 'l' || text[i] = 'L')
+                    longs := 1U
+                    if: i + 1U < count && text[i + 1U] = text[i]
+                        longs := 2U
+                    i := i + longs
+                if: unsigned_suffix = 0 && i < count && (text[i] = 'u' || text[i] = 'U')
+                    unsigned_suffix := 1
+                    i := i + 1U
+                if: i != count
+                    return: 0
+                @lmx: family Types\arena_to_ref_lmx\decimal(arena)
+                if: radix = 16U
+                    family := Types\arena_to_ref_lmx\hex(arena)
+                if: radix = 8U
+                    family := Types\arena_to_ref_lmx\octal(arena)
+                # a signed TYPE and its unsigned one at each rank; a decimal without u takes the signed ones only
+                []@char: candidates ["int" "uint" "long" "ulong" "longlong" "ulonglong"]
+                size_t: index 2U * longs
+                while: index < length(candidates)
+                    int: unsigned_type (index % 2U) != 0U
+                    if: (unsigned_suffix != 0 && unsigned_type != 0) || (unsigned_suffix = 0 && (unsigned_type = 0 || radix != 10U))
+                        @lmx: type Literal\arena_spelled\system(arena candidates[index])
+                        size_t: bytes Types\item\bytes(type)
+                        ulonglong: greatest (cast: (ulonglong) -1) >> (64U - 8U * bytes)
+                        if: unsigned_type = 0
+                            greatest := greatest >> 1U
+                        if: value <= greatest
+                            uint: narrow (cast: (uint) value)
+                            @: source @value
+                            if: bytes = sizeof(uint)
+                                source := @narrow
+                            return: Literal\arena_family_type_source\record(arena family type source)
+                        ---
+                    index := index + 1U
+                return: 0
+            floating:
+                char: suffix text[count - 1U]
+                size_t: stop count
+                if: suffix = 'f' || suffix = 'F' || suffix = 'l' || suffix = 'L'
+                    stop := count - 1U
+                # a hexadecimal fraction needs its binary exponent
+                if: hex != 0
+                    size_t: i 2U
+                    while: i < stop && text[i] != 'p' && text[i] != 'P'
+                        i := i + 1U
+                    if: i = stop
+                        return: 0
+                    ---
+                @char: copy (cast: (@char) Memory\bytes\allocate(stop + 1U))
+                if: copy = 0
+                    return: 0
+                Memory\destination_source_count\copy(copy text stop)
+                copy[stop] := 0
+                @char: end 0
+                float: single 0
+                double: twice 0
+                ldouble: wide 0
+                ldouble: magnitude 0
+                @char: spelled "double"
+                @: source @twice
+                if: suffix = 'f' || suffix = 'F'
+                    single := Memory\text_end_to_float\parse(copy @end)
+                    magnitude := (cast: (ldouble) single)
+                    spelled := "float"
+                    source := @single
+                else:
+                    if: suffix = 'l' || suffix = 'L'
+                        wide := Memory\text_end_to_ldouble\parse(copy @end)
+                        magnitude := wide
+                        spelled := "ldouble"
+                        source := @wide
+                    else:
+                        twice := Memory\text_end_to_double\parse(copy @end)
+                        magnitude := (cast: (ldouble) twice)
+                    ---
+                @byte: result 0
+                # the whole spelling read, and a finite value
+                if: end = copy + stop && magnitude - magnitude = 0.0
+                    @lmx: family Types\arena_to_ref_lmx\decimal(arena)
+                    if: hex != 0
+                        family := Types\arena_to_ref_lmx\hex(arena)
+                    result := Literal\arena_family_type_source\record(arena, family, Literal\arena_spelled\system(arena spelled), source)
+                Memory\address\free(copy)
+                return: result
+        ---
+        # a constant of one character: 'x' or L'x'
+        character:
+            int: wide_form count > 1U && text[0] = 'L'
+            size_t: start 0U
+            if: wide_form != 0
+                start := 1U
+            if: count < start + 3U || text[start] != '\'' || text[count - 1U] != '\''
+                return: 0
+            size_t: i start + 1U
+            int: universal 0
+            long: code -1
+            if: text[i] = '\\'
+                code := Literal\text_end_index_universal\escape(text, count - 1U, @i, @universal)
+            else:
+                if: wide_form != 0
+                    code := Literal\text_end_index\utf8(text, count - 1U, @i)
+                else:
+                    if: text[i] != '\'' && text[i] != '\n' && text[i] != '\r'
+                        code := (cast: (long) (cast: (uchar) text[i]))
+                    i := i + 1U
+                ---
+            if: code < 0 || i != count - 1U
+                return: 0
+            @lmx: family Types\arena_to_ref_lmx\quoted(arena)
+            if: wide_form = 0
+                # a universal name past ASCII is several bytes, no one character
+                if: (universal != 0 && code > 127) || code > 255
+                    return: 0
+                char: narrow (cast: (char) code)
+                return: Literal\arena_family_type_source\record(arena family Types\arena_to_ref_lmx\character(arena) @narrow)
+            if: sizeof(wchar_t) = 2U && code > 65535
+                return: 0
+            wchar_t: unit (cast: (wchar_t) code)
+            return: Literal\arena_family_type_source\record(arena, family, Literal\arena_spelled\system(arena "wchar_t"), @unit)
+        # the Array of a string word: an ordinary C99 string, a wide L"...", a raw series of quotes, or a block text
+        string:
+            if: count >= 3U && text[0] = 'L' && text[1] = '"' && text[count - 1U] = '"'
+                return: wide()
+            if: count < 2U
+                return: 0
+            char: sign text[0]
+            size_t: fence 0U
+            while: fence < count && text[fence] = sign
+                fence := fence + 1U
+            size_t: tail 0U
+            while: tail < count && text[count - 1U - tail] = sign
+                tail := tail + 1U
+            if: (sign = '"' || sign = '\'' || sign = '=') && fence >= 3U && fence <= 80U && fence + fence <= count && tail = fence
+                return: sign_fence\series(sign fence)
+            if: sign = '"' && text[count - 1U] = '"'
+                return: ordinary()
+            return: 0
+        ---
+        # the body of a series between its fences: a run of the sign longer than the fence gives one member less
+        sign_fence:
+            char: sign
+            size_t: fence
+            return: @byte
+            series:
+                size_t: start fence
+                size_t: stop count - fence
+                if: sign = '='
+                    # a block text: after the opening line and before the closing one
+                    while: start < stop && Text\value\is_horizontal_space(text[start])
+                        start := start + 1U
+                    size_t: width Text\source_byte_count_index\line_break_width_at(text count start)
+                    if: width = 0U
+                        return: 0
+                    start := start + width
+                    if: stop > start && text[stop - 1U] = '\n'
+                        stop := stop - 1U
+                    if: stop > start && text[stop - 1U] = '\r'
+                        stop := stop - 1U
+                    if: stop < start
+                        return: 0
+                    ---
+                @char: buffer (cast: (@char) Memory\bytes\allocate(count))
+                if: buffer = 0
+                    return: 0
+                size_t: made 0U
+                size_t: i start
+                while: i < stop
+                    if: text[i] != sign
+                        buffer[made] := text[i]
+                        made := made + 1U
+                        i := i + 1U
+                        continue
+                    size_t: run 0U
+                    while: i + run < stop && text[i + run] = sign
+                        run := run + 1U
+                    size_t: kept run
+                    if: run > fence
+                        kept := run - 1U
+                    while: kept > 0U
+                        buffer[made] := sign
+                        made := made + 1U
+                        kept := kept - 1U
+                    i := i + run
+                @byte: result Literal\arena_bytes_count\text(arena buffer made)
+                Memory\address\free(buffer)
+                return: result
+        ---
+        # the characters of an ordinary string: the escapes of C99, a universal name as its UTF-8, lines spliced
+        ordinary:
+            @char: buffer (cast: (@char) Memory\bytes\allocate(count))
+            if: buffer = 0
+                return: 0
+            size_t: made 0U
+            size_t: i 1U
+            int: failed 0
+            while: i < count - 1U && failed = 0
+                if: text[i] != '\\'
+                    if: text[i] = '"' || text[i] = '\n' || text[i] = '\r'
+                        failed := 1
+                    buffer[made] := text[i]
+                    made := made + 1U
+                    i := i + 1U
+                    continue
+                int: universal 0
+                long: code Literal\text_end_index_universal\escape(text, count - 1U, @i, @universal)
+                if: code = -2
+                    continue
+                if: code < 0 || (universal = 0 && code > 255)
+                    failed := 1
+                    continue
+                if: universal != 0
+                    made := made + Literal\buffer_code\utf8(buffer + made, code)
+                else:
+                    buffer[made] := (cast: (char) code)
+                    made := made + 1U
+                ---
+            @byte: result 0
+            if: failed = 0
+                result := Literal\arena_bytes_count\text(arena buffer made)
+            Memory\address\free(buffer)
+            return: result
+        # L"...": units of wchar_t, a code point past a 16-bit unit as a surrogate pair
+        wide:
+            @wchar_t: units (cast: (@wchar_t) Memory\count_size\allocate(count sizeof(wchar_t)))
+            if: units = 0
+                return: 0
+            size_t: made 0U
+            size_t: i 2U
+            int: failed 0
+            while: i < count - 1U && failed = 0
+                int: universal 1
+                long: code -1
+                if: text[i] = '\\'
+                    universal := 0
+                    code := Literal\text_end_index_universal\escape(text, count - 1U, @i, @universal)
+                    if: code = -2
+                        continue
+                    ---
+                else:
+                    if: text[i] = '"' || text[i] = '\n' || text[i] = '\r'
+                        failed := 1
+                        continue
+                    code := Literal\text_end_index\utf8(text, count - 1U, @i)
+                if: code < 0 || (sizeof(wchar_t) = 2U && code > 65535 && universal = 0)
+                    failed := 1
+                    continue
+                if: sizeof(wchar_t) = 2U && code > 65535
+                    units[made] := (cast: (wchar_t) (55296 + (code - 65536) / 1024))
+                    units[made + 1U] := (cast: (wchar_t) (56320 + (code - 65536) % 1024))
+                    made := made + 2U
+                else:
+                    units[made] := (cast: (wchar_t) code)
+                    made := made + 1U
+                ---
+            @byte: result 0
+            if: failed = 0
+                # [] of wchar_t, its one axis unwritten as that of []char
+                @KernelTypeFields: character_fields (cast: (@KernelTypeFields) Types\arena_to_ref_lmx\characters(arena)\storage)
+                @lmx: description Types\arena_element_axes\intern(arena, Literal\arena_spelled\system(arena "wchar_t"), (cast: (@lmx) \character_fields\axes))
+                @lmx: array Records\arena_description_parent_count\create(arena description 0 made)
+                if: array != 0
+                    if: made != 0U
+                        Memory\destination_source_count\copy(array\storage units made * sizeof(wchar_t))
+                    result := (cast: (@byte) array)
+                ---
+            Memory\address\free(units)
+            return: result
+    ---
+    # the []char of count bytes: a string's characters, a comment's text
+    arena_bytes_count:
+        @KernelArena: arena
+        const: @char: bytes
+        size_t: count
+        return: @byte
+        text:
+            @lmx: made Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) 0 count)
+            if: made = 0
+                return: 0
+            if: count != 0U
+                Memory\destination_source_count\copy(made\storage bytes count)
+            return: (cast: (@byte) made)
+    ---
+    arena_family_type_source:
+        @KernelArena: arena
+        @lmx: family
+        @lmx: type
+        @: source
+        return: @byte
+        record:
+            @lmx: literal Types\arena_family_target\literal(arena family type)
+            if: literal = 0
+                return: 0
+            return: Records\arena_description_source\write(arena literal source)
+    ---
+    arena_spelled:
+        @KernelArena: arena
+        @char: spelled
+        return: @lmx
+        system:
+            return: Types\arena_spelling\system(arena, Names\arena_bytes_count\intern(arena spelled Memory\text\measure(spelled)))
+    ---
+    character_to_int:
+        char: character
+        return: int
+        # the value of a digit of a radix up to 16, or -1
+        digit:
+            if: character >= '0' && character <= '9'
+                return: character - '0'
+            if: character >= 'a' && character <= 'f'
+                return: character - 'a' + 10
+            if: character >= 'A' && character <= 'F'
+                return: character - 'A' + 10
+            return: -1
+    ---
+    # an escape at index, which is moved past it: its code, -1 where it is malformed, -2 for a splice of lines, which
+    # gives no character; universal answers whether the code is a universal character name
+    text_end_index_universal:
+        const: @char: text
+        size_t: end_index
+        @size_t: index
+        @int: universal
+        return: long
+        escape:
+            size_t: i \index + 1U
+            if: i >= end_index
+                return: -1
+            char: sign text[i]
+            i := i + 1U
+            \index := i
+            \universal := 0
+            if: sign = '\n'
+                return: -2
+            if: sign = '\r'
+                if: i < end_index && text[i] = '\n'
+                    \index := i + 1U
+                return: -2
+            if: sign = '\'' || sign = '"' || sign = '?' || sign = '\\'
+                return: (cast: (long) sign)
+            if: sign = 'a'
+                return: 7
+            if: sign = 'b'
+                return: 8
+            if: sign = 'f'
+                return: 12
+            if: sign = 'n'
+                return: 10
+            if: sign = 'r'
+                return: 13
+            if: sign = 't'
+                return: 9
+            if: sign = 'v'
+                return: 11
+            if: sign >= '0' && sign <= '7'
+                # up to three octal digits
+                long: octal (cast: (long) (sign - '0'))
+                size_t: taken 1U
+                while: taken < 3U && i < end_index && text[i] >= '0' && text[i] <= '7'
+                    octal := octal * 8 + (cast: (long) (text[i] - '0'))
+                    i := i + 1U
+                    taken := taken + 1U
+                \index := i
+                return: octal
+            if: sign = 'x'
+                # every hexadecimal digit after it
+                long: hex 0
+                size_t: first i
+                while: i < end_index && Literal\character_to_int\digit(text[i]) >= 0
+                    hex := hex * 16 + (cast: (long) Literal\character_to_int\digit(text[i]))
+                    if: hex > 16777215
+                        return: -1
+                    i := i + 1U
+                if: i = first
+                    return: -1
+                \index := i
+                return: hex
+            if: sign != 'u' && sign != 'U'
+                return: -1
+            size_t: width 4U
+            if: sign = 'U'
+                width := 8U
+            long: point 0
+            size_t: taken 0U
+            while: taken < width
+                if: i >= end_index || Literal\character_to_int\digit(text[i]) < 0 || point > 69631
+                    return: -1
+                point := point * 16 + (cast: (long) Literal\character_to_int\digit(text[i]))
+                i := i + 1U
+                taken := taken + 1U
+            if: point > 1114111 || (point >= 55296 && point <= 57343)
+                return: -1
+            \index := i
+            \universal := 1
+            return: point
+    ---
+    text_end_index:
+        const: @char: text
+        size_t: end_index
+        @size_t: index
+        return: long
+        # the code point of the UTF-8 sequence at index, which is moved past it; -1 where it is malformed
+        utf8:
+            long: first (cast: (long) (cast: (uchar) text[\index]))
+            \index := \index + 1U
+            if: first < 128
+                return: first
+            size_t: more 1U
+            long: code first - 192
+            long: least 128
+            if: first >= 224
+                more := 2U
+                code := first - 224
+                least := 2048
+            if: first >= 240
+                more := 3U
+                code := first - 240
+                least := 65536
+            if: first < 192 || first >= 245
+                return: -1
+            while: more > 0U
+                if: \index >= end_index
+                    return: -1
+                long: next (cast: (long) (cast: (uchar) text[\index]))
+                if: next < 128 || next >= 192
+                    return: -1
+                code := code * 64 + (next - 128)
+                \index := \index + 1U
+                more := more - 1U
+            if: code < least || code > 1114111 || (code >= 55296 && code <= 57343)
+                return: -1
+            return: code
+    ---
+    buffer_code:
+        @char: buffer
+        long: code
+        return: size_t
+        # the UTF-8 of a code point; the number of its bytes
+        utf8:
+            if: code < 128
+                buffer[0] := (cast: (char) code)
+                return: 1U
+            if: code < 2048
+                buffer[0] := (cast: (char) (192 + code / 64))
+                buffer[1] := (cast: (char) (128 + code % 64))
+                return: 2U
+            if: code < 65536
+                buffer[0] := (cast: (char) (224 + code / 4096))
+                buffer[1] := (cast: (char) (128 + (code / 64) % 64))
+                buffer[2] := (cast: (char) (128 + code % 64))
+                return: 3U
+            buffer[0] := (cast: (char) (240 + code / 262144))
+            buffer[1] := (cast: (char) (128 + (code / 4096) % 64))
+            buffer[2] := (cast: (char) (128 + (code / 64) % 64))
+            buffer[3] := (cast: (char) (128 + code % 64))
+            return: 4U

@@ -1,0 +1,45 @@
+include: "<stddef.h>"
+
+# A file of the repository (the root is LMX_KERNEL_TEST_ROOT) read whole into an allocation of exactly its size, so that a
+# sanitizer sees a read past its end; the caller frees it.
+TestFile:
+    root_path_out_count:
+        @char: root
+        @char: path
+        @size_t: out_count
+        return: @char
+        read:
+            size_t: left Memory\text\measure(root)
+            size_t: right Memory\text\measure(path)
+            @char: joined (cast: (@char) Memory\count_size\allocate(left + right + 2U, 1U))
+            Memory\destination_source_count\copy(joined root left)
+            joined[left] := '/'
+            Memory\destination_source_count\copy(joined + left + 1U, path, right)
+            @: stream Platform\path_mode\open(joined "rb")
+            Memory\address\free(joined)
+            if: stream = 0
+                return: 0
+            size_t: capacity 4096U
+            size_t: bytes 0U
+            @char: buffer (cast: (@char) Memory\count_size\allocate(capacity 1U))
+            while: 1
+                size_t: got Platform\stream_bytes_count\read(stream, buffer + bytes, capacity - bytes)
+                if: got = 0U
+                    break
+                bytes := bytes + got
+                if: bytes = capacity
+                    @char: grown (cast: (@char) Memory\count_size\allocate(capacity * 2U, 1U))
+                    Memory\destination_source_count\copy(grown buffer bytes)
+                    Memory\address\free(buffer)
+                    buffer := grown
+                    capacity := capacity * 2U
+                ---
+            Platform\stream\close(stream)
+            size_t: room bytes
+            if: room = 0U
+                room := 1U
+            @char: whole (cast: (@char) Memory\count_size\allocate(room 1U))
+            Memory\destination_source_count\copy(whole buffer bytes)
+            Memory\address\free(buffer)
+            \out_count := bytes
+            return: whole

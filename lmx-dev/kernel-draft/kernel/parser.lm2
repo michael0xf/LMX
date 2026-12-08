@@ -1,0 +1,609 @@
+include: "<stddef.h>"
+
+# P0 builds the clean graph as it reads (kernel 2.0; design stage-2-parser, PORT step 2). The fields of an open body wait
+# in the scratch arena of the parse; a closed body is a Structure of the graph arena with its name rows, and a Frame that
+# declares a system TYPE with a name and a literal is the record of that declaration. Nothing stands beside the graph.
+Parser:
+    arena_source_count:
+        @KernelArena: arena
+        const: @char: source
+        size_t: source_count
+        return: @P0Document
+        open:
+            @KernelArena: scratch Arena\chunk_size\create(4096U)
+            if: scratch = 0
+                return: 0
+            @P0Document: document (cast: (@P0Document) Arena\arena_count_alignment\allocate(scratch sizeof(P0Document) sys\alignof(P0Document)))
+            @char: message (cast: (@char) Arena\arena_count_alignment\allocate(scratch 256U 1U))
+            if: document = 0 || message = 0
+                Arena\arena\release(scratch)
+                return: 0
+            message[0] := 0
+            document\arena := arena
+            document\scratch := scratch
+            document\source := (cast: (@char) source)
+            document\source_length := source_count
+            document\code := 0
+            document\line := 0U
+            document\column := 0U
+            document\message := message
+            return: document
+    ---
+    document:
+        @P0Document: document
+        # the graph holds nothing of the scratch arena
+        close:
+            if: document != 0
+                Arena\arena\release(document\scratch)
+    ---
+    document_code_line_column_message:
+        @P0Document: document
+        int: code
+        size_t: line
+        size_t: column
+        const: @char: message
+        # the first diagnostic of a parse stays
+        set_diagnostic:
+            if: document = 0 || document\code != 0
+                return
+            document\code := code
+            document\line := line
+            document\column := column
+            size_t: size 0U
+            if: message != 0
+                size := Memory\text\measure(message)
+            if: size > 255U
+                size := 255U
+            @char: buffer document\message
+            if: size != 0U
+                Memory\destination_source_count\copy(buffer message size)
+            buffer[size] := 0
+    ---
+    document_pointer_out_offset:
+        @P0Document: document
+        const: @char: pointer
+        @size_t: out_offset
+        return: int
+        pointer_source_offset:
+            if: document = 0 || document\source = 0 || pointer = 0
+                return: 0
+            @char: begin document\source
+            if: pointer < begin || pointer > begin + document\source_length
+                return: 0
+            \out_offset := (cast: (size_t) (pointer - begin))
+            return: 1
+    ---
+    text_byte_count_line_column:
+        const: @char: text
+        size_t: byte_count
+        size_t: line
+        size_t: column
+        return: size_t
+        offset_from_line_column:
+            size_t: i 0U
+            size_t: current_line 1U
+            size_t: current_column 1U
+            while: i < byte_count
+                if: current_line = line && current_column = column
+                    return: i
+                if: text[i] = '\r'
+                    current_line := current_line + 1U
+                    current_column := 1U
+                    if: i + 1U < byte_count && text[i + 1U] = '\n'
+                        i := i + 1U
+                    ---
+                else:
+                    if: text[i] = '\n'
+                        current_line := current_line + 1U
+                        current_column := 1U
+                    else:
+                        current_column := current_column + 1U
+                    ---
+                i := i + 1U
+            return: i
+    ---
+    text_byte_count_index_base_line_base_column_out_line_out_column:
+        const: @char: text
+        size_t: byte_count
+        size_t: index
+        size_t: base_line
+        size_t: base_column
+        @size_t: out_line
+        @size_t: out_column
+        position_in_slice:
+            size_t: line base_line
+            size_t: column base_column
+            size_t: stop index
+            if: stop > byte_count
+                stop := byte_count
+            size_t: i 0U
+            while: i < stop
+                size_t: width Text\source_byte_count_index\line_break_width_at(text stop i)
+                if: width != 0U
+                    line := line + 1U
+                    column := 1U
+                    i := i + width
+                    continue
+                column := column + 1U
+                i := i + 1U
+            \out_line := line
+            \out_column := column
+    ---
+    document_payload_document_payload_offset:
+        @P0Document: document
+        @P0Document: payload_document
+        size_t: payload_offset
+        # the diagnostic of a payload parsed apart, at its place in the outer source
+        copy_payload_diagnostic:
+            if: document = 0 || payload_document = 0 || payload_document\code = 0
+                return
+            document\code := payload_document\code
+            Memory\destination_source_count\copy(document\message, payload_document\message, Memory\text\measure(payload_document\message) + 1U)
+            size_t: local Parser\text_byte_count_line_column\offset_from_line_column(payload_document\source, payload_document\source_length, payload_document\line, payload_document\column)
+            Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(document\source, document\source_length, payload_offset + local, 1U, 1U, @document\line, @document\column)
+    ---
+    document_to_ref_P0Body:
+        @P0Document: document
+        return: @P0Body
+        # a body to collect the fields of
+        body:
+            @P0Body: made (cast: (@P0Body) Arena\arena_count_alignment\allocate(document\scratch sizeof(P0Body) sys\alignof(P0Body)))
+            if: made != 0
+                made\fields := 0
+                made\count := 0U
+                made\capacity := 0U
+            return: made
+    ---
+    document_body_value_name:
+        @P0Document: document
+        @P0Body: body
+        @byte: value
+        @lmx: name
+        return: int
+        field:
+            if: value = 0
+                return: 1
+            if: body\count = body\capacity
+                size_t: capacity 2U * body\capacity + 4U
+                @P0Field: grown (cast: (@P0Field) Arena\arena_count_alignment\allocate(document\scratch, capacity * sizeof(P0Field), sys\alignof(P0Field)))
+                if: grown = 0
+                    return: 1
+                if: body\count != 0U
+                    Memory\destination_source_count\copy(grown, body\fields, body\count * sizeof(P0Field))
+                body\fields := grown
+                body\capacity := capacity
+            ---
+            @P0Field: added body\fields + body\count
+            added\value := value
+            added\name := name
+            body\count := body\count + 1U
+            return: 0
+    ---
+    document_body_text_count:
+        @P0Document: document
+        @P0Body: body
+        const: @char: text
+        size_t: count
+        return: int
+        # one written word: a string, a character constant, a number, or the atom of a name or sign; a malformed literal
+        # stays the atom it was written as, for its semantic consumer
+        word:
+            if: count = 0U
+                return: 1
+            @byte: literal 0
+            int: series count > 2U && (text[0] = '\'' || text[0] = '=') && text[1] = text[0] && text[2] = text[0]
+            if: series != 0 || text[0] = '"' || (count > 1U && text[0] = 'L' && text[1] = '"')
+                literal := Literal\arena_text_count\string(document\arena text count)
+            else:
+                if: text[0] = '\'' || (count > 1U && text[0] = 'L' && text[1] = '\'')
+                    literal := Literal\arena_text_count\character(document\arena text count)
+                else:
+                    if: Text\value\is_decimal_digit(text[0])
+                        literal := Literal\arena_text_count\number(document\arena text count)
+                    ---
+                ---
+            if: literal != 0
+                return: Parser\document_body_value_name\field(document body literal 0)
+            return: atom()
+        atom:
+            @lmx: spelling Names\arena_bytes_count\intern(document\arena text count)
+            if: spelling = 0
+                return: 1
+            @byte: record Records\arena_description\intern(document\arena Types\arena_to_ref_lmx\name(document\arena))
+            return: Parser\document_body_value_name\field(document body record spelling)
+        # a comment keeps its text, a field named #
+        comment:
+            @byte: written Literal\arena_bytes_count\text(document\arena text count)
+            @lmx: mark Names\arena_bytes_count\intern(document\arena "#" 1U)
+            if: written = 0 || mark = 0
+                return: 1
+            return: Parser\document_body_value_name\field(document body written mark)
+    ---
+    document_body:
+        @P0Document: document
+        @P0Body: body
+        return: int
+        # a passed actual: {uninit:@}
+        skip:
+            @byte: absent Records\arena_description\intern(document\arena Types\arena_to_ref_lmx\absent_pointer(document\arena))
+            return: Parser\document_body_value_name\field(document body absent 0)
+    ---
+    document_body_to_ref_lmx:
+        @P0Document: document
+        @P0Body: body
+        return: @lmx
+        # the Structure of a body: its slots with their name rows, itself the parent of the Structures and Arrays in them;
+        # a named Structure is registered with its slot
+        close:
+            @KernelArena: arena document\arena
+            @lmx: made Graph\arena_parent_count\create(arena 0 body\count)
+            if: made = 0
+                return: 0
+            @@: slots (cast: (@@) made\storage)
+            size_t: i 0U
+            while: i < body\count
+                @P0Field: entry body\fields + i
+                slots[i] := entry\value
+                @lmx: type Records\value\type_of(entry\value)
+                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+                int: branch type_fields\family = Types\arena_to_ref_lmx\structure(arena)
+                if: branch != 0 || type_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    sys\changeParent((cast: (@lmx) entry\value) made)
+                if: entry\name != 0
+                    if: Names\arena_slot_record\bind(arena @slots[i] entry\name) != 0
+                        return: 0
+                    if: branch != 0 && Names\arena_structure_slot\register(arena, (cast: (@lmx) entry\value), @slots[i]) != 0
+                        return: 0
+                    ---
+                i := i + 1U
+            return: made
+    ---
+    document_body_inner:
+        @P0Document: document
+        @P0Body: body
+        @P0Body: inner
+        return: int
+        # a bare group: a Structure without a name
+        group:
+            @lmx: made Parser\document_body_to_ref_lmx\close(document inner)
+            if: made = 0
+                return: 1
+            return: Parser\document_body_value_name\field(document body (cast: (@byte) made) 0)
+        # a path or another composite word (p\field, @x): one atom named by the Structure of its parts
+        path:
+            @lmx: parts Parser\document_body_to_ref_lmx\close(document inner)
+            if: parts = 0
+                return: 1
+            @byte: record Records\arena_description\intern(document\arena Types\arena_to_ref_lmx\name(document\arena))
+            return: Parser\document_body_value_name\field(document body record parts)
+    ---
+    document_body_head_inner:
+        @P0Document: document
+        @P0Body: body
+        @lmx: head
+        @P0Body: inner
+        return: int
+        # a Frame: the record of a declaration of a system TYPE, or the Structure of its body named by its head, a word or
+        # the Structure of the parts of a composite head; a square group is the Frame headed [ or [op
+        frame:
+            if: head = 0
+                return: 1
+            @lmx: type Parser\document_head_to_ref_lmx\type(document head)
+            if: type != 0
+                @lmx: name 0
+                @byte: record Parser\document_inner_type_out_name\record(document inner type @name)
+                if: record != 0
+                    return: Parser\document_body_value_name\field(document body record name)
+                ---
+            @lmx: made Parser\document_body_to_ref_lmx\close(document inner)
+            if: made = 0
+                return: 1
+            return: Parser\document_body_value_name\field(document body (cast: (@byte) made) head)
+    ---
+    document_head_to_ref_lmx:
+        @P0Document: document
+        @lmx: head
+        return: @lmx
+        # the system TYPE a head writes: a name of the set, or one after @ and [...] of literal extents, the parts read
+        # from the name outward; 0 for any other head
+        type:
+            @KernelArena: arena document\arena
+            if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
+                return: Parser\document_word_to_ref_lmx\base(document head)
+            if: length(head) = 0U
+                return: 0
+            @@: slots (cast: (@@) head\storage)
+            size_t: i length(head) - 1U
+            @lmx: made Parser\document_word_to_ref_lmx\base(document Names\arena_slot\lookup(arena @slots[i]))
+            while: made != 0 && i > 0U
+                size_t: ats Parser\word_to_size_t\ats(Names\arena_slot\lookup(arena @slots[i - 1U]))
+                if: ats != 0U
+                    made := Parser\document_type_count_to_ref_lmx\pointers(document made ats)
+                    i := i - 1U
+                    continue
+                # adjacent squares are the axes of one Array
+                size_t: first i
+                while: first > 0U && Parser\document_slot_to_int\square(document, @slots[first - 1U]) != 0
+                    first := first - 1U
+                if: first = i
+                    return: 0
+                made := Parser\document_element_slots_count_to_ref_lmx\array(document, made, @slots[first], i - first)
+                i := first
+            return: made
+    ---
+    document_word_to_ref_lmx:
+        @P0Document: document
+        @lmx: word
+        return: @lmx
+        # a head word as a TYPE: a run of @ is a bare pointer taken as often as written, else a system TYPE
+        base:
+            if: word = 0
+                return: 0
+            size_t: ats Parser\word_to_size_t\ats(word)
+            if: ats != 0U
+                return: Parser\document_type_count_to_ref_lmx\pointers(document, Types\arena_to_ref_lmx\pointer(document\arena), ats - 1U)
+            return: Types\arena_spelling\system(document\arena word)
+    ---
+    word_to_size_t:
+        @lmx: word
+        return: size_t
+        # the number of @ of a word of @ alone, else 0
+        ats:
+            if: word = 0
+                return: 0U
+            @char: bytes (cast: (@char) word\storage)
+            size_t: i 0U
+            while: i < length(word) && bytes[i] = '@'
+                i := i + 1U
+            if: i != length(word)
+                return: 0U
+            return: i
+    ---
+    document_type_count_to_ref_lmx:
+        @P0Document: document
+        @lmx: type
+        size_t: count
+        return: @lmx
+        # count pointers to type; a pointer to void is the bare @, one canonical form for one type
+        pointers:
+            @lmx: made type
+            size_t: left count
+            if: left != 0U && made = Literal\arena_spelled\system(document\arena "void")
+                made := Types\arena_to_ref_lmx\pointer(document\arena)
+                left := left - 1U
+            while: made != 0 && left != 0U
+                made := Types\arena_item\pointer(document\arena made)
+                left := left - 1U
+            return: made
+    ---
+    document_slot_to_int:
+        @P0Document: document
+        @@: slot
+        return: int
+        # a [...] part: a Structure named [
+        square:
+            @KernelArena: arena document\arena
+            @lmx: word Names\arena_slot\lookup(arena slot)
+            if: word = 0 || Records\value\type_of((cast: (@byte) \slot)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            @char: bytes (cast: (@char) word\storage)
+            return: length(word) = 1U && bytes[0] = '['
+    ---
+    document_element_slots_count_to_ref_lmx:
+        @P0Document: document
+        @lmx: element
+        @@: squares
+        size_t: count
+        return: @lmx
+        # the Array of element with the axes of count squares, each empty (an unwritten extent) or one integer literal
+        array:
+            @KernelArena: arena document\arena
+            @lmx: axes Graph\arena_parent_count\create(arena 0 count)
+            if: axes = 0
+                return: 0
+            @@: extents (cast: (@@) axes\storage)
+            size_t: i 0U
+            while: i < count
+                extents[i] := Parser\document_square_to_ref_byte\extent(document, (cast: (@lmx) squares[i]))
+                if: extents[i] = 0
+                    return: 0
+                i := i + 1U
+            return: Types\arena_element_axes\intern(arena element axes)
+    ---
+    document_square_to_ref_byte:
+        @P0Document: document
+        @lmx: square
+        return: @byte
+        extent:
+            @KernelArena: arena document\arena
+            if: length(square) = 0U
+                return: Records\arena_description\intern(arena Types\arena_to_ref_lmx\absent_size(arena))
+            if: length(square) != 1U
+                return: 0
+            @@: only (cast: (@@) square\storage)
+            @byte: written (cast: (@byte) only[0])
+            if: Parser\document_value_to_int\number_literal(document written) = 0
+                return: 0
+            @lmx: literal Records\value\type_of(written)
+            @KernelTypeFields: literal_fields (cast: (@KernelTypeFields) literal\storage)
+            if: Types\item_to_ref_lmx\numeric((cast: (@lmx) \literal_fields\target)) = Types\arena_to_ref_lmx\floating_class(arena)
+                return: 0
+            return: Types\arena_type_record_negate\exact(arena Types\arena_to_ref_lmx\size(arena) written 0)
+    ---
+    document_value_to_int:
+        @P0Document: document
+        @byte: value
+        return: int
+        # a number or character literal record
+        number_literal:
+            @KernelArena: arena document\arena
+            @lmx: type Records\value\type_of(value)
+            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+            @lmx: family type_fields\family
+            return: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
+    ---
+    document_value_name_to_int:
+        @P0Document: document
+        @byte: value
+        @lmx: name
+        return: int
+        # the atom of a word: its name is the word's bytes
+        word_atom:
+            return: name != 0 && Records\value\type_of(value) = Types\arena_to_ref_lmx\name(document\arena) && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(document\arena)
+        # an identifier: bare [A-Za-z_][A-Za-z0-9_]* or an exact `token`
+        declared_name:
+            if: word_atom() = 0 || length(name) = 0U
+                return: 0
+            @char: bytes (cast: (@char) name\storage)
+            if: bytes[0] = '`'
+                return: 1
+            if: Scan\character\is_bare_identifier_start(bytes[0]) = 0
+                return: 0
+            size_t: i 1U
+            while: i < length(name)
+                if: Scan\character\is_bare_identifier_rest(bytes[i]) = 0
+                    return: 0
+                i := i + 1U
+            return: 1
+        minus:
+            if: word_atom() = 0 || length(name) != 1U
+                return: 0
+            @char: bytes (cast: (@char) name\storage)
+            return: bytes[0] = '-'
+    ---
+    document_inner_type_out_name:
+        @P0Document: document
+        @P0Body: inner
+        @lmx: type
+        @@lmx: out_name
+        return: @byte
+        # the record of a declaration of type: one name, then nothing or one literal value of the TYPE; 0 keeps the tree
+        record:
+            if: inner\count = 0U || inner\count > 3U
+                return: 0
+            @P0Field: declared inner\fields
+            if: Parser\document_value_name_to_int\declared_name(document declared\value declared\name) = 0
+                return: 0
+            \out_name := declared\name
+            if: inner\count = 1U
+                return: Parser\document_type_to_ref_byte\uninitialized(document type)
+            @P0Field: written inner\fields + 1U
+            int: negate 0
+            if: inner\count = 3U
+                if: Parser\document_value_name_to_int\minus(document written\value written\name) = 0
+                    return: 0
+                negate := 1
+                written := inner\fields + 2U
+            ---
+            @byte: literal Parser\document_value_name_negate\literal_value(document written\value written\name @negate)
+            if: literal = 0
+                return: 0
+            return: Parser\document_type_literal_negate\initialized(document type literal negate)
+    ---
+    document_value_name_negate:
+        @P0Document: document
+        @byte: value
+        @lmx: name
+        @int: negate
+        return: @byte
+        # the literal a value writes: a literal record, or one inside a group (which is transparent), after one minus at
+        # most
+        literal_value:
+            @KernelArena: arena document\arena
+            @byte: written value
+            @lmx: written_name name
+            # into the groups, one by one
+            while: written_name = 0
+                @lmx: type Records\value\type_of(written)
+                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+                if: Parser\document_value_to_int\number_literal(document written) != 0 || type_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    return: written
+                if: type_fields\family != Types\arena_to_ref_lmx\structure(arena)
+                    break
+                @lmx: group (cast: (@lmx) written)
+                if: length(group) = 0U || length(group) > 2U
+                    break
+                @@: slots (cast: (@@) group\storage)
+                size_t: at 0U
+                if: length(group) = 2U
+                    if: \negate != 0 || Parser\document_value_name_to_int\minus(document, (cast: (@byte) slots[0]), Names\arena_slot\lookup(arena @slots[0])) = 0
+                        break
+                    \negate := 1
+                    at := 1U
+                ---
+                written := (cast: (@byte) slots[at])
+                written_name := Names\arena_slot\lookup(arena @slots[at])
+            return: 0
+    ---
+    document_type_to_ref_byte:
+        @P0Document: document
+        @lmx: type
+        return: @byte
+        # {uninit:T}; an Array is its instance, its elements zero, empty where an extent is unwritten
+        uninitialized:
+            @KernelArena: arena document\arena
+            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+            if: type_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                @lmx: absent Types\arena_item\absent(arena type)
+                if: absent = 0
+                    return: 0
+                return: Records\arena_description\intern(arena absent)
+            @lmx: element Arrays\arena_description\dense(arena type)
+            size_t: product 0U
+            size_t: unknown 0U
+            if: element = 0 || Arrays\arena_description_product_unknown\read(arena type @product @unknown) != 0
+                return: 0
+            if: unknown != 0U
+                product := 0U
+            @lmx: made Arrays\arena_description_parent_count_source\create(arena type 0 product 0)
+            if: made = 0
+                return: 0
+            if: product != 0U
+                Memory\destination_value_count\fill(made\storage, 0, product * Types\item\bytes(element))
+            return: (cast: (@byte) made)
+    ---
+    document_type_literal_negate:
+        @P0Document: document
+        @lmx: type
+        @byte: literal
+        int: negate
+        return: @byte
+        # a number exactly a value of a numeric TYPE (R137), the address of a pointer, or a string for an Array of its
+        # characters; 0 keeps the tree
+        initialized:
+            @KernelArena: arena document\arena
+            @lmx: written Records\value\type_of(literal)
+            @KernelTypeFields: written_fields (cast: (@KernelTypeFields) written\storage)
+            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+            if: written_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                if: type_fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                    return: address()
+                return: Types\arena_type_record_negate\exact(arena type literal negate)
+            if: negate != 0 || type_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            @lmx: string (cast: (@lmx) literal)
+            if: Arrays\arena_description\dense(arena type) != Arrays\arena_description\dense(arena written) || Arrays\arena_description_count\admits(arena type length(string)) = 0
+                return: 0
+            if: written = type
+                return: literal
+            return: (cast: (@byte) Arrays\arena_description_parent_count_source\create(arena type 0 length(string) string\storage))
+        # the address a non-negative integer literal writes, in the bytes of the pointer; the semantic consumer judges
+        # whether the pointer admits it
+        address:
+            @KernelArena: arena document\arena
+            @lmx: written Records\value\type_of(literal)
+            @KernelTypeFields: written_fields (cast: (@KernelTypeFields) written\storage)
+            if: Types\item_to_ref_lmx\numeric((cast: (@lmx) \written_fields\target)) = Types\arena_to_ref_lmx\floating_class(arena)
+                return: 0
+            @byte: whole Types\arena_type_record_negate\exact(arena, Literal\arena_spelled\system(arena "ulonglong"), literal, negate)
+            if: whole = 0
+                return: 0
+            ulonglong: address \(cast: (@ulonglong) whole)
+            size_t: bytes Types\item\bytes(type)
+            if: bytes < sizeof(ulonglong) && (address >> (8U * bytes)) != 0ULL
+                return: 0
+            uint: narrow (cast: (uint) address)
+            @: source @address
+            if: bytes = sizeof(uint)
+                source := @narrow
+            return: Records\arena_description_source\write(arena type source)

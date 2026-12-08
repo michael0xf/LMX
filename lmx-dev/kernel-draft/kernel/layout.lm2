@@ -68,6 +68,25 @@ layout:
         @lmx: description
         @byte: value
         @@: next
+    # a parse of P0 into arena: its source, its first diagnostic, and the scratch arena of its open bodies
+    P0Document:
+        @KernelArena: arena
+        @KernelArena: scratch
+        @char: source
+        size_t: source_length
+        int: code
+        size_t: line
+        size_t: column
+        @char: message
+    # a field of an open body: the value of the slot to be and its name (a canonical string, the Structure of the parts
+    # of a composite name, or 0)
+    P0Field:
+        @byte: value
+        @lmx: name
+    P0Body:
+        @P0Field: fields
+        size_t: count
+        size_t: capacity
     KernelChunk:
         @KernelChunk: next
         size_t: capacity

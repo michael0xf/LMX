@@ -55,8 +55,7 @@ LexerCheck:
             size_t: count Memory\text\measure(text)
             return: Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text count 0U) = stop
     ---
-    # the repository the reference and the files are read from; a file is read into text and count, in an allocation of
-    # exactly its size, so that a sanitizer sees a read past its end
+    # the repository the reference and the files are read from; the file being checked is in text and count
     repository:
         @char: repository
         return: int
@@ -64,13 +63,10 @@ LexerCheck:
         size_t: count 0U
         uint: hash 0U
         compare:
-            @char: list_path path_to_ref_char\join("lmx-dev/kernel-draft/tests/lexer-reference.txt")
-            int: missing path_to_int\read(list_path)
-            Memory\address\free(list_path)
-            if: missing != 0
+            size_t: bytes 0U
+            @char: list TestFile\root_path_out_count\read(repository "lmx-dev/kernel-draft/tests/lexer-reference.txt" @bytes)
+            if: list = 0
                 return: 21
-            @char: list text
-            size_t: bytes count
             size_t: at 0U
             size_t: files 0U
             int: outcome 0
@@ -85,8 +81,9 @@ LexerCheck:
                 list[stop] := 0
                 uint: source_hash digits\hex(list + at)
                 uint: answers_hash digits\hex(list + at + 9U)
-                @char: file_path path_to_ref_char\join(list + at + 18U)
-                if: path_to_int\read(file_path) != 0
+                @char: file_path list + at + 18U
+                text := TestFile\root_path_out_count\read(repository file_path @count)
+                if: text = 0
                     outcome := 23
                 else:
                     if: file\source_hash() != source_hash
@@ -98,58 +95,12 @@ LexerCheck:
                     Memory\address\free(text)
                 if: outcome != 0
                     Platform\text_code\line(file_path outcome)
-                Memory\address\free(file_path)
                 files := files + 1U
                 at := stop + 1U
             Memory\address\free(list)
             if: outcome = 0 && files < 700U
                 return: 26
             return: outcome
-        path_to_ref_char:
-            @char: path
-            return: @char
-            join:
-                size_t: left Memory\text\measure(repository)
-                size_t: right Memory\text\measure(path)
-                @char: joined (cast: (@char) Memory\count_size\allocate(left + right + 2U, 1U))
-                Memory\destination_source_count\copy(joined repository left)
-                joined[left] := '/'
-                Memory\destination_source_count\copy(joined + left + 1U, path, right)
-                return: joined
-        ---
-        # nonzero where the file cannot be read
-        path_to_int:
-            @char: path
-            return: int
-            read:
-                @: stream Platform\path_mode\open(path "rb")
-                if: stream = 0
-                    return: 1
-                size_t: capacity 4096U
-                size_t: bytes 0U
-                @char: buffer (cast: (@char) Memory\count_size\allocate(capacity 1U))
-                while: 1
-                    size_t: got Platform\stream_bytes_count\read(stream, buffer + bytes, capacity - bytes)
-                    if: got = 0U
-                        break
-                    bytes := bytes + got
-                    if: bytes = capacity
-                        @char: grown (cast: (@char) Memory\count_size\allocate(capacity * 2U, 1U))
-                        Memory\destination_source_count\copy(grown buffer bytes)
-                        Memory\address\free(buffer)
-                        buffer := grown
-                        capacity := capacity * 2U
-                    ---
-                Platform\stream\close(stream)
-                size_t: room bytes
-                if: room = 0U
-                    room := 1U
-                text := (cast: (@char) Memory\count_size\allocate(room 1U))
-                count := bytes
-                Memory\destination_source_count\copy(text buffer bytes)
-                Memory\address\free(buffer)
-                return: 0
-        ---
         digits:
             @char: digits
             return: uint

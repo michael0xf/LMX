@@ -38,6 +38,7 @@ CASES = {
     "physical": "PhysicalCheck\\run",
     "names": "NamesCheck\\run",
     "lexer": "LexerCheck\\run",
+    "parser_output": "ParserOutputCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",
     "arrays": "ArrayCheck\\run",
     "places": "PlacesCheck\\run",

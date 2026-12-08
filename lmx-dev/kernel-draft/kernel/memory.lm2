@@ -41,6 +41,28 @@ Memory:
         measure:
             return: c.strlen(text)
         ---
+    # a floating value written at the start of text, and where its spelling ends
+    text_end_to_double:
+        @char: text
+        @@char: end
+        return: double
+        parse:
+            return: c.strtod(text end)
+        ---
+    text_end_to_float:
+        @char: text
+        @@char: end
+        return: float
+        parse:
+            return: c.strtof(text end)
+        ---
+    text_end_to_ldouble:
+        @char: text
+        @@char: end
+        return: ldouble
+        parse:
+            return: c.strtold(text end)
+        ---
     count_size:
         size_t: count
         size_t: size

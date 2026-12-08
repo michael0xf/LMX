@@ -1,0 +1,473 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# The clean graph printed as the former P0 dumped its tree (structure fields=N, frame head="H" body=structure fields=N,
+# atom "T"), to compare the two: a declaration record is written out as its Frame, a composite name as its flat atoms,
+# a comment is left out (design stage-2-parser, STEP2-PLAN 5). The answer is a new string, freed by the caller.
+GraphDump:
+    arena_structure:
+        @KernelArena: arena
+        @lmx: structure
+        return: @char
+        @char: out 0
+        size_t: used 0U
+        size_t: room 0U
+        print:
+            used := 0U
+            room := 256U
+            out := (cast: (@char) Memory\count_size\allocate(room 1U))
+            if: out = 0
+                return: 0
+            word\add("structure fields=")
+            decimal\add((cast: (ulonglong) counted\fields(structure)))
+            word\add("\n")
+            walk()
+            return: out
+        # the Structures open, each with its next slot and the indent of its lines, on a stack that grows
+        walk:
+            size_t: room_open 16U
+            @@lmx: branches (cast: (@@lmx) Memory\count_size\allocate(room_open sizeof(@)))
+            @size_t: slots_at (cast: (@size_t) Memory\count_size\allocate(room_open sizeof(size_t)))
+            @size_t: indents (cast: (@size_t) Memory\count_size\allocate(room_open sizeof(size_t)))
+            size_t: depth 1U
+            branches[0] := structure
+            slots_at[0] := 0U
+            indents[0] := 1U
+            while: depth != 0U
+                @lmx: branch branches[depth - 1U]
+                size_t: at slots_at[depth - 1U]
+                if: at = length(branch)
+                    depth := depth - 1U
+                    continue
+                slots_at[depth - 1U] := at + 1U
+                @@: slots (cast: (@@) branch\storage)
+                size_t: deeper indents[depth - 1U]
+                @lmx: inside value_name_indent\lines((cast: (@byte) slots[at]), Names\arena_slot\lookup(arena @slots[at]), @deeper)
+                if: inside = 0
+                    continue
+                if: depth = room_open
+                    branches := (cast: (@@lmx) address_bytes\doubled(branches, room_open * sizeof(@)))
+                    slots_at := (cast: (@size_t) address_bytes\doubled(slots_at, room_open * sizeof(size_t)))
+                    indents := (cast: (@size_t) address_bytes\doubled(indents, room_open * sizeof(size_t)))
+                    room_open := room_open * 2U
+                ---
+                branches[depth] := inside
+                slots_at[depth] := 0U
+                indents[depth] := deeper
+                depth := depth + 1U
+            Memory\address\free(branches)
+            Memory\address\free(slots_at)
+            Memory\address\free(indents)
+            return: out
+        address_bytes:
+            @: address
+            size_t: bytes
+            return: @
+            doubled:
+                @: grown Memory\count_size\allocate(bytes * 2U, 1U)
+                Memory\destination_source_count\copy(grown address bytes)
+                Memory\address\free(address)
+                return: grown
+        ---
+        bytes_count:
+            @char: bytes
+            size_t: count
+            add:
+                if: used + count + 1U > room
+                    size_t: wider (used + count + 1U) * 2U
+                    @char: grown (cast: (@char) Memory\count_size\allocate(wider 1U))
+                    if: grown = 0
+                        return
+                    Memory\destination_source_count\copy(grown out used)
+                    Memory\address\free(out)
+                    out := grown
+                    room := wider
+                ---
+                if: count != 0U
+                    Memory\destination_source_count\copy(out + used, bytes, count)
+                used := used + count
+                out[used] := 0
+        ---
+        word:
+            @char: word
+            add:
+                bytes_count\add(word Memory\text\measure(word))
+        ---
+        character:
+            char: character
+            add:
+                @char: one @character
+                bytes_count\add(one 1U)
+        ---
+        value_radix:
+            ulonglong: value
+            ulonglong: radix
+            digits:
+                @char: glyphs "0123456789abcdef"
+                ulonglong: scale 1
+                while: value / scale >= radix
+                    scale := scale * radix
+                while: scale != 0ULL
+                    character\add(glyphs[(cast: (size_t) (value / scale % radix))])
+                    scale := scale / radix
+        ---
+        decimal:
+            ulonglong: decimal
+            add:
+                value_radix\digits(decimal 10)
+        ---
+        indent:
+            size_t: indent
+            add:
+                size_t: i 0U
+                while: i < indent
+                    word\add("  ")
+                    i := i + 1U
+        ---
+        name_word:
+            @lmx: name
+            @char: word
+            return: int
+            equals:
+                if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                size_t: count Memory\text\measure(word)
+                return: length(name) = count && Memory\left_right_count\compare(name\storage word count) = 0
+        ---
+        # the atom of a composite name stands for the atoms of its parts
+        value_name:
+            @byte: value
+            @lmx: name
+            return: int
+            composite:
+                return: Records\value\type_of(value) = Types\arena_to_ref_lmx\name(arena) && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
+        ---
+        counted:
+            @lmx: counted
+            return: size_t
+            fields:
+                @@: slots (cast: (@@) counted\storage)
+                size_t: total 0U
+                size_t: i 0U
+                while: i < length(counted)
+                    @lmx: name Names\arena_slot\lookup(arena @slots[i])
+                    if: name_word\equals(name "#") = 0
+                        if: value_name\composite((cast: (@byte) slots[i]) name)
+                            total := total + length(name)
+                        else:
+                            total := total + 1U
+                        ---
+                    i := i + 1U
+                return: total
+        ---
+        # the lines of one slot; the Structure whose lines follow them and their indent, or 0
+        value_name_indent:
+            @byte: value
+            @lmx: name
+            @size_t: indent_at
+            return: @lmx
+            lines:
+                if: name_word\equals(name "#")
+                    return: 0
+                if: value_name\composite(value name)
+                    return: name
+                @lmx: type Records\value\type_of(value)
+                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+                @lmx: family type_fields\family
+                if: type = Types\arena_to_ref_lmx\name(arena)
+                    indent\add(\indent_at)
+                    word\add("atom \"")
+                    words\add(name)
+                    word\add("\"\n")
+                    return: 0
+                if: family = Types\arena_to_ref_lmx\structure(arena)
+                    @lmx: body (cast: (@lmx) value)
+                    indent\add(\indent_at)
+                    if: name = 0
+                        word\add("structure fields=")
+                    else:
+                        if: name_word\equals(name "[")
+                            word\add("Square structure fields=")
+                        else:
+                            word\add("frame head=\"")
+                            head_text\add(name)
+                            word\add("\" body=structure fields=")
+                        ---
+                    decimal\add((cast: (ulonglong) counted\fields(body)))
+                    word\add("\n")
+                    \indent_at := \indent_at + 1U
+                    return: body
+                if: name != 0
+                    declaration()
+                    return: 0
+                indent\add(\indent_at)
+                if: family = Types\arena_to_ref_lmx\absent_size(arena)
+                    word\add("PositionalSkip atom \"\"\n")
+                    return: 0
+                word\add("atom \"")
+                literal\add(value)
+                word\add("\"\n")
+                return: 0
+            # a record named by its slot: the Frame TYPE: name [value]
+            declaration:
+                @lmx: type Records\value\type_of(value)
+                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+                int: absent type_fields\family = Types\arena_to_ref_lmx\absent_size(arena)
+                size_t: atoms written\values(value)
+                indent\add(\indent_at)
+                word\add("frame head=\"")
+                if: absent != 0
+                    type_text\add((cast: (@lmx) \type_fields\target))
+                else:
+                    type_text\add(type)
+                word\add("\" body=structure fields=")
+                decimal\add((cast: (ulonglong) (1U + atoms)))
+                word\add("\n")
+                indent\add(\indent_at + 1U)
+                word\add("atom \"")
+                words\add(name)
+                word\add("\"\n")
+                if: atoms = 2U
+                    indent\add(\indent_at + 1U)
+                    word\add("atom \"-\"\n")
+                if: atoms != 0U
+                    indent\add(\indent_at + 1U)
+                    word\add("atom \"")
+                    literal\declared(value)
+                    word\add("\"\n")
+                return: 0
+        ---
+        # the atoms the value of a declaration record writes: none, one, or two for a negative number
+        written:
+            @byte: written
+            return: size_t
+            values:
+                @lmx: type Records\value\type_of(written)
+                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+                if: type_fields\family = Types\arena_to_ref_lmx\absent_size(arena)
+                    return: 0U
+                if: type_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    # an Array of zeros was written without a value
+                    @lmx: array (cast: (@lmx) written)
+                    @byte: elements (cast: (@byte) array\storage)
+                    size_t: count length(array) * Types\item\bytes(Arrays\arena_description\dense(arena type))
+                    size_t: i 0U
+                    while: i < count
+                        if: elements[i] != 0
+                            return: 1U
+                        i := i + 1U
+                    return: 0U
+                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\signed_class(arena) && record_width\negative(written, Types\item\bytes(type)) != 0
+                    return: 2U
+                return: 1U
+        ---
+        record_width:
+            @byte: record
+            size_t: width
+            return: int
+            negative:
+                return: source_width\read(record width) >> (8U * width - 1U) != 0ULL
+        ---
+        source_width:
+            @byte: source
+            size_t: width
+            return: ulonglong
+            read:
+                if: width = 1U
+                    return: (cast: (ulonglong) \(cast: (@uchar) source))
+                if: width = 2U
+                    return: (cast: (ulonglong) \(cast: (@ushort) source))
+                if: width = 4U
+                    return: (cast: (ulonglong) \(cast: (@uint) source))
+                return: \(cast: (@ulonglong) source)
+        ---
+        floating_width:
+            @byte: floating
+            size_t: width
+            add:
+                double: value 0
+                if: width = sizeof(float)
+                    value := (cast: (double) \(cast: (@float) floating))
+                else:
+                    if: width = sizeof(double)
+                        value := \(cast: (@double) floating)
+                    else:
+                        value := (cast: (double) \(cast: (@ldouble) floating))
+                    ---
+                @char: buffer (cast: (@char) Memory\count_size\allocate(64U 1U))
+                if: buffer = 0
+                    return
+                c.snprintf(buffer 64U "%.17g" value)
+                word\add(buffer)
+                Memory\address\free(buffer)
+        ---
+        quoted:
+            long: code
+            add:
+                if: code = 10
+                    word\add("\\n")
+                    return
+                if: code = 9
+                    word\add("\\t")
+                    return
+                if: code = 34 || code = 92
+                    word\add("\\")
+                character\add((cast: (char) code))
+        ---
+        # a literal as it is written: decimal, hexadecimal and octal with their suffixes, quoted characters, strings
+        literal:
+            @byte: literal
+            add:
+                @lmx: type Records\value\type_of(literal)
+                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+                @lmx: family type_fields\family
+                if: family = Types\arena_to_ref_lmx\characters(arena)
+                    @lmx: array (cast: (@lmx) literal)
+                    @char: bytes (cast: (@char) array\storage)
+                    word\add("\"")
+                    size_t: i 0U
+                    while: i < length(array)
+                        quoted\add((cast: (long) bytes[i]))
+                        i := i + 1U
+                    word\add("\"")
+                    return
+                @lmx: target (cast: (@lmx) \type_fields\target)
+                if: family = Types\arena_to_ref_lmx\quoted(arena)
+                    if: target = Types\arena_to_ref_lmx\character(arena)
+                        word\add("'")
+                        quoted\add((cast: (long) \(cast: (@char) literal)))
+                    else:
+                        word\add("L'")
+                        quoted\add((cast: (long) \(cast: (@wchar_t) literal)))
+                    ---
+                    word\add("'")
+                    return
+                size_t: bytes Types\item\bytes(target)
+                if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
+                    floating_width\add(literal bytes)
+                    return
+                ulonglong: value source_width\read(literal bytes)
+                if: family = Types\arena_to_ref_lmx\hex(arena)
+                    word\add("0x")
+                    value_radix\digits(value 16)
+                else:
+                    if: family = Types\arena_to_ref_lmx\octal(arena)
+                        word\add("0")
+                        value_radix\digits(value 8)
+                    else:
+                        decimal\add(value)
+                    ---
+                suffix()
+            suffix:
+                @lmx: type Records\value\type_of(literal)
+                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+                @lmx: spelling Types\arena_type_to_ref_lmx\system_name(arena, (cast: (@lmx) \type_fields\target))
+                if: name_word\equals(spelling "uint")
+                    word\add("U")
+                if: name_word\equals(spelling "long")
+                    word\add("L")
+                if: name_word\equals(spelling "ulong")
+                    word\add("UL")
+                if: name_word\equals(spelling "longlong")
+                    word\add("LL")
+                if: name_word\equals(spelling "ulonglong")
+                    word\add("ULL")
+            # the value of a declaration record: a character of char quoted, a negative number without its minus
+            declared:
+                @lmx: type Records\value\type_of(literal)
+                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+                if: type_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    add()
+                    return
+                if: type = Types\arena_to_ref_lmx\character(arena)
+                    word\add("'")
+                    quoted\add((cast: (long) \(cast: (@char) literal)))
+                    word\add("'")
+                    return
+                size_t: width Types\item\bytes(type)
+                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)
+                    floating_width\add(literal width)
+                    return
+                ulonglong: magnitude source_width\read(literal width)
+                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\signed_class(arena) && record_width\negative(literal width) != 0
+                    ulonglong: all (cast: (ulonglong) -1) >> (64U - 8U * width)
+                    magnitude := ((cast: (ulonglong) 0) - magnitude) & all
+                decimal\add(magnitude)
+        ---
+        # a TYPE as a head writes it: its prefixes from the outside, then the name
+        type_text:
+            @lmx: type
+            add:
+                @lmx: current type
+                while: current != 0
+                    @KernelTypeFields: type_fields (cast: (@KernelTypeFields) current\storage)
+                    if: type_fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                        word\add("@")
+                        current := (cast: (@lmx) \type_fields\target)
+                        continue
+                    if: type_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                        @lmx: shape (cast: (@lmx) \type_fields\axes)
+                        @@: axes (cast: (@@) shape\storage)
+                        size_t: i 0U
+                        while: i < length(shape)
+                            word\add("[")
+                            if: Records\value\type_of((cast: (@byte) axes[i])) = Types\arena_to_ref_lmx\size(arena)
+                                decimal\add((cast: (ulonglong) \(cast: (@size_t) axes[i])))
+                            word\add("]")
+                            i := i + 1U
+                        current := (cast: (@lmx) \type_fields\target)
+                        continue
+                    words\add(Types\arena_type_to_ref_lmx\system_name(arena current))
+                    break
+        ---
+        # a word, or a composite name of words alone
+        words:
+            @lmx: words
+            add:
+                if: words = 0
+                    return
+                if: Records\value\type_of((cast: (@byte) words)) = Types\arena_to_ref_lmx\characters(arena)
+                    bytes_count\add((cast: (@char) words\storage) length(words))
+                    return
+                @@: parts (cast: (@@) words\storage)
+                size_t: i 0U
+                while: i < length(words)
+                    @lmx: part Names\arena_slot\lookup(arena @parts[i])
+                    bytes_count\add((cast: (@char) part\storage) length(part))
+                    i := i + 1U
+        ---
+        # a head: its word, or the parts of a composite one in the order written, a square or a depth part with its fields
+        head_text:
+            @lmx: head
+            add:
+                if: Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\characters(arena)
+                    words\add(head)
+                    return
+                @@: parts (cast: (@@) head\storage)
+                size_t: i 0U
+                while: i < length(head)
+                    @lmx: name Names\arena_slot\lookup(arena @parts[i])
+                    words\add(name)
+                    if: Records\value\type_of((cast: (@byte) parts[i])) = Types\arena_to_ref_lmx\structure(arena)
+                        inline_text\add((cast: (@lmx) parts[i]))
+                        if: name_word\equals(name ".(")
+                            word\add(")")
+                        else:
+                            word\add("]")
+                        ---
+                    i := i + 1U
+        ---
+        # the fields of a square or a depth part of a head, on one line
+        inline_text:
+            @lmx: fields
+            add:
+                @@: slots (cast: (@@) fields\storage)
+                size_t: i 0U
+                while: i < length(fields)
+                    if: i != 0U
+                        word\add(" ")
+                    if: Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\name(arena)
+                        words\add(Names\arena_slot\lookup(arena @slots[i]))
+                    else:
+                        literal\add((cast: (@byte) slots[i]))
+                    i := i + 1U

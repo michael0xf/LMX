@@ -1,0 +1,123 @@
+== words
+structure fields=1
+  frame head="D" body=structure fields=5
+    frame head="x" body=structure fields=3
+      atom "a"
+      atom "+"
+      atom "b"
+    atom "p"
+    atom "\"
+    atom "field"
+    frame head="f" body=structure fields=3
+      atom "g"
+      structure fields=0
+      structure fields=2
+        atom "a"
+        atom "b"
+== literals
+structure fields=1
+  frame head="D" body=structure fields=1
+    frame head="x" body=structure fields=8
+      atom "5"
+      atom "0x1f"
+      atom "010"
+      atom "10U"
+      atom "1.5"
+      atom "'c'"
+      atom "L'd'"
+      atom ""a\nb""
+== calls
+structure fields=1
+  frame head="D" body=structure fields=3
+    frame head="f" body=structure fields=3
+      atom "a"
+      PositionalSkip atom ""
+      atom "c"
+    frame head="g" body=structure fields=0
+    frame head="h" body=structure fields=2
+      atom "a"
+      atom "b"
+== squares
+structure fields=1
+  frame head="D" body=structure fields=2
+    frame head="x" body=structure fields=1
+      Square structure fields=2
+        atom "1"
+        atom "2"
+    frame head="y" body=structure fields=2
+      atom "a"
+      Square structure fields=1
+        atom "i"
+== records
+structure fields=1
+  frame head="D" body=structure fields=9
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "5"
+    frame head="int" body=structure fields=3
+      atom "n"
+      atom "-"
+      atom "5"
+    frame head="char" body=structure fields=2
+      atom "c"
+      atom "'a'"
+    frame head="int" body=structure fields=1
+      atom "u"
+    frame head="@@int" body=structure fields=1
+      atom "pp"
+    frame head="@" body=structure fields=1
+      atom "q"
+    frame head="lmx" body=structure fields=1
+      atom "m"
+    frame head="[2]int" body=structure fields=1
+      atom "a"
+    frame head="[]char" body=structure fields=2
+      atom "s"
+      atom ""ab""
+== trees
+structure fields=1
+  frame head="D" body=structure fields=7
+    frame head="int" body=structure fields=2
+      atom "x"
+      frame head="f" body=structure fields=0
+    frame head="@char" body=structure fields=2
+      atom "s"
+      atom ""ab""
+    frame head="[]int" body=structure fields=2
+      atom "a"
+      Square structure fields=2
+        atom "1"
+        atom "2"
+    frame head="char" body=structure fields=2
+      atom "c"
+      atom "300"
+    frame head="uint" body=structure fields=3
+      atom "v"
+      atom "-"
+      atom "1"
+    frame head="bool" body=structure fields=2
+      atom "b"
+      atom "2"
+    frame head="@int" body=structure fields=2
+      atom "p"
+      atom "0"
+== heads
+structure fields=1
+  frame head="D" body=structure fields=3
+    frame head="@Model" body=structure fields=1
+      atom "m"
+    frame head="a\b" body=structure fields=1
+      atom "1"
+    frame head="[n + 1]int" body=structure fields=1
+      atom "a"
+== comment
+structure fields=1
+  frame head="D" body=structure fields=1
+    frame head="f" body=structure fields=1
+      atom "a"
+== depth
+structure fields=1
+  frame head="D" body=structure fields=1
+    frame head="x" body=structure fields=1
+      frame head=".(d)f" body=structure fields=1
+        atom "a"

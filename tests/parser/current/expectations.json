@@ -1564,8 +1564,9 @@
   {
     "path": "tests/parser/current/t236_q03_c_index.lmx",
     "exit": 0,
-    "authority": "The parser correction keeps this reading: a C name with an index: one atom. The tree is the tree of the accepted Graph for the same text.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"c.buf[i]\"\n"
+    "authority": "Dotted word and square (Sonnet's set run after C9, 09c285fdb; grammar 1038 and the square rule): c.buf is one dotted word with no door; the square after it is a Square of its own; the arrow -> is one sign atom. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"c.buf\"\n    Square structure fields=1\n      atom \"i\"\n",
+    "history": "after C9 (09c285fdb): the dotted word and the square are separate atoms (Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/t236_q04_c_name.lmx",
@@ -1576,14 +1577,16 @@
   {
     "path": "tests/parser/current/t236_q06_c_at_in_brackets.lmx",
     "exit": 0,
-    "authority": "The parser correction keeps this reading: an `@` inside the brackets of a C name is part of the atom. The tree is the tree of the accepted Graph for the same text.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"c.a[@]\"\n"
+    "authority": "Dotted word and square (Sonnet's set run after C9, 09c285fdb; grammar 1038 and the square rule): c.buf is one dotted word with no door; the square after it is a Square of its own; the arrow -> is one sign atom. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"c.a\"\n    Square structure fields=1\n      atom \"@\"\n",
+    "history": "after C9 (09c285fdb): the dotted word and the square are separate atoms (Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/t236_q07_c_arrow.lmx",
     "exit": 0,
-    "authority": "The parser correction keeps this reading: a C member access: one atom. The tree is the tree of the accepted Graph for the same text.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"c.p->q\"\n"
+    "authority": "Dotted word and square (Sonnet's set run after C9, 09c285fdb; grammar 1038 and the square rule): c.buf is one dotted word with no door; the square after it is a Square of its own; the arrow -> is one sign atom. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"c.p\"\n    atom \"->\"\n    atom \"q\"\n",
+    "history": "after C9 (09c285fdb): the dotted word and the square are separate atoms (Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/t236_q09_string_postfix.lmx",
@@ -2375,36 +2378,41 @@
     "path": "tests/parser/current/depth_kept_lone_dot_end.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input",
-    "stdout_file": "tests/parser/current/depth_kept_lone_dot_end.tree"
+    "authority": "Trailing dot (Sonnet's set run after C9, 09c285fdb; grammar 1038): a. is one dotted word, as the bare door c. was; the square and the spaces separate fields as usual. Derived by hand, not run.",
+    "stdout_file": "tests/parser/current/depth_kept_lone_dot_end.tree",
+    "history": "after C9 (09c285fdb): a trailing dot stays in the word (Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/depth_kept_dot_then_space.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input",
-    "stdout_file": "tests/parser/current/depth_kept_dot_then_space.tree"
+    "authority": "Trailing dot (Sonnet's set run after C9, 09c285fdb; grammar 1038): a. is one dotted word, as the bare door c. was; the square and the spaces separate fields as usual. Derived by hand, not run.",
+    "stdout_file": "tests/parser/current/depth_kept_dot_then_space.tree",
+    "history": "after C9 (09c285fdb): a trailing dot stays in the word (Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/depth_kept_dot_then_digit.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input",
-    "stdout_file": "tests/parser/current/depth_kept_dot_then_digit.tree"
+    "authority": "Trailing dot (Sonnet's set run after C9, 09c285fdb; grammar 1038): a. is one dotted word, as the bare door c. was; the square and the spaces separate fields as usual. Derived by hand, not run.",
+    "stdout_file": "tests/parser/current/depth_kept_dot_then_digit.tree",
+    "history": "after C9 (09c285fdb): a trailing dot stays in the word (Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/depth_kept_dot_then_index.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input",
-    "stdout_file": "tests/parser/current/depth_kept_dot_then_index.tree"
+    "authority": "Trailing dot (Sonnet's set run after C9, 09c285fdb; grammar 1038): a. is one dotted word, as the bare door c. was; the square and the spaces separate fields as usual. Derived by hand, not run.",
+    "stdout_file": "tests/parser/current/depth_kept_dot_then_index.tree",
+    "history": "after C9 (09c285fdb): a trailing dot stays in the word (Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/depth_kept_dot_in_group.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input",
-    "stdout_file": "tests/parser/current/depth_kept_dot_in_group.tree"
+    "authority": "Trailing dot (Sonnet's set run after C9, 09c285fdb; grammar 1038): a. is one dotted word, as the bare door c. was; the square and the spaces separate fields as usual. Derived by hand, not run.",
+    "stdout_file": "tests/parser/current/depth_kept_dot_in_group.tree",
+    "history": "after C9 (09c285fdb): a trailing dot stays in the word (Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/depth_kept_dot_with_spaces.lmx",
@@ -2546,15 +2554,17 @@
     "path": "tests/parser/current/depth_mix_in_string_dotted_kept.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "LMX_grammar.ru.md:746 (section 19): an incorrect mark in a string gives no tree and does not drop the string; the mark `{b.c}` is incorrect after the depth removal (Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128, question 3)",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=1 ## {COLON INLINE}\n    atom \"\"a {b.c} d\"\" ##\n"
+    "authority": "Mark in a string (Sonnet's set run after C9, 09c285fdb): a mark inside a quoted string is a MIX STRMARK child of the string atom; its label b.c is one dotted word (NS-16). The offset at N is the byte of the brace in the quoted token, the quote counting as 0. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {b.c} d\"\"\n      MIX at 3 structure fields=1\n        atom \"b.c\"\n",
+    "history": "after C9 (09c285fdb): the label b.c is a word, so the mark is kept (Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/depth_mix_in_string_neighbors_kept.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "LMX_grammar.ru.md:746 (section 19): an incorrect mark in a string gives no tree and does not drop the string; the correct marks on both sides of it keep their trees and places (the example `x: \"text{)}text{mix}\"` keeps the tree of `{mix}`); the middle mark `{b.c}` is incorrect after the depth removal (Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128, question 3; the form with neighbours was asked by Astra)",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=1 ## {COLON INLINE}\n    atom \"\"a {left} {b.c} {right} d\"\" ##\n      MIX at 3 structure fields=1 ## [MIX STRMARK]\n        atom \"left\" ## [DOCUMENT]\n      MIX at 16 structure fields=1 ## [MIX STRMARK]\n        atom \"right\" ## [DOCUMENT]\n"
+    "authority": "Mark in a string (Sonnet's set run after C9, 09c285fdb): a mark inside a quoted string is a MIX STRMARK child of the string atom; its label b.c is one dotted word (NS-16). The offset at N is the byte of the brace in the quoted token, the quote counting as 0. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {left} {b.c} {right} d\"\"\n      MIX at 3 structure fields=1\n        atom \"left\"\n      MIX at 10 structure fields=1\n        atom \"b.c\"\n      MIX at 16 structure fields=1\n        atom \"right\"\n",
+    "history": "after C9 (09c285fdb): the label b.c is a word, so the mark is kept (Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/assign_group_call_spaced.lmx",
@@ -3022,16 +3032,16 @@
   {
     "path": "tests/parser/current/foreign_empty_group_c.lmx",
     "exit": 0,
-    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      atom \"c.\"\n      atom \"a\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "authority": "Semicolon segments (grammar 32; Sonnet's set run after C9): with no short form open, a semicolon delimits anonymous Structure segments inside the bounded body, as in the call f(x; y) (record 264); each atom segment is a Structure of one field. Derived by hand, not run; no corpus record has a plain group of two atoms.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      structure fields=1\n        atom \"c.\"\n      structure fields=1\n        atom \"a\"\n",
+    "history": "after C9 (09c285fdb): the semicolon segments are Structures (Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/foreign_empty_group_py.lmx",
     "exit": 0,
-    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      atom \"py.\"\n      atom \"a\"\n",
-    "history": "refusal moved to compile semantics, Opus 8 Dec"
+    "authority": "Semicolon segments (grammar 32; Sonnet's set run after C9): with no short form open, a semicolon delimits anonymous Structure segments inside the bounded body, as in the call f(x; y) (record 264); each atom segment is a Structure of one field. Derived by hand, not run; no corpus record has a plain group of two atoms.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      structure fields=1\n        atom \"py.\"\n      structure fields=1\n        atom \"a\"\n",
+    "history": "after C9 (09c285fdb): the semicolon segments are Structures (Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/foreign_empty_head_c.lmx",

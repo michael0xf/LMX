@@ -1,4 +1,3 @@
-structure fields=1 ##
-  frame head="x" body=structure fields=2 ## {COLON INLINE}
-    atom "a" ##
-    atom "." ##
+structure fields=1
+  frame head="x" body=structure fields=1
+    atom "a."

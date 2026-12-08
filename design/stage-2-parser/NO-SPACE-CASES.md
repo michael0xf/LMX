@@ -134,22 +134,19 @@ built parser matches that code is not checked here.
 
 ### NS-07 — an index after a name, with and without a space
 
-- A: `x: a[i]` — tree: kept, `t233_e06_index_name`.
+- A: `x: a[i]` — tree: the square rule of 8 December (commit ce68e6434) gives this tree, the same as the parser-set reference block of `t233_e06_index_name`:
   ```
   structure fields=1
-    frame head="x" body=structure fields=4
+    frame head="x" body=structure fields=2
       atom "a"
-      atom "["
-      atom "i"
-      atom "]"
+      Square structure fields=1
+        atom "i"
   ```
-- B: `x: a [i]` — tree: derived, equal to A. Code: the square branch at `fields.lm2` (the `here = '['` test) depends on
-  the character before `[` only when it is `)`, so `a [i]` takes the same branch as `a[i]`. Not run.
-- Rule: grammar 28 (a square region that names no matrix operation is an index or a slice of the item before it, with
-  or without a space between them).
-- Meaning: **language** (the meaning of a square is decided by semantic analysis at compilation or interpretation,
-  author, 8 December; whether the spacing changes the parse is the open question).
-- Status: **today's parse kept until the author's review.** Families `spacing_index_*` (marked NS-07).
+  The record `t233_e06_index_name` in `expectations.json` still holds the earlier flat tree (`atom "["`, `atom "i"`, `atom "]"`); the rule changed its tree.
+- B: `x: a [i]` — tree: the same as A. The rule makes `a[i]` and `a [i]` one graph.
+- Rule: the square rule of 8 December (commit ce68e6434): a `[...]` without a backslash, written after its operand, is a Square Structure of its own, and the space before it changes nothing. Grammar 28: the same meaning with or without a space.
+- Meaning: **language** (the meaning of a square is decided by semantic analysis at compilation or interpretation, author, 8 December).
+- Status: **today's parse kept until the author's review.** The rule settles the graph; the case stays in the catalogue for the review. Families `spacing_index_*` (marked NS-07).
 
 ### NS-08 — a decimal against a number and a dot
 
@@ -211,23 +208,23 @@ built parser matches that code is not checked here.
 
 ### NS-14 — an index after a call, glued against spaced
 
-- A: `f(a)[i]` — tree: not recorded. Code: the square branch is not taken when `[` directly follows `)`
-  (`fields.lm2`, the `text[i - 1] != ')'` test), so the bracket is not returned as a separate field here. The attached
-  form was not read further.
-- B: `f(a) [i]` — tree: derived. The square branch is taken, so `[`, `i` and `]` are separate atoms after the Frame
-  `f` (`frame head="f" body=structure fields=1`, then `atom "["`, `atom "i"`, `atom "]"`).
-- Rule: grammar 28 (the index has the same meaning with or without a space). The attachment after `)` is a parser
-  rule, not a grammar rule.
+- A: `f(a)[i]` — tree: by the square rule the Square is a sibling of the Frame `f`, after it. No record has this form, and no run was made.
+  ```
+  structure fields=2
+    frame head="f" body=structure fields=1
+      atom "a"
+    Square structure fields=1
+      atom "i"
+  ```
+- B: `f(a) [i]` — tree: the same as A. The spaced form writes the Square of its own, and the rule makes the two one graph.
+- Rule: the square rule of 8 December (commit ce68e6434); grammar 28 (the index has the same meaning with or without a space).
+- Open in the kernel: the square branch at `lmx-dev/kernel-draft/kernel/fields.lm2` (the `here = '['` test) still excludes a `[` that follows `)` directly, so whether the rule covers this form there was not checked.
 - Meaning: **language** (the index reading is semantic, author, 8 December).
 - Status: **today's parse kept until the author's review.**
 
 ## Families that touch these entries
 
-The spacing families are records in `tests/parser/current/expectations.json` with the history «added by Opus, 8 Dec,
-spacing families». Each family has one canonical record, and every variant carries that record's tree as its
-expectation. The canonical trees are the recorded trees of the named records, copied as they stand; they are not
-re-derived from the grammar in this pass. A variant whose expectation depends on an open entry carries the field
-`catalogue` with that identifier.
+The spacing families are records in `tests/parser/current/expectations.json` with the history «added by Opus, 8 Dec, spacing families». Each family has one canonical record, and every variant carries that record's tree as its expectation. The canonical trees are the recorded trees of the named records, copied as they stand, with one exception: `t233_e06_index_name`, whose tree follows the square rule (commit ce68e6434); its family copies are updated to it. The parser-set check (`ParserSetCheck`) reads `lmx-dev/kernel-draft/tests/parser-set-reference.txt`, which holds the author's set of steps 4 and 5 (521 blocks); these 29 records are not in that file. A variant whose expectation depends on an open entry carries the field `catalogue` with that identifier.
 
 | Family | Variants | Canonical record | Catalogue |
 | --- | --- | --- | --- |

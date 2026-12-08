@@ -3816,16 +3816,16 @@
   {
     "path": "tests/parser/current/spacing_index_1.lmx",
     "exit": 0,
-    "authority": "grammar 28: a square region that names no matrix operation is an index or a slice of the item before it, with or without a space between them. Canonical: t233_e06_index_name.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"[\"\n    atom \"i\"\n    atom \"]\"\n",
+    "authority": "the square rule of 8 December (commit ce68e6434): a [...] without a backslash, written after its operand, is a Square Structure of its own, so a[i] and a [i] give one graph (grammar 28). Canonical: t233_e06_index_name (its tree follows the rule).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    Square structure fields=1\n      atom \"i\"\n",
     "history": "added by Opus, 8 Dec, spacing families",
     "catalogue": "NS-07"
   },
   {
     "path": "tests/parser/current/spacing_index_2.lmx",
     "exit": 0,
-    "authority": "grammar 28: a square region that names no matrix operation is an index or a slice of the item before it, with or without a space between them. Canonical: t233_e06_index_name.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"[\"\n    atom \"i\"\n    atom \"]\"\n",
+    "authority": "the square rule of 8 December (commit ce68e6434): a [...] without a backslash, written after its operand, is a Square Structure of its own, so a[i] and a [i] give one graph (grammar 28). Canonical: t233_e06_index_name (its tree follows the rule).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    Square structure fields=1\n      atom \"i\"\n",
     "history": "added by Opus, 8 Dec, spacing families",
     "catalogue": "NS-07"
   },

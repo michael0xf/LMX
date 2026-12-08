@@ -82,8 +82,8 @@ try{
   if(!paginationOnly){
   await page.goto(origin+'/LMX/html/introduction.html?lang=ru');await ready(page);
   assert.equal(await ancestors(page).count(),0);
-  assert.equal(await currentLink(page).count(),1);
-  assert.equal(new URL(await currentLink(page).getAttribute('href')).hash,'');
+  assert.equal(await currentLink(page).count(),0);
+  assert.equal(await page.locator('.project-documents-link').count(),1);
   const introductionLink=page.locator('.doc-page a[href*="operators.html"]').first();
   const [introDeparture]=await Promise.all([
     introductionLink.evaluate(link=>{
@@ -114,6 +114,7 @@ try{
   assert.equal(new URL(page.url()).hash,introductionPosition);
   assert.equal(await page.evaluate(()=>window.captureReaderPosition()),introductionPosition);
   assert.equal(await ancestors(page).count(),0);
+  assert.equal(await currentLink(page).count(),0);
   assert.equal(new URL(page.url()).searchParams.has('trail'),false);
   checks.push('The fixed introduction link restores its hidden RU departure position after a deeper route, edition change and reload');
 
@@ -233,8 +234,10 @@ try{
   assert.equal(new URL(page.url()).pathname,'/LMX/html/introduction.html');
   assert.equal(new URL(page.url()).searchParams.has('trail'),false);
   assert.equal(await ancestors(page).count(),0);
+  assert.equal(await currentLink(page).count(),0);
   await page.goto(origin+'/LMX/html/read.html?doc=catalog&lang=ru');await ready(page);
   assert.equal(await ancestors(page).count(),0);
+  assert.equal(await currentLink(page).count(),0);
   assert.match(await page.locator('.doc-page').innerText(),/Lingvamyxa/);
   assert.equal(new URL(await page.locator('.project-documents-link').getAttribute('href')).pathname,'/LMX/html/introduction.html');
   checks.push('Bare anchors and direct entries invent no ancestors; malformed context is nonblocking, introduction clears it, and legacy catalog resolves to introduction');

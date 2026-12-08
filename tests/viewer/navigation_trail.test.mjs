@@ -42,10 +42,15 @@ test('Introduction is the sole fixed document; old catalog routes redirect to it
   const b=move(A,B,'Index');
   for(const target of ['https://example.test/LMX/', 'https://example.test/LMX/index.html?lang=ru',
     'https://example.test/LMX/html/introduction.html?lang=en', 'https://example.test/LMX/html/catalog.html?lang=ru',
+    'https://example.test/LMX/html/read.html?doc=introduction&lang=ru',
+    'https://example.test/LMX/html/read.html?doc=introduction.ru.md&lang=ru',
+    'https://example.test/LMX/html/read.html?doc=html/introduction.en.md&lang=en',
     'https://example.test/LMX/html/read.html?doc=catalog&lang=en',
     'https://example.test/LMX/html/read.html?doc=html/catalog.ru.md&lang=ru']){
+    assert.equal(currentPageLink(target,options),null);
     const root=move(b,target,'Math');assert.equal(new URL(root).searchParams.has('trail'),false);
     assert.equal(new URL(root).pathname,'/LMX/html/introduction.html');
+    assert.equal(currentPageLink(root,options),null);
     const departure=move(root,B,'Root');
     assert.equal(readNavigationTrail(departure,options).length,1);
     assert.deepEqual(ancestorLinks(departure,options),[]);
@@ -203,8 +208,7 @@ test('Direct entries persist the loaded title and original anchor across reload;
   assert.equal(new URL(currentPageLink(english,options).href).hash,'#line-8');
   const intro=initializeCurrentArrival('https://example.test/LMX/html/introduction.html?lang=ru',
     {...options,title:'Введение',initialHash:'#page-2-line-10'});
-  assert.equal(currentPageLink(intro,options).title,'Введение');
-  assert.equal(new URL(currentPageLink(intro,options).href).hash,'#page-2-line-10');
+  assert.equal(currentPageLink(intro,options),null);
   assert.equal(currentPageLink(loaded,{...options,addressableCurrent:false}),null);
 });
 

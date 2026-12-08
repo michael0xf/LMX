@@ -125,7 +125,7 @@ function visiblePanels(state, label) {
   assert.equal(state.current.lastDocument, true, label + ": current follows every ancestor and precedes Git/version");
   assert.equal(parseFloat(state.bottomPadding), 0, label + ": no bottom-panel padding remains");
   assert.equal(state.footerReservation.trim(), "", label + ": no footer height is reserved");
-  assert.equal(state.version.text, "v47");
+  assert.equal(state.version.text, "v49");
   assert.equal(state.version.last, true, label + ": the version is last in the shared inline links");
   assert.ok(Math.abs(state.header.top) <= 1, label + ": header stays at viewport top");
   assert.ok(Math.abs(state.headerReservation - state.header.height) <= 1, label + ": measured header height follows the actual layout");

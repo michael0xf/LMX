@@ -294,7 +294,7 @@ export function initializeCurrentArrival(currentUrl, options = {}) {
 export function currentPageLink(currentUrl, options = {}) {
   const config = configuration(options.htmlDir), current = viewerUrl(currentUrl, config);
   const from = current && canonicalViewerReference(current, options);
-  if (!from || options.addressableCurrent === false) return null;
+  if (!from || from.fixedRoot || options.addressableCurrent === false) return null;
   const arrival = readArrival(current) || {title:title(options.title, from.ref),
     position:position(options.initialHash ?? current.hash)};
   const destination = putTrail(new URL(from.ref, config.site), readNavigationTrail(current, options));

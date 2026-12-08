@@ -52,7 +52,7 @@
 
   const introductionUrl = entryUrl("introduction", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v47</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v49</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -148,7 +148,7 @@
   }
 
   function loadNavigationTrail() {
-    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=47", htmlDir).href)
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=49", htmlDir).href)
       .then(module => {
         navigationTrail = module;
         renderNavigationAncestors();
@@ -216,7 +216,7 @@
     el.title = labels[i];
   });
   controls.querySelector("[data-search-all]").addEventListener("click", async () => {
-    const { searchPageUrl } = await import(new URL("site-search.mjs?v=47", htmlDir).href);
+    const { searchPageUrl } = await import(new URL("site-search.mjs?v=49", htmlDir).href);
     const query = controls.querySelector("[data-find-input]").value.trim();
     const destinationTitle = t("Search all project files", "Поиск по всем файлам проекта") + (query ? ": " + query : "");
     location.href = navigationDestination(searchPageUrl(query, { htmlDir, language: lang }).href, { destinationTitle });
@@ -538,7 +538,7 @@
   let cHighlighting;
   function loadCHighlighting() {
     if (!cHighlighting) {
-      cHighlighting = import(new URL("c-highlight.mjs?v=47", htmlDir).href).catch(error => {
+      cHighlighting = import(new URL("c-highlight.mjs?v=49", htmlDir).href).catch(error => {
         console.warn("Source highlighting could not be loaded", error);
         return null;
       });
@@ -549,7 +549,7 @@
   let codeLanguages;
   function loadCodeLanguages() {
     if (!codeLanguages) {
-      codeLanguages = import(new URL("code-languages.mjs?v=47", htmlDir).href).catch(error => {
+      codeLanguages = import(new URL("code-languages.mjs?v=49", htmlDir).href).catch(error => {
         console.warn("Source-language routing could not be loaded", error);
         return null;
       });
@@ -826,7 +826,7 @@
   async function load() {
     await loadNavigationTrail();
     if (page === "reader" && requested === "search") {
-      const { mountSiteSearch } = await import(new URL("site-search.mjs?v=47", htmlDir).href);
+      const { mountSiteSearch } = await import(new URL("site-search.mjs?v=49", htmlDir).href);
       const query = address.searchParams.get("q") || "";
       controls.querySelector("[data-find-input]").value = query;
       const searchTitle = t("Search all project files", "Поиск по всем файлам проекта") + (query ? ": " + query : "");

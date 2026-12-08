@@ -147,7 +147,7 @@ async function gitRows(path, revision, line = null, click = false) {
     assert.equal(row.inline, true, "Git uses the same inline flow as the other navigation links");
     assert.equal(row.upper, true);
     assert.equal(row.footerCount, 0);
-    assert.equal(row.versionText, "v47");
+    assert.equal(row.versionText, "v49");
     assert.equal(row.versionLast, true, "Version is last in the common navigation flow");
     assert.equal(row.currentBeforeGit, true, "The current document is the last document entry immediately before Git");
     assert.equal(row.gitBeforeVersion, true);
@@ -329,7 +329,7 @@ try {
     ({ hidden: row.hidden, display: getComputedStyle(row).display, href: row.querySelector("a").getAttribute("href") })));
   assert.deepEqual(unknownRows, [{ hidden: true, display: "none", href: null }]);
   assert.equal(await page.locator(".site-footer-bottom").count(), 0);
-  assert.equal(await page.locator(".site-footer-links > :last-child").textContent(), "v47");
+  assert.equal(await page.locator(".site-footer-links > :last-child").textContent(), "v49");
   assert.equal(await page.locator(".doc-page").getAttribute("data-github-source-url"), null);
   checks.push({ name: "An unknown local file has no invented GitHub link", rows: unknownRows });
 

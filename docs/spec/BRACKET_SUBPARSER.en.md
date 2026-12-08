@@ -58,7 +58,7 @@ The builder reads a square Structure that names no matrix operation as an index 
 3. Inside a square region the builder reads every Frame `x: body` as the sequence `x`, `:`, body, recursively. A colon right after a name heads a Frame (grammar §5.5.1), so `values[lo:hi:step]` is the Frame `lo` with the Frame `hi` with `step`, `values[1:hi:2]` is the atoms `1` and `:` followed by the Frame `hi` with `2`, and `values[1:2:3]` is atoms only. All three give the same parts: start, stop and step from the flat sequence.
 4. Calls and groups are fields as written. `values[lo():hi():step()]` has start `lo()`, stop `hi()` and step `step()`. The colon after `)` has no head on its left, so it is an atom (grammar §5.5.1).
 5. Omitted fields are absent, not zero. `values[::2]` has an omitted start and stop, and step `2`. `values[0::2]` has start `0`, an omitted stop and step `2`. An empty group, as in `a[()]`, is a written field, not an omission.
-6. One or two separators divide start, stop and step. A third separator is a slice syntax error.
+6. One or two separators divide start, stop and step. A fourth slice part (three separators) is no builder or syntax error: the builder leaves the square as written, and semantic analysis refuses it at compile.
 7. The result is an Index or Slice graph description: each present field is its full expression, and each omitted field is absent. The builder does not read the Array, normalize a bound or reject a zero step; these belong to the consumer ([slice contract](TERNARY_AND_SLICES.en.md#slice-contract)).
 
 Accepted source forms, with the results of the slice contract:
@@ -125,10 +125,11 @@ For each position, test the admissible forms and the rejection of every inadmiss
 | Rejection class | Distinguishing test |
 |---|---|
 | Position inadmissible for the Structure | A matrix operation where an extent is required (`[*: 1:0]int: a`); a compact operation in an axis-extent position. Pair it with an admissible operation in an Expression and with an admissible operation inside an extent expression. |
-| Body does not match its role | A required index field is absent; omitted slice fields are allowed. Test a third separator and malformed axis rules or options. |
+| Body does not match its role | A required index field is absent; omitted slice fields are allowed. Test malformed axis rules or options. |
 | Error in a delegated expression or bounded region | The general parser's own failure: a missing or foreign delimiter, the end of input before a closer, malformed nesting. A shielded `]` or `:` stays inside its token. |
 | Several admissible readings | If the builder cannot choose one reading, it rejects the ambiguity before any effect. |
 | Value fails the selected contract | A zero slice stride, an invalid occurrence number or an invalid extent is rejected by the consumer. Record the successful parse and the separate consumer rejection. |
+| Meaning refusal at compile | A fourth slice part (three separators) and an undeclared name. The builder leaves the square as written; semantic analysis refuses it at compile, and its code is assigned in stage 3. Record the successful parse. |
 
 <a id="square-receiver"></a>
 ## 9. Shared receiver and arguments

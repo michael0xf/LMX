@@ -64,7 +64,7 @@ built parser matches that code is not checked here.
   Tree B: derived. Code: any other `:` with no head before it is an atom (`fields.lm2`, the `?` and `:` branch).
   Nearest recorded shape: `assign_colon_space_equal_refused` (exit 0) keeps a spaced colon as the atom `:`, here after a
   group rather than a name.
-- Rule: grammar 10 (a colon admits a bare head). The grammar does not state the spacing after the colon; the family
+- Rule: html/LMX_grammar.en.md#frames, "2.1 Compact, short and vertical forms": the colon creates a head-and-body form, whatever the head spelling. The grammar does not state the spacing after the colon; the family
   `spacing_colon_1` uses `x:a @ b` and is filed under this entry for that reason.
 - Meaning: **data grammar** (the colon is a structural delimiter).
 - Status: **today's parse kept until the author's review.** Family `spacing_colon_1` (marked NS-02).
@@ -260,7 +260,7 @@ built parser matches that code is not checked here.
 
 - A: `x: a.b` — tree: derived, one atom `a.b` (families `spacing3_dotword`, `spacing3_dotchain`).
 - B: `x: a . b` — tree: kept, `depth_kept_dot_with_spaces` (atoms `a`, `.`, `b`).
-- Rule: grammar 5 (the bare name is whatever the data grammar does not use for its own structure) and grammar 10 (horizontal whitespace separates fields).
+- Rule: html/LMX_grammar.en.md#identifiers, "1.2 Names" (the bare name is whatever the data grammar does not use for its own structure) and html/LMX_grammar.en.md#separators, "2.3 Fields, segments and missing positions" (horizontal whitespace separates fields).
 - Meaning: **data grammar** (the space makes separate fields).
 - Status: **today's parse kept until the author's review.**
 
@@ -275,7 +275,7 @@ built parser matches that code is not checked here.
     atom "b"
   ```
 - B: `a . + b` — the same four atoms (family `spacing4_dotsign`: four variants `a .+ b`, `a . + b`, `a  .+  b`, `a .+b`).
-- Rule: `scan_registry_compact_atom_piece` (`scan.lm2`) reads the dot as the atom `.` (only `.:` joins it) and the sign as its own atom; grammar 10 (horizontal whitespace separates fields) means the spaces change no token.
+- Rule: `scan_registry_compact_atom_piece` (`scan.lm2`) reads the dot as the atom `.` (only `.:` joins it) and the sign as its own atom; html/LMX_grammar.en.md#separators, "2.3 Fields, segments and missing positions" (horizontal whitespace separates fields) means the spaces change no token.
 - Meaning: **data grammar**; the depth meaning of the short form `.+` is compile-time semantics (Opus, 8 Dec).
 - Status: **derived; the spacing changes no token.**
 
@@ -298,7 +298,7 @@ built parser matches that code is not checked here.
 
 - A: `x: a.`op`` (record 352, `depth_joined_operator_refused`) — refused: code 18, «missing separator before quoted token», at the backtick (1:6). Kept until the author's review (Opus, 8 Dec).
 - A′: `x: a`op`` — the same refusal without the dot, at 1:5. No record yet.
-- B: `x: a `op`` — two fields, `a` and the exact name `` `op` ``; the space is the separator (grammar 10).
+- B: `x: a `op`` — two fields, `a` and the exact name `` `op` ``; the space is the separator (html/LMX_grammar.en.md#separators, "2.3 Fields, segments and missing positions").
 - Rule: the head loop of the reference P0 (`dev/l2src_sandbox/p0_parser.lm2`, the check for a quoted token inside a head) reports the missing separator at the start of the quoted token; the dot is no separator.
 - Meaning: **data grammar** (a quoted token glued to a word is a structure the data grammar cannot read).
 - Status: **refused, kept until the author's review.**
@@ -407,7 +407,7 @@ The author's words above: the conditional reads by the same principle as a slice
 The rules applied here: `@` is a word character (the author, 8 Dec); a square glued after a word is the head `word[` (7220d6611);
 a path is a stream of atoms and its last step before a colon heads the Frame (6.1, a75de42f3); a conditional has no pairing, a
 spaced colon is an atom, and a colon directly after a name heads a Frame (grammar 3.5, f57f91719); a sign is its own atom
-(grammar 10). Chained squares (after `]` or `)`) are not in this set: their trees come from Sonnet's set run.
+(html/LMX_grammar.en.md#identifiers, "1.2 Names"). Chained squares (after `]` or `)`) are not in this set: their trees come from Sonnet's set run.
 
 ### NS-22 — `@x` against `@ x`
 
@@ -546,7 +546,7 @@ spaced colon is an atom, and a colon directly after a name heads a Frame (gramma
 ### NS-40 — `1 +2`
 
 - A: `1 +2` — the atoms `1`, `+` and `2`; no unary atom is formed.
-- Rule: a sign is its own atom and a leading sign is an operator atom; spaces only separate fields (grammar 10). The author cancelled the formatting idea for unary operators (8 Dec).
+- Rule: a sign is its own atom and a leading sign is an operator atom; spaces only separate fields (html/LMX_grammar.en.md#separators, "2.3 Fields, segments and missing positions"). The author cancelled the formatting idea for unary operators (8 Dec).
 - Meaning: **data grammar**.
 - Status: **derived (8 Dec).**
 

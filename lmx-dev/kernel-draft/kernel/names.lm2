@@ -1,5 +1,10 @@
+include: "<stdint.h>"
 include: "<string.h>"
 
+# The tables of an arena's names, all ordinary graph data of that arena: the spellings of the canonical context, the
+# slot names and the declarations.  Their rows are chained newest first, as a checkpoint, a collection and a merge take
+# them; each row is also chained in a bucket of its key, or of its bytes for a spelling, so that none is found by walking
+# the rows.  An index is a Structure of bucket heads, made twice as large when a bucket grows long.
 Names:
     arena_bytes_count:
         @KernelArena: arena
@@ -18,42 +23,29 @@ Names:
             return: @lmx
             intern:
                 @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-                @@: head_place roots\names
-                @lmx: head (cast: (@lmx) \head_place)
-                @lmx: entry head
-                while: entry != 0
-                    @KernelLinkFields: fields (cast: (@KernelLinkFields) entry\storage)
-                    @lmx: existing fields\value
+                @lmx: buckets (cast: (@lmx) \roots\name_index)
+                @lmx: row (cast: (@lmx) \roots\names)
+                if: buckets != 0
+                    @@: slots (cast: (@@) buckets\storage)
+                    row := (cast: (@lmx) slots[Names\text_count\hash(bytes count) & (length(buckets) - 1U)])
+                while: row != 0
+                    @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
+                    @lmx: existing (cast: (@lmx) fields\value)
                     if: length(existing) = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
                         return: existing
-                    entry := (cast: (@lmx) \fields\next)
+                    if: buckets != 0
+                        row := (cast: (@lmx) \fields\chain)
+                    else:
+                        row := (cast: (@lmx) \fields\next)
+                    ---
                 @lmx: spelling Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) arena\root count)
                 if: spelling = 0
                     return: 0
                 if: count != 0U
                     Memory\destination_source_count\copy(spelling\storage bytes count)
-                @lmx: added spelling_next\create(spelling head)
-                if: added = 0
+                if: Names\arena_head_index_key_value\add(arena roots\names roots\name_index 0 (cast: (@) spelling)) != 0
                     return: 0
-                \head_place := added
                 return: spelling
-            ---
-            spelling_next:
-                @lmx: spelling
-                @lmx: next
-                return: @lmx
-                create:
-                    @: next_address next
-                    @byte: next_record Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @next_address)
-                    if: next_record = 0
-                        return: 0
-                    @lmx: entry Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelLinkFields) / sizeof(@))
-                    if: entry = 0
-                        return: 0
-                    @KernelLinkFields: fields (cast: (@KernelLinkFields) entry\storage)
-                    fields\value := spelling
-                    fields\next := (cast: (@@) next_record)
-                    return: entry
     ---
     arena_slot:
         @KernelArena: arena
@@ -63,14 +55,11 @@ Names:
             if: arena = 0 || arena\root = 0 || slot = 0
                 return: 0
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            @@: head_place roots\slot_names
-            @lmx: entry (cast: (@lmx) \head_place)
-            while: entry != 0
-                @KernelAssociationFields: fields (cast: (@KernelAssociationFields) entry\storage)
-                if: \fields\key = slot
-                    return: (cast: (@lmx) fields\value)
-                entry := (cast: (@lmx) \fields\next)
-            return: 0
+            @lmx: row Names\head_index_key\find(roots\slot_names roots\slot_index slot)
+            if: row = 0
+                return: 0
+            @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
+            return: (cast: (@lmx) fields\value)
     ---
     # the field of a Structure that holds name, the one at index among fields of the same name (kernel, named field
     # lookup: it follows the slot's name row)
@@ -126,35 +115,11 @@ Names:
             if: existing != 0
                 return: (cast: (int) (existing != record))
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            @@: head_place roots\slot_names
-            @lmx: head (cast: (@lmx) \head_place)
-            @lmx: added named_next\create(record head)
-            if: added = 0
+            @: held_slot slot
+            @@: key (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @held_slot))
+            if: key = 0
                 return: 1
-            \head_place := added
-            return: 0
-        ---
-        named_next:
-            @lmx: named
-            @lmx: next
-            return: @lmx
-            create:
-                @: slot_address slot
-                @: next_address next
-                @byte: slot_record Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @slot_address)
-                if: slot_record = 0
-                    return: 0
-                @byte: next_record Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @next_address)
-                if: next_record = 0
-                    return: 0
-                @lmx: entry Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelAssociationFields) / sizeof(@))
-                if: entry = 0
-                    return: 0
-                @KernelAssociationFields: fields (cast: (@KernelAssociationFields) entry\storage)
-                fields\key := (cast: (@@) slot_record)
-                fields\value := named
-                fields\next := (cast: (@@) next_record)
-                return: entry
+            return: Names\arena_head_index_key_value\add(arena roots\slot_names roots\slot_index key record)
     ---
     arena_structure:
         @KernelArena: arena
@@ -164,16 +129,12 @@ Names:
             if: arena = 0 || arena\root = 0 || structure = 0
                 return: 0
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            @@: head_place roots\declarations
-            @lmx: entry (cast: (@lmx) \head_place)
-            while: entry != 0
-                @KernelAssociationFields: fields (cast: (@KernelAssociationFields) entry\storage)
-                if: \fields\key = structure
-                    @@: slot_place (cast: (@@) fields\value)
-                    return: (cast: (@@) \slot_place)
-                ---
-                entry := (cast: (@lmx) \fields\next)
-            return: 0
+            @lmx: row Names\head_index_key\find(roots\declarations roots\declaration_index structure)
+            if: row = 0
+                return: 0
+            @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
+            @@: slot_place (cast: (@@) fields\value)
+            return: (cast: (@@) \slot_place)
     ---
     arena_structure_slot:
         @KernelArena: arena
@@ -195,35 +156,192 @@ Names:
             if: existing != 0
                 return: (cast: (int) (existing != slot))
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            @@: head_place roots\declarations
-            @lmx: head (cast: (@lmx) \head_place)
-            @lmx: added next\create(head)
-            if: added = 0
+            @: structure_address structure
+            @: held_slot slot
+            @@: key (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @structure_address))
+            @byte: value Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @held_slot)
+            if: key = 0 || value = 0
                 return: 1
-            \head_place := added
+            return: Names\arena_head_index_key_value\add(arena roots\declarations roots\declaration_index key value)
+    ---
+    # a new row of a key record and its value, newest of its rows, into its bucket
+    arena_head_index_key_value:
+        @KernelArena: arena
+        @@: head
+        @@: index
+        @@: key
+        @: value
+        return: int
+        add:
+            @: older \head
+            @: chained 0
+            @byte: next Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @older)
+            @byte: chain Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @chained)
+            @lmx: row Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelNameRowFields) / sizeof(@))
+            if: next = 0 || chain = 0 || row = 0
+                return: 1
+            @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
+            fields\key := key
+            fields\value := value
+            fields\next := (cast: (@@) next)
+            fields\chain := (cast: (@@) chain)
+            \head := row
+            if: \index = 0
+                Names\arena_head_index_count\fill(arena head index 64U)
+            else:
+                @lmx: buckets (cast: (@lmx) \index)
+                if: Names\buckets_row\put(buckets row) > 8U
+                    Names\arena_head_index_count\fill(arena head index 2U * length(buckets))
+                ---
             return: 0
-        ---
-        next:
-            @lmx: next
-            return: @lmx
-            create:
-                @: structure_address structure
-                @: slot_address slot
-                @: next_address next
-                @byte: structure_record Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @structure_address)
-                if: structure_record = 0
-                    return: 0
-                @byte: slot_record Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @slot_address)
-                if: slot_record = 0
-                    return: 0
-                @byte: next_record Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @next_address)
-                if: next_record = 0
-                    return: 0
-                @lmx: entry Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelAssociationFields) / sizeof(@))
-                if: entry = 0
-                    return: 0
-                @KernelAssociationFields: fields (cast: (@KernelAssociationFields) entry\storage)
-                fields\key := (cast: (@@) structure_record)
-                fields\value := slot_record
-                fields\next := (cast: (@@) next_record)
-                return: entry
+    ---
+    # the row of an address key among the rows of head, by the index of their buckets; without an index (there was no
+    # memory for one) the rows are walked
+    head_index_key:
+        @@: head
+        @@: index
+        @: key
+        return: @lmx
+        find:
+            @lmx: buckets (cast: (@lmx) \index)
+            @lmx: row (cast: (@lmx) \head)
+            if: buckets != 0
+                @@: slots (cast: (@@) buckets\storage)
+                row := (cast: (@lmx) slots[Names\address_count\bucket(key, length(buckets))])
+            while: row != 0
+                @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
+                if: \fields\key = key
+                    return: row
+                if: buckets != 0
+                    row := (cast: (@lmx) \fields\chain)
+                else:
+                    row := (cast: (@lmx) \fields\next)
+                ---
+            return: 0
+    ---
+    text_count:
+        const: @char: bytes
+        size_t: count
+        return: size_t
+        # FNV-1a of the bytes, of 32 bits
+        hash:
+            size_t: found 2166136261U
+            size_t: i 0U
+            while: i < count
+                found := (found ^ (cast: (size_t) (cast: (uchar) bytes[i]))) * 16777619U
+                i := i + 1U
+            return: found
+    ---
+    row_count:
+        @lmx: row
+        size_t: count
+        return: size_t
+        # the bucket of a row among count buckets: of its key's address, or, a spelling's row having none, of its bytes
+        bucket:
+            @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
+            if: fields\key = 0
+                @lmx: spelling (cast: (@lmx) fields\value)
+                return: Names\text_count\hash((cast: (@char) spelling\storage) length(spelling)) & (count - 1U)
+            return: Names\address_count\bucket(\fields\key count)
+    ---
+    address_count:
+        @: address
+        size_t: count
+        return: size_t
+        # the bucket of an address among count buckets, a power of two
+        bucket:
+            size_t: word (cast: (size_t) (cast: (uintptr_t) address)) / sizeof(@)
+            return: (word ^ (word >> 10U) ^ (word >> 20U)) & (count - 1U)
+    ---
+    buckets_row:
+        @lmx: buckets
+        @lmx: row
+        return: size_t
+        # the row into the bucket of its key; the rows of that bucket, counted up to 9
+        put:
+            @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
+            @@: slots (cast: (@@) buckets\storage)
+            size_t: at Names\row_count\bucket(row length(buckets))
+            \fields\chain := slots[at]
+            slots[at] := row
+            size_t: held 0U
+            @lmx: other row
+            while: other != 0 && held <= 8U
+                held := held + 1U
+                @KernelNameRowFields: walked (cast: (@KernelNameRowFields) other\storage)
+                other := (cast: (@lmx) \walked\chain)
+            return: held
+    ---
+    arena_head_index_count:
+        @KernelArena: arena
+        @@: head
+        @@: index
+        size_t: count
+        # an index of count buckets over every row of head; the former index stays when there is no memory for it
+        fill:
+            @lmx: buckets Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\structure(arena) arena\root count)
+            if: buckets = 0
+                return
+            # an arena's bytes are not zeroed
+            Memory\destination_value_count\fill(buckets\storage 0 count * sizeof(@))
+            @lmx: row (cast: (@lmx) \head)
+            while: row != 0
+                Names\buckets_row\put(buckets row)
+                @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
+                row := (cast: (@lmx) \fields\next)
+            \index := buckets
+    ---
+    head_index:
+        @@: head
+        @@: index
+        # the buckets made again from the rows of head, after rows left it (a revert, a collection)
+        rechain:
+            @lmx: buckets (cast: (@lmx) \index)
+            if: buckets = 0
+                return
+            Memory\destination_value_count\fill(buckets\storage 0 length(buckets) * sizeof(@))
+            @lmx: row (cast: (@lmx) \head)
+            while: row != 0
+                Names\buckets_row\put(buckets row)
+                @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
+                row := (cast: (@lmx) \fields\next)
+            ---
+    ---
+    arena_head_index_row:
+        @KernelArena: arena
+        @@: head
+        @@: index
+        @lmx: row
+        # rows that joined head from another arena (a merge), from row on, into the buckets of this one; the index is
+        # made large enough for all its rows if there was none or a bucket grew long
+        adopt:
+            @lmx: buckets (cast: (@lmx) \index)
+            int: crowded (cast: (int) (buckets = 0 && \head != 0))
+            @lmx: next row
+            while: buckets != 0 && next != 0
+                if: Names\buckets_row\put(buckets next) > 8U
+                    crowded := 1
+                @KernelNameRowFields: fields (cast: (@KernelNameRowFields) next\storage)
+                next := (cast: (@lmx) \fields\next)
+            if: crowded = 0
+                return
+            size_t: size Names\head_to_size_t\room(head)
+            if: buckets != 0 && size <= length(buckets)
+                size := 2U * length(buckets)
+            Names\arena_head_index_count\fill(arena head index size)
+    ---
+    head_to_size_t:
+        @@: head
+        return: size_t
+        # the least power of two from 64 that is no less than the rows of head
+        room:
+            size_t: rows 0U
+            @lmx: row (cast: (@lmx) \head)
+            while: row != 0
+                rows := rows + 1U
+                @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
+                row := (cast: (@lmx) \fields\next)
+            size_t: size 64U
+            while: size < rows
+                size := 2U * size
+            return: size

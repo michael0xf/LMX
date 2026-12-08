@@ -63,6 +63,8 @@ Ownership:
         splice:
             @KernelRootFields: into (cast: (@KernelRootFields) destination\root\storage)
             @KernelRootFields: from (cast: (@KernelRootFields) source\root\storage)
+            @lmx: joined_names (cast: (@lmx) \from\slot_names)
+            @lmx: joined_declarations (cast: (@lmx) \from\declarations)
             destination_source\append_chains(into\slot_names from\slot_names)
             destination_source\append_chains(into\declarations from\declarations)
             destination_source\append_chains(into\native from\native)
@@ -90,6 +92,8 @@ Ownership:
                     Memory\cell_value\release(@destination\eternal_last\next source\eternal_first)
                 destination\eternal_last := source\eternal_last
             Arena\arena\reindex(destination)
+            Names\arena_head_index_row\adopt(destination into\slot_names into\slot_index joined_names)
+            Names\arena_head_index_row\adopt(destination into\declarations into\declaration_index joined_declarations)
             \from\owner := 0
             \from\thread := 0
             \from\opened := 0

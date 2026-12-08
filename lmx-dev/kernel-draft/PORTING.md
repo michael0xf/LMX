@@ -96,10 +96,10 @@ Writer сверяет размер и alignment записи с её описа�
 | `lmx_graph_lmx`, `lmx_graph_get`, `lmx_graph_put`, `lmx_arena_refs_open_profiled` | `Records\arena_description_parent_count\create`, `Records\owner_index_to_ref_ref\address`, `Graph\arena_parent_count\create`, `Graph\arena_owner_index_value\put` | Плоский заголовок `parent/length/storage`; настоящий слот хранит адрес значения. | Единственный source builder, все written Frames/комментарии, codec. |
 | `lmx_types_fixed_description`, `lmx_types_bootstrap_references` | `Types\arena_to_int\start`, `Types\arena_to_int\arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type\build` | Конечное связывание обычных описаний; публикация корня после подготовки. | Полный набор исходных C-дверей и примитивов. |
 | `lmx_types_ref_intern`, `lmx_types_pointer_of`, `lmx_types_array_of` | `Types\arena_family_bytes_alignment_target_shape_requirements\intern`, `Types\arena_item`, `Types\arena_element_axes` | Канонический адрес полного поддерживаемого требования, сохранение написанных осей. | Модели, signatures, qualification, `satisfies`, conversion table. |
-| `lmx_types_enter`, `lmx_types_leave` | нет: затвор снят | Прежняя сериализация общего TYPE/name context не переносится (никаких блокировок в аренах). | Масштабируемый индекс; lifetime строк над локальными моделями. |
-| `lmx_graph_intern_find`, `lmx_graph_intern_in` | `Names\arena_bytes_count\intern` | Один адрес равного написания процесса; обычный Array<char>. | Полный словарь операторов и индекс. |
-| `lmx_graph_name_address`, `lmx_graph_name_of`, `lmx_source_name_publish` | `Names\arena_slot_bytes_count\bind`, `Names\arena_slot\lookup` | Ключ — адрес слота; публикация после подготовки; collector удаляет ключи из освобождаемого чанка. | Полный input/output boundary и более точная граница живого ключа внутри чанка. |
-| Норма Structure → declaration-slot | `Names\arena_structure_slot\register`, `Names\arena_structure\find` | Второй alias не заменяет собственное объявление структуры; collector сохраняет raw storage слота. | Подключение source builder. |
+| `lmx_types_enter`, `lmx_types_leave` | нет: затвор снят | Прежняя сериализация общего TYPE/name context не переносится (никаких блокировок в аренах). | Индекс описаний TYPE; lifetime строк над локальными моделями. |
+| `lmx_graph_intern_find`, `lmx_graph_intern_in`, `lmx_ids_code` | `Names\arena_bytes_count\intern` | Один адрес равного написания процесса; обычный Array<char>. Поиск идёт по индексу корзин байтов; бинарный поиск `lmx_ids` по отсортированному массиву заменён: разбор заносит написания по одному, и сдвиг при вставке делает работу квадратичной. | Полный словарь операторов. |
+| `lmx_graph_name_address`, `lmx_graph_name_of`, `lmx_source_name_publish` | `Names\arena_slot_bytes_count\bind`, `Names\arena_slot\lookup` | Ключ — адрес слота; поиск по индексу корзин вместо просмотра строк; публикация после подготовки; collector удаляет ключи из освобождаемого чанка. | Полный input/output boundary и более точная граница живого ключа внутри чанка. |
+| Норма Structure → declaration-slot | `Names\arena_structure_slot\register`, `Names\arena_structure\find` | Второй alias не заменяет собственное объявление структуры; collector сохраняет raw storage слота; тот же индекс корзин. | Подключение source builder. |
 | `lmx_native_table_set`, `lmx_native_descriptor`, `lmx_native_bind` | `Tables\arena_key\native`, `Tables\arena_key_value\native`; пара `comment` | Отдельные обычные ассоциации, named API при общем DATA. | Native signatures, variants и полный `sys\native` consumer. |
 | `lmx_array_new_physical_profiled`, `lmx_array_new_child_profiled`, `lmx_array_new_declared` | `Arrays\arena_description_parent_count_source\create`, `Arrays\arena_description_product_unknown`, `Arrays\arena_description_count`, `Arrays\arena_item_axis_result` | Экземпляр Array с момента объявления, плотные элементы, ограничения по написанному TYPE. | Все виды элементов, admission/conversion и consumer объявления. |
 | `lmx_list_grow` | `Arrays\arena_item_count\resize`, `Arrays\arena_item_result`, `Arrays\arena_item_capacity_count` | Новое storage подготавливается до публикации; резерв хранится отдельно. | Полный `sys\reserve`, операции последовательностей и element references после роста. |
@@ -115,6 +115,13 @@ Writer сверяет размер и alignment записи с её описа�
 `layout.lm2` задаёт именованные физические views обычных записей: `KernelRootFields`,
 `KernelTypeFields`, строки имён/ассоциаций/резерва, Message и Thread. Значения этих записей
 лежат в том же потоке арены. Native view не является отдельным C-владельцем семантики.
+
+Три таблицы имён (написания канонического context, имена слотов, объявления) — обычные строки графа,
+новые впереди, как их берут checkpoint, сборщик и слияние арен. Каждая строка стоит ещё в корзине: по
+адресу своего ключа, а строка написания, ключа не имеющая, — по байтам. Индекс — Structure голов корзин,
+вдвое больше прежней, когда корзина вырастает длиннее восьми строк; без памяти для него строки
+просматриваются подряд. Checkpoint и сборщик перестраивают корзины по оставшимся строкам, слияние
+добавляет пришедшие. Заносит написания один писатель: при росте цепочки корзин переписываются.
 
 `KernelArena` управляет обычной и вечной цепочками чанков и хранит страничный индекс (`KernelPages`), контекст
 активаций своего Thread (`KernelContext`), рабочую арену сборщика, адрес корня и факт завершённого начального

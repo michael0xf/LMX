@@ -135,8 +135,124 @@ NamesCheck:
         if: ExecutionRoots\arena_token\release(third token) != 0
             return: 55
         Arena\arena\release(third)
+        int: result many\names(arena)
+        if: result != 0
+            return: result
         Arena\arena\release(arena)
         return: 0
+    many:
+        @KernelArena: canonical
+        return: int
+        # many names: spellings and slot names found through indexes widened again and again, each spelling once, and
+        # slot names kept by a revert, a collection and a merge
+        names:
+            @KernelArena: work Arena\chunk_size\create(4096U)
+            @KernelArena: scratch Arena\chunk_size\create(4096U)
+            @KernelArena: donor Arena\chunk_size\create(4096U)
+            if: work = 0 || scratch = 0 || donor = 0
+                return: 60
+            if: Types\arena_canonical\start(work canonical) != 0 || Types\arena_canonical\start(scratch canonical) != 0 || Types\arena_canonical\start(donor canonical) != 0
+                return: 60
+            @lmx: held Graph\arena_parent_count\create(work 0 300U)
+            if: held = 0 || NamesCheck\arena_structure_letter\bound(work held 'n') != 0 || NamesCheck\arena_structure_letter\found(work held 'n') != 0
+                return: 61
+            @lmx: point Checkpoint\scratch_arena\mark(scratch work)
+            @lmx: later Graph\arena_parent_count\create(work 0 600U)
+            if: point = 0 || later = 0 || NamesCheck\arena_structure_letter\bound(work later 'm') != 0
+                return: 63
+            @@: later_slots (cast: (@@) later\storage)
+            @@: first_later @later_slots[0]
+            if: Checkpoint\arena_point\revert(work point) != 0
+                return: 64
+            if: Names\arena_slot\lookup(work first_later) != 0 || NamesCheck\arena_to_int\indexed(work) != 0 || NamesCheck\arena_structure_letter\found(work held 'n') != 0
+                return: 65
+            # names of a Structure that nothing holds, which a collection drops from the rows and the buckets
+            if: NamesCheck\heap\fill(work) != 0
+                return: 66
+            @lmx: dropped Graph\arena_parent_count\create(work 0 100U)
+            if: dropped = 0 || NamesCheck\heap\fill(work) != 0 || NamesCheck\arena_structure_letter\bound(work dropped 'x') != 0
+                return: 66
+            @lmx: token ExecutionRoots\arena_value\retain(work, (cast: (@byte) held))
+            if: token = 0 || Collection\arena_thread\collect(work 0) != 0
+                return: 66
+            if: NamesCheck\arena_to_int\indexed(work) != 0 || NamesCheck\arena_structure_letter\found(work held 'n') != 0
+                return: 67
+            @lmx: given Graph\arena_parent_count\create(donor 0 300U)
+            if: given = 0 || NamesCheck\arena_structure_letter\bound(donor given 'd') != 0
+                return: 68
+            if: Ownership\destination_source_to_int\preflight(work donor) != Ownership\status\ok
+                return: 69
+            Ownership\destination_source_to_int\splice(work donor)
+            if: NamesCheck\arena_to_int\indexed(work) != 0 || NamesCheck\arena_structure_letter\found(work given 'd') != 0 || NamesCheck\arena_structure_letter\found(work held 'n') != 0
+                return: 70
+            if: ExecutionRoots\arena_token\release(work token) != 0
+                return: 71
+            Arena\arena\release(donor)
+            Arena\arena\release(scratch)
+            Arena\arena\release(work)
+            return: 0
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        # every slot name row stands in one bucket, and the buckets hold no other
+        indexed:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            size_t: listed 0U
+            @lmx: row (cast: (@lmx) \roots\slot_names)
+            while: row != 0
+                listed := listed + 1U
+                @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
+                row := (cast: (@lmx) \fields\next)
+            @lmx: buckets (cast: (@lmx) \roots\slot_index)
+            if: buckets = 0
+                return: listed != 0U
+            @@: slots (cast: (@@) buckets\storage)
+            size_t: chained 0U
+            size_t: i 0U
+            while: i < length(buckets) && chained <= listed
+                row := (cast: (@lmx) slots[i])
+                while: row != 0 && chained <= listed
+                    chained := chained + 1U
+                    @KernelNameRowFields: in_bucket (cast: (@KernelNameRowFields) row\storage)
+                    row := (cast: (@lmx) \in_bucket\chain)
+                i := i + 1U
+            return: chained != listed
+    ---
+    # the name of a slot: letter and the number of a scrambled order, so the spellings arrive out of order
+    arena_structure_letter:
+        @KernelArena: arena
+        @lmx: structure
+        char: letter
+        return: int
+        bound:
+            @char: spelled (cast: (@char) Memory\count_size\allocate(16U 1U))
+            if: spelled = 0
+                return: 1
+            @@: slots (cast: (@@) structure\storage)
+            size_t: i 0U
+            while: i < length(structure)
+                int: size c.snprintf(spelled 16U "%c%u" letter (cast: (uint) ((i * 173U) % length(structure))))
+                if: Names\arena_slot_bytes_count\bind(arena @slots[i] spelled (cast: (size_t) size)) != 0
+                    return: 1
+                i := i + 1U
+            Memory\address\free(spelled)
+            return: 0
+        found:
+            @char: spelled (cast: (@char) Memory\count_size\allocate(16U 1U))
+            if: spelled = 0
+                return: 1
+            @@: slots (cast: (@@) structure\storage)
+            size_t: i 0U
+            while: i < length(structure)
+                int: size c.snprintf(spelled 16U "%c%u" letter (cast: (uint) ((i * 173U) % length(structure))))
+                @lmx: spelling Names\arena_bytes_count\intern(arena spelled (cast: (size_t) size))
+                if: spelling = 0 || Names\arena_slot\lookup(arena @slots[i]) != spelling
+                    return: 1
+                i := i + 1U
+            Memory\address\free(spelled)
+            return: 0
+    ---
     heap:
         @KernelArena: heap
         return: int

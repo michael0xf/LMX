@@ -21,7 +21,9 @@ Checkpoint:
             saved\root := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena\root)
             saved\ready := RuntimeRecords\arena_value_to_ref_int\make(scratch arena\ready)
             saved\slot_names := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\slot_names)
+            saved\slot_index := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\slot_index)
             saved\declarations := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\declarations)
+            saved\declaration_index := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\declaration_index)
             saved\native := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\native)
             saved\reserves := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\reserves)
             saved\absents := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\absents)
@@ -67,11 +69,16 @@ Checkpoint:
             arena\root := (cast: (@lmx) \saved\root)
             arena\ready := \saved\ready
             \roots\slot_names := \saved\slot_names
+            \roots\slot_index := \saved\slot_index
             \roots\declarations := \saved\declarations
+            \roots\declaration_index := \saved\declaration_index
             \roots\native := \saved\native
             \roots\reserves := \saved\reserves
             \roots\absents := \saved\absents
             \roots\owner := \saved\owner
             \roots\thread := \saved\thread
             \roots\opened := \saved\opened
+            # the saved indexes predate the point; their buckets are made again from the rows that remain
+            Names\head_index\rechain(roots\slot_names roots\slot_index)
+            Names\head_index\rechain(roots\declarations roots\declaration_index)
             return: 0

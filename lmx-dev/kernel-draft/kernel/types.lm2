@@ -91,11 +91,20 @@ Types:
                 roots\names := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                 if: roots\names = 0
                     return: 0
+                roots\name_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\name_index = 0
+                    return: 0
                 roots\slot_names := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                 if: roots\slot_names = 0
                     return: 0
+                roots\slot_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\slot_index = 0
+                    return: 0
                 roots\declarations := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                 if: roots\declarations = 0
+                    return: 0
+                roots\declaration_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                if: roots\declaration_index = 0
                     return: 0
                 roots\native := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                 if: roots\native = 0
@@ -647,8 +656,14 @@ Types:
             into\slot_names := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys\alignof(@) @empty))
             if: into\slot_names = 0
                 return: 1
+            into\slot_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys\alignof(@) @empty))
+            if: into\slot_index = 0
+                return: 1
             into\declarations := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys\alignof(@) @empty))
             if: into\declarations = 0
+                return: 1
+            into\declaration_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys\alignof(@) @empty))
+            if: into\declaration_index = 0
                 return: 1
             into\native := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys\alignof(@) @empty))
             if: into\native = 0

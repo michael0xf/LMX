@@ -44,9 +44,13 @@ layout:
         @lmx: floating_class
         @lmx: types
         @@: type_rows
+        # the rows of spellings (canonical), slot names and declarations, newest first, and the buckets of those rows
         @@: names
+        @@: name_index
         @@: slot_names
+        @@: slot_index
         @@: declarations
+        @@: declaration_index
         @@: native
         @@: reserves
         @@: absents
@@ -62,6 +66,13 @@ layout:
         @@: key
         @: value
         @@: next
+    # a row of a name table, chained also in a bucket: of the address of its key, or, a spelling's row having no key,
+    # of the bytes of its value
+    KernelNameRowFields:
+        @@: key
+        @: value
+        @@: next
+        @@: chain
     KernelReserveFields:
         @@: key
         @size_t: capacity
@@ -473,7 +484,9 @@ layout:
         @@: root
         @int: ready
         @@: slot_names
+        @@: slot_index
         @@: declarations
+        @@: declaration_index
         @@: native
         @@: reserves
         @@: absents

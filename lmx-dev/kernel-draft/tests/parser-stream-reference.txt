@@ -819,11 +819,20 @@ structure fields=3
     atom "y"
     atom "+"
     atom "1"
-== off_composite 9 76 0
-#a\\b: 1
+== off_composite 9 77 0
+#a[i]: 1
 structure fields=1
-  frame head="#a\b" body=structure fields=1
+  frame head="#a[i]" body=structure fields=1
     atom "1"
+== off_path 9 49 0
+#a\\b: 1
+REFUSED 6 1:1 unexpected character in field list
+== off_square 8 86 0
+#a[i] y
+structure fields=2
+  frame head="#a[" body=structure fields=1
+    atom "i"
+  atom "y"
 == off_anonymous 9 97 0
 #(a b) c
 structure fields=2

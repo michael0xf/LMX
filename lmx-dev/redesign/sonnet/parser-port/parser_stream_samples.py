@@ -194,8 +194,12 @@ GRAMMAR = {
     "off_after_atom": ("#Draft: 1\nx #(y + 1)\n",
                        'structure fields=3\n  frame head="#Draft" body=structure fields=1\n    atom "1"\n  atom "x"\n'
                        '  frame head="#" body=structure fields=3\n    atom "y"\n    atom "+"\n    atom "1"\n'),
-    "off_composite": ("#a\\b: 1\n",
-                      'structure fields=1\n  frame head="#a\\b" body=structure fields=1\n    atom "1"\n'),
+    "off_composite": ("#a[i]: 1\n",
+                      'structure fields=1\n  frame head="#a[i]" body=structure fields=1\n    atom "1"\n'),
+    # a path starts with an atom, which a # does not disable
+    "off_path": ("#a\\b: 1\n", "REFUSED 6 1:1 unexpected character in field list\n"),
+    "off_square": ("#a[i] y\n",
+                   'structure fields=2\n  frame head="#a[" body=structure fields=1\n    atom "i"\n  atom "y"\n'),
     "off_anonymous": ("#(a b) c\n",
                       'structure fields=2\n  frame head="#" body=structure fields=2\n    atom "a"\n    atom "b"\n'
                       '  atom "c"\n'),

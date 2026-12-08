@@ -21,7 +21,7 @@ Text:
             return: value >= '0' && value <= '9'
         # a sign of the data grammar: no word holds one, and each reads as an atom of its own
         is_sign:
-            @char: signs "=:.\\@?+-*/%!<>&|^~"
+            @char: signs "=:.\\?+-*/%!<>&|^~"
             size_t: i 0U
             while: signs[i] != 0
                 if: signs[i] = value

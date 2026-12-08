@@ -80,16 +80,17 @@ ParserOutputCheck:
             return: declarations()
         # each sample printed is the tree of its source: the former P0's, or the grammar's where they differ
         samples:
-            @char: words "D{ x{ a + b } < p \\ field > f{ g ( ) ( a b ) } }"
+            @char: words "D{ x{ a + b } p \\ field f{ g ( ) ( a b ) } }"
             @char: literals "D{ x{ 5 0x1f 010 10U 1.5 'c' L'd' \"a\\nb\" } }"
             @char: calls "D{ f{ a ,, c } g{ } h{ a b } }"
             @char: squares "D{ x{ [ 1 2 ] } y{ a [ i ] } }"
-            @char: records "D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } < @@ int >{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }"
-            @char: trees "D{ int{ x f{ } } < @ char >{ s \"ab\" } < [ ] int >{ a [ 1 2 ] } char{ c 300 } uint{ v - 1 } bool{ b 2 } < @ int >{ p 0 } }"
-            @char: heads "D{ < @ Model >{ m } < a \\ b >{ 1 } < [ n + 1 ] int >{ a } }"
+            @char: records "D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } @@int{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }"
+            @char: trees "D{ int{ x f{ } } @char{ s \"ab\" } < [ ] int >{ a [ 1 2 ] } char{ c 300 } uint{ v - 1 } bool{ b 2 } @int{ p 0 } }"
+            @char: heads "D{ @Model{ m } < [ n + 1 ] int >{ a } }"
             @char: depth "D{ x{ a .{ d } + b } }"
-            []@char: names ["words" "literals" "calls" "squares" "records" "trees" "heads" "depth"]
-            []@char: texts [words literals calls squares records trees heads depth]
+            @char: paths "D{ a \\ b{ 1 } }"
+            []@char: names ["words" "literals" "calls" "squares" "records" "trees" "heads" "depth" "paths"]
+            []@char: texts [words literals calls squares records trees heads depth paths]
             size_t: i 0U
             while: i < length(names)
                 if: named_text\matches(names[i] texts[i]) = 0
@@ -153,7 +154,7 @@ ParserOutputCheck:
             return: 0
         # the records of declarations: their TYPEs, values, names and parents
         records:
-            @lmx: d frame\inside("D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } < @@ int >{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }")
+            @lmx: d frame\inside("D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } @@int{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }")
             if: d = 0 || length(d) != 9U
                 return: 30
             if: record_slot\is(d 0U "x" "int" 5) = 0 || record_slot\is(d, 1U, "n", "int", -5) = 0
@@ -176,14 +177,14 @@ ParserOutputCheck:
         # the name atom is one record of an arena; a composite name is the Structure of its parts; a named Structure is
         # found from its slot
         names:
-            @lmx: d frame\inside("D{ a b < @ x > f{ a } < p \\ q >{ } }")
+            @lmx: d frame\inside("D{ a b < [ 2 ] x > f{ a } < @ [ 2 ] q >{ } }")
             if: d = 0 || length(d) != 5U
                 return: 40
             @byte: atom Records\arena_description\intern(arena Types\arena_to_ref_lmx\name(arena))
             if: slot_value\at(d 0U) != atom || slot_value\at(d 1U) != atom || slot_value\at(d 2U) != atom || slot_name\is(d 1U "b") = 0
                 return: 41
             @lmx: parts Names\arena_slot\lookup(arena, (cast: (@@) d\storage) + 2U)
-            if: parts = 0 || length(parts) != 2U || atom_slot\is(parts 0U "@") = 0 || atom_slot\is(parts 1U "x") = 0
+            if: parts = 0 || length(parts) != 2U || slot_name\is(parts 0U "[") = 0 || atom_slot\is(parts 1U "x") = 0
                 return: 42
             @lmx: f (cast: (@lmx) slot_value\at(d 3U))
             if: parent(f) != d || Names\arena_structure\find(arena f) != (cast: (@@) d\storage) + 3U
@@ -205,10 +206,10 @@ ParserOutputCheck:
                 i := i + 1U
             # no literal value, or not one name and one value
             []@char: expressions ["int{ n - - 1 }" "int{ n + 5 }" "int{ n 2 - 5 }" "int{ n ( 5 6 ) }" "int{ n [ 5 ] }"]
-            []@char: shapes ["int{ n 5 6 }" "int{ 5 }" "int{ }" "int{ < a \\ b > 5 }" "%int{ x }"]
+            []@char: shapes ["int{ n 5 6 }" "int{ 5 }" "int{ }" "int{ < @ b > 5 }" "%int{ x }"]
             # a value that is not exactly one of the TYPE, or a TYPE whose value is not written as a literal
             []@char: values ["short{ s 32768 }" "int{ n 0x80000000 }" "float{ f 0.1 }" "int{ n \"a\" }" "lmx{ m 0 }" "void{ v }"]
-            []@char: addresses ["< @ int >{ p - 1 }" "< @ int >{ p 1.5 }" "< @ int >{ p x }" "< @ int >{ p < @ i > }" "< @ int >{ p \"ab\" }" "< @ char >{ s L\"ab\" }" "@{ q \"ab\" }"]
+            []@char: addresses ["@int{ p - 1 }" "@int{ p 1.5 }" "@int{ p x }" "@int{ p @i }" "@int{ p \"ab\" }" "@char{ s L\"ab\" }" "@{ q \"ab\" }"]
             # an extent that is no integer literal, an element no Array holds, a string of another length or element
             []@char: extents ["< [ n ] int >{ k }" "< [ - 1 ] int >{ k }" "< [ 2.0 ] int >{ k }" "< [ ] void >{ z }"]
             []@char: strings ["< [ 3 ] char >{ t \"ab\" }" "< [ ] int >{ a \"ab\" }" "< [ ] char >{ s 'a' }" "< [ ] char >{ s \"\" }" "< [ 2 ] char >{ z \"\\0\\0\" }"]
@@ -217,7 +218,11 @@ ParserOutputCheck:
             []@char: squares ["< [ ] int >{ a [ 1 b ] }" "< [ ] int >{ a [ 1 - ] }" "< [ ] uchar >{ a [ 300 ] }" "< [ 3 ] int >{ a [ 1 2 ] }" "< [ ] int >{ a ( 1 2 ) }" "< [ ] @ char >{ s [ \"a\" ] }" "< [ 2 ] int >{ a [ 0 0 ] }" "< [ ] int >{ a [ ] }" "int{ a [ 1 ] }" "< [ ] int >{ a [ [ 1 ] ] }" "< [ 2 ] [ 3 ] int >{ m [ [ 1 2 ] [ 3 4 ] [ 5 6 ] ] }" "< [ ] [ ] int >{ m [ [ 1 2 ] [ 3 4 ] ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] 3 4 ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] [ 3 ] ] }" "< [ 2 ] [ 2 ] int >{ m [ ( 1 2 ) ( 3 4 ) ] }"]
             if: listed\trees(expressions) = 0 || listed\trees(shapes) = 0 || listed\trees(values) = 0 || listed\trees(extents) = 0 || listed\trees(strings) = 0 || listed\trees(addresses) = 0 || listed\trees(squares) = 0
                 return: 51
-            if: string_text\is("< @ char >{ s \"ab\" }" "ab" 2U) = 0 || string_text\is("< @ char >{ s \"\" }" "" 0U) = 0
+            # a Frame after a \ ends a path and declares nothing
+            @lmx: stepped text_to_ref_lmx\structure("p \\ int{ x 5 }")
+            if: stepped = 0 || length(stepped) != 3U || Records\value\type_of((cast: (@byte) slot_value\at(stepped 2U))) != Types\arena_to_ref_lmx\structure(arena)
+                return: 63
+            if: string_text\is("@char{ s \"ab\" }" "ab" 2U) = 0 || string_text\is("@char{ s \"\" }" "" 0U) = 0
                 return: 55
             []int: signed [1, -2, 3, 4]
             []int: nothing [0]
@@ -230,7 +235,7 @@ ParserOutputCheck:
             if: array_text\is("< [ ] char >{ s [ 'a' 98 ] }" 2U) = 0 || Memory\left_right_count\compare((cast: (@lmx) spelled)\storage, "ab", 2U) != 0
                 return: 58
             # a graph write into a string record stores the address and leaves a record of its declared @char
-            @lmx: retyped text_to_ref_lmx\structure("< @ char >{ s \"ab\" }")
+            @lmx: retyped text_to_ref_lmx\structure("@char{ s \"ab\" }")
             @byte: held (cast: (@byte) slot_value\at(retyped 0U))
             @byte: pointed slot_text\first("char{ x 'x' }")
             if: held = 0 || pointed = 0 || Records\arena_value_source\assign(arena held @pointed) != 0
@@ -246,9 +251,9 @@ ParserOutputCheck:
                 return: 62
             Memory\address\free(shown)
             # a non-negative integer literal is the address of a pointer
-            if: address_text\is("@{ q 16384 }" 16384ULL) = 0 || address_text\is("< @ int >{ p 0 }" 0ULL) = 0 || address_text\is("< @@ int >{ pp 'a' }" 97ULL) = 0
+            if: address_text\is("@{ q 16384 }" 16384ULL) = 0 || address_text\is("@int{ p 0 }" 0ULL) = 0 || address_text\is("@@int{ pp 'a' }" 97ULL) = 0
                 return: 54
-            []@char: arrays ["< [ 2 ] [ 3 ] int >{ g }" "< [ ] [ 3 ] int >{ h }" "< [ 2 ] char >{ t \"ab\" }" "< [ ] wchar_t >{ w L\"x\" }" "< [ 2 ] @ int >{ r }"]
+            []@char: arrays ["< [ 2 ] [ 3 ] int >{ g }" "< [ ] [ 3 ] int >{ h }" "< [ 2 ] char >{ t \"ab\" }" "< [ ] wchar_t >{ w L\"x\" }" "< [ 2 ] @int >{ r }"]
             []size_t: elements [6U 0U 2U 1U 2U]
             i := 0U
             while: i < length(arrays)
@@ -256,7 +261,7 @@ ParserOutputCheck:
                     Platform\text_code\line(arrays[i] 52)
                     return: 52
                 i := i + 1U
-            @byte: bare slot_text\first("< @ void >{ v }")
+            @byte: bare slot_text\first("@void{ v }")
             @byte: reference slot_text\first("< @ [ 3 ] int >{ pa }")
             if: Records\value\type_of(bare) != Types\arena_to_ref_lmx\absent_pointer(arena) || Records\value\type_of(reference) = Records\value\type_of(bare)
                 return: 53
@@ -318,7 +323,7 @@ ParserOutputCheck:
                                 head := Names\arena_bytes_count\intern(arena, text + openers[depth], sizes[depth] - 1U)
                             Parser\document_body_head_inner\frame(document outer head inner)
                         if: first = '>' && size = 1U
-                            Parser\document_body_inner\path(document outer inner)
+                            Parser\document_body_inner\composite(document outer inner)
                         if: first = '>' && size = 2U
                             # >{ : the Structure of the parts is the head of the body that follows
                             heads[depth] := Parser\document_body_to_ref_lmx\close(document inner)

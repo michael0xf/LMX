@@ -394,6 +394,11 @@ Admission:
             if: name = 0 || Records\value\type_of(value) != Types\arena_to_ref_lmx\name(arena) || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
                 return: 0
             return: length(name) = 1U && \(cast: (@char) name\storage) = '-'
+        # the atom of a \, which parts the steps of a path
+        step:
+            if: name = 0 || Records\value\type_of(value) != Types\arena_to_ref_lmx\name(arena) || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            return: length(name) = 1U && \(cast: (@char) name\storage) = '\\'
         # a [...]: a Structure named [
         square:
             if: name = 0 || Records\value\type_of(value) != Types\arena_to_ref_lmx\structure(arena) || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)

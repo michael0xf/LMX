@@ -40,12 +40,12 @@ static size_t refused(const char *t, size_t stop, size_t i, size_t answer) {
 
 /* the words of the port: a dot stays in a word unless (, : or a sign follows it, and no door atom is read */
 static int word_byte(char c) {
-    return c != 0 && strchr(" \t\r\n,;()[]{}#`\"'=:.\\@?+-*/%!<>&|^~", c) == 0;
+    return c != 0 && strchr(" \t\r\n,;()[]{}#`\"'=:.\\?+-*/%!<>&|^~", c) == 0;
 }
 
 static int inner_dot(const char *t, size_t stop, size_t i) {
     return i < stop && t[i] == '.' && (i + 1 >= stop || (t[i + 1] != '(' && (t[i + 1] == 0
-        || strchr("=:.\\@?+-*/%!<>&|^~", t[i + 1]) == 0)));
+        || strchr("=:.\\?+-*/%!<>&|^~", t[i + 1]) == 0)));
 }
 
 static size_t compact(const char *t, size_t stop, size_t i) {
@@ -112,7 +112,7 @@ int main(int argc, char **argv) {
 
 
 # the word rule that replaces the former identifier classes (Text\value\is_word_byte)
-WORD = r"""strchr(" \t\r\n,;()[]{}#`\"'=:.\\@?+-*/%!<>&|^~", {c}) == 0 && {c} != 0"""
+WORD = r"""strchr(" \t\r\n,;()[]{}#`\"'=:.\\?+-*/%!<>&|^~", {c}) == 0 && {c} != 0"""
 RULES = {"is_bare_identifier_start": "(" + WORD + ") && !({c} >= '0' && {c} <= '9')",
          "is_bare_identifier_rest": WORD}
 

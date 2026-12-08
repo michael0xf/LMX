@@ -103,11 +103,9 @@ structure fields=1
       atom "0"
 == heads
 structure fields=1
-  frame head="D" body=structure fields=3
+  frame head="D" body=structure fields=2
     frame head="@Model" body=structure fields=1
       atom "m"
-    frame head="a\b" body=structure fields=1
-      atom "1"
     frame head="[n + 1]int" body=structure fields=1
       atom "a"
 == comment
@@ -124,3 +122,10 @@ structure fields=1
         atom "d"
       atom "+"
       atom "b"
+== paths
+structure fields=1
+  frame head="D" body=structure fields=3
+    atom "a"
+    atom "\"
+    frame head="b" body=structure fields=1
+      atom "1"

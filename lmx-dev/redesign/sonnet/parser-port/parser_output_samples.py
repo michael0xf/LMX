@@ -22,16 +22,19 @@ SAMPLES = {
                '    [2]int: a\n    []char: s "ab"\n',
     "trees": 'D:\n    int: x f()\n    @char: s "ab"\n    []int: a [1 2]\n    char: c 300\n    uint: v -1\n'
              '    bool: b 2\n    @int: p 0\n',
-    "heads": "D:\n    @Model: m\n    a\\b(1)\n    [n + 1]int: a\n",
+    "heads": "D:\n    @Model: m\n    [n + 1]int: a\n",
     "comment": "# top\nD:\n    # inner\n    f: a # tail\n",
 }
 # Where the former P0 differs from the grammar, the expected tree comes from the grammar (STEP2-PLAN 5). It joins
 # .(d) with the + after it into the Frame + of d; the grammar keeps the modifier a field of its own, the Frame "."
-# (grammar 5.6): a .(d)+ b is a, .(d), +, b.
+# (grammar 5.6): a .(d)+ b is a, .(d), +, b. And it joins a path into one head; the grammar keeps its atoms, the last
+# step heading the Frame (grammar 6.1).
 FROM_GRAMMAR = {
     "depth": 'structure fields=1\n  frame head="D" body=structure fields=1\n    frame head="x" body=structure fields=4\n'
              '      atom "a"\n      frame head="." body=structure fields=1\n        atom "d"\n'
              '      atom "+"\n      atom "b"\n',
+    "paths": 'structure fields=1\n  frame head="D" body=structure fields=3\n    atom "a"\n    atom "\\"\n'
+             '    frame head="b" body=structure fields=1\n      atom "1"\n',
 }
 TAIL = re.compile(r"\s##(?:\s+(?:\{[^{}]*\}|\[[^\[\]]*\]))*\s*$")
 

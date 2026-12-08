@@ -31,28 +31,20 @@ GraphDump:
             word\add("\n")
             walk()
             return: out
-        # The Structures open, each with its next slot and the indent of its lines, on a stack that grows. The parts of a
-        # composite name are marked joined; a [...] among them is printed as the former atoms [ ... ], whose ] closes.
+        # The Structures open, each with its next slot and the indent of its lines, on a stack that grows
         walk:
             size_t: room_open 16U
             @@lmx: branches (cast: (@@lmx) Memory\count_size\allocate(room_open sizeof(@)))
             @size_t: slots_at (cast: (@size_t) Memory\count_size\allocate(room_open sizeof(size_t)))
             @size_t: indents (cast: (@size_t) Memory\count_size\allocate(room_open sizeof(size_t)))
-            @size_t: joined (cast: (@size_t) Memory\count_size\allocate(room_open sizeof(size_t)))
-            @size_t: closers (cast: (@size_t) Memory\count_size\allocate(room_open sizeof(size_t)))
             size_t: depth 1U
             branches[0] := structure
             slots_at[0] := 0U
             indents[0] := 1U
-            joined[0] := 0U
-            closers[0] := 0U
             while: depth != 0U
                 @lmx: branch branches[depth - 1U]
                 size_t: at slots_at[depth - 1U]
                 if: at = length(branch)
-                    if: closers[depth - 1U] != 0U
-                        indent\add(closers[depth - 1U] - 1U)
-                        word\add("atom \"]\"\n")
                     depth := depth - 1U
                     continue
                 slots_at[depth - 1U] := at + 1U
@@ -60,39 +52,22 @@ GraphDump:
                 size_t: deeper indents[depth - 1U]
                 @byte: value (cast: (@byte) slots[at])
                 @lmx: name Names\arena_slot\lookup(arena @slots[at])
-                @lmx: inside 0
-                size_t: closes 0U
-                size_t: parts 0U
-                if: joined[depth - 1U] != 0U && at != 0U && value_name\index(value name) != 0
-                    indent\add(deeper)
-                    word\add("atom \"[\"\n")
-                    inside := (cast: (@lmx) value)
-                    closes := deeper + 1U
-                else:
-                    if: value_name\composite(value name) != 0
-                        parts := 1U
-                    inside := value_name_indent\lines(value, name, @deeper)
+                @lmx: inside value_name_indent\lines(value, name, @deeper)
                 if: inside = 0
                     continue
                 if: depth = room_open
                     branches := (cast: (@@lmx) address_bytes\doubled(branches, room_open * sizeof(@)))
                     slots_at := (cast: (@size_t) address_bytes\doubled(slots_at, room_open * sizeof(size_t)))
                     indents := (cast: (@size_t) address_bytes\doubled(indents, room_open * sizeof(size_t)))
-                    joined := (cast: (@size_t) address_bytes\doubled(joined, room_open * sizeof(size_t)))
-                    closers := (cast: (@size_t) address_bytes\doubled(closers, room_open * sizeof(size_t)))
                     room_open := room_open * 2U
                 ---
                 branches[depth] := inside
                 slots_at[depth] := 0U
                 indents[depth] := deeper
-                joined[depth] := parts
-                closers[depth] := closes
                 depth := depth + 1U
             Memory\address\free(branches)
             Memory\address\free(slots_at)
             Memory\address\free(indents)
-            Memory\address\free(joined)
-            Memory\address\free(closers)
             return: out
         address_bytes:
             @: address
@@ -159,6 +134,15 @@ GraphDump:
                     word\add("  ")
                     i := i + 1U
         ---
+        # a name of a [...]: [, or a word and [ for one glued after it
+        name_text:
+            @lmx: name
+            return: int
+            bracket:
+                if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                return: length(name) != 0U && (cast: (@char) name\storage)[length(name) - 1U] = '['
+        ---
         name_word:
             @lmx: name
             @char: word
@@ -169,15 +153,13 @@ GraphDump:
                 size_t: count Memory\text\measure(word)
                 return: length(name) = count && Memory\left_right_count\compare(name\storage word count) = 0
         ---
-        # the atom of a composite name stands for the atoms of its parts, and a [...] part after the first is its index
+        # the atom of a composite name stands for the fields of its parts
         value_name:
             @byte: value
             @lmx: name
             return: int
             composite:
                 return: Records\value\type_of(value) = Types\arena_to_ref_lmx\name(arena) && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
-            index:
-                return: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena) && name_word\equals(name "[")
             # the tree of a mark of a string: a Structure named { and the number of the atom's characters before it
             string_mark:
                 return: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena) && name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(arena) && length(name) > 1U && \(cast: (@char) name\storage) = '{'
@@ -185,51 +167,24 @@ GraphDump:
         counted:
             @lmx: counted
             return: size_t
-            # the fields printed for counted: a composite name as its parts, a [...] among them as [ ... ] with its fields
-            # between; the Structures still to count are on a stack
+            # the fields printed for counted: a composite name as its parts
             fields:
-                size_t: room 8U
-                @@lmx: waiting (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
-                waiting[0] := counted
-                size_t: open 1U
+                @@: slots (cast: (@@) counted\storage)
                 size_t: total 0U
-                while: open != 0U
-                    open := open - 1U
-                    @lmx: whole waiting[open]
-                    @@: slots (cast: (@@) whole\storage)
-                    size_t: i 0U
-                    while: i < length(whole)
-                        @lmx: name Names\arena_slot\lookup(arena @slots[i])
-                        @byte: value (cast: (@byte) slots[i])
-                        i := i + 1U
-                        # a comment is a char array named #; a disabled anonymous Structure is named # too
-                        if: name_word\equals(name "#") != 0 && Records\value\type_of(value) = Types\arena_to_ref_lmx\characters(arena) && comments = 0
-                            continue
-                        if: value_name\string_mark(value name) != 0
-                            continue
-                        if: value_name\composite(value name) = 0
-                            total := total + 1U
-                            continue
-                        @@: parts (cast: (@@) name\storage)
-                        size_t: k 0U
-                        while: k < length(name)
-                            @lmx: part (cast: (@lmx) parts[k])
-                            int: index k != 0U && value_name\index((cast: (@byte) part), Names\arena_slot\lookup(arena @parts[k])) != 0
-                            k := k + 1U
-                            if: index = 0
-                                total := total + 1U
-                                continue
-                            total := total + 2U
-                            if: open = room
-                                @@lmx: grown (cast: (@@lmx) address_bytes\doubled(waiting, room * sizeof(@)))
-                                waiting := grown
-                                room := room * 2U
-                            ---
-                            waiting[open] := part
-                            open := open + 1U
-                        ---
-                    ---
-                Memory\address\free(waiting)
+                size_t: i 0U
+                while: i < length(counted)
+                    @lmx: name Names\arena_slot\lookup(arena @slots[i])
+                    @byte: value (cast: (@byte) slots[i])
+                    i := i + 1U
+                    # a comment is a char array named #; a disabled anonymous Structure is named # too
+                    if: name_word\equals(name "#") != 0 && Records\value\type_of(value) = Types\arena_to_ref_lmx\characters(arena) && comments = 0
+                        continue
+                    if: value_name\string_mark(value name) != 0
+                        continue
+                    if: value_name\composite(value name) = 0
+                        total := total + 1U
+                        continue
+                    total := total + length(name)
                 return: total
         ---
         # the lines of one slot; the Structure whose lines follow them and their indent, or 0
@@ -678,7 +633,7 @@ GraphDump:
                     @lmx: name Names\arena_slot\lookup(arena @parts[i])
                     words\add(name)
                     if: Records\value\type_of((cast: (@byte) parts[i])) = Types\arena_to_ref_lmx\structure(arena)
-                        int: square name_word\equals(name "[")
+                        int: square name_text\bracket(name)
                         if: square = 0
                             word\add("(")
                         inline_text\add((cast: (@lmx) parts[i]))
@@ -723,7 +678,7 @@ GraphDump:
                         literal\add(value)
                         continue
                     char: closer ']'
-                    if: name_word\equals(name "[")
+                    if: name_text\bracket(name)
                         words\add(name)
                     else:
                         if: name != 0

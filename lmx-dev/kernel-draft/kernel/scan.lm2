@@ -12,10 +12,6 @@ Scan:
         # a byte that starts a word or a path segment: a word byte that is no digit, which starts a number
         is_word_start_byte:
             return: Text\value\is_word_byte(character) != 0 && Text\value\is_decimal_digit(character) = 0
-        # the end of a completed operand, after which a series of @ is its postfix: a name or a number, an exact name, )
-        # or ]
-        byte_ends_operand:
-            return: Text\value\is_word_byte(character) != 0 || character = '`' || character = ')' || character = ']'
         # a byte of an operator: before ( it is no call head, and a part of a comma list that holds one is a group
         is_depth_operator_byte:
             return: character = '+' || character = '-' || character = '*' || character = '/' || character = '%' || character = '=' || character = '!' || character = '<' || character = '>' || character = '&' || character = '|' || character = '^' || character = '~'
@@ -92,11 +88,6 @@ Scan:
                 return: number_end
             if: text[start] = '\'' && Text\text_byte_count_index\starts_python_string(text end_index start) = 0
                 return: scan_c_char_token()
-            if: start + 1U < end_index && text[start] = '@' && text[start + 1U] = '@'
-                size_t: at_end start + 2U
-                while: at_end < end_index && text[at_end] = '@'
-                    at_end := at_end + 1U
-                return: at_end
             return: scan_registry_compact_atom_piece()
         # the end of the physical line that holds start
         find_physical_line_end:
@@ -349,7 +340,7 @@ Scan:
         type_base_follows:
             if: start >= end_index
                 return: 0
-            if: text[start] = '@' || text[start] = '[' || text[start] = '(' || text[start] = '`'
+            if: text[start] = '[' || text[start] = '(' || text[start] = '`'
                 return: 1
             return: Scan\character\is_word_start_byte(text[start])
         ---
@@ -1428,7 +1419,7 @@ Scan:
             size_t: next close + 1U
             if: next >= end_index
                 return: 1
-            if: text[next] = '@' || text[next] = '[' || text[next] = '`' || Scan\character\is_word_start_byte(text[next]) != 0 || colon\ends_head(next) != 0
+            if: text[next] = '[' || text[next] = '`' || Scan\character\is_word_start_byte(text[next]) != 0 || colon\ends_head(next) != 0
                 \out_after := next
                 return: 1
             # a bounded base right after the group joins the head when a colon follows it: @(N)(Model): q
@@ -1573,8 +1564,8 @@ Scan:
         size_t: start
         size_t: stop
         return: size_t
-        # Where the head of a Frame or call starts in its span: past the operators written before it, its indexes kept.
-        # A sign with the colon right after it is itself the head, as -: and *:
+        # Where the head of a Frame or call starts in its span: past the operators and the path steps written before it,
+        # its prefixes and glued squares kept. A sign with the colon right after it is itself the head, as -: and *:
         head_base:
             @char: text slice\text
             size_t: found start
@@ -1586,11 +1577,16 @@ Scan:
                         return: start
                     i := next + 1U
                     continue
+                if: text[i] = '('
+                    if: Scan\document_slice_end_open_out_close_to_int\paren(document slice stop i @next) = 0
+                        return: start
+                    i := next + 1U
+                    continue
                 if: Scan\document_slice_end_start_out_end_to_int\compact_piece(document slice stop i @next) = 0
                     return: start
                 if: next <= i
                     break
-                if: Scan\character\is_depth_operator_byte(text[i]) != 0 || (text[i] = '.' && next = i + 1U)
+                if: Scan\character\is_depth_operator_byte(text[i]) != 0 || (text[i] = '.' && next = i + 1U) || text[i] = '\\'
                     if: next >= stop
                         return: i
                     found := next

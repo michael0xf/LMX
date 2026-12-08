@@ -320,17 +320,20 @@ Printer:
                 Printer\state_text\push(state ":")
                 Printer\state_name_column\written(state name column)
                 return
+            # a square is written by its name, which ends with its [
+            if: kind = Printer\field\square || kind = Printer\field\disabled_square
+                Printer\state_text\push(state "]")
+                Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner 0)
+                Printer\state_name_column\written(state name column)
+                return
             @char: opening "("
             @char: closing ")"
-            if: kind = Printer\field\square || kind = Printer\field\disabled_square
-                opening := "["
-                closing := "]"
             if: kind = Printer\field\mark || kind = Printer\field\disabled_mark
                 opening := "{"
                 closing := "}"
                 # a mark is a document of its own, whose indents are levels: a line after a comment starts at 0
                 inner := 0U
-            if: kind = Printer\field\disabled_group || kind = Printer\field\disabled_square || kind = Printer\field\disabled_mark
+            if: kind = Printer\field\disabled_group || kind = Printer\field\disabled_mark
                 Printer\state_word\write(state "#")
             if: kind = Printer\field\depth
                 Printer\state_word\write(state ".")
@@ -883,10 +886,11 @@ Printer:
             size_t: count length(name)
             if: count = 0U
                 return: Printer\field\frame
-            if: bytes[0] = '['
-                if: count = 1U
-                    return: Printer\field\square
-                ---
+            # a [...], a free one named [ or one glued after a word named by it
+            if: bytes[count - 1U] = '['
+                if: count = 2U && bytes[0] = '#'
+                    return: Printer\field\disabled_square
+                return: Printer\field\square
             if: bytes[0] = '{'
                 if: count = 1U
                     return: Printer\field\mark
@@ -894,8 +898,6 @@ Printer:
             if: bytes[0] = '#'
                 if: count = 1U
                     return: Printer\field\disabled_group
-                if: count = 2U && bytes[1] = '['
-                    return: Printer\field\disabled_square
                 if: count = 2U && bytes[1] = '{'
                     return: Printer\field\disabled_mark
                 ---
@@ -908,11 +910,7 @@ Printer:
                 return: 0
             @lmx: name Names\arena_slot\lookup(arena place)
             if: Printer\arena_name\composite(arena name) != 0
-                @@: parts (cast: (@@) name\storage)
-                name := Names\arena_slot\lookup(arena parts)
-                if: name = 0 || Printer\arena_name\composite(arena name) != 0
-                    return: 0
-                ---
+                return: 0
             char: first \(cast: (@char) name\storage)
             return: Text\value\is_sign(first)
         # whether a call may head a Frame or a record: a head that ends with a word or a [...] after one, or a run of @
@@ -968,7 +966,7 @@ Printer:
         return: int
         composite:
             return: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
-        # a head of one string a call may head: a word, a name in backquotes, a # before one, or @ alone
+        # a head of one string a call may head: a word or a name in backquotes, a # before one
         callable:
             @char: bytes (cast: (@char) name\storage)
             size_t: count length(name)
@@ -977,11 +975,7 @@ Printer:
                 i := i + 1U
             if: i >= count
                 return: 0
-            if: bytes[i] = '`' || Scan\character\is_word_start_byte(bytes[i]) != 0
-                return: 1
-            while: i < count && bytes[i] = '@'
-                i := i + 1U
-            return: i = count
+            return: bytes[i] = '`' || Scan\character\is_word_start_byte(bytes[i]) != 0
     ---
     arena_name_word:
         @KernelArena: arena

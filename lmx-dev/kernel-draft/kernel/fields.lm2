@@ -31,7 +31,8 @@ Fields:
         int: semicolon 2
         int: closed 4
         int: skipped 8
-        int: attached 16
+        # a part of a run glued to the next one as its prefix
+        int: prefix 16
         int: blank 32
         # a comment, a Mix mark or a % block, which no reading of the fields counts
         int: inactive 64
@@ -225,7 +226,10 @@ Fields:
                 int: explicit Scan\document_slice_end_index_implicit_to_int\explicit_frame(document, context\slice, end, i, 1)
                 if: document\code != 0
                     return: 1
-                if: explicit = 0
+                # a square a base follows, as the [3] of [3]int, is read in the run of that base
+                if: explicit = 0 && Fields\document_context_at_to_int\based(document context i) = 0
+                    if: document\code != 0
+                        return: 1
                     return: square()
                 ---
             return: head()
@@ -254,6 +258,12 @@ Fields:
                 return: 1
             if: Scan\document_slice_end_index_implicit_to_int\explicit_frame(document, context\slice, context\end, i, 0) != 0
                 return: 1
+            # a word with a [...] glued after it, the Structure word[
+            if: Scan\character\is_word_start_byte(text[i]) != 0 || text[i] = '`'
+                size_t: past 0U
+                if: Scan\document_slice_end_start_out_end_to_int\compact_piece(document context\slice context\end i @past) = 0
+                    return: 0
+                return: past < context\end && text[past] = '['
             # a [...] the field reader reads as one, not a bare prefix of a head
             return: text[i] = '[' && Scan\document_slice_end_index_implicit_to_int\explicit_frame(document, context\slice, context\end, i, 1) = 0
         # A separator (grammar 2.3). The graph never holds the comma: a part between commas that holds a sign becomes a
@@ -398,7 +408,7 @@ Fields:
                 if: quoted != 0
                     return: Fields\document_context_start_stop_then_to_int\quoted(document, context, start, i, Fields\then\colon_head)
                 return: Fields\document_context_start_stop_implicit_to_int\colon_head(document context start i bare)
-            if: i > start && i < end && text[i] = '(' && Scan\text_end_index_start_to_int\dot_operator_at(text end start) = 0 && Scan\character\is_depth_operator_byte(text[i - 1U]) = 0
+            if: i > start && i < end && text[i] = '(' && Scan\text_end_index_start_to_int\dot_operator_at(text end start) = 0 && Scan\character\is_depth_operator_byte(text[i - 1U]) = 0 && text[i - 1U] != '\\'
                 if: quoted != 0
                     return: Fields\document_context_start_stop_then_to_int\quoted(document, context, start, i, Fields\then\call_head)
                 return: Fields\document_context_start_stop_implicit_to_int\call_head(document context start i bare)
@@ -451,12 +461,15 @@ Fields:
             # a sign no token starts with, as == is none
             if: stop <= i
                 return: fault\refused(i, 6, "unexpected character in field list")
-            if: span\part(i stop) != 0
+            if: span\atom(i stop) != 0
                 return: 1
-            # the prefix chain stays open over @ alone
+            # @ alone is the prefix of a base glued to it, and the prefix chain of a head stays open over it
             size_t: ats i
             while: ats < stop && text[ats] = '@'
                 ats := ats + 1U
+            if: ats = stop && Scan\text_end_index_start_to_int\type_base_follows(text end stop) != 0
+                @P0Field: made context\body\fields + (context\body\count - 1U)
+                made\flags := Fields\flag\prefix
             if: ats = stop && context\prefix_chain != 0 && i = context\prefix_end
                 context\prefix_end := stop
             else:
@@ -478,16 +491,22 @@ Fields:
                 if: Scan\document_slice_end_open_out_after_out_close_to_int\counter_after(document context\slice context\end i @after @close) = 0
                     return: 1
                 if: context\after_count = 0 && after = 0U && context\implicit = 0
-                    if: span\part(i, i + 1U) != 0
+                    if: span\atom(i, i + 1U) != 0
                         return: 1
                     context\prefix_chain := 0
                     context\at := i + 1U
                     return: 0
                 ---
+            # a counted group stays with the prefix before it where a base follows, as @(N)T
+            int: prefixing i != context\start && (context\body\fields[context\body\count - 1U]\flags & Fields\flag\prefix) != 0 && Scan\text_end_index_start_to_int\type_base_follows(text, context\end, close + 1U) != 0
             context\prefix_end := close + 1U
             context\after_count := 1
-            return: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\group, i, close, Fields\then\part)
-        # the [ of a run: a prefix square of a head, or the index of the operand before it
+            if: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\group, i, close, Fields\then\part) != 0
+                return: 1
+            @P0Context: made document\stream\contexts[document\stream\context_count - 1U]
+            made\prefixing := prefixing
+            return: 0
+        # the [ of a run: glued after a word it belongs to the word, and one a base follows is its prefix (grammar 2.5)
         squared:
             @char: text context\slice\text
             size_t: i context\at
@@ -495,15 +514,9 @@ Fields:
             if: Scan\document_slice_end_open_out_close_to_int\bracket(document context\slice context\end i @close) = 0
                 return: 1
             size_t: after close + 1U
-            # a square at the start of a Frame's head is its prefix where a base follows, as [](2)int
-            int: headed i > context\start || context\then = Fields\then\colon_head || context\then = Fields\then\call_head
-            int: prefix context\prefix_chain != 0 && i = context\prefix_end && (context\implicit != 0 || (headed != 0 && Scan\text_end_index_start_to_int\type_base_follows(text context\end after) != 0))
-            # any other [...] attached in a run of atoms is the index of the piece before it, or of the ) before the run
-            int: joined context\then = Fields\then\atoms && prefix = 0 && (i > context\start || (i > 0U && text[i - 1U] = ')'))
-            # a [...] after \ is a step of the path, and the word after it belongs to the same step
-            if: joined != 0 && text[i - 1U] = '\\'
-                context\step_end := after
-            if: prefix != 0
+            int: suffix i > context\start && Text\value\is_field_space(text[i - 1U]) = 0 && Fields\document_field_to_int\word(document, context\body\fields + (context\body\count - 1U)) != 0
+            int: prefixing suffix = 0 && Fields\document_context_at_to_int\based(document context after) != 0
+            if: context\prefix_chain != 0 && i = context\prefix_end && (context\implicit != 0 || prefixing != 0)
                 context\prefix_end := after
             else:
                 context\prefix_chain := 0
@@ -511,7 +524,8 @@ Fields:
             if: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\square, i, close, Fields\then\part) != 0
                 return: 1
             @P0Context: made document\stream\contexts[document\stream\context_count - 1U]
-            made\joined := joined
+            made\suffix := suffix
+            made\prefixing := prefixing
             return: 0
         # a context ends: what it built goes to the one under it
         ended:
@@ -558,21 +572,6 @@ Fields:
             atom:
                 if: Parser\document_body_text_count\word(document, context\body, context\slice\text + start, stop - start) != 0
                     return: Parser\document_to_int\out_of_memory(document)
-                return: 0
-            # a part of a run, joined to the one before it where it is a path step
-            part:
-                if: atom() != 0
-                    return: 1
-                @char: text context\slice\text
-                int: step text[start] = '\\' && (start > context\start || (start > 0U && text[start - 1U] = ')')) && stop < context\end && Scan\character\byte_ends_operand(text[start - 1U]) != 0
-                @P0Field: made context\body\fields + (context\body\count - 1U)
-                if: context\body\count > 1U && start > context\start && text[start - 1U] = '\\'
-                    @P0Field: before context\body\fields + (context\body\count - 2U)
-                    if: (before\flags & Fields\flag\attached) != 0
-                        step := 1
-                    ---
-                if: step != 0 || (start != 0U && start = context\step_end)
-                    made\flags := Fields\flag\attached
                 return: 0
     ---
     document_context_start_stop_implicit_to_int:
@@ -859,9 +858,21 @@ Fields:
                 below\expect_field := 0
                 return: 0
             @lmx: name 0
+            int: off child\disabled
             if: child\kind = Fields\kind\square
                 name := document\stream\square
-            if: child\disabled != 0
+                # a square glued after a word: the word and [ name its Structure
+                if: child\suffix != 0
+                    below\body\count := below\body\count - 1U
+                    name := Parser\document_head_to_ref_lmx\square(document below\body\fields[below\body\count]\name)
+                    if: name = 0
+                        return: Parser\document_to_int\out_of_memory(document)
+                    # the # before the word of a run of atoms disables this Structure; a head takes it into its name
+                    if: below\then = Fields\then\atoms && below\disabled != 0
+                        off := 1
+                    ---
+                ---
+            if: off != 0
                 name := Parser\document_head_to_ref_lmx\disabled(document name)
                 if: name = 0
                     return: Parser\document_to_int\out_of_memory(document)
@@ -869,71 +880,62 @@ Fields:
             @lmx: made Parser\document_body_to_ref_lmx\close(document child\body)
             if: made = 0 || Parser\document_body_value_name\field(document, below\body, (cast: (@byte) made), name) != 0
                 return: Parser\document_to_int\out_of_memory(document)
-            if: child\joined != 0 || child\disabled != 0
-                @P0Field: part below\body\fields + (below\body\count - 1U)
-                part\flags := Fields\flag\attached
-                if: child\disabled != 0
-                    part\flags := Fields\flag\inactive
-                ---
+            @P0Field: part below\body\fields + (below\body\count - 1U)
+            if: child\prefixing != 0
+                part\flags := Fields\flag\prefix
+            if: off != 0
+                part\flags := Fields\flag\inactive
             if: child\then = Fields\then\field
                 below\expect_field := 0
             return: 0
+    ---
+    document_context_at_to_int:
+        @P0Document: document
+        @P0Context: context
+        size_t: at
+        return: int
+        # whether a base follows the [...] glued from at on: the [3] of [3]int is a prefix, the [j] of m[i][j] is none
+        based:
+            @char: text context\slice\text
+            size_t: i at
+            while: i < context\end && text[i] = '['
+                size_t: close 0U
+                if: Scan\document_slice_end_open_out_close_to_int\bracket(document context\slice context\end i @close) = 0
+                    return: 0
+                i := close + 1U
+            return: Scan\text_end_index_start_to_int\type_base_follows(text context\end i)
     ---
     document_context_run_to_int:
         @P0Document: document
         @P0Context: context
         @P0Context: run
         return: int
-        # the parts of a run as fields: parts joined by a \ are one field with a composite name; a [...] joins only inside
-        # such a path, so that a[i] and a [i] are one graph
+        # the parts of a run as fields: a prefix and what it is glued to are one field with a composite name, as in a head
         atoms:
             @P0Body: parts run\body
-            # a run whose first piece is attached continues the field before it, as the \p of f(x)\p
-            if: parts\count != 0U && (parts\fields[0]\flags & Fields\flag\attached) != 0 && context\body\count != 0U && context\body\fields[context\body\count - 1U]\name != document\stream\modifier
-                @P0Body: whole Parser\document_to_ref_P0Body\body(document)
-                if: whole = 0
-                    return: Parser\document_to_int\out_of_memory(document)
-                context\body\count := context\body\count - 1U
-                @P0Field: before context\body\fields + context\body\count
-                if: Parser\document_body_value_name\field(document, whole, before\value, before\name) != 0
-                    return: Parser\document_to_int\out_of_memory(document)
-                size_t: k 0U
-                while: k < parts\count
-                    @P0Field: piece parts\fields + k
-                    if: Parser\document_body_value_name\field(document, whole, piece\value, piece\name) != 0
-                        return: Parser\document_to_int\out_of_memory(document)
-                    @P0Field: added whole\fields + (whole\count - 1U)
-                    added\flags := piece\flags
-                    k := k + 1U
-                parts := whole
-            ---
             size_t: first 0U
             while: first < parts\count
-                size_t: stop first + 1U
-                while: stop < parts\count && (parts\fields[stop]\flags & Fields\flag\attached) != 0
-                    stop := stop + 1U
-                if: stop = first + 1U || Fields\document_body_first_stop_to_int\path(document parts first stop) = 0
-                    size_t: apart first
-                    while: apart < stop
-                        @P0Field: only parts\fields + apart
-                        if: Parser\document_body_value_name\field(document, context\body, only\value, only\name) != 0
-                            return: Parser\document_to_int\out_of_memory(document)
-                        apart := apart + 1U
+                size_t: last first
+                while: last + 1U < parts\count && (parts\fields[last]\flags & Fields\flag\prefix) != 0
+                    last := last + 1U
+                if: last = first
+                    if: Fields\document_body_field_to_int\copied(document, context\body, parts\fields + first) != 0
+                        return: Parser\document_to_int\out_of_memory(document)
                     ---
                 else:
-                    @P0Body: joined Parser\document_to_ref_P0Body\body(document)
-                    if: joined = 0
+                    @P0Body: composed Parser\document_to_ref_P0Body\body(document)
+                    if: composed = 0
                         return: Parser\document_to_int\out_of_memory(document)
                     size_t: i first
-                    while: i < stop
+                    while: i <= last
                         @P0Field: part parts\fields + i
-                        if: Parser\document_body_value_name\field(document, joined, part\value, part\name) != 0
+                        if: Parser\document_body_value_name\field(document, composed, part\value, part\name) != 0
                             return: Parser\document_to_int\out_of_memory(document)
                         i := i + 1U
-                    if: Parser\document_body_inner\path(document context\body joined) != 0
+                    if: Parser\document_body_inner\composite(document context\body composed) != 0
                         return: Parser\document_to_int\out_of_memory(document)
                     ---
-                first := stop
+                first := last + 1U
             context\expect_field := 0
             return: 0
     ---
@@ -964,22 +966,6 @@ Fields:
             @P0Field: part body\fields + i
             part\name := Parser\document_head_to_ref_lmx\disabled(document part\name)
             return: part\name = 0
-    ---
-    document_body_first_stop_to_int:
-        @P0Document: document
-        @P0Body: body
-        size_t: first
-        size_t: stop
-        return: int
-        # whether a \ stands among those parts of a run: a glued path
-        path:
-            size_t: i first
-            while: i < stop
-                @lmx: name body\fields[i]\name
-                if: name != 0 && Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\characters(document\arena) && length(name) != 0U && \(cast: (@char) name\storage) = '\\'
-                    return: 1
-                i := i + 1U
-            return: 0
     ---
     document_body_head_owner_slot_to_int:
         @P0Document: document
@@ -1077,14 +1063,17 @@ Fields:
         @P0Document: document
         @P0Field: field
         return: int
-        # an atom of a word, as the int of @int and the a of a\b
+        # an atom of a word, as the x of @(N)x and the a of a[i]; a series of @ alone is a prefix, no word
         word:
             @KernelArena: arena document\arena
             @lmx: spelled field\name
             if: spelled = 0 || Records\value\type_of(field\value) != Types\arena_to_ref_lmx\name(arena) || Records\value\type_of((cast: (@byte) spelled)) != Types\arena_to_ref_lmx\characters(arena)
                 return: 0
-            char: first \(cast: (@char) spelled\storage)
-            return: Scan\character\is_word_start_byte(first) != 0 || first = '`'
+            @char: bytes (cast: (@char) spelled\storage)
+            size_t: ats 0U
+            while: ats < length(spelled) && bytes[ats] = '@'
+                ats := ats + 1U
+            return: ats < length(spelled) && (Scan\character\is_word_start_byte(bytes[0]) != 0 || bytes[0] = '`')
         # an atom of a sign, or a Frame headed by one, as .(E) and -: are
         sign:
             @KernelArena: arena document\arena
@@ -1096,15 +1085,9 @@ Fields:
             int: atom type = Types\arena_to_ref_lmx\name(arena)
             if: atom = 0 && type_fields\family != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
+            # a composite word or head is no sign
             if: Records\value\type_of((cast: (@byte) word)) = Types\arena_to_ref_lmx\structure(arena)
-                # the composite name of an atom starts with its first part; a composed head is no sign
-                if: atom = 0
-                    return: 0
-                @@: parts (cast: (@@) word\storage)
-                word := Names\arena_slot\lookup(arena @parts[0])
-                if: word = 0 || Records\value\type_of((cast: (@byte) word)) != Types\arena_to_ref_lmx\characters(arena)
-                    return: 0
-                ---
+                return: 0
             char: first \(cast: (@char) word\storage)
             return: Text\value\is_sign(first)
     ---

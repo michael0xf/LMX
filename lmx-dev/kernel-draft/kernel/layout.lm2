@@ -146,10 +146,9 @@ layout:
         int: after_count
         int: implicit
         size_t: depth_end
-        # a part of a run that joins the one before it, as p\field and a[i] do; past the [...] of a path step, whose next
-        # word joins it too
-        int: joined
-        size_t: step_end
+        # a [...] of a run glued after a word, which belongs to it, and a part of a run that is a prefix of the next one
+        int: suffix
+        int: prefixing
         # the field where the part after the last separator starts, and whether commas part the list since its last ;
         size_t: part_start
         int: commas

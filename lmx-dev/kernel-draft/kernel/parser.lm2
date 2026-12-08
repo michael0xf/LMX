@@ -478,8 +478,8 @@ Parser:
             if: made = 0
                 return: 1
             return: Parser\document_body_value_name\field(document body (cast: (@byte) made) 0)
-        # a path or another composite word (p\field, @x): one atom named by the Structure of its parts
-        path:
+        # a composed word (@x, [2]x): one atom named by the Structure of its parts
+        composite:
             @lmx: parts Parser\document_body_to_ref_lmx\close(document inner)
             if: parts = 0
                 return: 1
@@ -518,6 +518,15 @@ Parser:
             spelled[0] := '#'
             if: size != 0U
                 Memory\destination_source_count\copy(spelled + 1U, head\storage, size)
+            return: Names\arena_bytes_count\intern(document\arena spelled size + 1U)
+        # the name of a square glued after the word head: the word and [ (grammar 2.5, squares behave as @)
+        square:
+            size_t: size length(head)
+            @char: spelled (cast: (@char) Parser\document_bytes_alignment\zeroed(document size + 1U 1U))
+            if: spelled = 0
+                return: 0
+            Memory\destination_source_count\copy(spelled head\storage size)
+            spelled[size] := '['
             return: Names\arena_bytes_count\intern(document\arena spelled size + 1U)
     ---
     # The stream of P0 (P0-SCOPE steps 3 and 5): a source read line by line, whole or in parts. Each line has its level;

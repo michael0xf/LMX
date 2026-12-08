@@ -70,7 +70,8 @@ Builder:
                 @lmx: type Builder\arena_head\type(arena name)
                 @lmx: declared 0
                 @byte: record 0
-                if: type != 0
+                # a Frame after a \ ends a path, which the translator joins: it declares nothing
+                if: type != 0 && (i = 0U || Admission\arena_value_name\step(arena, (cast: (@byte) slots[i - 1U]), Names\arena_slot\lookup(arena @slots[i - 1U])) = 0)
                     record := Builder\arena_body_type_out_name\record(arena, (cast: (@lmx) slots[i]), type, @declared)
                 if: record = 0
                     if: Names\arena_structure_slot\register(arena, (cast: (@lmx) slots[i]), @slots[i]) != 0
@@ -122,19 +123,25 @@ Builder:
         @KernelArena: arena
         @lmx: word
         return: @lmx
-        # a head word as a TYPE: a run of @ is a bare pointer taken as often as written, else a system TYPE
+        # a head word as a TYPE: the @s it starts with are pointers to the system TYPE it goes on with, and a run of @
+        # alone is a bare pointer taken as often as written
         base:
             if: word = 0
                 return: 0
             size_t: ats Builder\word\ats(word)
-            if: ats != 0U
+            if: ats = 0U
+                return: Types\arena_spelling\system(arena word)
+            if: ats = length(word)
                 return: Builder\arena_type_count\pointers(arena, Types\arena_to_ref_lmx\pointer(arena), ats - 1U)
-            return: Types\arena_spelling\system(arena word)
+            @lmx: named Names\arena_bytes_count\intern(arena, (cast: (@char) word\storage) + ats, length(word) - ats)
+            if: named = 0
+                return: 0
+            return: Builder\arena_type_count\pointers(arena Types\arena_spelling\system(arena named) ats)
     ---
     word:
         @lmx: word
         return: size_t
-        # the number of @ of a word of @ alone, else 0
+        # the number of @ a word starts with
         ats:
             if: word = 0
                 return: 0U
@@ -142,8 +149,6 @@ Builder:
             size_t: i 0U
             while: i < length(word) && bytes[i] = '@'
                 i := i + 1U
-            if: i != length(word)
-                return: 0U
             return: i
     ---
     arena_type_count:

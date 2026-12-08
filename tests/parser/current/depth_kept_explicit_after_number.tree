@@ -1,9 +1,11 @@
 structure fields=1 ##
-  frame head="x" body=structure fields=5 ## {COLON INLINE}
+  frame head="x" body=structure fields=7 ## {COLON INLINE}
     atom "1" ##
-    frame head="+" body=structure fields=1 ## {INLINE DEPTH}
+    frame head="." body=structure fields=1 ## {INLINE DEPTH}
       atom "3" ##
+    atom "+" ##
     atom "2" ##
-    frame head="+" body=structure fields=1 ## {INLINE DEPTH}
+    frame head="." body=structure fields=1 ## {INLINE DEPTH}
       atom "2" ##
+    atom "+" ##
     atom "3" ##

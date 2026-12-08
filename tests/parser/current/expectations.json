@@ -1647,9 +1647,10 @@
   },
   {
     "path": "tests/parser/current/operand_depth_missing_designator.lmx",
-    "authority": "v3 29.8.1: an explicit depth requires a following operation designator",
-    "exit": 1,
-    "diagnostic": "6@1:7"
+    "exit": 0,
+    "authority": "The author's decision on `.(E)` of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md; grammar 5.6, html/LMX_grammar.en.md line 892): the modifier is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. The item after it is read by itself. `a .(0)` is two fields: `a` and the Frame `.` with body 0. The former refusal (6@1:7, depth decorator without an operation designator) no longer exists.",
+    "stdout_exact": "structure fields=2 ##\n  atom \"a\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"0\" ##\n",
+    "history": "Before the author's decision on `.(E)` (8 December), the former record:\nexit 1, diagnostic 6@1:7\nAuthority before: v3 29.8.1: an explicit depth requires a following operation designator"
   },
   {
     "path": "tests/parser/current/conditional_fields.lmx",
@@ -2422,8 +2423,9 @@
     "path": "tests/parser/current/depth_kept_explicit_after_number.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input",
-    "stdout_file": "tests/parser/current/depth_kept_explicit_after_number.tree"
+    "authority": "The author's decision on `.(E)` of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md; grammar 5.6, html/LMX_grammar.en.md line 892): the modifier is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. The item after it is read by itself. Each modifier is a Frame `.`, and each operation after it is an ordinary field, as in the examples of 5.6 (`a .(2)+ b`).",
+    "stdout_file": "tests/parser/current/depth_kept_explicit_after_number.tree",
+    "history": "Before the author's decision on `.(E)` (8 December), the former record:\nexit 0, tree file:\nstructure fields=1 ##\n  frame head=\"x\" body=structure fields=5 ## {COLON INLINE}\n    atom \"1\" ##\n    frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"3\" ##\n    atom \"2\" ##\n    frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"2\" ##\n    atom \"3\" ##\nAuthority before: Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input"
   },
   {
     "path": "tests/parser/current/depth_kept_explicit_multiline_group.lmx",
@@ -2645,8 +2647,9 @@
     "path": "tests/parser/current/depth_line_exact_with_spaces.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 D1-D2; Sol, Request ID SOL-CODER-V3-RESUME-20261129): the body of `.(E)op` on one line is read in a context of the loop of fields that stops before its closing parenthesis and leaves it to the owner; the tree stays that of the accepted P0 before the slice (coder-assign01), reviewed against the input",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=2 ## {COLON INLINE}\n    frame head=\"Lib\\`op with (spaces)\\`\" body=structure fields=1 ## {INLINE DEPTH}\n      frame head=\"f\" body=structure fields=1 ## {COMPACT}\n        atom \"2\" ##\n    atom \"tail\" ##\n"
+    "authority": "The author's decision on `.(E)` of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md; grammar 5.6, html/LMX_grammar.en.md line 892): the modifier is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. The item after it is read by itself. The path `Lib\\`op with (spaces)\\`` is a composite name in an ordinary field, printed as its flat atoms (design/stage-2-parser/PORT.md line 202; sonnet/parser-port/STEP2-PLAN.md section 5, line 78); `tail` is the last field.",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=5 ## {COLON INLINE}\n    frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n      frame head=\"f\" body=structure fields=1 ## {COMPACT}\n        atom \"2\" ##\n    atom \"Lib\" ##\n    atom \"\\\" ##\n    atom \"`op with (spaces)\\`\" ##\n    atom \"tail\" ##\n",
+    "history": "Before the author's decision on `.(E)` (8 December), the former record:\nexit 0, tree:\nstructure fields=1 ##\n  frame head=\"x\" body=structure fields=2 ## {COLON INLINE}\n    frame head=\"Lib\\`op with (spaces)\\`\" body=structure fields=1 ## {INLINE DEPTH}\n      frame head=\"f\" body=structure fields=1 ## {COMPACT}\n        atom \"2\" ##\n    atom \"tail\" ##\nAuthority before: The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 D1-D2; Sol, Request ID SOL-CODER-V3-RESUME-20261129): the body of `.(E)op` on one line is read in a context of the loop of fields that stops before its closing parenthesis and leaves it to the owner; the tree stays that of the accepted P0 before the slice (coder-assign01), reviewed against the input"
   },
   {
     "path": "tests/parser/current/depth_line_custom_operand_kept.lmx",
@@ -2667,8 +2670,9 @@
     "path": "tests/parser/current/depth_line_next_line_kept.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 D1-D2; Sol, Request ID SOL-CODER-V3-RESUME-20261129): the body of `.(E)op` on one line is read in a context of the loop of fields that stops before its closing parenthesis and leaves it to the owner; the tree stays that of the accepted P0 before the slice (coder-assign01), reviewed against the input",
-    "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=4 ## {COLON INLINE}\n    atom \"a\" ##\n    frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"0\" ##\n    atom \"b\" ##\n    structure fields=1 ##\n      atom \"c\" ##\n"
+    "authority": "The author's decision on `.(E)` of 8 December (LMX_blog/2026-12-08-depth-modifier-named-argument.md; grammar 5.6, html/LMX_grammar.en.md line 892): the modifier is a field of its own, a Frame headed by `.` whose body is the expression; it attaches to nothing and is never refused. The item after it is read by itself. The modifier is a Frame `.`; `+` and `b` are ordinary fields; the vertical child `c` stays a nested Structure of the body of x.",
+    "stdout_exact": "structure fields=1 ##\n  frame head=\"x\" body=structure fields=5 ## {COLON INLINE}\n    atom \"a\" ##\n    frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"0\" ##\n    atom \"+\" ##\n    atom \"b\" ##\n    structure fields=1 ##\n      atom \"c\" ##\n",
+    "history": "Before the author's decision on `.(E)` (8 December), the former record:\nexit 0, tree:\nstructure fields=1 ##\n  frame head=\"x\" body=structure fields=4 ## {COLON INLINE}\n    atom \"a\" ##\n    frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n      atom \"0\" ##\n    atom \"b\" ##\n    structure fields=1 ##\n      atom \"c\" ##\nAuthority before: The single-line depth form by return (coder, 2026-11-28; DESIGN-DEPTH-LINE-1 D1-D2; Sol, Request ID SOL-CODER-V3-RESUME-20261129): the body of `.(E)op` on one line is read in a context of the loop of fields that stops before its closing parenthesis and leaves it to the owner; the tree stays that of the accepted P0 before the slice (coder-assign01), reviewed against the input"
   },
   {
     "path": "tests/parser/current/depth_line_quiet_call_control.lmx",

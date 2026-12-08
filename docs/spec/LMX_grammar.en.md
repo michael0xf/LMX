@@ -1074,7 +1074,7 @@ Every present field is a full ordinary expression. A missing field is absent, no
 
 ### Traversal depth modifier
 
-The only attached modifier is `.(expression)op`, including `.(expression)[op …]` and prefix `.(expression)myFunc(A B)`. Generic `.op`, `..op`, `...op`, and the old square modifier are not forms of this mechanism.
+The only depth modifier is `.(expression)`, written immediately before the operation or call it modifies, including a compact square operation `[op …]`. The parser stores it as a field of its own, a Frame headed by `.` whose body is the expression; the grouper gives the item immediately after it the named argument `depth`. Generic `.op`, `..op`, `...op`, and the old square modifier are not forms of this mechanism.
 
 | Source | Base operation | Actual depth |
 | --- | --- | --- |
@@ -1082,7 +1082,7 @@ The only attached modifier is `.(expression)op`, including `.(expression)[op …
 | `a .(0)+ b` | `+` | Present integer 0 |
 | `a .(d + 1)+ b` | `+` | Value of the complete expression `d + 1` |
 | `a .(2)[*] b` | `[*]` | Present 2, applied to this whole/default method |
-| `.(d)myFunc(A B)` | `myFunc` | Present value d |
+| `1 + .(2) myFunc(a b)` | `myFunc` | Named argument of the call: `myFunc(a b, depth := 2)` |
 
 The common parser consumes the complete `(...)` modifier region, including nested source, and returns its next position. The grouper sees its graph occurrence and ready base-operation priority, not source brackets. The normal executor obtains a present depth exactly once when the application is demanded. An unselected branch causes no depth-expression effects. The common transport admits the declared integer type, including negative integers. Its meaning is chosen by the resolved method/profile; the standard Array traversal separately rejects negative depth and unsupported cell/frame contracts as translator/interpreter diagnostics.
 
@@ -1759,12 +1759,14 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // An absent list and a written empty () remain distinct. An option
     // or -> part adds no implicit list. Nested fields use the common P0.
 
-    modified_form       ::= "." bounded_structure source_item
-                            ? the .( region is attached to the following
-                            operator token or Frame head ?
+    depth_modifier      ::= "." bounded_structure
+                            ? a field of its own: a Frame headed by "."
+                            whose body is the bounded structure ?
 
     // The immediate .( is one modifier opening, not a level dot or part
-    // of a number. The attached region uses the same structural parser.
+    // of a number. Its region uses the same structural parser. The grouper
+    // gives the item after it, an operation or a call, the named argument
+    // depth.
 
     source_line         ::= empty_line | physical_item
 
@@ -1779,7 +1781,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                           | square_form(GROUP)
                           | square_form(OPERATION)
                           | item_with_suffixes
-                          | modified_form
+                          | depth_modifier
                           | mix_structure
                           | atom_or_value
 

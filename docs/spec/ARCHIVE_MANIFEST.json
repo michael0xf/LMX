@@ -182,13 +182,13 @@
     },
     {
       "path": "LMX_grammar.en.md",
-      "bytes": 139572,
-      "sha256": "44608115af7f6332204e64c9f4dfe3cd20fced0c25b139850d8997a6c0063eb2"
+      "bytes": 139907,
+      "sha256": "4b8aa10d72f0ffdc874a6ba32a941ac91c5bedc8424932be1c7a8f5e696b675e"
     },
     {
       "path": "LMX_grammar.ru.md",
-      "bytes": 225824,
-      "sha256": "ba7946e6c1bbd8b75a700b7808e5c946dc2e11777e1935f47cbf0ba260992d93"
+      "bytes": 226370,
+      "sha256": "dfa24ee1415999139b542724f281cb72d4d67686cb5d285a815a4524d1263806"
     },
     {
       "path": "LMX_semantics.en.md",
@@ -227,13 +227,13 @@
     },
     {
       "path": "OPERATOR_DEPTH.en.md",
-      "bytes": 9840,
-      "sha256": "6e2d7bd397f20a67a2bfe555ff7c16fcec652b1f289dc3220e76cc22f67f625c"
+      "bytes": 9845,
+      "sha256": "2c3f9c1acf8f708028acecb3983bcad2c6c3eeec96f96384c0aa56e99709887b"
     },
     {
       "path": "OPERATOR_DEPTH.ru.md",
-      "bytes": 15525,
-      "sha256": "6811b33228bfb974941171a8aa1e84fcfdd0a9147c253c53bb1dbcb6d6c4bde7"
+      "bytes": 15537,
+      "sha256": "50c0ea340de418dc356ec67cc2f86aff0ac5e2023ae3ea7ab8cc7d903c2db45f"
     },
     {
       "path": "README.md",
@@ -292,8 +292,8 @@
     },
     {
       "path": "TENSOR_EXPRESSIONS.md",
-      "bytes": 461116,
-      "sha256": "6a05e329502a692b1ae71aaa101166e07c1a232e248695d376a3a818d1c3a6b6"
+      "bytes": 461774,
+      "sha256": "8aa2abb4a696a6fa5e0d23fea330531b384a6e1c2c40683fc5b839316fbc2a6b"
     },
     {
       "path": "TERNARY_AND_SLICES.en.md",

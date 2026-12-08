@@ -11,7 +11,7 @@ The common modifier `.(expression)op` supplies **depth**, not cell rank. A posit
 | `A .(0)+ B` | Explicit maximum depth |
 | `A .(1)op B` | Traverse one outer axis, pass the remaining cells to op's base handler |
 | `A .(d)op B` | Obtain one nonnegative integer from the ordinary expression d |
-| `.(d)method(A, B)` | The same prefix modifier before the method designator |
+| `.(d) method(A, B)` | The call's own named argument: `method(A, B, depth := d)` |
 | `A [*] B` | The whole/indexed product contract, without an external modifier |
 
 There are no general `.op`, `..op` or `...op` abbreviations. `.:` is a dedicated slice-broadcast assignment, not depth-one `:=`; `.(d):` is not an assignment alias. Suffix `method.(d)(...)` is not introduced.

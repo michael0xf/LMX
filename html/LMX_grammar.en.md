@@ -177,7 +177,7 @@ Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal intege
 
 Whitespace separates neighboring numeric fields. Operator characters remain part of the common token stream: `1+2` contains two numbers and `+`. Numeric-looking text enclosed in backticks is an exact name.
 
-The pair `.(` starts an [operation modifier](#operation-depth): its dot is not part of the preceding number. Thus `1.(2)+3` begins with number `1`, while `1.+2` begins with number `1.`. The ordinary decimals `1.5`, `.5` and `1.` are valid.
+The pair `.(` starts a [depth modifier](#operation-depth): its dot is not part of the preceding number. Thus `1.(2)+3` begins with number `1`, while `1.+2` begins with number `1.`. The ordinary decimals `1.5`, `.5` and `1.` are valid.
 
 ### 1.4 Text and character values
 
@@ -889,19 +889,19 @@ Every present field retains its expression. `values[::2]` has two omissions befo
 A colon first matches a pending `?` in the same region. At the current index-suffix level, `::` is two slice separators; inside a nested ordinary group it remains one operator token. `:=` and `.:` stay whole in both contexts.
 
 <a id="operation-depth"></a>
-### 5.6 An attached modifier
+### 5.6 The depth modifier
 
-A modifier is written as `.(expression)` immediately before an operator symbol or Frame head:
+A depth modifier is written as `.(expression)` immediately before the operation or call it modifies:
 
 ```lmx
 a .(d + 1)+ b
 a .(2)[*] b
-.(d)myFunc(A, B)
+1 + .(2) myFunc(a b)
 ```
 
-The parentheses contain an ordinary source form. The parser retains it as a group attached to the following item. An immediate `.(` is recognized before its dot can become part of a number or level notation. Inside a literal, comment or exact name, these characters remain contents.
+The modifier is a field of its own: the parser stores it as a Frame headed by `.` whose body is the expression, and attaches it to nothing. Writing it next to an operator or apart from it is formatting: `a .(2)+ b` and `a .(2) + b` give one graph. The parentheses contain an ordinary source form. An immediate `.(` is recognized before its dot can become part of a number or level notation. Inside a literal, comment or exact name, these characters remain contents.
 
-The modifier's meaning as operation depth and its Array-processing rules are described in the [section on operation depth](LMX_semantics.en.md#operation-depth).
+The grouper gives the item immediately after the modifier, an operation or a call, the named argument `depth`: `1 + .(2) myFunc(a b)` calls `myFunc(a b, depth := 2)`. The modifier's meaning as operation depth and its Array-processing rules are described in the [section on operation depth](LMX_semantics.en.md#operation-depth).
 
 ### 5.7 Compact square operations
 
@@ -1391,12 +1391,14 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // An absent list and a written empty () remain distinct. An option
     // or -> part adds no implicit list. Nested fields use the common P0.
 
-    modified_form       ::= "." bounded_structure source_item
-                            ? the .( region is attached to the following
-                            operator token or Frame head ?
+    depth_modifier      ::= "." bounded_structure
+                            ? a field of its own: a Frame headed by "."
+                            whose body is the bounded structure ?
 
     // The immediate .( is one modifier opening, not a level dot or part
-    // of a number. The attached region uses the same structural parser.
+    // of a number. Its region uses the same structural parser. The grouper
+    // gives the item after it, an operation or a call, the named argument
+    // depth.
 
     source_line         ::= empty_line | physical_item
 
@@ -1411,7 +1413,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                           | square_form(GROUP)
                           | square_form(OPERATION)
                           | item_with_suffixes
-                          | modified_form
+                          | depth_modifier
                           | mix_structure
                           | atom_or_value
 

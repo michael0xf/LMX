@@ -119,12 +119,12 @@
     ],
     "base_stage_verified_locators": 36,
     "transfer": {
-      "OPEN": 49,
-      "PARTIAL": 30
+      "OPEN": 47,
+      "PARTIAL": 32
     },
     "mapping": {
-      "NEEDS_MAP": 45,
-      "MAPPED": 34
+      "NEEDS_MAP": 43,
+      "MAPPED": 36
     }
   },
   "historical_build_scope": {
@@ -3304,14 +3304,50 @@
     {
       "source": "dev/pointer_forms/sonnet/s5/src/l2src/p0_scan.lm2",
       "source_blob": "470ed1b5eb3de5c6a53f65131c00f940f1b5a806",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "parser"
+        "scan"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "old_symbols": [
+        "lm_p0_scan_registry_compact_atom_piece",
+        "lm_p0_is_bare_identifier_start",
+        "lm_p0_is_bare_identifier_rest",
+        "lm_p0_is_hex_digit",
+        "lm_p0_scan_number_token",
+        "lm_p0_scan_c_quoted_token",
+        "lm_p0_starts_c_prefixed_quote",
+        "lm_p0_scan_c_char_token",
+        "lm_p0_scan_c_prefixed_quote_token",
+        "lm_p0_surface_prefix_length",
+        "lm_p0_starts_c_surface_atom",
+        "lm_p0_surface_tail_is_empty",
+        "lm_p0_is_c_surface_top_boundary",
+        "lm_p0_scan_c_surface_atom",
+        "lm_p0_scan_c_surface_piece",
+        "lm_p0_scan_compact_atom_piece"
+      ],
+      "draft_apis": [
+        "Scan\\character\\is_bare_identifier_start",
+        "Scan\\character\\is_bare_identifier_rest",
+        "Scan\\character\\is_hex_digit",
+        "Scan\\value\\is_c_surface_top_boundary",
+        "Scan\\text_end_index_start_to_size_t\\scan_registry_compact_atom_piece",
+        "Scan\\text_end_index_start_to_size_t\\signs_sign",
+        "Scan\\text_end_index_start_to_size_t\\scan_c_char_token",
+        "Scan\\text_end_index_start_to_size_t\\scan_c_prefixed_quote_token",
+        "Scan\\text_end_index_start_to_size_t\\surface_prefix_length",
+        "Scan\\text_end_index_start_to_size_t\\scan_c_surface_atom",
+        "Scan\\text_end_index_start_to_size_t\\scan_c_surface_piece",
+        "Scan\\text_end_index_start_to_size_t\\scan_compact_atom_piece",
+        "Scan\\text_end_index_start_to_int\\starts_c_prefixed_quote",
+        "Scan\\text_end_index_start_to_int\\starts_c_surface_atom",
+        "Scan\\text_end_index_start_to_int\\surface_tail_is_empty",
+        "Scan\\text_end_index_start_out_end\\scan_number_token",
+        "Scan\\text_end_index_start_out_end\\mark",
+        "Scan\\text_end_index_quote_index\\scan_c_quoted_token"
+      ],
+      "note": "Шаг 1 порта P0 перенесён в kernel/scan.lm2: 16 определений шага 1 прежнего scan (одно переписано: scan_registry_compact_atom_piece) и два вспомогательных метода без прямого имени в прежнем P0 (`signs_sign`, `mark`). Проверка: случай `lexer` (LexerCheck\run) и эталон `tests/lexer-reference.txt`; WSL-прогон ещё не записан.",
       "module": "p0_scan.lm2",
       "tree_path": "src/l2src/p0_scan.lm2",
       "source_sha256": "839afdd8ac0472a71163dd6beb42a1a4e15c8f1173f77bccec71cc39345a2b8e",
@@ -3340,14 +3376,32 @@
     {
       "source": "dev/leaf_writer/opus/l1/tree1c/src/l2src/p0_text.lm2",
       "source_blob": "7cb555997a447f8199a08f60c4cb5518fea647d6",
-      "transfer_state": "OPEN",
-      "mapping_state": "NEEDS_MAP",
+      "transfer_state": "PARTIAL",
+      "mapping_state": "MAPPED",
       "proposed_components": [
-        "parser"
+        "text"
       ],
-      "old_symbols": [],
-      "draft_apis": [],
-      "note": "Предложение по имени файла; предметная опись тела и потребителей ещё не выполнена.",
+      "old_symbols": [
+        "lm_p0_is_horizontal_space",
+        "lm_p0_is_line_break",
+        "lm_p0_line_break_width_at",
+        "lm_p0_is_field_space",
+        "lm_p0_is_field_separator",
+        "lm_p0_is_quoted_token_boundary",
+        "lm_p0_starts_python_string",
+        "lm_p0_is_decimal_digit"
+      ],
+      "draft_apis": [
+        "Text\\value\\is_horizontal_space",
+        "Text\\value\\is_line_break",
+        "Text\\value\\is_field_space",
+        "Text\\value\\is_field_separator",
+        "Text\\value\\is_quoted_token_boundary",
+        "Text\\value\\is_decimal_digit",
+        "Text\\source_byte_count_index\\line_break_width_at",
+        "Text\\text_byte_count_index\\starts_python_string"
+      ],
+      "note": "Шаг 1 порта P0 перенесён в kernel/text.lm2: восемь перенесённых определений прежнего text (P0-SCOPE, раздел 3, шаг 1); семь удаляемых определений в черновик не переходят. Проверка: случай `lexer` (LexerCheck\run) и эталон `tests/lexer-reference.txt`; WSL-прогон ещё не записан.",
       "module": "p0_text.lm2",
       "tree_path": "src/l2src/p0_text.lm2",
       "source_sha256": "b9271091f5857f69a5972ecc1e7cd607722e9084e5424652584c9c923cfc1482",

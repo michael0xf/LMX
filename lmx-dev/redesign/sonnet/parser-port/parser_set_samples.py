@@ -3,7 +3,7 @@ r"""The expected results of tests/parser_set.lm2: the records of the author's pa
 usage: python -I -B parser_set_samples.py REPO_ROOT OUT_FILE
 
 The records are those of tests/parser/current/expectations.json that haiku/parser-port/author-set/steps.tsv gives steps
-4 and 5, and the spacing families of the corpus (paths spacing_*, which pair spellings that must give one tree);
+4 and 5, and the spacing families of the corpus (paths spacing*, which pair spellings that must give one tree);
 the records of AWAITING and the rows of the former Mix scan are left out, each with its reason. An expected tree is the record's tree without the spellings
 the graph does not keep (PORT, answer 1): the `##` tails and the `Postfix` word; a string written as the value it holds
 (grammar 1.4: a backslash before a line end splices it out; in multiline quotes or a block of N, an interior run of
@@ -26,14 +26,13 @@ import sys
 
 # records left out, each with its reason
 AWAITING: dict[int, str] = dict.fromkeys(
-    (55, 56, 57, 281),
-    "its record is older than the 6 December rules: a drop of several levels and end as an ordinary node")
+    (426, 427, 428), "its tree files set the marks of the block string one level short (sent to Haiku)")
 AWAITING.update(dict.fromkeys(
-    (273,), "its head a[::2] is written a[:: 2] by the dump, which separates the parts of a square in a head"))
+    (671, 672, 673, 674), "open, for the author: after a short form its ; closed, a field opens a headless group (grammar 10)"))
 AWAITING.update(dict.fromkeys(
-    (299,), "its attached values[1;2] has a level the spaced form does not; they are one graph (8 December)"))
+    (689, 690, 691), "open, for the author: lines indented inside a mark open a level there (levels from zero)"))
 AWAITING.update(dict.fromkeys(
-    (426, 427, 428), "open: its block at the head's column is a sibling there, the body of the head in the draft"))
+    (723, 724, 725, 726, 727, 728), "passes with the dot rule of the next step (NS-16)"))
 INTEGERS = {"int", "uint", "short", "ushort", "long", "ulong", "longlong", "ulonglong", "size_t", "ssize_t", "uchar",
             "schar", "intptr_t", "uintptr_t", "ptrdiff_t", "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t",
             "uint32_t", "int64_t", "uint64_t"}
@@ -189,7 +188,7 @@ def main(argv: list[str]) -> None:
         rows = [row for row in csv.DictReader(handle, delimiter="\t") if row["step"] in ("4", "5")]
     listed = {int(row["record"]) for row in rows}
     rows += [{"record": str(number), "path": record["path"], "kind": "P0"} for number, record in enumerate(expectations)
-             if number not in listed and pathlib.Path(record["path"]).name.startswith("spacing_")]
+             if number not in listed and pathlib.Path(record["path"]).name.startswith("spacing")]
     for row in rows:
         number = int(row["record"])
         record = expectations[number]

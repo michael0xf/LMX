@@ -502,6 +502,18 @@ REFUSED 29 1:1 block string fence line must contain only the equals fence and wh
 == refused_block_long 82 63 0
 =================================================================================
 REFUSED 23 1:1 block string fence length exceeds 80 characters
+== call 5 73 0
+a(b)
+structure fields=1
+  frame head="a" body=structure fields=1
+    atom "b"
+== stars 7 53 0
+a
+** x
+structure fields=3
+  atom "a"
+  atom "**"
+  atom "x"
 == dedent_many 37 176 0
 a:
     b:
@@ -543,22 +555,15 @@ structure fields=4
     atom "0"
   frame head="until" body=structure fields=1
     atom "y"
-== stand_in 5 69 0
-a(b)
-REFUSED 100 1:2 not carried yet: step 3 reads words and name: Frames
-== stand_in_mix 4 63 0
+== later_mix 4 63 0
 {a}
 REFUSED 100 1:1 not carried yet: Mix and % elements are step 5
-== stand_in_off 4 63 0
+== later_off 4 63 0
 % x
 REFUSED 100 1:1 not carried yet: Mix and % elements are step 5
-== stand_in_stars 7 69 0
-a
-** x
-REFUSED 100 2:1 not carried yet: step 3 reads words and name: Frames
-== stand_in_equals 5 69 0
+== double_equals 5 49 0
 == x
-REFUSED 100 1:1 not carried yet: step 3 reads words and name: Frames
+REFUSED 6 1:1 unexpected character in field list
 == comment_places 37 176 1
 # top
 D:

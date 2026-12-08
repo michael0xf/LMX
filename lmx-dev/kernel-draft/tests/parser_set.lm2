@@ -1,0 +1,296 @@
+include: "<stddef.h>"
+
+# The author's parser set as step 4 carries it (design stage-2-parser, PORT). Each case of parser-set-reference.txt
+# (lmx-dev/redesign/sonnet/parser-port/parser_set_samples.py) names a source of tests/parser; it is parsed and its graph
+# printed as the former P0 printed trees, or its refusal as `REFUSED code line:column` -- read whole, in every split of
+# parts, or waiting at the written place. Every failing source is printed with its record number, the first three with
+# what was read; then a[i], a [i] and a([i]) are three graphs, and the comma rule and .(E) give theirs.
+ParserSetCheck:
+    return: int
+    run:
+        @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        @KernelArena: arena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 2
+        size_t: count 0U
+        @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/parser-set-reference.txt" @count)
+        if: reference = 0
+            return: 3
+        int: result arena_root_reference_count\cases(arena root reference count)
+        Memory\address\free(reference)
+        if: result != 0
+            return: result
+        int: attached arena_to_int\attachments(arena)
+        if: attached != 0
+            return: attached
+        return: arena_to_int\rules(arena)
+    arena_root_reference_count:
+        @KernelArena: arena
+        @char: root
+        @char: reference
+        size_t: count
+        return: int
+        # each case: `== record path-bytes expected-bytes mode split offset line phase`, then the path and the expected text
+        cases:
+            size_t: at 0U
+            size_t: found 0U
+            size_t: failed 0U
+            while: at < count
+                size_t: cursor at + 3U
+                size_t: record place\number(@cursor)
+                size_t: path_bytes place\number(@cursor)
+                size_t: expected_bytes place\number(@cursor)
+                size_t: mode place\number(@cursor)
+                size_t: split place\number(@cursor)
+                size_t: offset place\number(@cursor)
+                size_t: line place\number(@cursor)
+                size_t: phase place\number(@cursor)
+                @char: path (cast: (@char) Memory\count_size\allocate(path_bytes + 1U, 1U))
+                if: path = 0
+                    return: 4
+                Memory\destination_source_count\copy(path, reference + cursor, path_bytes)
+                path[path_bytes] := 0
+                size_t: size 0U
+                @char: source TestFile\root_path_out_count\read(root path @size)
+                if: source = 0
+                    Platform\text\line(path)
+                    return: 5
+                @char: expected reference + cursor + path_bytes
+                int: matched 0
+                if: mode = 2U
+                    matched := ParserSetCheck\arena_source_size_expected_bytes_split_offset_line_phase\waiting(arena, source, size, expected, expected_bytes, split, offset, line, (cast: (int) phase))
+                else:
+                    matched := ParserSetCheck\arena_source_size_expected_bytes_splits\read(arena, source, size, expected, expected_bytes, (cast: (int) mode))
+                if: matched = 0
+                    Platform\text_code\line(path (cast: (int) record))
+                    if: failed < 3U
+                        @char: printed ParserSetCheck\arena_source_size_first_each_to_ref_char\printed(arena source size size 0U)
+                        if: printed != 0
+                            Platform\text\line(printed)
+                            Memory\address\free(printed)
+                        ---
+                    failed := failed + 1U
+                Memory\address\free(source)
+                Memory\address\free(path)
+                at := cursor + path_bytes + expected_bytes
+                found := found + 1U
+            if: found < 300U
+                return: 9
+            if: failed != 0U
+                Platform\text_code\line("failed cases:" (cast: (int) failed))
+                return: 7
+            return: 0
+        place:
+            @size_t: cursor
+            return: size_t
+            number:
+                size_t: value 0U
+                while: reference[\cursor] >= '0' && reference[\cursor] <= '9'
+                    value := value * 10U + (cast: (size_t) (reference[\cursor] - '0'))
+                    \cursor := \cursor + 1U
+                \cursor := \cursor + 1U
+                return: value
+    ---
+    arena_source_size_expected_bytes_splits:
+        @KernelArena: arena
+        @char: source
+        size_t: size
+        @char: expected
+        size_t: bytes
+        int: splits
+        return: int
+        # read whole; with splits, byte by byte, by sevens and in two parts split at every place too
+        read:
+            if: parts\matches(size 0U) = 0
+                return: 0
+            if: splits = 0
+                return: 1
+            if: parts\matches(1U 1U) = 0 || parts\matches(7U 7U) = 0
+                return: 0
+            size_t: at 0U
+            while: at <= size
+                if: parts\matches(at 0U) = 0
+                    return: 0
+                at := at + 1U
+            return: 1
+        parts:
+            size_t: first
+            size_t: each
+            return: int
+            matches:
+                @char: printed ParserSetCheck\arena_source_size_first_each_to_ref_char\printed(arena source size first each)
+                if: printed = 0
+                    return: 0
+                int: result ParserSetCheck\printed_expected_bytes\matches(printed expected bytes)
+                Memory\address\free(printed)
+                return: result
+    ---
+    arena_source_size_expected_bytes_split_offset_line_phase:
+        @KernelArena: arena
+        @char: source
+        size_t: size
+        @char: expected
+        size_t: bytes
+        size_t: split
+        size_t: offset
+        size_t: line
+        int: phase
+        return: int
+        # a first part of split bytes, after which the reading waits at offset, line and phase; then the rest
+        waiting:
+            @P0Document: document Parser\arena_to_ref_P0Document\parse_begin(arena)
+            if: document = 0 || split > size
+                return: 0
+            if: Parser\document_bytes_count_complete\parse_append(document source split 0) != 0 || Parser\document_to_int\parse_continue(document) != Parser\step\more
+                return: 0
+            size_t: stands 0U
+            size_t: stands_line 0U
+            int: stands_phase 0
+            if: Parser\document_offset_line_phase_to_int\stream_wait_place(document @stands @stands_line @stands_phase) != 1 || stands != offset || stands_line != line || stands_phase != phase
+                return: 0
+            if: Parser\document_bytes_count_complete\parse_append(document, source + split, size - split, 1) != 0
+                return: 0
+            Parser\document_to_int\parse_continue(document)
+            @char: printed ParserStreamCheck\arena_document_comments\rendered(arena document 0)
+            Parser\document\close(document)
+            if: printed = 0
+                return: 0
+            int: result ParserSetCheck\printed_expected_bytes\matches(printed expected bytes)
+            Memory\address\free(printed)
+            return: result
+    ---
+    arena_source_size_first_each_to_ref_char:
+        @KernelArena: arena
+        @char: source
+        size_t: size
+        size_t: first
+        size_t: each
+        return: @char
+        # the tree or refusal of a reading whose parts hold first bytes, then each bytes (0: the rest at once)
+        printed:
+            @P0Document: document Parser\arena_to_ref_P0Document\parse_begin(arena)
+            if: document = 0
+                return: 0
+            size_t: at 0U
+            size_t: take first
+            int: status Parser\step\more
+            while: status = Parser\step\more
+                if: take > size - at
+                    take := size - at
+                if: Parser\document_bytes_count_complete\parse_append(document, source + at, take, at + take = size) != 0
+                    break
+                at := at + take
+                status := Parser\document_to_int\parse_continue(document)
+                take := each
+                if: take = 0U
+                    take := size
+                ---
+            @char: out ParserStreamCheck\arena_document_comments\rendered(arena document 0)
+            Parser\document\close(document)
+            return: out
+    ---
+    printed_expected_bytes:
+        @char: printed
+        @char: expected
+        size_t: bytes
+        return: int
+        # a tree exactly; a refusal by its code and place, its message aside
+        matches:
+            size_t: size Memory\text\measure(printed)
+            if: bytes > 8U && Memory\left_right_count\compare(expected, "REFUSED ", 8U) = 0
+                return: size >= bytes && Memory\left_right_count\compare(printed, expected, bytes - 1U) = 0 && printed[bytes - 1U] = ' '
+            return: size = bytes && Memory\left_right_count\compare(printed expected bytes) = 0
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        # an index attached to its operand is part of its name; apart it is a field; in a call it is an actual
+        attachments:
+            @char: attached text_to_ref_char\printed("a[i]\n")
+            @char: apart text_to_ref_char\printed("a [i]\n")
+            @char: called text_to_ref_char\printed("a([i])\n")
+            if: attached = 0 || apart = 0 || called = 0
+                return: 20
+            if: Memory\left_right\compare(attached, "structure fields=4\n  atom \"a\"\n  atom \"[\"\n  atom \"i\"\n  atom \"]\"\n") != 0
+                Platform\text\line(attached)
+                return: 21
+            if: Memory\left_right\compare(apart, "structure fields=2\n  atom \"a\"\n  Square structure fields=1\n    atom \"i\"\n") != 0
+                Platform\text\line(apart)
+                return: 22
+            if: Memory\left_right\compare(called, "structure fields=1\n  frame head=\"a\" body=structure fields=1\n    Square structure fields=1\n      atom \"i\"\n") != 0
+                Platform\text\line(called)
+                return: 23
+            Memory\address\free(attached)
+            Memory\address\free(apart)
+            Memory\address\free(called)
+            # the attached index is one field of the graph, its parts a and [...]
+            @P0Document: document Parser\arena_source_count\parse(arena "a[i]\n" 5U)
+            if: document = 0 || document\code != 0 || length(document\root) != 1U
+                return: 24
+            @lmx: name Names\arena_slot\lookup(arena, (cast: (@@) document\root\storage))
+            if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\structure(arena) || length(name) != 2U
+                return: 25
+            Parser\document\close(document)
+            return: 0
+        # the comma rule and the depth modifier .(E) (PORT; the author, 8 December)
+        rules:
+            if: text_expected\differs("f(a, -b)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      atom \"-\"\n      atom \"b\"\n") != 0
+                return: 30
+            if: text_expected\differs("f(a (-b))\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      atom \"-\"\n      atom \"b\"\n") != 0
+                return: 31
+            if: text_expected\differs("f: a, -b\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      atom \"-\"\n      atom \"b\"\n") != 0
+                return: 32
+            if: text_expected\differs("f(a -b)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=3\n    atom \"a\"\n    atom \"-\"\n    atom \"b\"\n") != 0
+                return: 33
+            if: text_expected\differs("f(a + 1, b)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=3\n      atom \"a\"\n      atom \"+\"\n      atom \"1\"\n    atom \"b\"\n") != 0
+                return: 34
+            if: text_expected\differs("f(a b, c)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=3\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n") != 0
+                return: 35
+            if: text_expected\differs("f(a,, -c)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=3\n    atom \"a\"\n    PositionalSkip atom \"\"\n    structure fields=2\n      atom \"-\"\n      atom \"c\"\n") != 0
+                return: 36
+            if: text_expected\differs("f(x: a; -b, c)\n" "structure fields=1\n  frame head=\"f\" body=structure fields=3\n    frame head=\"x\" body=structure fields=1\n      atom \"a\"\n    structure fields=2\n      atom \"-\"\n      atom \"b\"\n    atom \"c\"\n") != 0
+                return: 37
+            # .(E) is a field of its own, the Frame ".", whatever follows it
+            if: text_expected\differs("x: a .(2)+ b\n" "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    frame head=\".\" body=structure fields=1\n      atom \"2\"\n    atom \"+\"\n    atom \"b\"\n") != 0
+                return: 38
+            if: text_expected\differs("x: a .(2) + b\n" "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    frame head=\".\" body=structure fields=1\n      atom \"2\"\n    atom \"+\"\n    atom \"b\"\n") != 0
+                return: 39
+            if: text_expected\differs("x: a .(2)+ b, c\n" "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=4\n      atom \"a\"\n      frame head=\".\" body=structure fields=1\n        atom \"2\"\n      atom \"+\"\n      atom \"b\"\n    atom \"c\"\n") != 0
+                return: 40
+            if: text_expected\differs(".(d)f(a)\n" "structure fields=2\n  frame head=\".\" body=structure fields=1\n    atom \"d\"\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n") != 0
+                return: 41
+            if: text_expected\differs(".(d)f: a\n" "structure fields=2\n  frame head=\".\" body=structure fields=1\n    atom \"d\"\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n") != 0
+                return: 42
+            if: text_expected\differs(".(1)[i]\n" "structure fields=2\n  frame head=\".\" body=structure fields=1\n    atom \"1\"\n  Square structure fields=1\n    atom \"i\"\n") != 0
+                return: 43
+            return: 0
+        text_expected:
+            @char: text
+            @char: expected
+            return: int
+            differs:
+                @P0Document: document Parser\arena_source_count\parse(arena, text, Memory\text\measure(text))
+                if: document = 0
+                    return: 1
+                @char: out ParserStreamCheck\arena_document_comments\rendered(arena document 0)
+                Parser\document\close(document)
+                if: out = 0
+                    return: 1
+                int: differ Memory\left_right\compare(out expected) != 0
+                if: differ != 0
+                    Platform\text\line(out)
+                Memory\address\free(out)
+                return: differ
+            ---
+        text_to_ref_char:
+            @char: text
+            return: @char
+            printed:
+                @P0Document: document Parser\arena_source_count\parse(arena, text, Memory\text\measure(text))
+                if: document = 0
+                    return: 0
+                @char: out ParserStreamCheck\arena_document_comments\rendered(arena document 0)
+                Parser\document\close(document)
+                return: out

@@ -19,6 +19,8 @@ DraftAcceptance:
             return: ParserOutputCheck\run()
         if: Memory\left_right\compare(selected "parser_stream") = 0
             return: ParserStreamCheck\run()
+        if: Memory\left_right\compare(selected "parser_set") = 0
+            return: ParserSetCheck\run()
         if: Memory\left_right\compare(selected "graph_tables") = 0
             return: GraphTablesCheck\run()
         if: Memory\left_right\compare(selected "arrays") = 0

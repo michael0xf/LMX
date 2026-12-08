@@ -85,15 +85,61 @@ layout:
         @char: message
         @lmx: root
         @P0Stream: stream
+        # the first fault of a conditional, which stands only where the source has no other
+        int: late_code
+        size_t: late_line
+        size_t: late_column
+        @char: late_message
     # a field of an open body: the value of the slot to be and its name (a canonical string, the Structure of the parts
-    # of a composite name, or 0)
+    # of a composite name, or 0); how it was written and where, which only the parse reads
     P0Field:
         @byte: value
         @lmx: name
+        int: flags
+        size_t: line
+        size_t: column
     P0Body:
         @P0Field: fields
         size_t: count
         size_t: capacity
+        # the ? atoms written into it, without which no : of it is a conditional one
+        size_t: questions
+    # a piece of source a reader reads: its bytes, and the line and column of its first one
+    P0Slice:
+        @char: text
+        size_t: count
+        size_t: line
+        size_t: column
+    # A context of the field reader: what it reads (kind) and how the one under it takes it (then); the slice, where it
+    # stands and where it ends; the body its fields or the parts of its run go to
+    P0Context:
+        int: kind
+        int: then
+        @P0Slice: slice
+        size_t: at
+        size_t: end
+        @P0Body: body
+        # a Frame's head; the form's start in the slice under it; a run's colon or parenthesis, a bounded one's closer
+        @lmx: head
+        size_t: start
+        size_t: mark
+        int: expect_field
+        int: headless
+        int: closed
+        int: returned
+        # the prefix chain of a run, and just past the ) of a .(E) in a list
+        size_t: prefix_end
+        int: prefix_chain
+        int: after_count
+        int: implicit
+        size_t: depth_end
+        # a part of a run that joins the one before it, as p\field and a[i] do; past the [...] of a path step, whose next
+        # word joins it too
+        int: joined
+        size_t: step_end
+        # the field where the part after the last separator starts, and whether commas part the list since its last ;
+        size_t: part_start
+        int: commas
     # an open level of a stream: its body, the head of a Frame (0 for an anonymous Structure), and the slot of the owner
     # body that takes its Structure when it closes (no owner: the root, or no level at all); hard once an item of the next
     # line has joined it; a Frame that had a tail on its line (tail) takes its later lines as one Structure (wrap)
@@ -178,6 +224,23 @@ layout:
         size_t: comment_room
         @P0Layout: layout
         @P0Fence: fence
+        # the contexts of the field reader, each made once, and the Frames an item leaves open for the lines below it
+        @@P0Context: contexts
+        size_t: context_count
+        size_t: context_room
+        @P0Level: opened
+        size_t: opened_count
+        size_t: opened_room
+        # the comment that ends the item being read, placed after its fields
+        int: commented
+        size_t: comment_from
+        size_t: comment_to
+        # the canonical names the reader compares by their address
+        @lmx: question
+        @lmx: colon
+        @lmx: square
+        @lmx: hash
+        @lmx: modifier
     KernelChunk:
         @KernelChunk: next
         size_t: capacity

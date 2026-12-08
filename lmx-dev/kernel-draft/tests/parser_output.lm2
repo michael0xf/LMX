@@ -78,7 +78,7 @@ ParserOutputCheck:
             if: result != 0
                 return: result
             return: declarations()
-        # each sample printed is the former tree of its source
+        # each sample printed is the tree of its source: the former P0's, or the grammar's where they differ
         samples:
             @char: words "D{ x{ a + b } < p \\ field > f{ g ( ) ( a b ) } }"
             @char: literals "D{ x{ 5 0x1f 010 10U 1.5 'c' L'd' \"a\\nb\" } }"
@@ -87,7 +87,7 @@ ParserOutputCheck:
             @char: records "D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } < @@ int >{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }"
             @char: trees "D{ int{ x f{ } } < @ char >{ s \"ab\" } < [ ] int >{ a [ 1 2 ] } char{ c 300 } uint{ v - 1 } bool{ b 2 } < @ int >{ p 0 } }"
             @char: heads "D{ < @ Model >{ m } < a \\ b >{ 1 } < [ n + 1 ] int >{ a } }"
-            @char: depth "D{ x{ < .( d ) f >{ a } } }"
+            @char: depth "D{ x{ a .{ d } + b } }"
             []@char: names ["words" "literals" "calls" "squares" "records" "trees" "heads" "depth"]
             []@char: texts [words literals calls squares records trees heads depth]
             size_t: i 0U
@@ -273,9 +273,8 @@ ParserOutputCheck:
                     i := i + 1U
                 return: 1
         ---
-        # the fields of a body written as words: ( ) a group, .( ) a depth part, [ ] a square group, < > a composite word
-        # or head, H{ } a Frame, ,, a passed actual; the bodies open are on a stack, which no text nests deeper than its
-        # bytes
+        # the fields of a body written as words: ( ) a group, [ ] a square group, < > a composite word or head, H{ } a
+        # Frame, ,, a passed actual; the bodies open are on a stack, which no text nests deeper than its bytes
         text_body:
             @char: text
             @P0Body: body
@@ -298,7 +297,7 @@ ParserOutputCheck:
                     size_t: size index - start
                     char: first text[start]
                     char: last text[start + size - 1U]
-                    if: (size = 1U && (first = '(' || first = '[' || first = '<')) || (size = 2U && first = '.' && last = '(') || (last = '{' && first != '>')
+                    if: (size = 1U && (first = '(' || first = '[' || first = '<')) || (last = '{' && first != '>')
                         bodies[depth] := Parser\document_to_ref_P0Body\body(document)
                         openers[depth] := start
                         sizes[depth] := size
@@ -309,11 +308,8 @@ ParserOutputCheck:
                         depth := depth - 1U
                         @P0Body: outer bodies[depth - 1U]
                         @P0Body: inner bodies[depth]
-                        if: first = ')' && sizes[depth] = 1U
+                        if: first = ')'
                             Parser\document_body_inner\group(document outer inner)
-                        if: first = ')' && sizes[depth] = 2U
-                            # .( ) : a depth part
-                            Parser\document_body_head_inner\frame(document, outer, Names\arena_bytes_count\intern(arena ".(" 2U), inner)
                         if: first = ']'
                             Parser\document_body_head_inner\frame(document, outer, Names\arena_bytes_count\intern(arena "[" 1U), inner)
                         if: first = '}'

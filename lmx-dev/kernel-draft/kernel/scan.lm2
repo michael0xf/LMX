@@ -13,6 +13,19 @@ Scan:
             return: is_bare_identifier_start() || Text\value\is_decimal_digit(character)
         is_hex_digit:
             return: Text\value\is_decimal_digit(character) || (character >= 'a' && character <= 'f') || (character >= 'A' && character <= 'F')
+        # a byte of a word head: a letter, a digit, _, the . of the door names, or a byte of a UTF-8 letter
+        is_word_byte:
+            return: (cast: (uchar) character) >= 128 || character = '.' || is_bare_identifier_rest() != 0
+        # a byte that starts a designator name or a path segment: no dot and no digit
+        is_word_start_byte:
+            return: character != '.' && is_word_byte() != 0 && Text\value\is_decimal_digit(character) = 0
+        # the end of a completed operand, after which a series of @ is its postfix: a name or a number, an exact name, )
+        # or ]
+        byte_ends_operand:
+            return: (is_word_byte() != 0 && character != '.') || character = '`' || character = ')' || character = ']'
+        # a byte of an operator: before ( it is no call head, and a part of a comma list that holds one is a group
+        is_depth_operator_byte:
+            return: character = '+' || character = '-' || character = '*' || character = '/' || character = '%' || character = '=' || character = '!' || character = '<' || character = '>' || character = '&' || character = '|' || character = '^' || character = '~'
         ---
     value:
         char: value
@@ -249,6 +262,60 @@ Scan:
                     return: 0
                 i := i + 1U
             return: 1
+        # the sign .: alone, the assignment family as a token of its own
+        dot_operator_at:
+            if: start + 1U >= end_index || text[start] != '.' || text[start + 1U] != ':'
+                return: 0
+            return: Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text end_index start) = start + 2U
+        # a dot that ends the text before it: the one of .(E), or one before a name, an exact name, :: or an operator, which
+        # no form of the grammar has outside a protected token
+        dot_boundary_at:
+            if: start + 1U >= end_index || text[start] != '.'
+                return: 0
+            char: next text[start + 1U]
+            if: next = '('
+                return: 1
+            if: next = ':'
+                return: start + 2U < end_index && text[start + 2U] = ':'
+            if: next = '`' || Scan\character\is_word_start_byte(next) != 0
+                return: 1
+            return: Scan\character\is_depth_operator_byte(next)
+        # a base or a further prefix follows a prefix square or a counted group
+        type_base_follows:
+            if: start >= end_index
+                return: 0
+            if: text[start] = '@' || text[start] = '[' || text[start] = '(' || text[start] = '`'
+                return: 1
+            return: Scan\character\is_word_start_byte(text[start])
+        ---
+    text_end_index_start_dot_to_int:
+        const: @char: text
+        size_t: end_index
+        size_t: start
+        size_t: dot
+        return: int
+        # whether the dot ends a piece of the span from start: a number or a door atom that runs over it keeps it
+        dot_ends_piece:
+            size_t: i start
+            while: i < dot
+                size_t: piece_end 0U
+                if: Scan\text_end_index_start_to_int\starts_c_surface_atom(text end_index i) != 0
+                    piece_end := Scan\text_end_index_start_to_size_t\scan_c_surface_atom(text end_index i)
+                else:
+                    piece_end := Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text, dot + 1U, i)
+                if: piece_end <= i || piece_end = dot
+                    return: 1
+                if: piece_end > dot
+                    return: 0
+                i := piece_end
+            return: 1
+        # a head stops before .(E), and before another boundary dot unless a piece of the head holds it
+        depth_stop_at:
+            if: Scan\text_end_index_start_to_int\dot_boundary_at(text end_index dot) = 0
+                return: 0
+            if: text[dot + 1U] = '('
+                return: 1
+            return: dot_ends_piece()
         ---
     # numbers as C writes them, with their suffix letters: decimal with fraction and exponent, hexadecimal with a binary
     # exponent
@@ -302,6 +369,39 @@ Scan:
                 return: 1
             \out_end := start
             return: 0
+        # whether a written empty square stands at start, spaces, line breaks and comments allowed inside; out_end past it
+        empty_square_at:
+            if: start >= end_index || text[start] != '['
+                return: 0
+            size_t: i start + 1U
+            while: i < end_index
+                if: Text\value\is_field_space(text[i]) != 0
+                    i := i + 1U
+                    continue
+                if: text[i] = '#'
+                    while: i < end_index && Text\value\is_line_break(text[i]) = 0
+                        i := i + 1U
+                    continue
+                break
+            if: i >= end_index || text[i] != ']'
+                return: 0
+            \out_end := i + 1U
+            return: 1
+        # past the run of suffixes from start: any number of @ and of written empty squares
+        suffix_run:
+            size_t: i start
+            # looking at a square sets the group's inputs again
+            @size_t: past out_end
+            while: i < end_index
+                if: text[i] = '@'
+                    i := i + 1U
+                    continue
+                size_t: after 0U
+                if: Scan\text_end_index_start_out_end\empty_square_at(text end_index i @after) = 0
+                    break
+                i := after
+            \past := i
+            return: 1
         # past the closing series of the raw string at start; 0 and end_index where it does not close
         find_python_string_end:
             size_t: length (cast: (size_t) Text\text_byte_count_index\starts_python_string(text end_index start))
@@ -1039,3 +1139,413 @@ Scan:
             if: fence\kind = Scan\kind\block_string
                 fence\refusal := 20
             return: Scan\answer\refused
+    ---
+    # The tokens and bracket forms the field reader scans in a slice, which report where they fail (P0-SCOPE step 4). A
+    # scanner that fails sets the diagnostic and answers 0.
+    document_slice_index_code_message_to_int:
+        @P0Document: document
+        @P0Slice: slice
+        size_t: index
+        int: code
+        const: @char: message
+        return: int
+        refused:
+            size_t: line 0U
+            size_t: column 0U
+            Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(slice\text, slice\count, index, slice\line, slice\column, @line, @column)
+            Parser\document_code_line_column_message\set_diagnostic(document code line column message)
+            return: 0
+    ---
+    document_slice_end_cursor_to_int:
+        @P0Document: document
+        @P0Slice: slice
+        size_t: end_index
+        @size_t: cursor
+        return: int
+        # a string, an exact name or a series of quotes from the cursor, which moves past it
+        quoted:
+            @char: text slice\text
+            size_t: start \cursor
+            if: Text\text_byte_count_index\starts_python_string(text end_index start) != 0
+                return: python_string()
+            char: quote text[start]
+            size_t: i start + 1U
+            while: i < end_index
+                if: quote = '"'
+                    if: text[i] = '\\'
+                        size_t: width 0U
+                        if: i + 1U < end_index
+                            width := Text\source_byte_count_index\line_break_width_at(text, end_index, i + 1U)
+                        if: width != 0U
+                            i := i + 1U + width
+                        else:
+                            if: i + 1U < end_index
+                                i := i + 2U
+                            else:
+                                i := i + 1U
+                            ---
+                        continue
+                    if: Text\value\is_line_break(text[i]) != 0
+                        return: Scan\document_slice_index_code_message_to_int\refused(document, slice, i, 19, "unescaped newline in string literal")
+                    ---
+                if: quote = '`' && text[i] = 0
+                    return: Scan\document_slice_index_code_message_to_int\refused(document, slice, i, 30, "NUL byte in exact quoted identifier")
+                if: quote = '`' && text[i] = '`' && i + 1U < end_index && text[i + 1U] = '`'
+                    i := i + 2U
+                    continue
+                if: text[i] = quote
+                    \cursor := i + 1U
+                    return: 1
+                i := i + 1U
+            return: Scan\document_slice_index_code_message_to_int\refused(document, slice, start, 4, "unterminated quoted token")
+        python_string:
+            @char: text slice\text
+            size_t: start \cursor
+            if: Scan\text_end_index_start_to_size_t\quote_run(text end_index start) > Scan\limit\fence
+                return: Scan\document_slice_index_code_message_to_int\refused(document, slice, start, 23, "raw quote fence length exceeds 80 characters")
+            size_t: after 0U
+            if: Scan\text_end_index_start_out_end\find_python_string_end(text end_index start @after) = 0
+                return: Scan\document_slice_index_code_message_to_int\refused(document, slice, start, 4, "unterminated python-like string literal")
+            \cursor := after
+            return: 1
+        c_char:
+            size_t: after Scan\text_end_index_start_to_size_t\scan_c_char_token(slice\text, end_index, \cursor)
+            if: after <= \cursor + 1U
+                return: Scan\document_slice_index_code_message_to_int\refused(document, slice, \cursor, 4, "unterminated C character literal")
+            \cursor := after
+            return: 1
+        c_prefixed_quote:
+            size_t: after Scan\text_end_index_start_to_size_t\scan_c_prefixed_quote_token(slice\text, end_index, \cursor)
+            if: after <= \cursor + 1U
+                return: Scan\document_slice_index_code_message_to_int\refused(document, slice, \cursor, 4, "unterminated C prefixed literal")
+            \cursor := after
+            return: 1
+        # a quoted token ends at a boundary
+        bounded:
+            if: \cursor >= end_index || Text\value\is_quoted_token_boundary(slice\text[\cursor]) != 0
+                return: 1
+            return: Scan\document_slice_index_code_message_to_int\refused(document, slice, \cursor, 18, "missing separator after quoted token")
+        # one quoted or commented token at the cursor, which moves past it; 2 where none starts there
+        skipped:
+            @char: text slice\text
+            if: text[\cursor] = '#'
+                while: \cursor < end_index && Text\value\is_line_break(text[\cursor]) = 0
+                    \cursor := \cursor + 1U
+                return: 1
+            if: Text\text_byte_count_index\starts_python_string(text, end_index, \cursor) != 0
+                return: python_string()
+            if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text, end_index, \cursor) != 0
+                return: c_prefixed_quote()
+            if: text[\cursor] = '\''
+                return: c_char()
+            if: text[\cursor] = '"' || text[\cursor] = '`'
+                return: quoted()
+            return: 2
+    ---
+    document_slice_end_open_out_close_to_int:
+        @P0Document: document
+        @P0Slice: slice
+        size_t: end_index
+        size_t: open
+        @size_t: out_close
+        return: int
+        # the ) that pairs the ( at open, past strings, names and comments
+        paren:
+            @char: text slice\text
+            size_t: depth 0U
+            size_t: i open
+            while: i < end_index
+                if: text[i] = '{'
+                    return: mix()
+                int: token Scan\document_slice_end_cursor_to_int\skipped(document slice end_index @i)
+                if: token != 2
+                    if: token = 0
+                        return: 0
+                    continue
+                if: text[i] = '('
+                    depth := depth + 1U
+                else:
+                    if: text[i] = ')'
+                        depth := depth - 1U
+                        if: depth = 0U
+                            \out_close := i
+                            return: 1
+                        ---
+                    ---
+                i := i + 1U
+            return: Scan\document_slice_index_code_message_to_int\refused(document, slice, open, 5, "unclosed parenthesized form")
+        # the ] that pairs the [ at open outside its parentheses
+        bracket:
+            @char: text slice\text
+            size_t: brackets 0U
+            size_t: parens 0U
+            size_t: i open
+            while: i < end_index
+                if: text[i] = '{'
+                    return: mix()
+                int: token Scan\document_slice_end_cursor_to_int\skipped(document slice end_index @i)
+                if: token != 2
+                    if: token = 0
+                        return: 0
+                    continue
+                if: text[i] = '('
+                    parens := parens + 1U
+                else:
+                    if: text[i] = ')' && parens > 0U
+                        parens := parens - 1U
+                    else:
+                        if: text[i] = '['
+                            brackets := brackets + 1U
+                        else:
+                            if: text[i] = ']'
+                                if: brackets = 0U
+                                    break
+                                brackets := brackets - 1U
+                                if: brackets = 0U && parens = 0U
+                                    \out_close := i
+                                    return: 1
+                                ---
+                            ---
+                        ---
+                    ---
+                i := i + 1U
+            return: Scan\document_slice_index_code_message_to_int\refused(document, slice, open, 5, "unclosed index bracket form")
+        mix:
+            return: Scan\document_slice_index_code_message_to_int\refused(document, slice, open, Parser\refusal\not_carried, "not carried yet: Mix and % elements are step 5")
+    ---
+    document_slice_end_start_index_to_int:
+        @P0Document: document
+        @P0Slice: slice
+        size_t: end_index
+        size_t: start
+        size_t: index
+        return: int
+        # 1 with the diagnostic set where a boundary dot at index belongs to no form: .name, .+ and their like are none
+        joined_dot_refused:
+            @char: text slice\text
+            if: Scan\text_end_index_start_to_int\dot_boundary_at(text end_index index) = 0 || text[index + 1U] = '('
+                return: 0
+            if: Scan\text_end_index_start_dot_to_int\dot_ends_piece(text end_index start index) = 0
+                return: 0
+            Scan\document_slice_index_code_message_to_int\refused(document, slice, index, 6, "unexpected dot before a designator; write .(expression)op for depth")
+            return: 1
+    ---
+    document_slice_end_start_out_end_to_int:
+        @P0Document: document
+        @P0Slice: slice
+        size_t: end_index
+        size_t: start
+        @size_t: out_end
+        return: int
+        # one compact piece, an exact name read whole
+        compact_piece:
+            @char: text slice\text
+            \out_end := start
+            if: start < end_index && text[start] = '`'
+                return: Scan\document_slice_end_cursor_to_int\quoted(document slice end_index out_end)
+            if: Scan\text_end_index_start_to_int\surface_tail_is_empty(text end_index start) != 0
+                return: surface_tail_refused()
+            \out_end := Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text end_index start)
+            return: 1
+        # a door prefix without a name
+        surface_tail_refused:
+            size_t: prefix Scan\text_end_index_start_to_size_t\surface_prefix_length(slice\text end_index start)
+            return: Scan\document_slice_index_code_message_to_int\refused(document, slice, start + prefix, 6, "surface head without a name after its prefix")
+    ---
+    document_slice_end_open_out_after_out_close_to_int:
+        @P0Document: document
+        @P0Slice: slice
+        size_t: end_index
+        size_t: open
+        @size_t: out_after
+        @size_t: out_close
+        return: int
+        # A counted group of a prefix chain: out_after past it where the head goes on, 0 where it does not (@(N)int:,
+        # [](N)`Exact`:, but not @(name) or [](name):); out_close at its )
+        counter_after:
+            @char: text slice\text
+            \out_after := 0U
+            size_t: close 0U
+            if: Scan\document_slice_end_open_out_close_to_int\paren(document slice end_index open @close) = 0
+                return: 0
+            \out_close := close
+            size_t: next close + 1U
+            if: next >= end_index
+                return: 1
+            if: text[next] = '@' || text[next] = '[' || text[next] = '`' || Scan\character\is_word_start_byte(text[next]) != 0 || colon\ends_head(next) != 0
+                \out_after := next
+                return: 1
+            # a bounded base right after the group joins the head when a colon follows it: @(N)(Model): q
+            if: text[next] = '('
+                size_t: base_close 0U
+                if: Scan\document_slice_end_open_out_close_to_int\paren(document slice end_index next @base_close) = 0
+                    return: 0
+                if: colon\ends_head(base_close + 1U) != 0
+                    \out_after := next
+                ---
+            return: 1
+        colon:
+            size_t: at
+            return: int
+            # a colon of a head: no :: and no :=
+            ends_head:
+                @char: text slice\text
+                if: at >= end_index || text[at] != ':'
+                    return: 0
+                return: at + 1U >= end_index || (text[at + 1U] != ':' && text[at + 1U] != '=')
+    ---
+    document_slice_end_cursor_out_quoted_out_implicit_to_int:
+        @P0Document: document
+        @P0Slice: slice
+        size_t: end_index
+        @size_t: cursor
+        @int: out_quoted
+        @int: out_implicit
+        return: int
+        # The head span from the cursor, which moves past it: a word with its path, indexes and counted prefixes, a quoted
+        # token or a door atom. out_quoted for a quoted token, out_implicit for a prefix chain whose base is absent
+        scan_head:
+            @char: text slice\text
+            size_t: start \cursor
+            size_t: i start
+            \out_quoted := 0
+            \out_implicit := 0
+            if: i >= end_index
+                return: 1
+            if: Scan\text_end_index_start_to_int\starts_c_surface_atom(text end_index i) != 0
+                if: Scan\text_end_index_start_to_int\surface_tail_is_empty(text end_index i) != 0
+                    size_t: ignored 0U
+                    return: Scan\document_slice_end_start_out_end_to_int\surface_tail_refused(document slice end_index i @ignored)
+                \cursor := Scan\text_end_index_start_to_size_t\scan_c_surface_atom(text end_index i)
+                return: 1
+            if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text end_index i) != 0
+                \out_quoted := 1
+                return: Scan\document_slice_end_cursor_to_int\c_prefixed_quote(document slice end_index cursor)
+            if: text[i] != '`' && (Text\text_byte_count_index\starts_python_string(text end_index i) != 0 || text[i] = '"')
+                \out_quoted := 1
+                return: Scan\document_slice_end_cursor_to_int\quoted(document slice end_index cursor)
+            if: text[i] = '\''
+                \out_quoted := 1
+                return: Scan\document_slice_end_cursor_to_int\c_char(document slice end_index cursor)
+            if: text[i] = '`'
+                if: Scan\document_slice_end_cursor_to_int\quoted(document slice end_index @i) = 0
+                    return: 0
+                if: i >= end_index || (text[i] != '\\' && text[i] != '[' && text[i] != '@')
+                    \cursor := i
+                    \out_quoted := 1
+                    return: 1
+                ---
+            # the assignment sign .: at the start is the whole head; inside a head its dot ends it
+            if: Scan\text_end_index_start_to_int\dot_operator_at(text end_index i) != 0
+                \cursor := i + 2U
+                return: 1
+            int: prefix_open i < end_index && (text[i] = '@' || text[i] = '[')
+            size_t: square_end 0U
+            size_t: pointer_end 0U
+            size_t: closed_end 0U
+            size_t: counted_end 0U
+            size_t: pointer_counted 0U
+            int: label 0
+            while: i < end_index
+                if: ends\head(start i) != 0
+                    break
+                if: text[i] = '('
+                    if: prefix_open = 0 || (i != square_end && i != pointer_end && i != counted_end)
+                        break
+                    size_t: after 0U
+                    size_t: close 0U
+                    if: Scan\document_slice_end_open_out_after_out_close_to_int\counter_after(document slice end_index i @after @close) = 0
+                        return: 0
+                    if: after = 0U
+                        # in a composed Array prefix the address prefix may be the last one
+                        if: text[start] != '[' || i != pointer_end
+                            break
+                        after := close + 1U
+                    if: i = pointer_end
+                        pointer_counted := after
+                    i := after
+                    counted_end := i
+                    label := i < end_index && text[i] = '`'
+                    continue
+                if: text[i] = '['
+                    label := i > start && text[i - 1U] = '\\'
+                    size_t: after 0U
+                    if: Scan\text_end_index_start_out_end\empty_square_at(text end_index i @after) != 0
+                        square_end := after
+                    size_t: close 0U
+                    if: Scan\document_slice_end_open_out_close_to_int\bracket(document slice end_index i @close) = 0
+                        return: 0
+                    closed_end := close + 1U
+                    i := close + 1U
+                    continue
+                if: text[i] = ']'
+                    break
+                if: text[i] = '`' && i > start && (text[i - 1U] = '\\' || label != 0 || (prefix_open != 0 && (i = pointer_end || i = closed_end)))
+                    if: Scan\document_slice_end_cursor_to_int\quoted(document slice end_index @i) = 0
+                        return: 0
+                    label := 0
+                    prefix_open := 0
+                    if: i < end_index && text[i] != '\\' && text[i] != '[' && text[i] != ':'
+                        if: Scan\document_slice_end_cursor_to_int\bounded(document slice end_index @i) = 0
+                            return: 0
+                        ---
+                    continue
+                if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text end_index i) != 0 || Text\text_byte_count_index\starts_python_string(text end_index i) != 0 || text[i] = '"' || text[i] = '`' || text[i] = '\''
+                    return: Scan\document_slice_index_code_message_to_int\refused(document, slice, i, 18, "missing separator before quoted token")
+                if: text[i] = '@'
+                    pointer_end := i + 1U
+                else:
+                    prefix_open := 0
+                label := 0
+                i := i + 1U
+            # the head stopped before a dot of no form
+            if: i < end_index && text[i] = '.' && Scan\document_slice_end_start_index_to_int\joined_dot_refused(document slice end_index start i) != 0
+                return: 0
+            if: prefix_open != 0 && text[start] = '[' && i != start && i = pointer_counted && (i >= end_index || text[i] != '(')
+                \out_implicit := 1
+            \cursor := i
+            return: 1
+        ends:
+            size_t: start
+            size_t: at
+            return: int
+            # where a head ends: a space, a separator, a sign of the reader or a boundary dot
+            head:
+                @char: text slice\text
+                char: here text[at]
+                if: Text\value\is_field_space(here) != 0 || Text\value\is_field_separator(here) != 0 || here = ')' || here = '?' || here = '#' || here = '{' || here = '}' || here = ':'
+                    return: 1
+                if: Scan\text_end_index_start_to_int\dot_operator_at(text end_index at) != 0
+                    return: 1
+                return: Scan\text_end_index_start_dot_to_int\depth_stop_at(text end_index start at)
+    ---
+    document_slice_end_index_implicit_to_int:
+        @P0Document: document
+        @P0Slice: slice
+        size_t: end_index
+        size_t: index
+        int: implicit
+        return: int
+        # whether a field at index starts a Frame written whole: (head): or head: or head(; implicit counts a prefix chain
+        # without its base as one
+        explicit_frame:
+            @char: text slice\text
+            if: index >= end_index || Scan\text_end_index_start_to_int\dot_boundary_at(text end_index index) != 0
+                return: 0
+            if: text[index] = '('
+                size_t: close 0U
+                if: Scan\document_slice_end_open_out_close_to_int\paren(document slice end_index index @close) = 0
+                    return: 0
+                return: close + 1U < end_index && text[close + 1U] = ':' && (close + 2U >= end_index || (text[close + 2U] != ':' && text[close + 2U] != '='))
+            if: Scan\text_end_index_start_to_int\dot_operator_at(text end_index index) != 0
+                return: 0
+            size_t: i index
+            int: quoted 0
+            int: bare 0
+            if: Scan\document_slice_end_cursor_out_quoted_out_implicit_to_int\scan_head(document slice end_index @i @quoted @bare) = 0
+                return: 0
+            if: implicit != 0 && bare != 0
+                return: 1
+            if: i <= index || i >= end_index
+                return: 0
+            return: text[i] = '(' || (text[i] = ':' && (i + 1U >= end_index || (text[i + 1U] != ':' && text[i + 1U] != '=')))

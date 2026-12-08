@@ -79,6 +79,9 @@ FORMER = {
     "refused_block_open": "===\ntext\n",
     "refused_block_text": "=== x\n===\n",
     "refused_block_long": "=" * 81 + "\n",
+    # forms of step 4; and a line that starts like a fence and is none, which read in parts stays a layout line
+    "call": "a(b)\n",
+    "stars": "a\n** x\n",
 }
 GRAMMAR = {
     # a dedent completes any number of levels (grammar 16)
@@ -95,14 +98,11 @@ GRAMMAR = {
                   '  frame head="end" body=structure fields=1\n    atom "f"\n'
                   '  frame head="return" body=structure fields=1\n    atom "0"\n'
                   '  frame head="until" body=structure fields=1\n    atom "y"\n'),
-    # the forms of step 4 and step 5 are refused by the stand-in reader of step 3
-    "stand_in": ("a(b)\n", "REFUSED 100 1:2 not carried yet: step 3 reads words and name: Frames\n"),
-    "stand_in_mix": ("{a}\n", "REFUSED 100 1:1 not carried yet: Mix and % elements are step 5\n"),
-    "stand_in_off": ("% x\n", "REFUSED 100 1:1 not carried yet: Mix and % elements are step 5\n"),
-    # Lines that start like a fence and are none: read in parts, the former P0 ends the reading early where a part ends
-    # inside such a line; the grammar decides -- the line is a layout line (the stand-in refuses it here)
-    "stand_in_stars": ("a\n** x\n", "REFUSED 100 2:1 not carried yet: step 3 reads words and name: Frames\n"),
-    "stand_in_equals": ("== x\n", "REFUSED 100 1:1 not carried yet: step 3 reads words and name: Frames\n"),
+    # the forms of step 5 are refused until they are carried
+    "later_mix": ("{a}\n", "REFUSED 100 1:1 not carried yet: Mix and % elements are step 5\n"),
+    "later_off": ("% x\n", "REFUSED 100 1:1 not carried yet: Mix and % elements are step 5\n"),
+    # == is no operator, so no token (grammar 3.2), where the former P0 splits it into two atoms
+    "double_equals": ("== x\n", "REFUSED 6 1:1 unexpected character in field list\n"),
 }
 # comments are fields named # (PORT): each source with its tree, comments shown
 COMMENTS = {

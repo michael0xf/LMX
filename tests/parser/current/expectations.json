@@ -1488,8 +1488,9 @@
   {
     "path": "tests/parser/current/t233_f09_prefix_series.lmx",
     "exit": 0,
-    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"@@\"\n    atom \"y\"\n"
+    "authority": "@@y is one word, the body of x is one atom (@ is a word character; Sonnet's run, 8 Dec). Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"@@y\"\n",
+    "history": "@ as a word character (Haiku, 8 Dec, after Sonnet's run): @@y is one atom"
   },
   {
     "path": "tests/parser/current/t233_f13_after_index.lmx",
@@ -1507,8 +1508,9 @@
   {
     "path": "tests/parser/current/t233_f15_after_number.lmx",
     "exit": 0,
-    "authority": "Unchanged source and historical P0 observation retained for its structural parsing purpose. Current declaration semantics are specified by docs/spec/TYPE_DECLARATION_FORMS.md; no fresh parser/runtime execution is claimed.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"1\"\n    Postfix atom \"@\"\n"
+    "authority": "A number followed by word bytes is one atom, as 12abc; @ is a word character (Sonnet's run, 8 Dec): 1@ is one atom. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"1@\"\n",
+    "history": "@ as a word character (Haiku, 8 Dec, after Sonnet's run): the number joins the word bytes"
   },
   {
     "path": "tests/parser/current/t233_f16_after_operator.lmx",

@@ -147,3 +147,4 @@ These records changed to trees, but the reason is a parser rule or an author's d
 
 1. D050 and the depth field that attaches to nothing: whether the compile-time semantics refuses 268 and 425 is the separate question Opus named; D050 stays a compile-time refusal.
 2. The D-codes with no record: D056, D110, D113, D121, D122, D123, D124. Stage 3 writes their tests from the rules.
+3. Narrowing inside compiled methods (P2, S3; Opus, 8 Dec): the parser refuses no portable-name form and no dotted path. The refusal of a dotted path, or of a name that is not portable, inside the tree of compiled methods is a compile-time check of stage 3 and is not written yet (`html/LMX_grammar.en.md#foreign`, "7.3 Dots inside a word").

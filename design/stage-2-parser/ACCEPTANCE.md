@@ -1,27 +1,27 @@
 # Stage 2 acceptance: bullets against evidence
 
-Draft for Opus's review, revision 4, 8 Dec 2026. Basis: `main` at `5317a0c2d`. The last WSL run is `988877521` (`verification-20261208-221223-0177ef478730`, 801 records, 21 of 21). The quotes are copied from `work_plan.md` by a script, not retyped.
+Draft for Opus's review, revision 5, 8 Dec 2026. Basis: `main` at `f7865b213`. The last WSL run is `988877521` (`verification-20261208-221223-0177ef478730`, 801 records, 21 of 21). The quotes are copied from `work_plan.md` by a script, not retyped.
 
 **Rule applied.** A bullet is *done* only when a run that checks it has passed on the current tree. *Partly done*: some code or checks exist, but a required part has no passing run on the current set. *Open*: no code or no run.
 
 **Hosts** (Opus, 8 Dec). Rows of `lmx-dev/kernel-draft/VERIFICATION.md` with the target `linux`, `lp64` are Opus's WSL runs; their folders are on WSL under `/opt/apps/LMX/build2/kernel-draft/verification-*`. The other rows are Windows runs. The rows `2d1b84fff` and `c2f0737e6` of 8 Dec state WSL in the row itself.
 
-**Result: P5 is done** from the WSL run of `988877521` (`verification-20261208-221223-0177ef478730`; 21 of 21 checks, all 801 records). Eleven bullets are partly done; S2, S5 and P4 wait for the WSL run of `77046fa0e`, which Opus sends. Opus reviews this document after that run.
+**Result: P5 is done** from the WSL run of `988877521`. P2 and S3 are done for the parser part; the narrowing inside compiled methods is stage 3. Nine bullets are partly done: P1 waits for Sonnet's changes; P3, S1, S4, S6, S7 are done when the WSL run of `77046fa0e` passes, as are S2, S5 and P4 (Opus sends that run).
 
 | ID | Bullet (short) | Status | What remains (one line) |
 | --- | --- | --- | --- |
-| P1 | Parser knows no programming language; only `[`; meaning of squares, paths and indexes by semantics; types by the builder pass | partly done | Language-specific rules in `fields.lm2`, `parser.lm2`, `scan.lm2` (GENERALITY-AUDIT) not re-checked; comment pass D1 to D6 waits for Sonnet's push |
-| P2 | Bare name: every byte outside the parser's forbidden set | partly done | `@` records of `c80d51469` not yet run; record 563 expects refusal `6@1:1` |
-| P3 | Spaces that do not change the logic are allowed and give one graph | partly done | Run of the regenerated set, which includes the 39 records of `c80d51469` |
+| P1 | Parser knows no programming language; only `[`; meaning of squares, paths and indexes by semantics; types by the builder pass | partly done | waits for Sonnet's sign list, `][`/`)[` and the literal TYPEs (Opus, 8 Dec) |
+| P2 | Bare name: every byte outside the parser's forbidden set | done (parser part) | the narrowing inside compiled methods is stage 3 (COMPILE-REFUSALS) |
+| P3 | Spaces that do not change the logic are allowed and give one graph | partly done | waiting for the WSL run of `77046fa0e`: done when it passes |
 | P4 | Every case where a missing space changes the parse is in the catalogue | partly done | waiting for the WSL run of `77046fa0e`: the generator fails when a differing pair has no NS mark (NS-45 added); NS-14 and the chained squares are the author's decision (842e2652a) |
 | P5 | Parser works in its own L3 Thread; `sys\fromLmx` exchanges messages with it | done | none; the run of `988877521` is the evidence |
-| S1 | Each parser case's expectation is derived from the grammar | partly done | WSL run of the regenerated set (766 cases) |
+| S1 | Each parser case's expectation is derived from the grammar | partly done | waiting for the WSL run of `77046fa0e`: done when it passes |
 | S2 | Graph keeps every Frame and group; print in standard form; `{type value}` records; names to the table; builder checks grammar only | partly done | waiting for the WSL run of `77046fa0e`: `c6c815b6f` (undeclared names build as written) |
-| S3 | Bare name (same rule as P2) | partly done | As P2 |
-| S4 | Parser fully separate from the language; spaces allowed; catalogue; work goes on (as P3 and P4) | partly done | As P3 and P4 |
+| S3 | Bare name (same rule as P2) | done (parser part) | the narrowing inside compiled methods is stage 3 (COMPILE-REFUSALS) |
+| S4 | Parser fully separate from the language; spaces allowed; catalogue; work goes on (as P3 and P4) | partly done | waiting for the WSL run of `77046fa0e`: done when it passes |
 | S5 | Name tables are not searched linearly; a large source is not quadratic | partly done | waiting for the WSL run of `77046fa0e`: `4201c81d4` keeps the probes per line bounded at 4000 and 16000 names |
-| S6 | `sys\toLmx` and `sys\fromLmx` agree: printed graph reads back equal | partly done | Printer round trip on the current tree (with the 39 records) not yet run |
-| S7 | `if/else/return` at one level stay neighbours; `end` is ordinary data; multi-level dedent needs no extra markers | partly done | WSL run of the regenerated set; the kernel parser needs no marker (Opus, 8 Dec) |
+| S6 | `sys\toLmx` and `sys\fromLmx` agree: printed graph reads back equal | partly done | waiting for the WSL run of `77046fa0e`: done when it passes |
+| S7 | `if/else/return` at one level stay neighbours; `end` is ordinary data; multi-level dedent needs no extra markers | partly done | waiting for the WSL run of `77046fa0e`: done when it passes |
 
 ---
 
@@ -131,14 +131,14 @@ Draft for Opus's review, revision 4, 8 Dec 2026. Basis: `main` at `5317a0c2d`. T
 
 > Голое имя — всё, что не входит в набор запрещённых символов самого парсера (структурные символы и знаки грамматики данных); переносимую форму имён внутри дерева компилируемых методов проверяет семантика компиляции.
 
-**Status:** partly done
+**Status:** done (parser part). The 801-record run of `988877521` covers the `@` records and record 563; the narrowing inside compiled methods is stage 3.
 
 **Evidence:**
 - `8df0bec94`: a bare word is every byte outside the data grammar's own set; `b0e501956`: signs and words by one list each.
 - `b0e501956` (C9): signs by the common list; a dot inside a word is a word byte; the parser has no `c.` or `py.` doors and no `?`/`:` pair rule. Run `verification-20261208-193910-aea0cbc15a83`, PASS 20/20 (WSL), recorded for `c2f0737e6` with `b0e501956` (`c2f0737e6` itself cancels the formatting check); reported as WSL 20/20 in commit `e200e4e6e`.
 - Run `verification-20261208-184919-569f5ca30d1d` (`9e82efdcd`, WSL): the printer case includes the bare name `ёж$` (`lmx-dev/kernel-draft/tests/printer.lm2`, line 51).
 
-**Remains:** The `@` records added by `c80d51469` (`spacing5_at_1` to `spacing5_at_7`) have not been run. Record 563 (`#a\b: 1`) now expects refusal `6@1:1` by the path rule (6.1) and the `#` rule (2.7); Sonnet's regenerated set skips it (his list of skips, 8 Dec). The compile-side check of portable names belongs to semantics (stage 3) and is not checked here.
+**Remains:** none for the parser part. The narrowing inside compiled methods (portable names, dotted paths) is stage 3, noted in `design/stage-3-translator/COMPILE-REFUSALS.md`.
 
 ## P3 — point 3 (spaces allowed, one graph)
 
@@ -207,12 +207,12 @@ Draft for Opus's review, revision 4, 8 Dec 2026. Basis: `main` at `5317a0c2d`. T
 
 > Голое имя — всё, что не входит в набор запрещённых символов самого парсера (структурные символы и знаки грамматики данных); списка допустимых символов у парсера нет, переносимую форму имён внутри дерева компилируемых методов проверяет семантика компиляции. Сделать сейчас, до самосборки ([автор, 8 декабря](LMX_blog/2026-12-08-square-meaning-at-compile.md)).
 
-**Status:** partly done
+**Status:** done (parser part), as P2; the narrowing inside compiled methods is stage 3.
 
 **Evidence:**
 - Same rule as P2; the evidence is the same (`8df0bec94`, `b0e501956`, `c2f0737e6`, and the WSL runs named there).
 
-**Remains:** As P2.
+**Remains:** none for the parser part; the narrowing inside compiled methods is stage 3, as for P2.
 
 ## S4 — parser fully separate from the language
 

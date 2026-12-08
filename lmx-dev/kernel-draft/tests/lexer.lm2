@@ -1,0 +1,237 @@
+include: "<stddef.h>"
+
+# The lexer on cases of the grammar, then against the former P0 scanners (p0_text and p0_scan frozen at 493f3d277).
+# lexer-reference.txt names each of the author's parser files with a hash of its bytes and a hash of every former answer
+# about it: at each position, in slices of 0 to 3 bytes and to the end of the file. The one change from the former answers
+# is that == is no token. lmx-dev/redesign/sonnet/parser-port/lexer_reference.py writes the file.
+LexerCheck:
+    return: int
+    run:
+        # names and numbers (grammar 1.2 and 1.3): a leading sign is not part of a number
+        if: text_stop\piece("alpha_2 x" 7U) = 0 || text_stop\piece("_x1+" 3U) = 0 || text_stop\piece("12.5e+3)" 7U) = 0
+            return: 1
+        if: text_stop\piece("10U," 3U) = 0 || text_stop\piece("0x1F;" 4U) = 0 || text_stop\piece("0x1.8p-2 " 8U) = 0
+            return: 2
+        if: text_stop\piece("0x " 1U) = 0 || text_stop\piece("1e " 2U) = 0 || text_stop\piece("7.(2)" 1U) = 0 || text_stop\piece("-5" 1U) = 0
+            return: 3
+        # signs (grammar 3.2): the composite ones are read whole; == is not one of them
+        if: text_stop\piece(":=1" 2U) = 0 || text_stop\piece("::(" 2U) = 0 || text_stop\piece("->x" 2U) = 0 || text_stop\piece("**=x" 3U) = 0
+            return: 4
+        if: text_stop\piece("<<=1" 3U) = 0 || text_stop\piece(">>=1" 3U) = 0 || text_stop\piece("[]x" 2U) = 0 || text_stop\piece("!=1" 2U) = 0
+            return: 5
+        if: text_stop\piece(".:x" 2U) = 0 || text_stop\piece(".::" 1U) = 0 || text_stop\piece(".:=" 1U) = 0 || text_stop\piece("@@@p" 3U) = 0
+            return: 6
+        if: text_stop\piece("==1" 0U) = 0 || text_stop\piece("=== " 0U) = 0 || text_stop\piece("=1" 1U) = 0 || text_stop\piece("=" 1U) = 0
+            return: 7
+        # quoted characters (grammar 1.4): one byte where a quote does not close on its line
+        if: text_stop\piece("'a' " 3U) = 0 || text_stop\piece("'\\''" 4U) = 0 || text_stop\piece("L\"ab\" " 5U) = 0
+            return: 8
+        if: text_stop\piece("'open" 1U) = 0 || text_stop\piece("L'\n" 1U) = 0
+            return: 9
+        # doors: a compact piece ends before the postfix @ of the operand, the atom of a head does not
+        if: text_stop\piece("c.FILE@: p" 6U) = 0 || text_stop\piece("py.math.sqrt(9)" 12U) = 0 || text_stop\piece("c.buf[i@]x)" 10U) = 0
+            return: 10
+        if: Scan\text_end_index_start_to_size_t\scan_c_surface_atom("c.FILE@: p" 10U 0U) != 7U
+            return: 11
+        if: Scan\text_end_index_start_to_int\surface_tail_is_empty("c. " 3U 0U) = 0 || Scan\text_end_index_start_to_int\surface_tail_is_empty("py.[1]" 6U 0U) = 0
+            return: 12
+        if: Scan\text_end_index_start_to_int\surface_tail_is_empty("c.x" 3U 0U) != 0
+            return: 13
+        # line ends and the opening series of a quoted block
+        if: Text\source_byte_count_index\line_break_width_at("\r\n" 2U 0U) != 2U || Text\source_byte_count_index\line_break_width_at("\r" 1U 0U) != 1U
+            return: 14
+        if: Text\text_byte_count_index\starts_python_string("''''x" 5U 0U) != 4 || Text\text_byte_count_index\starts_python_string("\"\"x" 3U 0U) != 0
+            return: 15
+        @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 20
+        return: repository\compare(root)
+    # whether the compact piece at the start of text ends at stop
+    text_stop:
+        @char: text
+        size_t: stop
+        return: int
+        piece:
+            size_t: count Memory\text\measure(text)
+            return: Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text count 0U) = stop
+    ---
+    # the repository the reference and the files are read from; a file is read into text and count, in an allocation of
+    # exactly its size, so that a sanitizer sees a read past its end
+    repository:
+        @char: repository
+        return: int
+        @char: text 0
+        size_t: count 0U
+        uint: hash 0U
+        compare:
+            @char: list_path path_to_ref_char\join("lmx-dev/kernel-draft/tests/lexer-reference.txt")
+            int: missing path_to_int\read(list_path)
+            Memory\address\free(list_path)
+            if: missing != 0
+                return: 21
+            @char: list text
+            size_t: bytes count
+            size_t: at 0U
+            size_t: files 0U
+            int: outcome 0
+            while: at < bytes && outcome = 0
+                size_t: stop at
+                while: stop < bytes && list[stop] != '\n'
+                    stop := stop + 1U
+                # a line holds two hashes of eight digits, then the path from the repository
+                if: stop = bytes || stop < at + 19U
+                    outcome := 22
+                    break
+                list[stop] := 0
+                uint: source_hash digits\hex(list + at)
+                uint: answers_hash digits\hex(list + at + 9U)
+                @char: file_path path_to_ref_char\join(list + at + 18U)
+                if: path_to_int\read(file_path) != 0
+                    outcome := 23
+                else:
+                    if: file\source_hash() != source_hash
+                        outcome := 24
+                    else:
+                        if: file\answers_hash() != answers_hash
+                            outcome := 25
+                        ---
+                    Memory\address\free(text)
+                if: outcome != 0
+                    Platform\text_code\line(file_path outcome)
+                Memory\address\free(file_path)
+                files := files + 1U
+                at := stop + 1U
+            Memory\address\free(list)
+            if: outcome = 0 && files < 700U
+                return: 26
+            return: outcome
+        path_to_ref_char:
+            @char: path
+            return: @char
+            join:
+                size_t: left Memory\text\measure(repository)
+                size_t: right Memory\text\measure(path)
+                @char: joined (cast: (@char) Memory\count_size\allocate(left + right + 2U, 1U))
+                Memory\destination_source_count\copy(joined repository left)
+                joined[left] := '/'
+                Memory\destination_source_count\copy(joined + left + 1U, path, right)
+                return: joined
+        ---
+        # nonzero where the file cannot be read
+        path_to_int:
+            @char: path
+            return: int
+            read:
+                @: stream Platform\path_mode\open(path "rb")
+                if: stream = 0
+                    return: 1
+                size_t: capacity 4096U
+                size_t: bytes 0U
+                @char: buffer (cast: (@char) Memory\count_size\allocate(capacity 1U))
+                while: 1
+                    size_t: got Platform\stream_bytes_count\read(stream, buffer + bytes, capacity - bytes)
+                    if: got = 0U
+                        break
+                    bytes := bytes + got
+                    if: bytes = capacity
+                        @char: grown (cast: (@char) Memory\count_size\allocate(capacity * 2U, 1U))
+                        Memory\destination_source_count\copy(grown buffer bytes)
+                        Memory\address\free(buffer)
+                        buffer := grown
+                        capacity := capacity * 2U
+                    ---
+                Platform\stream\close(stream)
+                size_t: room bytes
+                if: room = 0U
+                    room := 1U
+                text := (cast: (@char) Memory\count_size\allocate(room 1U))
+                count := bytes
+                Memory\destination_source_count\copy(text buffer bytes)
+                Memory\address\free(buffer)
+                return: 0
+        ---
+        digits:
+            @char: digits
+            return: uint
+            # eight lowercase hex digits
+            hex:
+                uint: value 0U
+                size_t: i 0U
+                while: i < 8U
+                    char: digit digits[i]
+                    if: digit <= '9'
+                        value := value * 16U + (cast: (uint) (digit - '0'))
+                    else:
+                        value := value * 16U + (cast: (uint) (digit - 'a' + 10))
+                    i := i + 1U
+                return: value
+        ---
+        # FNV-1a, one step per answer
+        answer:
+            size_t: answer
+            fold:
+                hash := (hash ^ (cast: (uint) answer)) * 16777619U
+        ---
+        file:
+            return: uint
+            source_hash:
+                hash := 2166136261U
+                size_t: i 0U
+                while: i < count
+                    answer\fold((cast: (size_t) (cast: (uchar) text[i])))
+                    i := i + 1U
+                return: hash
+            answers_hash:
+                hash := 2166136261U
+                size_t: i 0U
+                while: i < count
+                    size_t: classes position\classes(i)
+                    answer\fold(classes)
+                    size_t: extent 0U
+                    while: extent < 4U
+                        size_t: stop i + extent
+                        if: stop > count
+                            stop := count
+                        position_stop\answers(i stop)
+                        extent := extent + 1U
+                    position_stop\answers(i count)
+                    i := i + 1U
+                return: hash
+        ---
+        position:
+            size_t: position
+            return: size_t
+            classes:
+                char: here text[position]
+                size_t: bits (cast: (size_t) Text\value\is_horizontal_space(here))
+                bits := bits + 2U * (cast: (size_t) Text\value\is_line_break(here))
+                bits := bits + 4U * (cast: (size_t) Text\value\is_field_space(here))
+                bits := bits + 8U * (cast: (size_t) Text\value\is_field_separator(here))
+                bits := bits + 16U * (cast: (size_t) Text\value\is_quoted_token_boundary(here))
+                bits := bits + 32U * (cast: (size_t) Text\value\is_decimal_digit(here))
+                bits := bits + 64U * (cast: (size_t) Scan\character\is_bare_identifier_start(here))
+                bits := bits + 128U * (cast: (size_t) Scan\character\is_bare_identifier_rest(here))
+                bits := bits + 256U * (cast: (size_t) Scan\character\is_hex_digit(here))
+                return: bits + 512U * (cast: (size_t) Scan\value\is_c_surface_top_boundary(here))
+        ---
+        position_stop:
+            size_t: position
+            size_t: stop
+            answers:
+                answer\fold(Text\source_byte_count_index\line_break_width_at(text stop position))
+                answer\fold((cast: (size_t) Text\text_byte_count_index\starts_python_string(text stop position)))
+                answer\fold(Scan\text_end_index_quote_index\scan_c_quoted_token(text stop position))
+                answer\fold(Scan\text_end_index_start_to_size_t\scan_c_char_token(text stop position))
+                answer\fold(Scan\text_end_index_start_to_size_t\scan_c_prefixed_quote_token(text stop position))
+                answer\fold((cast: (size_t) Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text stop position)))
+                answer\fold(Scan\text_end_index_start_to_size_t\surface_prefix_length(text stop position))
+                answer\fold((cast: (size_t) Scan\text_end_index_start_to_int\starts_c_surface_atom(text stop position)))
+                answer\fold((cast: (size_t) Scan\text_end_index_start_to_int\surface_tail_is_empty(text stop position)))
+                answer\fold(Scan\text_end_index_start_to_size_t\scan_c_surface_atom(text stop position))
+                answer\fold(Scan\text_end_index_start_to_size_t\scan_c_surface_piece(text stop position))
+                size_t: number_end 0U
+                int: number Scan\text_end_index_start_out_end\scan_number_token(text stop position @number_end)
+                answer\fold((cast: (size_t) number))
+                answer\fold(number_end)
+                answer\fold(Scan\text_end_index_start_to_size_t\scan_registry_compact_atom_piece(text stop position))
+                answer\fold(Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text stop position))

@@ -37,6 +37,7 @@ CASES = {
     "base": "DraftChecks\\run",
     "physical": "PhysicalCheck\\run",
     "names": "NamesCheck\\run",
+    "lexer": "LexerCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",
     "arrays": "ArrayCheck\\run",
     "places": "PlacesCheck\\run",
@@ -282,6 +283,7 @@ def main(argv=None) -> int:
                     raise ValueError("Source/producer bytes or the shared executable changed before this case")
                 environment = dict(os.environ)
                 environment["LMX_KERNEL_TEST_CASE"] = name
+                environment["LMX_KERNEL_TEST_ROOT"] = str(ROOT)
                 if not args.no_sanitizers:
                     environment["ASAN_OPTIONS"] = "detect_leaks=" + ("1" if name in LEAK_CHECKED else "0")
                     environment["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
@@ -297,7 +299,7 @@ def main(argv=None) -> int:
                                        "resource.setrlimit(resource.RLIMIT_CORE,(0,resource.getrlimit(resource.RLIMIT_CORE)[1])); "
                                        "os.execv(sys.argv[1],[sys.argv[1]])", str(executable)]
                 case["expectedExitCode"] = expected_exit
-                case["environment"] = {"LMX_KERNEL_TEST_CASE": name}
+                case["environment"] = {"LMX_KERNEL_TEST_CASE": name, "LMX_KERNEL_TEST_ROOT": str(ROOT)}
                 with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
                     print(name + ": native execution", flush=True)
                     case["execution"] = process(native_argv, directory, "execute", native_timeout, cancel,

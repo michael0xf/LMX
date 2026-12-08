@@ -1,0 +1,57 @@
+include: "<stddef.h>"
+
+# The characters of a source as P0 reads them (grammar 1.2-1.4 and 2.7): spaces, line ends, separators, digits and the
+# opening series of a quoted block.
+Text:
+    value:
+        char: value
+        return: int
+        is_horizontal_space:
+            return: value = ' ' || value = '\t'
+        is_line_break:
+            return: value = '\n' || value = '\r'
+        is_field_space:
+            return: is_horizontal_space() || is_line_break()
+        is_field_separator:
+            return: value = ',' || value = ';'
+        # what may follow a quoted token directly
+        is_quoted_token_boundary:
+            return: is_field_space() || is_field_separator() || value = '(' || value = ')' || value = '#'
+        is_decimal_digit:
+            return: value >= '0' && value <= '9'
+        ---
+    source_byte_count_index:
+        const: @char: source
+        size_t: byte_count
+        size_t: index
+        return: size_t
+        line_break_width_at:
+            if: index >= byte_count
+                return: 0U
+            if: source[index] = '\r'
+                if: index + 1U < byte_count && source[index + 1U] = '\n'
+                    return: 2U
+                return: 1U
+            if: source[index] = '\n'
+                return: 1U
+            return: 0U
+        ---
+    # the opening series of a quoted block: three or more of one quote character, read whole (its upper bound is judged
+    # where the diagnostic is set); 0 where no block opens
+    text_byte_count_index:
+        const: @char: text
+        size_t: byte_count
+        size_t: index
+        return: int
+        starts_python_string:
+            if: index + 2U >= byte_count
+                return: 0
+            char: quote text[index]
+            if: quote != '"' && quote != '\''
+                return: 0
+            size_t: run 0U
+            while: index + run < byte_count && text[index + run] = quote
+                run := run + 1U
+            if: run < 3U
+                return: 0
+            return: (cast: (int) run)

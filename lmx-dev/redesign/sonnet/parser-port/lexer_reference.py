@@ -1,0 +1,130 @@
+"""Write the lexer reference of tests/lexer.lm2 from the former P0 scanners themselves.
+
+usage: python -I -B lexer_reference.py GRAPH_TRANS_C OUTPUT
+
+GRAPH_TRANS_C is the C of a former stage built from the frozen p0_text.lm2 and p0_scan.lm2 (493f3d277), for example
+build2/opus-lw/stage-win-s5-19/opus-win-s5-19-graph02/graph_trans.c. The 24 functions are cut out of it, compiled with
+gcc (on PATH) beside a driver and asked about every file of tests/parser/current. A line of OUTPUT is the FNV-1a of the
+file's bytes, the FNV-1a of the answers (in the order of tests/lexer.lm2) and the file's path from the repository.
+The driver is C because the answers must come from the former C itself; the one change is that == is no token.
+"""
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+
+NAMES = """is_horizontal_space is_line_break line_break_width_at is_field_space is_field_separator
+is_quoted_token_boundary starts_python_string is_decimal_digit scan_registry_compact_atom_piece
+is_bare_identifier_start is_bare_identifier_rest is_hex_digit scan_number_token scan_c_quoted_token
+starts_c_prefixed_quote scan_c_char_token scan_c_prefixed_quote_token surface_prefix_length starts_c_surface_atom
+surface_tail_is_empty is_c_surface_top_boundary scan_c_surface_atom scan_c_surface_piece
+scan_compact_atom_piece""".split()
+
+DRIVER = r"""
+#include <stdio.h>
+#include <stdlib.h>
+
+static unsigned hash;
+
+static void fold(size_t answer) {
+    hash = (hash ^ (unsigned)answer) * 16777619u;
+}
+
+/* the one change of the port: == is no operator, so no token starts there */
+static size_t refused(const char *t, size_t stop, size_t i, size_t answer) {
+    return i + 1 < stop && t[i] == '=' && t[i + 1] == '=' ? i : answer;
+}
+
+static void answers(const char *t, size_t i, size_t stop) {
+    size_t number_end = 0;
+    int number;
+    fold(lm_p0_line_break_width_at(t, stop, i));
+    fold((size_t)lm_p0_starts_python_string(t, stop, i));
+    fold(lm_p0_scan_c_quoted_token(t, stop, i));
+    fold(lm_p0_scan_c_char_token(t, stop, i));
+    fold(lm_p0_scan_c_prefixed_quote_token(t, stop, i));
+    fold((size_t)lm_p0_starts_c_prefixed_quote(t, stop, i));
+    fold(lm_p0_surface_prefix_length(t, stop, i));
+    fold((size_t)lm_p0_starts_c_surface_atom(t, stop, i));
+    fold((size_t)lm_p0_surface_tail_is_empty(t, stop, i));
+    fold(lm_p0_scan_c_surface_atom(t, stop, i));
+    fold(lm_p0_scan_c_surface_piece(t, stop, i));
+    number = lm_p0_scan_number_token(t, stop, i, &number_end);
+    fold((size_t)number);
+    fold(number_end);
+    fold(refused(t, stop, i, lm_p0_scan_registry_compact_atom_piece(t, stop, i)));
+    fold(refused(t, stop, i, lm_p0_scan_compact_atom_piece(t, stop, i)));
+}
+
+static size_t classes(char c) {
+    return (size_t)lm_p0_is_horizontal_space(c) + 2u * lm_p0_is_line_break(c) + 4u * lm_p0_is_field_space(c)
+        + 8u * lm_p0_is_field_separator(c) + 16u * lm_p0_is_quoted_token_boundary(c) + 32u * lm_p0_is_decimal_digit(c)
+        + 64u * lm_p0_is_bare_identifier_start(c) + 128u * lm_p0_is_bare_identifier_rest(c)
+        + 256u * lm_p0_is_hex_digit(c) + 512u * lm_p0_is_c_surface_top_boundary(c);
+}
+
+int main(int argc, char **argv) {
+    int a;
+    for (a = 1; a < argc; ++a) {
+        FILE *f = fopen(argv[a], "rb");
+        static char text[1 << 20];
+        size_t count, i, extent;
+        unsigned source;
+        if (!f) return 2;
+        count = fread(text, 1, sizeof text, f);
+        fclose(f);
+        if (count == sizeof text) return 3;
+        hash = 2166136261u;
+        for (i = 0; i < count; ++i) fold((size_t)(unsigned char)text[i]);
+        source = hash;
+        hash = 2166136261u;
+        for (i = 0; i < count; ++i) {
+            fold(classes(text[i]));
+            for (extent = 0; extent < 4; ++extent) {
+                size_t stop = i + extent > count ? count : i + extent;
+                answers(text, i, stop);
+            }
+            answers(text, i, count);
+        }
+        printf("%08x %08x %s\n", source, hash, argv[a]);
+    }
+    return 0;
+}
+"""
+
+
+def former(source):
+    protos, bodies = [], []
+    for name in NAMES:
+        match = re.search(r"^([A-Za-z_][A-Za-z0-9_ \*]*?) lm_p0_%s\(([^)]*)\)\s*\n\{.*?^\}" % name, source,
+                          re.M | re.S)
+        if match is None:
+            raise SystemExit("no definition of lm_p0_" + name)
+        protos.append(f"{match.group(1)} lm_p0_{name}({match.group(2)});")
+        bodies.append(match.group(0))
+    head = "typedef unsigned char uchar;\n#include <ctype.h>\n#include <stddef.h>\n#include <string.h>\n"
+    return "\n".join([head, *protos, "", *bodies])
+
+
+def main():
+    stage, output = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+    root = pathlib.Path(__file__).resolve().parents[4]
+    files = subprocess.run(["git", "ls-files", "-z", "--", "tests/parser/current/*.lmx"], cwd=root, check=True,
+                           capture_output=True).stdout.decode("utf-8").split("\0")
+    files = sorted(name for name in files if name)
+    with tempfile.TemporaryDirectory() as work:
+        work = pathlib.Path(work)
+        code = former(stage.read_text(encoding="utf-8", errors="replace")) + "\n" + DRIVER
+        (work / "reference.c").write_text(code, encoding="utf-8", newline="\n")
+        subprocess.run(["gcc", "-std=c99", str(work / "reference.c"), "-o", str(work / "reference")], check=True)
+        lines = []
+        for start in range(0, len(files), 100):
+            run = subprocess.run([str(work / "reference"), *files[start:start + 100]], cwd=root, check=True,
+                                 capture_output=True)
+            lines += run.stdout.decode("utf-8").splitlines()
+    output.write_text("".join(line + "\n" for line in lines), encoding="utf-8", newline="\n")
+    print(len(lines), "files")
+
+
+main()

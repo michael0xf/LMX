@@ -1,0 +1,261 @@
+include: "<stddef.h>"
+
+# The compact tokens of a slice [start, end_index) of a source (grammar 1.2-1.4 and 3.2): names, numbers, quoted
+# characters, operator signs and the atoms of the doors c. and py. A scanner reads no byte at or past end_index and
+# answers where its token ends; an answer at start is no token.
+Scan:
+    character:
+        char: character
+        return: int
+        is_bare_identifier_start:
+            return: (character >= 'a' && character <= 'z') || (character >= 'A' && character <= 'Z') || character = '_'
+        is_bare_identifier_rest:
+            return: is_bare_identifier_start() || Text\value\is_decimal_digit(character)
+        is_hex_digit:
+            return: Text\value\is_decimal_digit(character) || (character >= 'a' && character <= 'f') || (character >= 'A' && character <= 'F')
+        ---
+    value:
+        char: value
+        return: int
+        # where a door atom ends outside its own square brackets
+        is_c_surface_top_boundary:
+            return: Text\value\is_field_space(value) || Text\value\is_field_separator(value) || value = '(' || value = ')' || value = ':' || value = '#' || value = '{' || value = '}'
+        ---
+    text_end_index_start_to_size_t:
+        const: @char: text
+        size_t: end_index
+        size_t: start
+        return: size_t
+        # one operator or punctuation sign: := :: .: ** -> and the compound assignments are read whole (grammar 3.2);
+        # == is no operator, so it is no token
+        scan_registry_compact_atom_piece:
+            if: start >= end_index
+                return: start
+            if: start + 1U >= end_index
+                return: start + 1U
+            char: first text[start]
+            char: second text[start + 1U]
+            if: first = '=' && second = '='
+                return: start
+            if: first = second && signs_sign\among("<>*" first) && start + 2U < end_index && text[start + 2U] = '='
+                return: start + 3U
+            # the signs of two bytes: a sign before =, a doubled sign, -> and []
+            if: second = '=' && signs_sign\among(":!<>+-*/%&|^" first)
+                return: start + 2U
+            if: first = second && signs_sign\among("&|+-<>:*" first)
+                return: start + 2U
+            if: (first = '-' && second = '>') || (first = '[' && second = ']')
+                return: start + 2U
+            # the depth-one .: is one sign, while .:: and .:= keep their own reading
+            if: first = '.' && second = ':' && (start + 2U >= end_index || (text[start + 2U] != ':' && text[start + 2U] != '='))
+                return: start + 2U
+            return: start + 1U
+        signs_sign:
+            @char: signs
+            char: sign
+            return: int
+            # whether sign stands in signs
+            among:
+                size_t: i 0U
+                while: signs[i] != 0
+                    if: signs[i] = sign
+                        return: 1
+                    i := i + 1U
+                return: 0
+            ---
+        scan_c_char_token:
+            if: start >= end_index || text[start] != '\''
+                return: start
+            return: Scan\text_end_index_quote_index\scan_c_quoted_token(text end_index start)
+        # L'x' and L"s"; the letter alone where the quote does not close on its line
+        scan_c_prefixed_quote_token:
+            if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text end_index start) = 0
+                return: start
+            size_t: quoted_end Scan\text_end_index_quote_index\scan_c_quoted_token(text, end_index, start + 1U)
+            if: quoted_end > start + 2U
+                return: quoted_end
+            return: start + 1U
+        # the prefix of a door head (grammar, foreign_head): c. of the C door, py. of the Python session; 0 where none
+        surface_prefix_length:
+            if: start >= end_index
+                return: 0U
+            if: text[start] = 'c' && start + 1U < end_index && text[start + 1U] = '.'
+                return: 2U
+            if: text[start] = 'p' && start + 2U < end_index && text[start + 1U] = 'y' && text[start + 2U] = '.'
+                return: 3U
+            return: 0U
+        # a door atom where a field starts: to a top boundary outside its brackets, so a head c.FILE@: p is read whole
+        scan_c_surface_atom:
+            size_t: prefix surface_prefix_length()
+            if: prefix = 0U
+                return: start
+            size_t: depth 0U
+            size_t: i start + prefix
+            while: i < end_index
+                if: Text\value\is_line_break(text[i])
+                    break
+                if: depth = 0U && Scan\value\is_c_surface_top_boundary(text[i])
+                    break
+                if: text[i] = '['
+                    depth := depth + 1U
+                else:
+                    if: text[i] = ']' && depth > 0U
+                        depth := depth - 1U
+                    ---
+                i := i + 1U
+            return: i
+        # a door atom among compact pieces: it ends before a series of @ outside its brackets, the postfix of the operand
+        # (c.FILE@), which is a piece of its own
+        scan_c_surface_piece:
+            size_t: prefix surface_prefix_length()
+            size_t: atom_end scan_c_surface_atom()
+            size_t: depth 0U
+            size_t: i start + prefix
+            while: i < atom_end
+                if: text[i] = '['
+                    depth := depth + 1U
+                else:
+                    if: text[i] = ']' && depth > 0U
+                        depth := depth - 1U
+                    ---
+                if: depth = 0U && text[i] = '@' && i > start + prefix
+                    return: i
+                i := i + 1U
+            return: atom_end
+        # one compact token: a run such as @Model or p\field is split into such pieces
+        scan_compact_atom_piece:
+            if: start >= end_index
+                return: start
+            if: Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text end_index start)
+                return: scan_c_prefixed_quote_token()
+            if: Scan\text_end_index_start_to_int\starts_c_surface_atom(text end_index start)
+                return: scan_c_surface_piece()
+            if: Scan\character\is_bare_identifier_start(text[start])
+                size_t: i start + 1U
+                while: i < end_index && Scan\character\is_bare_identifier_rest(text[i])
+                    i := i + 1U
+                return: i
+            # a leading sign is an operator; only an exponent takes its own sign
+            if: Text\value\is_decimal_digit(text[start])
+                size_t: number_end start
+                Scan\text_end_index_start_out_end\scan_number_token(text end_index start @number_end)
+                return: number_end
+            if: text[start] = '\'' && Text\text_byte_count_index\starts_python_string(text end_index start) = 0
+                return: scan_c_char_token()
+            if: start + 1U < end_index && text[start] = '@' && text[start + 1U] = '@'
+                size_t: at_end start + 2U
+                while: at_end < end_index && text[at_end] = '@'
+                    at_end := at_end + 1U
+                return: at_end
+            return: scan_registry_compact_atom_piece()
+        ---
+    text_end_index_start_to_int:
+        const: @char: text
+        size_t: end_index
+        size_t: start
+        return: int
+        starts_c_prefixed_quote:
+            return: start + 1U < end_index && text[start] = 'L' && (text[start + 1U] = '\'' || text[start + 1U] = '"')
+        starts_c_surface_atom:
+            return: Scan\text_end_index_start_to_size_t\surface_prefix_length(text end_index start) != 0U
+        # a door prefix without a name: the end, a top boundary or a square bracket stands right after it
+        surface_tail_is_empty:
+            size_t: prefix Scan\text_end_index_start_to_size_t\surface_prefix_length(text end_index start)
+            if: prefix = 0U
+                return: 0
+            if: start + prefix >= end_index || text[start + prefix] = '['
+                return: 1
+            size_t: atom_end Scan\text_end_index_start_to_size_t\scan_c_surface_atom(text end_index start)
+            return: atom_end <= start + prefix
+        ---
+    # numbers as C writes them, with their suffix letters: decimal with fraction and exponent, hexadecimal with a binary
+    # exponent
+    text_end_index_start_out_end:
+        const: @char: text
+        size_t: end_index
+        size_t: start
+        @size_t: out_end
+        return: int
+        # 0 with out_end at start where no digit stands
+        scan_number_token:
+            size_t: i start
+            int: saw_digit 0
+            int: hex i + 1U < end_index && text[i] = '0' && (text[i + 1U] = 'x' || text[i + 1U] = 'X')
+            if: hex
+                i := i + 2U
+                while: i < end_index && Scan\character\is_hex_digit(text[i])
+                    saw_digit := 1
+                    i := i + 1U
+                if: i < end_index && text[i] = '.'
+                    i := i + 1U
+                    while: i < end_index && Scan\character\is_hex_digit(text[i])
+                        saw_digit := 1
+                        i := i + 1U
+                    ---
+                if: saw_digit && i < end_index && (text[i] = 'p' || text[i] = 'P')
+                    i := mark\past_exponent(i)
+                ---
+            else:
+                while: i < end_index && Text\value\is_decimal_digit(text[i])
+                    saw_digit := 1
+                    i := i + 1U
+                # a dot before ( is .( of a depth operation, not a fraction
+                if: i < end_index && text[i] = '.' && (i + 1U >= end_index || text[i + 1U] != '(')
+                    i := i + 1U
+                    while: i < end_index && Text\value\is_decimal_digit(text[i])
+                        saw_digit := 1
+                        i := i + 1U
+                    ---
+                if: saw_digit && i < end_index && (text[i] = 'e' || text[i] = 'E')
+                    i := mark\past_exponent(i)
+                ---
+            while: i < end_index && Scan\character\is_bare_identifier_rest(text[i])
+                i := i + 1U
+            if: saw_digit
+                \out_end := i
+                return: 1
+            # 0x without digits is the number 0 before the letter x
+            if: hex
+                \out_end := start + 1U
+                return: 1
+            \out_end := start
+            return: 0
+        mark:
+            size_t: mark
+            return: size_t
+            # past the exponent at mark: its letter, an optional sign and digits; mark where no digit follows
+            past_exponent:
+                size_t: i mark + 1U
+                if: i < end_index && (text[i] = '+' || text[i] = '-')
+                    i := i + 1U
+                if: i >= end_index || Text\value\is_decimal_digit(text[i]) = 0
+                    return: mark
+                while: i < end_index && Text\value\is_decimal_digit(text[i])
+                    i := i + 1U
+                return: i
+    ---
+    text_end_index_quote_index:
+        const: @char: text
+        size_t: end_index
+        size_t: quote_index
+        return: size_t
+        # a character or string literal: past its closing quote; one byte where it does not close on its line
+        scan_c_quoted_token:
+            if: quote_index >= end_index || (text[quote_index] != '\'' && text[quote_index] != '"')
+                return: quote_index
+            size_t: i quote_index + 1U
+            while: i < end_index
+                if: text[i] = '\\' && i + 1U < end_index
+                    size_t: width Text\source_byte_count_index\line_break_width_at(text, end_index, i + 1U)
+                    if: width > 0U
+                        i := i + 1U + width
+                    else:
+                        i := i + 2U
+                    ---
+                    continue
+                if: text[i] = text[quote_index]
+                    return: i + 1U
+                if: Text\value\is_line_break(text[i])
+                    return: quote_index + 1U
+                i := i + 1U
+            return: quote_index + 1U

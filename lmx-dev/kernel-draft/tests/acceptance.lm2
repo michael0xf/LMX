@@ -13,6 +13,8 @@ DraftAcceptance:
             return: PhysicalCheck\run()
         if: Memory\left_right\compare(selected "names") = 0
             return: NamesCheck\run()
+        if: Memory\left_right\compare(selected "lexer") = 0
+            return: LexerCheck\run()
         if: Memory\left_right\compare(selected "graph_tables") = 0
             return: GraphTablesCheck\run()
         if: Memory\left_right\compare(selected "arrays") = 0

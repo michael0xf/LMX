@@ -1686,21 +1686,24 @@
   },
   {
     "path": "tests/parser/current/conditional_missing_colon.lmx",
-    "authority": "v3 29.8.1: malformed conditional arm or separator is refused at its structural level",
-    "exit": 1,
-    "diagnostic": "6@1:11"
+    "authority": "Conditional rule (Opus, 8 Dec): the parser keeps only the pairing rule of ? and : (after an open ? a colon makes no head); a missing colon, an empty arm or a fault at the end of the source is a compile-time refusal, not a parser refusal; the fields are as written. Derived by hand, not run.",
+    "exit": 0,
+    "stdout_exact": "structure fields=1\n  frame head=\"return\" body=structure fields=3\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/conditional_missing_then.lmx",
-    "authority": "v3 29.8.1: malformed conditional arm or separator is refused at its structural level",
-    "exit": 1,
-    "diagnostic": "6@1:13"
+    "authority": "Conditional rule (Opus, 8 Dec): the parser keeps only the pairing rule of ? and : (after an open ? a colon makes no head); a missing colon, an empty arm or a fault at the end of the source is a compile-time refusal, not a parser refusal; the fields are as written. Derived by hand, not run.",
+    "exit": 0,
+    "stdout_exact": "structure fields=1\n  frame head=\"return\" body=structure fields=4\n    atom \"a\"\n    atom \"?\"\n    atom \":\"\n    atom \"b\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/conditional_missing_else.lmx",
-    "authority": "v3 29.8.1: malformed conditional arm or separator is refused at its structural level",
-    "exit": 1,
-    "diagnostic": "6@1:15"
+    "authority": "Conditional rule (Opus, 8 Dec): the parser keeps only the pairing rule of ? and : (after an open ? a colon makes no head); a missing colon, an empty arm or a fault at the end of the source is a compile-time refusal, not a parser refusal; the fields are as written. Derived by hand, not run.",
+    "exit": 0,
+    "stdout_exact": "structure fields=1\n  frame head=\"return\" body=structure fields=4\n    atom \"a\"\n    atom \"?\"\n    atom \"b\"\n    atom \":\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "authority": "DERIVED by hand, not run (8 Dec). Each of the 13 source lines is derived from its own text under R1 (a colon with no head on its left is an atom: html/LMX_grammar.en.md:877), R5 (a nonempty group before a colon is a complete head printed as written, as records 212, 328 and 414 print them: html/LMX_grammar.en.md:425), R6 (an attached square suffix with no colon right after its closing bracket prints as flat atoms: records 274 and 295 and html/LMX_grammar.en.md:912-922), R6b (an attached suffix with a colon right after its closing bracket is a composed head printed as its text, as record 295 prints T[5]; line 7 a[::2]:6) and R7 (an empty colon body prints fields=0 with {COLON}, as record 287; an inline body prints {COLON INLINE}). Flags are true, so every node carries ## and the tails of its node kind. Open points for Opus: (1) line 3, values[():()], reads the empty group () before a colon as a head (record 214); (2) line 10, the compact calls f(x), g(y) and step(z) followed by colons inside the suffix give atom colons (R1; record 267 line 6); a literal reading of R5 would make them heads. The stored SliceSeparator authority is superseded by R6 and records 274 and 328.",
@@ -1727,27 +1730,31 @@
   },
   {
     "path": "tests/parser/current/slice_cannot_close_outer_conditional.lmx",
-    "authority": "Grammar §30: refusal at the malformed suffix or conditional boundary",
-    "exit": 1,
-    "diagnostic": "6@1:9"
+    "authority": "Conditional rule (Opus, 8 Dec): the parser keeps only the pairing rule of ? and : (after an open ? a colon makes no head); a missing colon, an empty arm or a fault at the end of the source is a compile-time refusal, not a parser refusal; the fields are as written. Derived by hand, not run.",
+    "exit": 0,
+    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=4\n    atom \"flag\"\n    atom \"?\"\n    atom \"values\"\n    Square structure fields=3\n      atom \"2\"\n      atom \":\"\n      atom \"6\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/slice_cannot_close_inner_conditional.lmx",
-    "authority": "Grammar §30: refusal at the malformed suffix or conditional boundary",
-    "exit": 1,
-    "diagnostic": "6@1:22"
+    "authority": "Conditional rule (Opus, 8 Dec): the parser keeps only the pairing rule of ? and : (after an open ? a colon makes no head); a missing colon, an empty arm or a fault at the end of the source is a compile-time refusal, not a parser refusal; the fields are as written. Derived by hand, not run.",
+    "exit": 0,
+    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=7\n    atom \"flag\"\n    atom \"?\"\n    atom \"values\"\n    Square structure fields=3\n      atom \"alt\"\n      atom \"?\"\n      atom \"1\"\n    atom \":\"\n    atom \"values\"\n    Square structure fields=1\n      atom \"2\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/slice_cannot_supply_conditional_else.lmx",
-    "authority": "Grammar §30: refusal at the malformed suffix or conditional boundary",
-    "exit": 1,
-    "diagnostic": "6@1:22"
+    "authority": "Conditional rule (Opus, 8 Dec): the parser keeps only the pairing rule of ? and : (after an open ? a colon makes no head); a missing colon, an empty arm or a fault at the end of the source is a compile-time refusal, not a parser refusal; the fields are as written. Derived by hand, not run.",
+    "exit": 0,
+    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=2\n    atom \"values\"\n    Square structure fields=6\n      atom \"flag\"\n      atom \"?\"\n      atom \"1\"\n      atom \":\"\n      atom \":\"\n      atom \"6\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/slice_double_separator_cannot_close_conditional.lmx",
-    "authority": "Grammar §30: refusal at the malformed suffix or conditional boundary",
-    "exit": 1,
-    "diagnostic": "6@1:16"
+    "authority": "Conditional rule (Opus, 8 Dec): the parser keeps only the pairing rule of ? and : (after an open ? a colon makes no head); a missing colon, an empty arm or a fault at the end of the source is a compile-time refusal, not a parser refusal; the fields are as written. Derived by hand, not run.",
+    "exit": 0,
+    "stdout_exact": "structure fields=1\n  frame head=\"r\" body=structure fields=2\n    atom \"values\"\n    Square structure fields=5\n      atom \"flag\"\n      atom \"?\"\n      atom \"1\"\n      atom \"::\"\n      atom \"2\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/slice_multiline.lmx",
@@ -2232,15 +2239,17 @@
   },
   {
     "path": "tests/parser/current/depth_joined_name_refused.lmx",
-    "exit": 1,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3; Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128): the only joined form of the depth modifier is `.(expression)op` (LMX_grammar.ru.md:1327, OPERATOR_DEPTH.ru.md:17); a dot outside every protected text that is followed by a name, an exact name, an operator or `::` and not by `(` is no form of the grammar and is refused where it is met: code 6 at the dot",
-    "diagnostic": "6@1:5"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a.b\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/depth_joined_path_refused.lmx",
-    "exit": 1,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3; Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128): the only joined form of the depth modifier is `.(expression)op` (LMX_grammar.ru.md:1327, OPERATOR_DEPTH.ru.md:17); a dot outside every protected text that is followed by a name, an exact name, an operator or `::` and not by `(` is no form of the grammar and is refused where it is met: code 6 at the dot",
-    "diagnostic": "6@1:5"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a.b.c\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/depth_joined_operator_refused.lmx",
@@ -2262,21 +2271,24 @@
   },
   {
     "path": "tests/parser/current/depth_joined_call_refused.lmx",
-    "exit": 1,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3; Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128): the only joined form of the depth modifier is `.(expression)op` (LMX_grammar.ru.md:1327, OPERATOR_DEPTH.ru.md:17); a dot outside every protected text that is followed by a name, an exact name, an operator or `::` and not by `(` is no form of the grammar and is refused where it is met: code 6 at the dot",
-    "diagnostic": "6@1:8"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    frame head=\"f\" body=structure fields=1\n      atom \"a\"\n    atom \".b\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/depth_joined_index_refused.lmx",
-    "exit": 1,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3; Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128): the only joined form of the depth modifier is `.(expression)op` (LMX_grammar.ru.md:1327, OPERATOR_DEPTH.ru.md:17); a dot outside every protected text that is followed by a name, an exact name, an operator or `::` and not by `(` is no form of the grammar and is refused where it is met: code 6 at the dot",
-    "diagnostic": "6@1:8"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    Square structure fields=1\n      atom \"1\"\n    atom \".b\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/depth_joined_call_head_refused.lmx",
-    "exit": 1,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3; Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128): the only joined form of the depth modifier is `.(expression)op` (LMX_grammar.ru.md:1327, OPERATOR_DEPTH.ru.md:17); a dot outside every protected text that is followed by a name, an exact name, an operator or `::` and not by `(` is no form of the grammar and is refused where it is met: code 6 at the dot",
-    "diagnostic": "6@1:5"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"a.b\" body=structure fields=1\n      atom \"c\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/depth_joined_number_tail_refused.lmx",
@@ -2292,9 +2304,10 @@
   },
   {
     "path": "tests/parser/current/depth_joined_left_space_refused.lmx",
-    "exit": 1,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3; Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128): the only joined form of the depth modifier is `.(expression)op` (LMX_grammar.ru.md:1327, OPERATOR_DEPTH.ru.md:17); a dot outside every protected text that is followed by a name, an exact name, an operator or `::` and not by `(` is no form of the grammar and is refused where it is met: code 6 at the dot",
-    "diagnostic": "6@1:6"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \".b\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/depth_joined_lib_path_refused.lmx",
@@ -2304,9 +2317,10 @@
   },
   {
     "path": "tests/parser/current/depth_short_field_start_refused.lmx",
-    "exit": 1,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3; Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128): the only joined form of the depth modifier is `.(expression)op` (LMX_grammar.ru.md:1327, OPERATOR_DEPTH.ru.md:17); a dot outside every protected text that is followed by a name, an exact name, an operator or `::` and not by `(` is no form of the grammar and is refused where it is met: code 6 at the dot",
-    "diagnostic": "6@1:4"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \".b\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/depth_short_after_indent_refused.lmx",
@@ -2316,21 +2330,24 @@
   },
   {
     "path": "tests/parser/current/depth_dotted_head_refused.lmx",
-    "exit": 1,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3; Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128): the only joined form of the depth modifier is `.(expression)op` (LMX_grammar.ru.md:1327, OPERATOR_DEPTH.ru.md:17); a dot outside every protected text that is followed by a name, an exact name, an operator or `::` and not by `(` is no form of the grammar and is refused where it is met: code 6 at the dot",
-    "diagnostic": "6@1:2"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"a.b\" body=structure fields=1\n    atom \"x\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/depth_root_joined_refused.lmx",
-    "exit": 1,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3; Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128): the only joined form of the depth modifier is `.(expression)op` (LMX_grammar.ru.md:1327, OPERATOR_DEPTH.ru.md:17); a dot outside every protected text that is followed by a name, an exact name, an operator or `::` and not by `(` is no form of the grammar and is refused where it is met: code 6 at the dot",
-    "diagnostic": "6@1:2"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  atom \"a.b\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/depth_mix_mark_dotted_refused.lmx",
-    "exit": 1,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3; Sol, Request ID SOL-CODER-P0-DEPTH-V3-20261128): the only joined form of the depth modifier is `.(expression)op` (LMX_grammar.ru.md:1327, OPERATOR_DEPTH.ru.md:17); a dot outside every protected text that is followed by a name, an exact name, an operator or `::` and not by `(` is no form of the grammar and is refused where it is met: code 6 at the dot",
-    "diagnostic": "6@1:6"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=1\n      atom \"a.b\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/depth_kept_c_surface_chain.lmx",
@@ -2961,9 +2978,10 @@
   },
   {
     "path": "tests/parser/current/foreign_ab.lmx",
-    "exit": 1,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling",
-    "diagnostic": "6@1:5"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"a.b\" body=structure fields=1\n      atom \"1\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/foreign_alone.lmx",
@@ -2973,27 +2991,31 @@
   },
   {
     "path": "tests/parser/current/foreign_empty_eof_c.lmx",
-    "exit": 1,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
-    "diagnostic": "6@1:6"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"c.\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/foreign_empty_eof_py.lmx",
-    "exit": 1,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
-    "diagnostic": "6@1:7"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"py.\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/foreign_empty_group_c.lmx",
-    "exit": 1,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
-    "diagnostic": "6@1:7"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      atom \"c.\"\n      atom \"a\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/foreign_empty_group_py.lmx",
-    "exit": 1,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
-    "diagnostic": "6@1:8"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      atom \"py.\"\n      atom \"a\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/foreign_empty_head_c.lmx",
@@ -3009,15 +3031,17 @@
   },
   {
     "path": "tests/parser/current/foreign_empty_index_c.lmx",
-    "exit": 1,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
-    "diagnostic": "6@1:6"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"c.\"\n    Square structure fields=1\n      atom \"1\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/foreign_empty_index_py.lmx",
-    "exit": 1,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
-    "diagnostic": "6@1:7"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"py.\"\n    Square structure fields=1\n      atom \"1\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/foreign_empty_paren_c.lmx",
@@ -3033,27 +3057,31 @@
   },
   {
     "path": "tests/parser/current/foreign_empty_space_c.lmx",
-    "exit": 1,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
-    "diagnostic": "6@1:6"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"c.\"\n    structure fields=1\n      atom \"1\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/foreign_empty_space_dot_c.lmx",
-    "exit": 1,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
-    "diagnostic": "6@1:6"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=2\n  frame head=\"x\" body=structure fields=2\n    atom \"c.\"\n    frame head=\".abs\" body=structure fields=2\n      atom \"-\"\n      atom \"7\"\n  frame head=\"y\" body=structure fields=1\n    atom \"2\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/foreign_empty_space_dot_py.lmx",
-    "exit": 1,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
-    "diagnostic": "6@1:7"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=2\n  frame head=\"x\" body=structure fields=2\n    atom \"py.\"\n    frame head=\".abs\" body=structure fields=2\n      atom \"-\"\n      atom \"7\"\n  frame head=\"y\" body=structure fields=1\n    atom \"2\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/foreign_empty_space_py.lmx",
-    "exit": 1,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling. An empty tail (the end, a line break or a top boundary right after the prefix, or an index bracket) is refused by one common structural check for `c.` and for `py.` alike, at the place after the prefix: diagnostic 6. The base accepts a `c.` with an empty tail today, or reads `py` and `.` apart: a measured deviation from the norm, recorded and not copied",
-    "diagnostic": "6@1:7"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"py.\"\n    structure fields=1\n      atom \"1\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/foreign_mixed_c.lmx",
@@ -3063,9 +3091,10 @@
   },
   {
     "path": "tests/parser/current/foreign_not_prefix.lmx",
-    "exit": 1,
-    "authority": "Slice P0/MIX A3 (coder, 2026-11-28; DESIGN-P0MIX.md sections 8 and 9; Sol SOL-CODER-PY-DIRECT-REVISION-20261128 and SOL-CODER-P0MIX-A3-EMPTY-TAIL-20261128; the grammar LMX_grammar.ru.md#foreign): the common P0 reads the solid spelling `py.name` by the same boundaries as the outer surface `c.name`: the head keeps every dot, its source range and the ordinary LMX group of the arguments; a space ends the token; nothing is told apart by the prefix beyond its spelling",
-    "diagnostic": "6@1:7"
+    "exit": 0,
+    "authority": "Dot rule (Opus, 8 Dec): a.b, .name and a bare c. or py. are words or atoms to the parser; the refusal of dotted paths and of the doors belongs to compilation. Derived by hand, not run.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"pyx.abs\" body=structure fields=1\n      atom \"1\"\n",
+    "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/foreign_mixed_py.lmx",
